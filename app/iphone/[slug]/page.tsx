@@ -101,6 +101,10 @@ const searchHref = (model: string, extra: Record<string, string> = {}) =>
 // 見出しに最安値と新品の価格を入れる機種（試し）。Google は title でなく h1 を検索結果に出している（ideas/2026-11-04.md）
 const H1_PRICE_MODELS = new Set(["iPhone 18 Pro"]);
 
+// title・description に容量ごとの相場（中央値）と件数を入れる試し（11/25〜・ideas/2026-11-19-growth.md の打ち手3）。
+// ChatGPT の答えは容量ごとの幅で、引用されているサイトは description に「最安〜・相場」の2つの数字や容量ごとの相場を置いている
+const CAPACITY_META_MODELS = new Set(["iPhone 15 Pro"]);
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const model = slugToModel(slug);
@@ -116,14 +120,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // 末尾は年月（11/10〜。ChatGPT が引用した相場サイトは題に【2026年11月】。毎日更新は1日4回のビルドで月が変わればそのまま変わる）
   const ym = new Date().toLocaleString("ja-JP", { timeZone: "Asia/Tokyo", year: "numeric", month: "long" }).replace(/\s/g, "");
   const title = stats.minPrice !== null ? `${model} 中古の最安値 ${yen(stats.minPrice)}〜｜${tail}【${ym}】` : `${model} 中古の相場・最安値【${ym}】`;
-  const description = modelDescription(model, stats);
+  let description = modelDescription(model, stats);
+  let finalTitle = title;
+  if (CAPACITY_META_MODELS.has(model) && stats.minPrice !== null && stats.medianPrice !== null) {
+    // 容量は件数の多い順に3つまで取り、小さい順に並べる
+    const rows = (await getStorageMedians(model)).filter((r) => r.medianPrice !== null && r.count >= 5).sort((a, b) => b.count - a.count).slice(0, 3).sort((a, b) => a.storage - b.storage);
+    finalTitle = `${model} 中古の最安値 ${yen(stats.minPrice)}〜・相場 ${yen(stats.medianPrice)}（${storageLabel(stats.medianStorage ?? 0, model)}）【${ym}】`;
+    if (rows.length >= 2) {
+      const caps = rows.map((r) => `${storageLabel(r.storage, model)} ${yen(r.medianPrice!)}（${r.count.toLocaleString()}件）`).join("・");
+      description = `${model}の中古相場（中央値）は${caps}。最安は${yen(stats.minPrice)}〜。${stats.shopCount}店の${stats.count.toLocaleString()}件を容量・状態ランク・バッテリーで比較（毎日更新）。`;
+    }
+  }
   const path = modelPagePath(model);
 
   return {
-    title,
+    title: finalTitle,
     description,
     alternates: { canonical: path },
-    openGraph: { ...OG_BASE, title: `${title} | ${SITE_NAME}`, description, url: path },
+    openGraph: { ...OG_BASE, title: `${finalTitle} | ${SITE_NAME}`, description, url: path },
     // 在庫ゼロの薄いページはインデックスさせない
     robots: stats.count === 0 ? { index: false, follow: true } : undefined,
   };
