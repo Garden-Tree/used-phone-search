@@ -418,3 +418,4 @@
 - 11/30 0時 Amazon BF（16 Plus・17 Pro Max・12/7まで）: 価格を 0:04 に読み、中古の中央値と比べたショート（clip-bf16plus 39.9秒）・コミュニティ・X の下書き（longform/2026-11-30-bf-16plus/posts.md）。16 Plus 128GB は新品 121,900円が中古 133,980円より約1.2万円安い・17 Pro Max 2TB だけ中古が安い。投稿はユーザーの OK 待ち
 - 11/30 0時台 BF ショート公開（GBquep3gla4・関連動画 HCX_rp7YzvQ・今すぐ公開）・コミュニティ投稿（UgkxSQwnXWXXP3_fncmnUEhMd8UPbmdxWI_u・画像2枚。表示は正方形に切り抜かれ左右が切れる→次からは正方形の画像で）。ユーザー OK
 - 11/30 BF のコミュニティ投稿を正方形の画像（1080x1080・上に見出し・下に結論。longform/2026-11-30-bf-16plus/square.py）で投稿し直し（UgkxsP1aqLFMe0EDvFn4iFZn5lT_8qGHnEzk）、古い投稿 UgkxSQwn…WI_u を削除（YouTube の編集では画像を替えられない・ユーザー OK・コメント0件だった）。次からコミュニティの画像は正方形
+- 11/30 判定: 切り抜きは3択・発見の数字の型だけに・BF Air 横動画は弱くセールはショートで・guide_link と比較の内部リンクは効果なし（台帳から外す）・12・11 の日本は 62.6%（ideas/2026-11-30.md）
