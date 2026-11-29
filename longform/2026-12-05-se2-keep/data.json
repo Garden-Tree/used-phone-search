@@ -86,7 +86,7 @@
         ],
         "fx": [
           {
-            "cue": "た、大変なのだ",
+            "cue": "電池が持たないのだ",
             "se": "dodon",
             "zoom": {
               "x": 0.06,
@@ -578,13 +578,13 @@
           },
           {
             "cells": [
-              "耐水",
-              "1m",
-              "1m",
-              "6m",
-              "6m"
+              "MagSafe",
+              "×",
+              "×",
+              "○",
+              "○"
             ],
-            "cue": "水深1メートル"
+            "cue": "MagSafeは、12と13 miniだけ"
           },
           {
             "cells": [
@@ -632,33 +632,62 @@
       }
     },
     {
-      "title": "もう少し出せるなら、中古の13",
+      "title": "もう少し出せるなら、中古の15",
       "scene": {
         "type": "photo",
-        "heading": "もう少し出せるなら中古の13",
-        "src": "longform/assets/commons/iphone13-front-meidoriyo.jpg",
-        "credit": "iPhone 13 — メイド理世 / CC BY-SA 4.0 / Wikimedia Commons",
+        "heading": "もう少し出せるなら中古の15",
+        "src": "longform/assets/commons/iphone15-back-blue-meidoriyo.jpg",
+        "credit": "Back view of iPhone 15 Blue — メイド理世 / CC BY-SA 4.0 / Wikimedia Commons",
         "crop": {
-          "x": 0.08,
-          "y": 0.12,
-          "w": 0.84,
-          "h": 0.66
+          "x": 0.18,
+          "y": 0.1,
+          "w": 0.6,
+          "h": 0.42
         },
         "points": [
           {
-            "text": "6.1インチ 有機EL",
-            "sub": "13 miniは5.4インチ",
-            "cue": "画面が6.1インチ"
+            "text": "USB-C",
+            "sub": "MacやiPadと同じケーブル",
+            "cue": "まず充電がUSB-C"
           },
           {
-            "text": "ビデオ再生 19時間",
-            "sub": "13 miniより2時間長い",
-            "cue": "画面が6.1インチ"
+            "text": "48MP・Dynamic Island",
+            "sub": "タイマーや音楽が出る",
+            "cue": "カメラは48MP"
           },
           {
-            "text": "足すお金 +43,800円",
-            "sub": "13 miniと約2,000円差",
-            "cue": "約4万4,000円"
+            "text": "ビデオ再生 20時間",
+            "sub": "SE2は13時間",
+            "cue": "ビデオ再生は20時間"
+          },
+          {
+            "text": "足すお金 +84,700円",
+            "sub": "SE2を売って",
+            "cue": "約8万5,000円"
+          }
+        ],
+        "images": [
+          {
+            "src": "longform/assets/commons/iphone15-usbc-port-kyu3.jpg",
+            "credit": "USB-C port of iPhone 15 — Kyu3 / CC BY-SA 4.0 / Wikimedia Commons",
+            "crop": {
+              "x": 0.25,
+              "y": 0.28,
+              "w": 0.5,
+              "h": 0.36
+            },
+            "cue": "まず充電がUSB-C"
+          },
+          {
+            "src": "longform/assets/commons/iphone15-back-blue-meidoriyo.jpg",
+            "credit": "Back view of iPhone 15 Blue — メイド理世 / CC BY-SA 4.0 / Wikimedia Commons",
+            "crop": {
+              "x": 0.18,
+              "y": 0.1,
+              "w": 0.6,
+              "h": 0.42
+            },
+            "cue": "カメラは48MP"
           }
         ]
       }

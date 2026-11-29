@@ -11,7 +11,7 @@ ch.append({"title": "ずんだもんのSE2、朝から大ピンチ", "scene": {"
   "items": [{"text": "朝なのに電池が残り少ない", "cue": "電池がもう残り少ない"}, {"text": "充電したのに減るのが早い", "cue": "もうこんなに減って"}, {"text": "寒い日に急に切れる", "cue": "いきなり電源が切れる"}],
   # 演出は文脈に必然があるところだけ（11/29 ユーザー「残りは過剰。文脈を踏まえて」）:
   #  ①第一声の「大変なのだ」＝驚き → ずんだもんに寄る・ドドン・揺れ ②「だいぶ弱ってるね」の直後＝しょげる（効果音ラボ「しょげる」cute-sad1.mp3・ユーザー 11/29）
-  "fx": [{"cue": "た、大変なのだ", "se": "dodon", "zoom": {**ZL, "s": 2.4}, "dur": 1.3, "shake": 0.6},
+  "fx": [{"cue": "電池が持たないのだ", "se": "dodon", "zoom": {**ZL, "s": 2.4}, "dur": 1.3, "shake": 0.6},
          {"cue": "電池がだいぶ弱って", "after": True, "off": 0.05, "se": "sad"}]}})
 ch.append({"title": "電池交換か、買い替えか", "scene": {"type": "flow", "heading": "SE2、どうする？", "q": "SE2、どうする？", "keepAll": True,
   "branches": [{"label": "直す", "answer": "電池交換", "sub": "Appleで1万2,000円", "cue": "Appleで替えると"},
@@ -78,17 +78,19 @@ ch.append({"title": "4台の違いを表で", "scene": {"type": "table", "headin
   "rows": [{"cells": ["5G", "×", "○", "○", "○"], "cue": "5Gは、SE2だけ"},
            {"cells": ["画面", "4.7 液晶", "4.7 液晶", "6.1 有機EL", "5.4 有機EL"], "cue": "画面とカメラは"},
            {"cells": ["超広角", "×", "×", "○", "○"], "cue": "大きく変わるのは"},
-           {"cells": ["耐水", "1m", "1m", "6m", "6m"], "cue": "水深1メートル"},
+           {"cells": ["MagSafe", "×", "×", "○", "○"], "cue": "MagSafeは、12と13 miniだけ"},
            {"cells": ["重さ", "148g", "144g", "162g", "140g"], "cue": "いちばん軽いのは"}]}})
 ch.append({"title": "電池の長さで比べると", "scene": {"type": "gauges", "heading": "Appleの仕様のビデオ再生の時間", "unit": "時間", "max": 20,
   "items": [{"label": "SE2", "value": 13, "cue": "ビデオ再生で並べる"}, {"label": "SE3", "value": 15, "cue": "3台とも"},
             {"label": "12", "value": 17, "cue": "どちらも17時間"}, {"label": "13 mini", "value": 17, "cue": "どちらも17時間", "pick": True}]}})
-CROP13 = {"x": 0.08, "y": 0.12, "w": 0.84, "h": 0.66}
-C13 = "iPhone 13 — メイド理世 / CC BY-SA 4.0 / Wikimedia Commons"
-ch.append({"title": "もう少し出せるなら、中古の13", "scene": {"type": "photo", "heading": "もう少し出せるなら中古の13", "src": D+"commons/iphone13-front-meidoriyo.jpg", "credit": C13, "crop": CROP13,
-  "points": [{"text": "6.1インチ 有機EL", "sub": "13 miniは5.4インチ", "cue": "画面が6.1インチ"},
-             {"text": "ビデオ再生 19時間", "sub": "13 miniより2時間長い", "cue": "画面が6.1インチ"},
-             {"text": "足すお金 +43,800円", "sub": "13 miniと約2,000円差", "cue": "約4万4,000円"}]}})
+C15 = "Back view of iPhone 15 Blue — メイド理世 / CC BY-SA 4.0 / Wikimedia Commons"
+ch.append({"title": "もう少し出せるなら、中古の15", "scene": {"type": "photo", "heading": "もう少し出せるなら中古の15", "src": D+"commons/iphone15-back-blue-meidoriyo.jpg", "credit": C15, "crop": {"x": 0.18, "y": 0.1, "w": 0.6, "h": 0.42},
+  "points": [{"text": "USB-C", "sub": "MacやiPadと同じケーブル", "cue": "まず充電がUSB-C"},
+             {"text": "48MP・Dynamic Island", "sub": "タイマーや音楽が出る", "cue": "カメラは48MP"},
+             {"text": "ビデオ再生 20時間", "sub": "SE2は13時間", "cue": "ビデオ再生は20時間"},
+             {"text": "足すお金 +84,700円", "sub": "SE2を売って", "cue": "約8万5,000円"}],
+  "images": [{"src": D+"commons/iphone15-usbc-port-kyu3.jpg", "credit": "USB-C port of iPhone 15 — Kyu3 / CC BY-SA 4.0 / Wikimedia Commons", "crop": {"x": 0.25, "y": 0.28, "w": 0.5, "h": 0.36}, "cue": "まず充電がUSB-C"},
+             {"src": D+"commons/iphone15-back-blue-meidoriyo.jpg", "credit": C15, "crop": {"x": 0.18, "y": 0.1, "w": 0.6, "h": 0.42}, "cue": "カメラは48MP"}]}})
 ch.append({"title": "答え：電池だけなら交換、5GがほしいならSE3", "scene": {"type": "flow", "heading": "iPhone SE 第2世代、まだ使う？", "q": "何に困ってる？", "keepAll": True,
   "branches": [{"label": "電池だけ", "answer": "電池交換", "sub": "12,000円", "cue": "電池交換で十分"},
                {"label": "そのまま", "answer": "中古のSE3", "sub": "+24,141円", "cue": "大きさも変えたくない", "pick": True},
