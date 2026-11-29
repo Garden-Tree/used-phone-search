@@ -89,15 +89,15 @@ type SeEv = { at: number; kind: string };
  * 演出（12/5 の回〜・11/29 ユーザー「冒頭30秒は茶番。SE を多用・絵をズーム・揺らす」）: data.json の章の scene.fx。
  * cue（台詞の一部）の台詞の頭（after なら終わり。+off 秒）で、se（shorts/assets/se の名前）を鳴らし、zoom（x・y は画面の割合・s は倍率）で寄る・shake 秒だけ揺らす
  */
-type Fx = { cue: string; off?: number; after?: boolean; se?: string; zoom?: { x: number; y: number; s: number }; dur?: number; shake?: number };
-type FxEv = { at: number; se?: string; zoom?: { x: number; y: number; s: number }; dur: number; shake: number };
+type Fx = { cue: string; off?: number; after?: boolean; cut?: boolean; se?: string; zoom?: { x: number; y: number; s: number }; dur?: number; shake?: number };
+type FxEv = { at: number; se?: string; zoom?: { x: number; y: number; s: number }; dur: number; shake: number; cut?: boolean };
 function fxEvents(tl: Timeline): FxEv[] {
   const out: FxEv[] = [];
   for (const ch of tl.chapters) {
     for (const f of ((ch.scene as { fx?: Fx[] }).fx ?? [])) {
       const l = ch.lines.find((x) => x.text.includes(f.cue));
       if (!l) throw new Error(`演出の cue が台詞にありません（${ch.title}「${f.cue}」）`);
-      out.push({ at: Math.max(0, (f.after ? l.end : l.start) + (f.off ?? 0)), se: f.se, zoom: f.zoom, dur: f.dur ?? Math.max(0.6, l.end - l.start), shake: f.shake ?? 0 });
+      out.push({ at: Math.max(0, (f.after ? l.end : l.start) + (f.off ?? 0)), se: f.se, zoom: f.zoom, dur: f.dur ?? Math.max(0.6, l.end - l.start), shake: f.shake ?? 0, cut: f.cut });
     }
   }
   return out.sort((a, b) => a.at - b.at);
@@ -468,7 +468,9 @@ function camFilter(fx: FxEv[]): { until: number; zp: string } | null {
   if (!ev.length) return null;
   const f = (n: number) => n.toFixed(3);
   const env = (a: number, b: number) => `if(between(it,${f(a)},${f(b)}),min(1,min((it-${f(a)})/0.15,(${f(b)}-it)/0.2)),0)`;
-  const z = ["1", ...ev.map((e) => (e.zoom ? `${f(e.zoom.s - 1)}*${env(e.at, e.at + e.dur)}` : `0.04*${env(e.at, e.at + e.shake)}`))].join("+");
+  // cut: 寄ったコマから入って、終わりで引きに切り替える（動かさない・11/30 ユーザー）
+  const box = (a: number, b: number) => `if(between(it,${f(a)},${f(b)}),1,0)`;
+  const z = ["1", ...ev.map((e) => (e.zoom ? `${f(e.zoom.s - 1)}*${(e.cut ? box : env)(e.at, e.at + e.dur)}` : `0.04*${env(e.at, e.at + e.shake)}`))].join("+");
   const zs = ev.filter((e) => e.zoom);
   const cx = zs.reduceRight((acc, e) => `if(between(it,${f(e.at)},${f(e.at + e.dur)}),${e.zoom!.x},${acc})`, "0.5");
   const cy = zs.reduceRight((acc, e) => `if(between(it,${f(e.at)},${f(e.at + e.dur)}),${e.zoom!.y},${acc})`, "0.5");
