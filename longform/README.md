@@ -11,6 +11,7 @@
 - **8分以上**。声は「なぜ・どう選ぶ・誰に向く」。**声に出す数字は1章1〜2個**、丸めて言う（「約3万円」）。並べ読みしない。ほかは画面（横棒・表）
 - **機能の紹介を入れる**: 何ができるようになるか（カメラ・端子・画面・チップ・電池の持ち・Apple Intelligence など）を使う場面で言う
 - 値は**公式で確かめたものだけ**（Apple の技術仕様・修理料金・新品価格・iOS の対応＝iPhone ユーザガイド・`lib/iphoneSpecs.ts` ほか）。仕様にない機能は「ない」「ついていない」（「仕様に載っていない」は使わない）
+- **冒頭30秒は茶番**（12/5 の回〜・11/29 ユーザー）: ずんだもんの困りごとをコントにして、つむぎがツッコむ。効果音を多く・立ち絵や項目へズーム・画面を揺らす（data.json の章の `fx`: cue・se・zoom{x,y,s}・dur・shake・off）。ズームと揺れは茶番だけ
 - 構成: ①ずんだもんの困りごと（最初の15秒）②今日の◯つの道 ③機能の紹介 ④決め方 ⑤ずんだもんが決める ⑥終了画面
 - 「まだ使う？」: 持っている人向け。電池交換・売って買い替え・新しい機種で増える機能の3つ。個別の回が先、まとめ版は後。比べる相手は**チップが同じ機種を外し**、足すお金が約5万円の機種が中心（名機は最後に「もう少し出せるなら」）
 - 数字は data.json だけに書く。**公開の前日に取り直し**、台詞・data.json・説明欄を直す
@@ -47,7 +48,7 @@
 - 蛍光ペン: 台詞の頭（10字以内）で触れた項目の行に薄い黄色（`resolveMarks`）
 - 章の切り替え: カードが右から 90px 寄る。2章目から章の頭にジングル
 - 図解: problems・costs（積み上げ横棒）・flow・versus（ない機能は crosses）・lineup（tab＋丸はんこ・大きく出して自分の場所へ）・stamp・trend・years（divider）・notes・gauges・screen。見本 `longform/fx-sample*`
-- 使わない: カメラの寄り・差の札・値のポップ・集中線・think・source
+- 使わない: カメラの寄り（茶番の `fx` は除く）・差の札・値のポップ・集中線・think・source
 
 ## 画像
 
@@ -104,7 +105,7 @@ npx tsx longform/clip-short.tsx <dir> <開始-終了,…> "<題1>" "<題2>" <名
 - Git に入れない: `timeline.json`・`frames/`・`video.mp4`・`stills/check-*.png`・`longform/assets/`。残す: `stills/`・chapters.txt・youtube.txt
 - 書き出し: 土台と立ち絵・字幕の線の層に分け、PNG は並べて作り（`LONGFORM_JOBS`）同じ絵は使い回す。音も同じなら使い回す。concat に `option framerate 30` を入れる。**15Hz にしない**。GPU は遅い。見せるときは 720p（30MB 超はスマホに届かない）
 - 切り抜き: 区間は timeline.json の start・end。ラリー3〜5つ・合計59秒未満・上に元のサムネ。横動画のない日の 18:00 に予約・関連動画に元の横動画
-- 音: 声 -16 LUFS → BGM（`longform/assets/sound/`、なければ `shorts/assets/bgm.mp3`）0.07倍 → loudnorm 2パスで -14 LUFS・ピーク -1。ジングルは `makeJingle`
+- 音: 声 -16 LUFS → BGM（`longform/assets/sound/`、なければ `shorts/assets/bgm.mp3`）0.07倍。**12/5 の回〜は場面ごとに曲を替える**（data.json の `bgm`: from＝章の番号・vol は曲の大きさを Cyber Society にそろえた倍率。茶番＝なんでしょう？・本編＝パステルハウス・比べる＝日曜の午後・まとめ＝Morning。どれも OpenTracks・切り替えは 1.2 秒で重ねる） → loudnorm 2パスで -14 LUFS・ピーク -1。ジングルは `makeJingle`
 - youtube.txt: タイトルは script.md「タイトル案」の1.、本文は「概要欄（下書き）」、utm_campaign=`long_YYYYMMDD`
 - チャンネル登録の重ね: 最初に「チャンネル登録」と言う台詞で `longform/assets/gb/` を8秒重ねる。縁に緑が残っていないか見る
 

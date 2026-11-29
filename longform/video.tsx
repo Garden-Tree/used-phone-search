@@ -51,6 +51,27 @@ const BGM_LONG = join(ROOT, "longform/assets/sound/Cyber_Society_2.mp3");
 const BGM = existsSync(BGM_LONG) ? BGM_LONG : join(ROOT, "shorts/assets/bgm.mp3");
 const BGM_CREDIT = existsSync(BGM_LONG) ? "BGM: Cyber Society by のる（OpenTracks）" : "BGM: Okay For Now - Televisions（YouTube オーディオライブラリ）";
 /**
+ * 場面ごとの BGM（12/5 の回〜・11/29 ユーザー「BGM を数種類。導入とまとめは別の曲」）: data.json の bgm（from＝その曲を始める章の番号 1〜）。
+ * 無ければ今までどおり1曲。曲の切り替えは 1.2 秒で重ねる。vol は曲ごとの倍率（既定 BGM_VOLUME）
+ */
+type BgmSeg = { from: number; file: string; credit: string; vol?: number };
+const BGM_XF = 1.2;
+function bgmPlan(dir: string, tl: Timeline): { file: string; start: number; end: number; vol: number; credit: string }[] {
+  const data = JSON.parse(readFileSync(join(dir, "data.json"), "utf8")) as { bgm?: BgmSeg[] };
+  const total = tl.total + tailOf(tl);
+  if (!data.bgm?.length) return [{ file: BGM, start: 0, end: total, vol: BGM_VOLUME, credit: BGM_CREDIT }];
+  const segs = [...data.bgm].sort((a, b) => a.from - b.from);
+  return segs.map((b, i) => {
+    const ch = tl.chapters[b.from - 1];
+    if (!ch) throw new Error(`bgm の from（${b.from}）の章がありません`);
+    const start = i === 0 ? 0 : chapterShownAt(ch);
+    const nx = segs[i + 1] ? chapterShownAt(tl.chapters[segs[i + 1].from - 1]) : total;
+    const file = join(ROOT, b.file);
+    if (!existsSync(file)) throw new Error(`BGM がありません: ${file}`);
+    return { file, start, end: nx, vol: b.vol ?? BGM_VOLUME, credit: b.credit };
+  });
+}
+/**
  * 効果音（12/1 の回〜・11/27 ユーザー「揺らすとき・画面が変わるときに SE を」）: shorts/assets/se（効果音ラボ・クレジット不要）。
  * 項目が出る・写真が替わる・✓＝pop、台詞が項目に触れて揺れる＝shake1（ちょこっと触る・各項目の最初の1回）、蛍光ペン＝mark1（カーソル移動2）。
  * 動きごとに1種類（11/27 ユーザー）。近すぎる音（0.7 秒以内）と章のジングルの前後 0.8 秒は鳴らさない。
@@ -58,14 +79,39 @@ const BGM_CREDIT = existsSync(BGM_LONG) ? "BGM: Cyber Society by のる（OpenTr
  */
 const SE_DIR = join(ROOT, "shorts/assets/se");
 /** 種類 → 音量（dB）。長い音は 0.7 秒で切る */
-const SE_DB: Record<string, number> = { buzzer: -13, dodon: -9, pop: -15, shake1: -17, shake2: -17, shake3: -19, mark1: -17, mark2: -17, mark3: -20 };
+const SE_DB: Record<string, number> = { buzzer: -13, dodon: -9, pop: -15, shake1: -17, shake2: -17, shake3: -19, mark1: -17, mark2: -17, mark3: -20, ta: -12, whoosh: -14, roll: -15 };
 const SE_MAX = 0.7;
 /** 欠点（✕・「ない」の行・困りごと）＝buzzer（効果音ラボ「クイズ不正解1」incorrect1.mp3）、はんこ＝dodon（効果音ラボ「和太鼓でドドン」drum-japanese2.mp3）。11/27 ユーザー。dodon は 1.3 秒まで */
-const seMax = (k: string) => (k === "dodon" ? 1.3 : SE_MAX);
+const seMax = (k: string) => (k === "dodon" ? 1.3 : k === "roll" ? 1.6 : k === "whoosh" ? 1.0 : SE_MAX);
 const BAD = /ない|使えない|なし/;
 type SeEv = { at: number; kind: string };
+/**
+ * 演出（12/5 の回〜・11/29 ユーザー「冒頭30秒は茶番。SE を多用・絵をズーム・揺らす」）: data.json の章の scene.fx。
+ * cue（台詞の一部）の台詞の頭（+off 秒）で、se（shorts/assets/se の名前）を鳴らし、zoom（x・y は画面の割合・s は倍率）で寄る・shake 秒だけ揺らす
+ */
+type Fx = { cue: string; off?: number; se?: string; zoom?: { x: number; y: number; s: number }; dur?: number; shake?: number };
+type FxEv = { at: number; se?: string; zoom?: { x: number; y: number; s: number }; dur: number; shake: number };
+function fxEvents(tl: Timeline): FxEv[] {
+  const out: FxEv[] = [];
+  for (const ch of tl.chapters) {
+    for (const f of ((ch.scene as { fx?: Fx[] }).fx ?? [])) {
+      const l = ch.lines.find((x) => x.text.includes(f.cue));
+      if (!l) throw new Error(`演出の cue が台詞にありません（${ch.title}「${f.cue}」）`);
+      out.push({ at: Math.max(0, l.start + (f.off ?? 0)), se: f.se, zoom: f.zoom, dur: f.dur ?? Math.max(0.6, l.end - l.start), shake: f.shake ?? 0 });
+    }
+  }
+  return out.sort((a, b) => a.at - b.at);
+}
 function seEvents(tl: Timeline): SeEv[] {
   if (process.env.LONGFORM_SE === "0") return [];
+  return mergeFxSe(seAuto(tl), fxEvents(tl));
+}
+/** 演出の音は必ず鳴らし、近い自動の音（0.4 秒以内）は外す */
+function mergeFxSe(auto: SeEv[], fx: FxEv[]): SeEv[] {
+  const fs = fx.filter((e) => e.se).map((e) => ({ at: e.at, kind: e.se! }));
+  return [...auto.filter((a) => !fs.some((f) => Math.abs(f.at - a.at) < 0.4)), ...fs].sort((a, b) => a.at - b.at);
+}
+function seAuto(tl: Timeline): SeEv[] {
   const jingles = tl.chapters.slice(1).map((c) => chapterShownAt(c));
   const raw: SeEv[] = [];
   for (const ch of tl.chapters) {
@@ -416,6 +462,24 @@ const USE_GPU = process.env.LONGFORM_GPU === "1";
  * 映像: 土台の一覧に、立ち絵（左・右）と縁の線の一覧を毎コマ重ねる（どれも 30fps にそろえてから）。
  * いつも透明な層（立ち絵がない人など）は読まない
  */
+/** 演出のズーム・揺れを zoompan の式に（寄る 0.15 秒・戻る 0.2 秒。揺れは 0.04 倍だけ寄せて左右上下に振る） */
+function camFilter(fx: FxEv[]): { until: number; zp: string } | null {
+  const ev = fx.filter((e) => e.zoom || e.shake > 0);
+  if (!ev.length) return null;
+  const f = (n: number) => n.toFixed(3);
+  const env = (a: number, b: number) => `if(between(it,${f(a)},${f(b)}),min(1,min((it-${f(a)})/0.15,(${f(b)}-it)/0.2)),0)`;
+  const z = ["1", ...ev.map((e) => (e.zoom ? `${f(e.zoom.s - 1)}*${env(e.at, e.at + e.dur)}` : `0.04*${env(e.at, e.at + e.shake)}`))].join("+");
+  const zs = ev.filter((e) => e.zoom);
+  const cx = zs.reduceRight((acc, e) => `if(between(it,${f(e.at)},${f(e.at + e.dur)}),${e.zoom!.x},${acc})`, "0.5");
+  const cy = zs.reduceRight((acc, e) => `if(between(it,${f(e.at)},${f(e.at + e.dur)}),${e.zoom!.y},${acc})`, "0.5");
+  const shx = ev.filter((e) => e.shake > 0).map((e) => `if(between(it,${f(e.at)},${f(e.at + e.shake)}),18*sin(it*75)*(${f(e.at + e.shake)}-it)/${f(e.shake)},0)`);
+  const shy = ev.filter((e) => e.shake > 0).map((e) => `if(between(it,${f(e.at)},${f(e.at + e.shake)}),10*cos(it*61)*(${f(e.at + e.shake)}-it)/${f(e.shake)},0)`);
+  const x = `max(0,min(iw-iw/zoom,iw*(${cx})-iw/zoom/2${shx.map((v) => `+${v}`).join("")}))`;
+  const y = `max(0,min(ih-ih/zoom,ih*(${cy})-ih/zoom/2${shy.map((v) => `+${v}`).join("")}))`;
+  const until = Math.ceil(Math.max(...ev.map((e) => e.at + Math.max(e.zoom ? e.dur : 0, e.shake))) + 1);
+  return { until, zp: `zoompan=z='${z}':x='${x}':y='${y}':d=1:s=${W}x${H}:fps=${FPS}` };
+}
+
 async function encode(work: string, preset: string, p: Plan, tl?: Timeline) {
   // チャンネル登録の重ねも、ここで一緒に（映像を2回作らない）
   const at = tl ? subscribeAt(tl) : null;
@@ -431,6 +495,12 @@ async function encode(work: string, preset: string, p: Plan, tl?: Timeline) {
     chain.push(`[${n}:v]fps=${FPS},format=yuva420p[s${n}]`, `[${last}][s${n}]overlay=${R.x}:${R.y}:format=yuv420:eof_action=repeat[l${n}]`);
     last = `l${n}`;
     n++;
+  }
+  const cam = tl ? camFilter(fxEvents(tl)) : null;
+  if (cam) {
+    chain.push(`[${last}]split[ca][cb]`, `[ca]trim=0:${cam.until},setpts=PTS-STARTPTS,${cam.zp}[cz]`, `[cb]trim=${cam.until},setpts=PTS-STARTPTS[cr]`, `[cz][cr]concat=n=2:v=1:a=0,fps=${FPS}[lc]`);
+    last = "lc";
+    console.log(`  演出 ズーム・揺れ（0〜${cam.until} 秒）`);
   }
   if (sub) {
     inputs.push("-i", SUBSCRIBE_GB);
@@ -484,13 +554,13 @@ async function audio(dir: string, tl: Timeline, work: string) {
   if (!existsSync(voice)) throw new Error(`声がありません: ${voice}（先に voice-draft.ts）`);
   const vd = probe(voice);
   if (Math.abs(vd - tl.total) > 0.1) throw new Error(`声の長さ（${vd.toFixed(2)} 秒）と時間割（${tl.total} 秒）が合いません。voice-draft.ts → timeline.ts をやり直す`);
-  if (!existsSync(BGM)) throw new Error(`BGM がありません: ${BGM}`);
+  const bgms = bgmPlan(dir, tl);
   const total = tl.total + tailOf(tl);
   // 声・BGM・ジングルの位置・長さが前と同じなら、前の audio.m4a を使い回す（11/24 ユーザー「声が変わっていない時は使い回す」）
   const at0 = tl.chapters.slice(1).map((c) => Math.round(chapterShownAt(c) * 1000));
   const fileKey = (f: string) => (existsSync(f) ? createHash("sha1").update(readFileSync(f)).digest("hex") : "none");
   const ses = seEvents(tl).filter((e) => existsSync(join(SE_DIR, `${e.kind}.mp3`)));
-  const akey = createHash("sha1").update(JSON.stringify([fileKey(voice), fileKey(BGM), fileKey(JINGLE_FILE), total, at0, VOICE_LUFS, BGM_VOLUME, "audio-v1", ses, SE_DB, [...new Set(ses.map((e) => e.kind))].sort().map((k) => [k, fileKey(join(SE_DIR, `${k}.mp3`)), seMax(k)])])).digest("hex").slice(0, 16);
+  const akey = createHash("sha1").update(JSON.stringify([fileKey(voice), bgms.map((b) => [fileKey(b.file), b.start, b.end, b.vol]), fileKey(JINGLE_FILE), total, at0, VOICE_LUFS, BGM_VOLUME, "audio-v1", ses, SE_DB, [...new Set(ses.map((e) => e.kind))].sort().map((k) => [k, fileKey(join(SE_DIR, `${k}.mp3`)), seMax(k)])])).digest("hex").slice(0, 16);
   const cached = join(work, `audio-${akey}.m4a`);
   if (existsSync(cached)) {
     copyFileSync(cached, join(work, "audio.m4a"));
@@ -514,6 +584,18 @@ async function audio(dir: string, tl: Timeline, work: string) {
   // 効果音: 種類ごとに1つの入力を分けて、鳴らす秒へずらす
   const kinds = [...new Set(ses.map((e) => e.kind))].sort();
   const seInputs = kinds.flatMap((k) => ["-i", join(SE_DIR, `${k}.mp3`)]);
+  // BGM: 区間ごとに1つの入力（くり返し）。切り替えは BGM_XF 秒で重ねる。最初は2秒で上げ、最後は4秒で下げる
+  const b0 = 3 + kinds.length;
+  const bgmInputs = bgms.flatMap((b) => ["-stream_loop", "-1", "-i", b.file]);
+  let bgmGraph = "";
+  bgms.forEach((b, i) => {
+    const first = i === 0, last = i === bgms.length - 1;
+    const len = (last ? b.end - b.start : b.end - b.start + BGM_XF);
+    const fin = first ? 2 : BGM_XF, fout = last ? 4 : BGM_XF;
+    const ms = Math.round(b.start * 1000);
+    bgmGraph += `[${b0 + i}:a]${stereo},atrim=0:${len.toFixed(3)},asetpts=PTS-STARTPTS,volume=${b.vol},afade=t=in:st=0:d=${fin},afade=t=out:st=${(len - fout).toFixed(3)}:d=${fout},adelay=${ms}|${ms}[bg${i}];`;
+  });
+  if (bgms.length > 1) console.log(`  BGM ${bgms.length} 曲（${bgms.map((b) => `${fmtClock(b.start)} ${b.file.split(/[\\/]/).pop()}`).join("・")}）`);
   let seGraph = "";
   const seLabels: string[] = [];
   kinds.forEach((k, ki) => {
@@ -523,11 +605,11 @@ async function audio(dir: string, tl: Timeline, work: string) {
   });
   if (ses.length) console.log(`  効果音 ${ses.length} か所（${kinds.map((k) => `${k} ${ses.filter((e) => e.kind === k).length}`).join("・")}）`);
   await ffmpeg(
-    ["-y", "-threads", "2", "-i", voice, "-stream_loop", "-1", "-i", BGM, "-i", jingle, ...seInputs, "-filter_complex",
+    ["-y", "-threads", "2", "-i", voice, "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-i", jingle, ...seInputs, ...bgmInputs, "-filter_complex",
       `[0:a]${stereo},volume=${gain.toFixed(2)}dB,apad=whole_dur=${total}[v];` +
-      `[1:a]${stereo},atrim=0:${total},asetpts=PTS-STARTPTS,volume=${BGM_VOLUME},afade=t=in:st=0:d=2,afade=t=out:st=${(total - 4).toFixed(3)}:d=4[b];` +
+      bgmGraph +
       jingles + seGraph +
-      `[v][b]${at.map((_, i) => `[d${i}]`).join("")}${seLabels.join("")}amix=inputs=${at.length + 2 + seLabels.length}:duration=first:normalize=0[a]`,
+      `[v]${bgms.map((_, i) => `[bg${i}]`).join("")}${at.map((_, i) => `[d${i}]`).join("")}${seLabels.join("")}amix=inputs=${at.length + 1 + bgms.length + seLabels.length}:duration=first:normalize=0[a]`,
       "-map", "[a]", "-t", String(total), "-c:a", "pcm_s16le", mix],
     "声と BGM を混ぜる",
   );
@@ -584,7 +666,7 @@ function youtubeText(dir: string, tl: Timeline, artFiles: string[]): string {
   const summary = last.type === "table" ? last.rows.map((r) => r.cells.join(" ")).join("\n") : "";
   const utm = `utm_source=youtube&utm_medium=social&utm_campaign=${campaignOf(dir)}`;
   const link = (path: string) => `${SITE_URL}${path}?${utm}`;
-  const credits = ["VOICEVOX:春日部つむぎ", "VOICEVOX:ずんだもん", BGM_CREDIT];
+  const credits = ["VOICEVOX:春日部つむぎ", "VOICEVOX:ずんだもん", ...[...new Set(bgmPlan(dir, tl).map((b) => b.credit))]];
   if (existsSync(JINGLE_FILE)) credits.push("効果音：効果音ラボ");
   // 立ち絵（chara.py で作った絵を使ったとき）。つむぎ＝春日部つくし（KASUKABEproject）・ずんだもん＝坂本アヒル
   if (artFiles.some((f) => /tsumugi/.test(f))) credits.push("立ち絵：春日部つむぎ公式立ち絵(KASUKABEproject)");

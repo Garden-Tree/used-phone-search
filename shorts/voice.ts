@@ -726,6 +726,8 @@ export const READING_FIXES: [RegExp, string][] = [
   [/どんな人/g, "どんなひと"],
   // 同（11/26 ユーザー）: 「向いてる」を「ムカイテル」と読まない
   [/向いて/g, "むいて"], [/並べて/g, "ならべて"],
+  // SE2 横動画（11/29）: 「LTE」を「エルティイイイ」と読んだ
+  [/\bLTE\b/g, "エルティーイー"],
 ];
 
 /** Xperia の番号・世代（ローマ数字）と AQUOS の番号の読み（英語の数。Sony・シャープの読み） */
@@ -748,6 +750,8 @@ export function speakable(text: string): string {
     [/\bWatch\b/g, "ウォッチ"], [/\bSeries\b/g, "シリーズ"], [/\bUltra\s*2\b/g, "ウルトラツー"], [/\bUltra\s*3\b/g, "ウルトラスリー"], [/\bUltra\s*4\b/g, "ウルトラフォー"],
     // stockwatch（11/2）: Apple Watch SE 3 を「エスイイサン」と読んだので Ultra と同じ英語の数に
     [/\bSE\s*3\b/g, "エスイースリー"],
+    // SE2 横動画（11/29）: 「SE2」を「エスイイニ」と読んだので英語の数に（SE3 と同じ）
+    [/\bSE\s*2\b(?![,，0-9])/g, "エスイーツー"],
     [/\bM1\b/g, "エムワン"], [/\bM2\b/g, "エムツー"], [/\bM3\b/g, "エムスリー"], [/\bM4\b/g, "エムフォー"], [/\bM5\b/g, "エムファイブ"], [/\bM6\b/g, "エムシックス"], [/(\d+)\s*mm\b/g, "$1ミリ"],
     // stockandroid（10/27）: Android・Xperia（「Xperia 10 V」＝テン マークファイブ。Sony の読み）・AQUOS（sense センス・wish ウィッシュ・R アール・pro プロ・plus プラス）
     [/Android/g, "アンドロイド"],

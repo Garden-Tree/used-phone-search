@@ -30,7 +30,7 @@
 - **YouTube 予約は2日後まで**・横動画はつむぎ＋ずんだもん
 - **X**: 12/1 まで触らない（手で1日1本・URLなし）
 - **公開**: 横動画と切り抜きを毎日交互（11/28〜・横動画 週3〜4）。ショートは新しく作らない
-- **横動画**: 「まだ使う？」は続ける・「今買い？」やめる・月1は BEST5 型
+- **横動画**: 「まだ使う？」は続ける・「今買い？」やめる・月1は BEST5 型・12/5〜 冒頭30秒は茶番（fx）・BGM は場面ごと
 - **掲載機種**（Watch・Galaxy の表は広げない）: iPhone・iPad・Pixel・Galaxy・Mac（据え置き 11/15〜）・Xperia・AQUOS・OPPO・Xiaomi・Apple／Galaxy／Pixel Watch（storage＝mm・ケーブルなしは札）
 - **中古パソコン** `/pc`。PC WRAP・Qualit・PC next・Be-Stock は A8、他は楽天
 

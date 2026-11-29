@@ -1,0 +1,780 @@
+{
+  "date": "2026-11-29",
+  "shops": 18,
+  "source": "script.md（data-query.log・集計 2026/11/29 21:06 JST・18店）。公開の前日に取り直す",
+  "thumbnail": {
+    "lines": [
+      "iPhone SE 第2世代",
+      "まだ使う？"
+    ],
+    "badge": [
+      {
+        "text": "電池交換"
+      },
+      {
+        "text": "1.2万円",
+        "red": true
+      }
+    ],
+    "footer": "替えるならSE3・12・13 mini【2026年12月】"
+  },
+  "bgm": [
+    {
+      "from": 1,
+      "file": "longform/assets/sound/nandeshou.mp3",
+      "vol": 0.094,
+      "credit": "BGM: なんでしょう？ by KK（OpenTracks https://opentracks.com/bgm/detail/710）"
+    },
+    {
+      "from": 2,
+      "file": "longform/assets/sound/pastel-house.mp3",
+      "vol": 0.038,
+      "credit": "BGM: パステルハウス by かずち（OpenTracks）"
+    },
+    {
+      "from": 8,
+      "file": "longform/assets/sound/nichiyou-no-gogo.mp3",
+      "vol": 0.091,
+      "credit": "BGM: 日曜の午後 by KK（OpenTracks）"
+    },
+    {
+      "from": 9,
+      "file": "longform/assets/sound/pastel-house.mp3",
+      "vol": 0.038,
+      "credit": "BGM: パステルハウス by かずち（OpenTracks）"
+    },
+    {
+      "from": 12,
+      "file": "longform/assets/sound/nichiyou-no-gogo.mp3",
+      "vol": 0.091,
+      "credit": "BGM: 日曜の午後 by KK（OpenTracks）"
+    },
+    {
+      "from": 14,
+      "file": "longform/assets/sound/pastel-house.mp3",
+      "vol": 0.038,
+      "credit": "BGM: パステルハウス by かずち（OpenTracks）"
+    },
+    {
+      "from": 15,
+      "file": "longform/assets/sound/morning-loop.mp3",
+      "vol": 0.046,
+      "credit": "BGM: Morning by しゃろう（OpenTracks）"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "ずんだもんのSE2、朝から大ピンチ",
+      "scene": {
+        "type": "problems",
+        "heading": "ずんだもんのiPhone SE、大ピンチ",
+        "who": "iPhone SE 第2世代（7年目）",
+        "img": "longform/assets/irasutoya/battery-low.png",
+        "items": [
+          {
+            "text": "朝なのに電池が残り少ない",
+            "cue": "電池がもう残り少ない"
+          },
+          {
+            "text": "充電したのに減るのが早い",
+            "cue": "もうこんなに減って"
+          },
+          {
+            "text": "寒い日に急に切れる",
+            "cue": "いきなり電源が切れる"
+          }
+        ],
+        "fx": [
+          {
+            "cue": "た、大変なのだ",
+            "se": "dodon",
+            "zoom": {
+              "x": 0.06,
+              "y": 0.88,
+              "s": 2.4
+            },
+            "dur": 1.3,
+            "shake": 0.6
+          },
+          {
+            "cue": "どうしたの、朝から",
+            "se": "ta"
+          },
+          {
+            "cue": "電池がもう残り少ない",
+            "off": 1.2,
+            "se": "buzzer",
+            "zoom": {
+              "x": 0.5,
+              "y": 0.45,
+              "s": 1.35
+            },
+            "dur": 2.0
+          },
+          {
+            "cue": "ちゃんと充電した",
+            "se": "ta",
+            "zoom": {
+              "x": 0.94,
+              "y": 0.88,
+              "s": 2.2
+            },
+            "dur": 1.4
+          },
+          {
+            "cue": "100%で家を出た",
+            "se": "dodon",
+            "zoom": {
+              "x": 0.06,
+              "y": 0.88,
+              "s": 2.6
+            },
+            "dur": 1.4,
+            "shake": 0.4
+          },
+          {
+            "cue": "もうこんなに減って",
+            "se": "shake2"
+          },
+          {
+            "cue": "いきなり電源が切れる",
+            "off": 0.8,
+            "se": "buzzer",
+            "shake": 0.8
+          },
+          {
+            "cue": "電池がだいぶ弱って",
+            "se": "ta",
+            "zoom": {
+              "x": 0.94,
+              "y": 0.88,
+              "s": 2.0
+            },
+            "dur": 1.6
+          },
+          {
+            "cue": "もう寿命なのだ",
+            "se": "whoosh",
+            "zoom": {
+              "x": 0.06,
+              "y": 0.88,
+              "s": 1.8
+            },
+            "dur": 2.2
+          }
+        ]
+      }
+    },
+    {
+      "title": "電池交換か、買い替えか",
+      "scene": {
+        "type": "flow",
+        "heading": "SE2、どうする？",
+        "q": "SE2、どうする？",
+        "keepAll": true,
+        "branches": [
+          {
+            "label": "直す",
+            "answer": "電池交換",
+            "sub": "Appleで1万2,000円",
+            "cue": "Appleで替えると"
+          },
+          {
+            "label": "替える",
+            "answer": "中古のSE3",
+            "sub": "あと約1万2,000円",
+            "cue": "SE2を売って、あと",
+            "pick": true
+          }
+        ]
+      }
+    },
+    {
+      "title": "SE2は7年目。iOS 27には対応",
+      "scene": {
+        "type": "years",
+        "heading": "発売から今日まで",
+        "start": 2019,
+        "end": 2028,
+        "today": 2026.9,
+        "todayLabel": "2026年12月",
+        "rows": [
+          {
+            "label": "iPhone 11",
+            "from": 2019.7,
+            "cue": "SEの第2世代は"
+          },
+          {
+            "label": "SE 第2世代",
+            "from": 2020.3,
+            "cue": "SEの第2世代は",
+            "pick": true
+          },
+          {
+            "label": "iPhone 12",
+            "from": 2020.8,
+            "cue": "SEの第2世代は"
+          },
+          {
+            "label": "SE 第3世代",
+            "from": 2022.2,
+            "cue": "SEの第2世代は"
+          }
+        ],
+        "sweep": "今年で7年目"
+      }
+    },
+    {
+      "title": "電池交換は1万2,000円、売ると約7,000円",
+      "scene": {
+        "type": "bars",
+        "heading": "電池交換と、売った値段",
+        "unit": "円",
+        "rows": [
+          {
+            "label": "電池交換",
+            "median": 12000,
+            "sub": "SE2・Appleで",
+            "cue": "交換代のほうが",
+            "say": "1万2,000円",
+            "pick": true,
+            "pickLabel": "1.7倍"
+          },
+          {
+            "label": "SE2を売る",
+            "median": 7000,
+            "sub": "64GB・良品",
+            "cue": "傷の少ない状態で売る",
+            "say": "約7,000円"
+          },
+          {
+            "label": "中古のSE2",
+            "median": 21980,
+            "sub": "64GB・相場",
+            "cue": "64GBで、約2万2,000円",
+            "say": "約2万2,000円"
+          }
+        ]
+      }
+    },
+    {
+      "title": "SE2を売るといくら？傷で変わる",
+      "scene": {
+        "type": "bars",
+        "heading": "SE2を売ると、傷でいくら変わる？",
+        "unit": "円",
+        "rows": [
+          {
+            "label": "良品",
+            "median": 7000,
+            "sub": "64GB",
+            "cue": "良品の値段だよ"
+          },
+          {
+            "label": "本体割れ",
+            "median": 2100,
+            "sub": "64GB",
+            "cue": "約2,000円まで"
+          },
+          {
+            "label": "機能不良",
+            "median": 700,
+            "sub": "64GB",
+            "cue": "1,000円もしない"
+          }
+        ]
+      }
+    },
+    {
+      "title": "電池の数字は、どこで見る？",
+      "scene": {
+        "type": "screen",
+        "heading": "バッテリーの画面はこんなイメージ",
+        "title": "バッテリーの状態と充電",
+        "rows": [
+          {
+            "label": "最大容量",
+            "value": "82%"
+          },
+          {
+            "label": "ピークパフォーマンス性能",
+            "value": "通常"
+          }
+        ],
+        "points": [
+          {
+            "row": 0,
+            "text": "最大容量の数字",
+            "sub": "小さいほど電池が弱っている",
+            "cue": "最大容量という数字"
+          },
+          {
+            "row": 0,
+            "text": "中古はお店の説明でも見る",
+            "sub": "書いてあるか",
+            "cue": "お店の説明に"
+          }
+        ]
+      }
+    },
+    {
+      "title": "中古のSE2、電池はどのくらい？",
+      "scene": {
+        "type": "bars",
+        "heading": "中古のSE2 64GB、電池の数字は？",
+        "unit": "件",
+        "rows": [
+          {
+            "label": "90%以上",
+            "median": 162,
+            "cue": "85%以上は、10台に4台"
+          },
+          {
+            "label": "85〜89%",
+            "median": 192,
+            "cue": "85%以上は、10台に4台"
+          },
+          {
+            "label": "80〜84%",
+            "median": 428,
+            "cue": "いちばん多いのは80%台"
+          },
+          {
+            "label": "80%未満",
+            "median": 68,
+            "cue": "いちばん多いのは80%台"
+          }
+        ]
+      }
+    },
+    {
+      "title": "替えるといくら？SE2を売って足すお金",
+      "scene": {
+        "type": "costs",
+        "heading": "SE2を売って替えると、いくら？",
+        "unit": "円",
+        "items": [
+          {
+            "label": "電池交換",
+            "parts": [
+              {
+                "label": "電池交換",
+                "value": 12000
+              }
+            ],
+            "cue": "SE2を売ったお金を引いて",
+            "pick": true
+          },
+          {
+            "label": "中古のSE3",
+            "parts": [
+              {
+                "label": "本体",
+                "value": 31141
+              },
+              {
+                "label": "SE2を売る",
+                "value": 7000,
+                "minus": true
+              }
+            ],
+            "cue": "中古のSE3なら"
+          },
+          {
+            "label": "中古の12",
+            "parts": [
+              {
+                "label": "本体",
+                "value": 36080
+              },
+              {
+                "label": "SE2を売る",
+                "value": 7000,
+                "minus": true
+              }
+            ],
+            "cue": "12なら約"
+          },
+          {
+            "label": "中古の13 mini",
+            "parts": [
+              {
+                "label": "本体",
+                "value": 48580
+              },
+              {
+                "label": "SE2を売る",
+                "value": 7000,
+                "minus": true
+              }
+            ],
+            "cue": "13 miniなら約"
+          }
+        ],
+        "diff": {
+          "from": 0,
+          "to": 1,
+          "label": "差 12,141円",
+          "cue": "約1万2,000円。それで"
+        },
+        "legend": [
+          {
+            "label": "払う",
+            "color": "#3E3BB8"
+          },
+          {
+            "label": "SE2を売って戻る",
+            "color": "#1E8A6E",
+            "minus": true
+          }
+        ]
+      }
+    },
+    {
+      "title": "中古のSE3：見た目そのまま、5GとA15",
+      "scene": {
+        "type": "photo",
+        "heading": "中古のSE3は見た目そのまま中身が新しい",
+        "src": "longform/assets/commons/iphone-se3-front-red-toad40.jpg",
+        "credit": "iPhone SE 3rd Gen — Toad40 / CC BY-SA 4.0 / Wikimedia Commons",
+        "crop": {
+          "x": 0.12,
+          "y": 0.06,
+          "w": 0.8,
+          "h": 0.9
+        },
+        "points": [
+          {
+            "text": "見た目・大きさは同じ",
+            "sub": "ホームボタンとTouch ID",
+            "cue": "見た目も大きさも"
+          },
+          {
+            "text": "5G",
+            "sub": "SE2はLTEまで",
+            "cue": "まず通信"
+          },
+          {
+            "text": "A15 Bionic",
+            "sub": "SE2はA13",
+            "cue": "中のチップも"
+          },
+          {
+            "text": "ビデオ再生 15時間",
+            "sub": "SE2は13時間",
+            "cue": "13時間から15時間"
+          },
+          {
+            "text": "足すお金 +24,141円",
+            "sub": "SE2を売って",
+            "cue": "見た目そのままで"
+          }
+        ],
+        "images": [
+          {
+            "src": "longform/assets/commons/iphone-se2-white-back-a13bionic.jpg",
+            "credit": "iPhone SE (第2世代) と iPhone 8 の比較 — A13Bionic / CC BY-SA 4.0 / Wikimedia Commons（左が SE 第2世代）",
+            "crop": {
+              "x": 0.06,
+              "y": 0.18,
+              "w": 0.3,
+              "h": 0.6
+            },
+            "cue": "本体の大きさも"
+          },
+          {
+            "src": "longform/assets/commons/iphone-se3-back-starlight-meidoriyo.jpg",
+            "credit": "iPhone SE 3 Starlight back — メイド理世 / CC BY-SA 4.0 / Wikimedia Commons",
+            "crop": {
+              "x": 0.2,
+              "y": 0.08,
+              "w": 0.6,
+              "h": 0.5
+            },
+            "cue": "まず通信"
+          }
+        ]
+      }
+    },
+    {
+      "title": "中古の12：大きい画面とFace ID、超広角",
+      "scene": {
+        "type": "photo",
+        "heading": "中古の12は画面とカメラが変わる",
+        "src": "longform/assets/commons/iphone12-green-back-chinofutaba.jpg",
+        "credit": "iPhone 12 Green — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
+        "crop": {
+          "x": 0.24,
+          "y": 0.165,
+          "w": 0.52,
+          "h": 0.335
+        },
+        "points": [
+          {
+            "text": "6.1インチ 有機EL",
+            "sub": "SE2は4.7インチ 液晶",
+            "cue": "4.7インチから6.1インチ"
+          },
+          {
+            "text": "Face ID",
+            "sub": "ホームボタンはない",
+            "cue": "ホームボタンがなくて"
+          },
+          {
+            "text": "超広角・ナイトモード",
+            "sub": "SE2にはない",
+            "cue": "超広角とナイトモードがある"
+          },
+          {
+            "text": "MagSafe",
+            "sub": "磁石でくっつく充電",
+            "cue": "MagSafeにも対応"
+          },
+          {
+            "text": "足すお金 +29,080円",
+            "sub": "162g・SE2は148g",
+            "cue": "148グラムから"
+          }
+        ],
+        "images": [
+          {
+            "src": "longform/assets/commons/iphone12-blue-camera-kkpcw.jpg",
+            "credit": "iPhone 12 — KKPCW / CC BY-SA 4.0 / Wikimedia Commons",
+            "cue": "超広角とナイトモードがある"
+          },
+          {
+            "src": "longform/assets/commons/magsafe-charger-hand-trendingreviews.png",
+            "credit": "MagSafe (iPhone) — Trending Reviews / CC BY 3.0 / Wikimedia Commons",
+            "cue": "MagSafeにも対応"
+          }
+        ]
+      }
+    },
+    {
+      "title": "中古の13 mini：小さいまま、もっと軽い",
+      "scene": {
+        "type": "photo",
+        "heading": "中古の13 miniは小さいまま画面が広い",
+        "points": [
+          {
+            "text": "5.4インチ 有機EL",
+            "sub": "本体はSE2より小さい",
+            "cue": "本体は、SE2より少し小さい"
+          },
+          {
+            "text": "140g",
+            "sub": "SE2は148g",
+            "cue": "重さも140グラム"
+          },
+          {
+            "text": "超広角・ナイトモード",
+            "sub": "チップはA15",
+            "cue": "12と同じで"
+          },
+          {
+            "text": "ビデオ再生 17時間",
+            "sub": "SE2は13時間",
+            "cue": "12と同じで"
+          },
+          {
+            "text": "足すお金 +41,580円",
+            "sub": "SE2を売って",
+            "cue": "約4万2,000円"
+          }
+        ],
+        "src": "longform/assets/commons/iphone13mini-display-chinofutaba-up.jpg",
+        "credit": "iPhone 13 mini display — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
+        "crop": {
+          "x": 0.18,
+          "y": 0.08,
+          "w": 0.62,
+          "h": 0.82
+        }
+      }
+    },
+    {
+      "title": "4台の違いを表で",
+      "scene": {
+        "type": "table",
+        "heading": "SE2から替えると、何が変わる？",
+        "columns": [
+          "",
+          "SE2",
+          "SE3",
+          "12",
+          "13 mini"
+        ],
+        "emphasis": [],
+        "rows": [
+          {
+            "cells": [
+              "5G",
+              "×",
+              "○",
+              "○",
+              "○"
+            ],
+            "cue": "5Gは、SE2だけ"
+          },
+          {
+            "cells": [
+              "画面",
+              "4.7 液晶",
+              "4.7 液晶",
+              "6.1 有機EL",
+              "5.4 有機EL"
+            ],
+            "cue": "画面とカメラは"
+          },
+          {
+            "cells": [
+              "超広角",
+              "×",
+              "×",
+              "○",
+              "○"
+            ],
+            "cue": "大きく変わるのは"
+          },
+          {
+            "cells": [
+              "耐水",
+              "1m",
+              "1m",
+              "6m",
+              "6m"
+            ],
+            "cue": "水深1メートル"
+          },
+          {
+            "cells": [
+              "重さ",
+              "148g",
+              "144g",
+              "162g",
+              "140g"
+            ],
+            "cue": "いちばん軽いのは"
+          }
+        ]
+      }
+    },
+    {
+      "title": "電池の長さで比べると",
+      "scene": {
+        "type": "gauges",
+        "heading": "Appleの仕様のビデオ再生の時間",
+        "unit": "時間",
+        "max": 20,
+        "items": [
+          {
+            "label": "SE2",
+            "value": 13,
+            "cue": "ビデオ再生で並べる"
+          },
+          {
+            "label": "SE3",
+            "value": 15,
+            "cue": "3台とも"
+          },
+          {
+            "label": "12",
+            "value": 17,
+            "cue": "どちらも17時間"
+          },
+          {
+            "label": "13 mini",
+            "value": 17,
+            "cue": "どちらも17時間",
+            "pick": true
+          }
+        ]
+      }
+    },
+    {
+      "title": "もう少し出せるなら、中古の13",
+      "scene": {
+        "type": "photo",
+        "heading": "もう少し出せるなら中古の13",
+        "src": "longform/assets/commons/iphone13-front-meidoriyo.jpg",
+        "credit": "iPhone 13 — メイド理世 / CC BY-SA 4.0 / Wikimedia Commons",
+        "crop": {
+          "x": 0.08,
+          "y": 0.12,
+          "w": 0.84,
+          "h": 0.66
+        },
+        "points": [
+          {
+            "text": "6.1インチ 有機EL",
+            "sub": "13 miniは5.4インチ",
+            "cue": "画面が6.1インチ"
+          },
+          {
+            "text": "ビデオ再生 19時間",
+            "sub": "13 miniより2時間長い",
+            "cue": "画面が6.1インチ"
+          },
+          {
+            "text": "足すお金 +43,800円",
+            "sub": "13 miniと約2,000円差",
+            "cue": "約4万4,000円"
+          }
+        ]
+      }
+    },
+    {
+      "title": "答え：電池だけなら交換、5GがほしいならSE3",
+      "scene": {
+        "type": "flow",
+        "heading": "iPhone SE 第2世代、まだ使う？",
+        "q": "何に困ってる？",
+        "keepAll": true,
+        "branches": [
+          {
+            "label": "電池だけ",
+            "answer": "電池交換",
+            "sub": "12,000円",
+            "cue": "電池交換で十分"
+          },
+          {
+            "label": "そのまま",
+            "answer": "中古のSE3",
+            "sub": "+24,141円",
+            "cue": "大きさも変えたくない",
+            "pick": true
+          },
+          {
+            "label": "画面とカメラ",
+            "answer": "中古の12",
+            "sub": "+29,080円",
+            "cue": "画面とカメラをよくしたい"
+          },
+          {
+            "label": "小さいまま",
+            "answer": "中古の13 mini",
+            "sub": "+41,580円",
+            "cue": "小さいままがいいなら"
+          }
+        ]
+      }
+    },
+    {
+      "title": "次におすすめの動画",
+      "scene": {
+        "type": "endScreen",
+        "heading": "次はこちらの動画がおすすめ",
+        "videos": [
+          {
+            "id": "oKXwnypRDVs",
+            "title": "iPhone SE（第3世代）、まだ使う？電池交換は1万2,000円"
+          },
+          {
+            "id": "70oYNTqwgRU",
+            "title": "iPhone 12・11、まだ使う？電池交換は同じ1万5,600円、答えは逆"
+          }
+        ]
+      }
+    }
+  ]
+}
