@@ -36,3 +36,4 @@ GSC のレポートが更新されたら、サイトマップの絞り込みの�
 - 11/14 夜: 反映後に出す → /compare/ipad-a16-vs-ipad-air-5th-gen（新規）。/compare/iphone-15-vs-iphone-15-plus は登録済みならリクエストしない（決まり）
 - 11/14 19時台（site_only で反映後）: /compare/ipad-a16-vs-ipad-air-5th-gen をリクエスト（優先クロール キューに追加）。/compare/iphone-15-vs-iphone-15-plus は登録済みなので出さない。Bing の URL 送信で両方送った（残り 98/100）
 - 11/16 夜 Bing URL の送信: ipad-pro-11-m4・galaxy-s25-ultra・galaxy-s24-ultra（Bing で発見のみ・未クロールだった。ユーザー了承）。残り 97/100
+- 11/29 夜: **リクエスト8件**（検出・未登録: /mac/imac-m4・mac-studio-m2-max・mac-studio-m2-ultra・mac-studio-m3-ultra・/mac/guide ／ 認識されていない: /mac/mac-mini-m2・mac-mini-m4-pro・mac-mini-m5-pro）。割り当て超過なし。登録済みで飛ばした36件（比較 iPhone 18・iPad 9、/pc・/iphone/kaitori・/iphone/battery・/sim・/iphone/report・Mac デスクトップの残りなど）。**比較はほぼ登録済み・未登録が出るのは新しい Mac**。次は /compare/ipad-air-11-m3-vs-ipad-air-11-m4 から（iPad Pro→Pixel→Galaxy）と、未検査の Mac ノート（/mac/macbook-air-15-m5・macbook-pro-14-m5-max・macbook-pro-16-m5-max）
