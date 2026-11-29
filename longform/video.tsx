@@ -89,15 +89,15 @@ type SeEv = { at: number; kind: string };
  * 演出（12/5 の回〜・11/29 ユーザー「冒頭30秒は茶番。SE を多用・絵をズーム・揺らす」）: data.json の章の scene.fx。
  * cue（台詞の一部）の台詞の頭（after なら終わり。+off 秒）で、se（shorts/assets/se の名前）を鳴らし、zoom（x・y は画面の割合・s は倍率）で寄る・shake 秒だけ揺らす
  */
-type Fx = { cue: string; off?: number; after?: boolean; cut?: boolean; se?: string; zoom?: { x: number; y: number; s: number }; dur?: number; shake?: number };
-type FxEv = { at: number; se?: string; zoom?: { x: number; y: number; s: number }; dur: number; shake: number; cut?: boolean };
+type Fx = { cue: string; off?: number; after?: boolean; cut?: boolean; overlay?: string; se?: string; zoom?: { x: number; y: number; s: number }; dur?: number; shake?: number };
+type FxEv = { at: number; se?: string; zoom?: { x: number; y: number; s: number }; dur: number; shake: number; cut?: boolean; overlay?: string };
 function fxEvents(tl: Timeline): FxEv[] {
   const out: FxEv[] = [];
   for (const ch of tl.chapters) {
     for (const f of ((ch.scene as { fx?: Fx[] }).fx ?? [])) {
       const l = ch.lines.find((x) => x.text.includes(f.cue));
       if (!l) throw new Error(`演出の cue が台詞にありません（${ch.title}「${f.cue}」）`);
-      out.push({ at: Math.max(0, (f.after ? l.end : l.start) + (f.off ?? 0)), se: f.se, zoom: f.zoom, dur: f.dur ?? Math.max(0.6, l.end - l.start), shake: f.shake ?? 0, cut: f.cut });
+      out.push({ at: Math.max(0, (f.after ? l.end : l.start) + (f.off ?? 0)), se: f.se, zoom: f.zoom, dur: f.dur ?? Math.max(0.6, l.end - l.start), shake: f.shake ?? 0, cut: f.cut, overlay: f.overlay });
     }
   }
   return out.sort((a, b) => a.at - b.at);
@@ -500,7 +500,18 @@ async function encode(work: string, preset: string, p: Plan, tl?: Timeline) {
   }
   const cam = tl ? camFilter(fxEvents(tl)) : null;
   if (cam) {
-    chain.push(`[${last}]split[ca][cb]`, `[ca]trim=0:${cam.until},setpts=PTS-STARTPTS,${cam.zp}[cz]`, `[cb]trim=${cam.until},setpts=PTS-STARTPTS[cr]`, `[cz][cr]concat=n=2:v=1:a=0,fps=${FPS}[lc]`);
+    chain.push(`[${last}]split[ca][cb]`, `[ca]trim=0:${cam.until},setpts=PTS-STARTPTS,${cam.zp}[cz]`, `[cb]trim=${cam.until},setpts=PTS-STARTPTS[cr]`);
+    // 寄ったコマに重ねる絵（集中線など・fx の overlay）。その演出の間だけ
+    let zl = "cz";
+    for (const e of fxEvents(tl!).filter((x) => x.overlay)) {
+      const file = join(ROOT, e.overlay!);
+      if (!existsSync(file)) throw new Error(`演出の絵がありません: ${file}（longform/fx-burst.py で作る）`);
+      inputs.push("-loop", "1", "-t", String(cam.until), "-i", file);
+      chain.push(`[${n}:v]format=rgba[ov${n}]`, `[${zl}][ov${n}]overlay=0:0:enable='between(t,${e.at.toFixed(3)},${(e.at + e.dur).toFixed(3)})'[cz${n}]`);
+      zl = `cz${n}`;
+      n++;
+    }
+    chain.push(`[${zl}][cr]concat=n=2:v=1:a=0,fps=${FPS}[lc]`);
     last = "lc";
     console.log(`  演出 ズーム・揺れ（0〜${cam.until} 秒）`);
   }

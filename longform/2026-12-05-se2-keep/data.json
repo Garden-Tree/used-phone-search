@@ -95,7 +95,8 @@
               "s": 2.4
             },
             "cut": true,
-            "shake": 0.6
+            "shake": 0.6,
+            "overlay": "longform/assets/fx/burst-zunda.png"
           },
           {
             "cue": "電池がだいぶ弱って",

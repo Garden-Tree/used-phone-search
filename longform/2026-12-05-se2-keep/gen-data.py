@@ -11,7 +11,7 @@ ch.append({"title": "ずんだもんのSE2、朝から大ピンチ", "scene": {"
   "items": [{"text": "朝なのに電池が残り少ない", "cue": "電池がもう残り少ない"}, {"text": "充電したのに減るのが早い", "cue": "もうこんなに減って"}, {"text": "寒い日に急に切れる", "cue": "いきなり電源が切れる"}],
   # 演出は文脈に必然があるところだけ（11/29 ユーザー「残りは過剰。文脈を踏まえて」）:
   #  ①第一声の「大変なのだ」＝驚き → ずんだもんに寄る・ドドン・揺れ ②「だいぶ弱ってるね」の直後＝しょげる（効果音ラボ「しょげる」cute-sad1.mp3・ユーザー 11/29）
-  "fx": [{"cue": "電池が持たないのだ", "off": -0.5, "se": "dodon", "zoom": {**ZL, "s": 2.4}, "cut": True, "shake": 0.6},  # 寄ったコマから始めて、台詞の終わりで引きに切り替え
+  "fx": [{"cue": "電池が持たないのだ", "off": -0.5, "se": "dodon", "zoom": {**ZL, "s": 2.4}, "cut": True, "shake": 0.6, "overlay": "longform/assets/fx/burst-zunda.png"},  # 寄ったコマから始めて、台詞の終わりで引きに切り替え
          {"cue": "電池がだいぶ弱って", "after": True, "off": 0.05, "se": "sad"}]}})
 ch.append({"title": "電池交換か、買い替えか", "scene": {"type": "flow", "heading": "SE2、どうする？", "q": "SE2、どうする？", "keepAll": True,
   "branches": [{"label": "直す", "answer": "電池交換", "sub": "Appleで1万2,000円", "cue": "Appleで替えると"},
