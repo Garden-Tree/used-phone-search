@@ -8,13 +8,13 @@ ch = []
 ZL = {"x": 0.06, "y": 0.88}   # ずんだもん（左下）
 ZR = {"x": 0.94, "y": 0.88}   # つむぎ（右下）
 ch.append({"title": "ずんだもんのSE2、朝から大ピンチ", "scene": {"type": "problems", "heading": "ずんだもんのiPhone SE、大ピンチ", "who": "iPhone SE 第2世代（7年目）", "img": D+"irasutoya/battery-low.png",
-  "items": [{"text": "朝なのに電池が残り少ない", "cue": "電池がもう残り少ない"}, {"text": "充電したのに減るのが早い", "cue": "もうこんなに減って"}, {"text": "寒い日に急に切れる", "cue": "いきなり電源が切れる"}],
+  "items": [{"text": "朝なのに電池が残り少ない", "cue": "電池がもう残り少ない"}, {"text": "充電したのに減るのが早い", "cue": "100%で家を出た"}, {"text": "寒い日に急に切れる", "cue": "いきなり電源が切れる"}],
   # 演出は文脈に必然があるところだけ（11/29 ユーザー「残りは過剰。文脈を踏まえて」）:
   #  ①第一声の「大変なのだ」＝驚き → ずんだもんに寄る・ドドン・揺れ ②「だいぶ弱ってるね」の直後＝しょげる（効果音ラボ「しょげる」cute-sad1.mp3・ユーザー 11/29）
   "fx": [{"cue": "電池が持たないのだ", "off": -0.5, "se": "dodon", "zoom": {**ZL, "s": 2.4}, "cut": True, "shake": 0.6, "overlay": "longform/assets/fx/burst-zunda.png"},  # 寄ったコマから始めて、台詞の終わりで引きに切り替え
          {"cue": "電池がだいぶ弱って", "after": True, "off": 0.05, "se": "sad"}]}})
 ch.append({"title": "電池交換か、買い替えか", "scene": {"type": "flow", "heading": "SE2、どうする？", "q": "SE2、どうする？", "keepAll": True,
-  "branches": [{"label": "直す", "answer": "電池交換", "sub": "Appleで1万2,000円", "cue": "Appleで替えると"},
+  "branches": [{"label": "直す", "answer": "電池交換", "sub": "Appleで1万2,000円", "cue": "Appleで電池を替える"},
                {"label": "替える", "answer": "中古のSE3", "sub": "あと約1万2,000円", "cue": "SE2を売って、あと", "pick": True}]}})
 ch.append({"title": "SE2は7年目。iOS 27には対応", "scene": {"type": "years", "heading": "発売から今日まで", "start": 2019, "end": 2028, "today": 2026.9, "todayLabel": "2026年12月",
   "rows": [{"label": "iPhone 11", "from": 2019.7, "cue": "SEの第2世代は"}, {"label": "SE 第2世代", "from": 2020.3, "cue": "SEの第2世代は", "pick": True},
