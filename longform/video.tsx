@@ -79,17 +79,17 @@ function bgmPlan(dir: string, tl: Timeline): { file: string; start: number; end:
  */
 const SE_DIR = join(ROOT, "shorts/assets/se");
 /** 種類 → 音量（dB）。長い音は 0.7 秒で切る */
-const SE_DB: Record<string, number> = { buzzer: -13, dodon: -9, pop: -15, shake1: -17, shake2: -17, shake3: -19, mark1: -17, mark2: -17, mark3: -20, ta: -12, whoosh: -14, roll: -15 };
+const SE_DB: Record<string, number> = { buzzer: -13, dodon: -9, pop: -15, shake1: -17, shake2: -17, shake3: -19, mark1: -17, mark2: -17, mark3: -20, ta: -12, whoosh: -14, roll: -15, sad: -12 };
 const SE_MAX = 0.7;
 /** 欠点（✕・「ない」の行・困りごと）＝buzzer（効果音ラボ「クイズ不正解1」incorrect1.mp3）、はんこ＝dodon（効果音ラボ「和太鼓でドドン」drum-japanese2.mp3）。11/27 ユーザー。dodon は 1.3 秒まで */
-const seMax = (k: string) => (k === "dodon" ? 1.3 : k === "roll" ? 1.6 : k === "whoosh" ? 1.0 : SE_MAX);
+const seMax = (k: string) => (k === "dodon" ? 1.3 : k === "roll" ? 1.6 : k === "whoosh" ? 1.0 : k === "sad" ? 1.3 : SE_MAX);
 const BAD = /ない|使えない|なし/;
 type SeEv = { at: number; kind: string };
 /**
  * 演出（12/5 の回〜・11/29 ユーザー「冒頭30秒は茶番。SE を多用・絵をズーム・揺らす」）: data.json の章の scene.fx。
- * cue（台詞の一部）の台詞の頭（+off 秒）で、se（shorts/assets/se の名前）を鳴らし、zoom（x・y は画面の割合・s は倍率）で寄る・shake 秒だけ揺らす
+ * cue（台詞の一部）の台詞の頭（after なら終わり。+off 秒）で、se（shorts/assets/se の名前）を鳴らし、zoom（x・y は画面の割合・s は倍率）で寄る・shake 秒だけ揺らす
  */
-type Fx = { cue: string; off?: number; se?: string; zoom?: { x: number; y: number; s: number }; dur?: number; shake?: number };
+type Fx = { cue: string; off?: number; after?: boolean; se?: string; zoom?: { x: number; y: number; s: number }; dur?: number; shake?: number };
 type FxEv = { at: number; se?: string; zoom?: { x: number; y: number; s: number }; dur: number; shake: number };
 function fxEvents(tl: Timeline): FxEv[] {
   const out: FxEv[] = [];
@@ -97,7 +97,7 @@ function fxEvents(tl: Timeline): FxEv[] {
     for (const f of ((ch.scene as { fx?: Fx[] }).fx ?? [])) {
       const l = ch.lines.find((x) => x.text.includes(f.cue));
       if (!l) throw new Error(`演出の cue が台詞にありません（${ch.title}「${f.cue}」）`);
-      out.push({ at: Math.max(0, l.start + (f.off ?? 0)), se: f.se, zoom: f.zoom, dur: f.dur ?? Math.max(0.6, l.end - l.start), shake: f.shake ?? 0 });
+      out.push({ at: Math.max(0, (f.after ? l.end : l.start) + (f.off ?? 0)), se: f.se, zoom: f.zoom, dur: f.dur ?? Math.max(0.6, l.end - l.start), shake: f.shake ?? 0 });
     }
   }
   return out.sort((a, b) => a.at - b.at);
