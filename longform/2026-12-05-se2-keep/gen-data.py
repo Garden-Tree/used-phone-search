@@ -23,10 +23,6 @@ ch.append({"title": "電池交換は1万2,000円、売ると約7,000円", "scene
   "rows": [{"label": "電池交換", "median": 12000, "sub": "SE2・Appleで", "cue": "交換代のほうが", "say": "1万2,000円", "pick": True, "pickLabel": "1.7倍"},
            {"label": "SE2を売る", "median": 7000, "sub": "64GB・良品", "cue": "傷の少ない状態で売る", "say": "約7,000円"},
            {"label": "中古のSE2", "median": 21980, "sub": "64GB・相場", "cue": "64GBで、約2万2,000円", "say": "約2万2,000円"}]}})
-ch.append({"title": "SE2を売るといくら？傷で変わる", "scene": {"type": "bars", "heading": "SE2を売ると、傷でいくら変わる？", "unit": "円",
-  "rows": [{"label": "良品", "median": 7000, "sub": "64GB", "cue": "良品の値段だよ"},
-           {"label": "本体割れ", "median": 2100, "sub": "64GB", "cue": "約2,000円まで"},
-           {"label": "機能不良", "median": 700, "sub": "64GB", "cue": "1,000円もしない"}]}})
 ch.append({"title": "電池の数字は、どこで見る？", "scene": {"type": "screen", "heading": "バッテリーの画面はこんなイメージ", "title": "バッテリーの状態と充電",
   "rows": [{"label": "最大容量", "value": "82%"}, {"label": "ピークパフォーマンス性能", "value": "通常"}],
   "points": [{"row": 0, "text": "最大容量の数字", "sub": "小さいほど電池が弱っている", "cue": "最大容量という数字"},
@@ -74,12 +70,6 @@ if MINI:
 else:
     mini.update({"src": D+"irasutoya/two-phones.png", "credit": ""})
 ch.append({"title": "中古の13 mini：小さいまま、もっと軽い", "scene": mini})
-ch.append({"title": "4台の違いを表で", "scene": {"type": "table", "heading": "SE2から替えると、何が変わる？", "columns": ["", "SE2", "SE3", "12", "13 mini"], "emphasis": [],
-  "rows": [{"cells": ["5G", "×", "○", "○", "○"], "cue": "5Gは、SE2だけ"},
-           {"cells": ["画面", "4.7 液晶", "4.7 液晶", "6.1 有機EL", "5.4 有機EL"], "cue": "画面とカメラは"},
-           {"cells": ["超広角", "×", "×", "○", "○"], "cue": "大きく変わるのは"},
-           {"cells": ["MagSafe", "×", "×", "○", "○"], "cue": "MagSafeは、12と13 miniだけ"},
-           {"cells": ["重さ", "148g", "144g", "162g", "140g"], "cue": "いちばん軽いのは"}]}})
 ch.append({"title": "電池の長さで比べると", "scene": {"type": "gauges", "heading": "Appleの仕様のビデオ再生の時間", "unit": "時間", "max": 20,
   "items": [{"label": "SE2", "value": 13, "cue": "ビデオ再生で並べる"}, {"label": "SE3", "value": 15, "cue": "3台とも"},
             {"label": "12", "value": 17, "cue": "どちらも17時間"}, {"label": "13 mini", "value": 17, "cue": "どちらも17時間", "pick": True}]}})
@@ -108,11 +98,11 @@ C_NIC = "BGM: 日曜の午後 by KK（OpenTracks）"
 C_MOR = "BGM: Morning by しゃろう（OpenTracks）"
 bgm = [{"from": 1, "file": S+"nandeshou.mp3", "vol": 0.094, "credit": C_NAN},      # 茶番
        {"from": 2, "file": S+"pastel-house.mp3", "vol": 0.038, "credit": C_PAS},   # 本編
-       {"from": 8, "file": S+"nichiyou-no-gogo.mp3", "vol": 0.091, "credit": C_NIC},  # 足すお金を比べる
-       {"from": 9, "file": S+"pastel-house.mp3", "vol": 0.038, "credit": C_PAS},
-       {"from": 12, "file": S+"nichiyou-no-gogo.mp3", "vol": 0.091, "credit": C_NIC},  # 表・電池の比べ
-       {"from": 14, "file": S+"pastel-house.mp3", "vol": 0.038, "credit": C_PAS},
-       {"from": 15, "file": S+"morning-loop.mp3", "vol": 0.046, "credit": C_MOR}]   # まとめ
+       {"from": 7, "file": S+"nichiyou-no-gogo.mp3", "vol": 0.091, "credit": C_NIC},  # 足すお金を比べる
+       {"from": 8, "file": S+"pastel-house.mp3", "vol": 0.038, "credit": C_PAS},
+       {"from": 11, "file": S+"nichiyou-no-gogo.mp3", "vol": 0.091, "credit": C_NIC},  # 電池の比べ
+       {"from": 12, "file": S+"pastel-house.mp3", "vol": 0.038, "credit": C_PAS},
+       {"from": 13, "file": S+"morning-loop.mp3", "vol": 0.046, "credit": C_MOR}]   # まとめ
 data = {"date": "2026-11-29", "shops": 18, "source": "script.md（data-query.log・集計 2026/11/29 21:06 JST・18店）。公開の前日に取り直す",
   "thumbnail": {"lines": ["iPhone SE 第2世代", "まだ使う？"], "badge": [{"text": "電池交換"}, {"text": "1.2万円", "red": True}], "footer": "替えるならSE3・12・13 mini【2026年12月】"},
   "bgm": bgm, "chapters": ch}

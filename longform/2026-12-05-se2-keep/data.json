@@ -32,31 +32,31 @@
       "credit": "BGM: パステルハウス by かずち（OpenTracks）"
     },
     {
-      "from": 8,
+      "from": 7,
       "file": "longform/assets/sound/nichiyou-no-gogo.mp3",
       "vol": 0.091,
       "credit": "BGM: 日曜の午後 by KK（OpenTracks）"
     },
     {
-      "from": 9,
+      "from": 8,
       "file": "longform/assets/sound/pastel-house.mp3",
       "vol": 0.038,
       "credit": "BGM: パステルハウス by かずち（OpenTracks）"
+    },
+    {
+      "from": 11,
+      "file": "longform/assets/sound/nichiyou-no-gogo.mp3",
+      "vol": 0.091,
+      "credit": "BGM: 日曜の午後 by KK（OpenTracks）"
     },
     {
       "from": 12,
-      "file": "longform/assets/sound/nichiyou-no-gogo.mp3",
-      "vol": 0.091,
-      "credit": "BGM: 日曜の午後 by KK（OpenTracks）"
-    },
-    {
-      "from": 14,
       "file": "longform/assets/sound/pastel-house.mp3",
       "vol": 0.038,
       "credit": "BGM: パステルハウス by かずち（OpenTracks）"
     },
     {
-      "from": 15,
+      "from": 13,
       "file": "longform/assets/sound/morning-loop.mp3",
       "vol": 0.046,
       "credit": "BGM: Morning by しゃろう（OpenTracks）"
@@ -195,34 +195,6 @@
             "sub": "64GB・相場",
             "cue": "64GBで、約2万2,000円",
             "say": "約2万2,000円"
-          }
-        ]
-      }
-    },
-    {
-      "title": "SE2を売るといくら？傷で変わる",
-      "scene": {
-        "type": "bars",
-        "heading": "SE2を売ると、傷でいくら変わる？",
-        "unit": "円",
-        "rows": [
-          {
-            "label": "良品",
-            "median": 7000,
-            "sub": "64GB",
-            "cue": "良品の値段だよ"
-          },
-          {
-            "label": "本体割れ",
-            "median": 2100,
-            "sub": "64GB",
-            "cue": "約2,000円まで"
-          },
-          {
-            "label": "機能不良",
-            "median": 700,
-            "sub": "64GB",
-            "cue": "1,000円もしない"
           }
         ]
       }
@@ -532,73 +504,6 @@
           "w": 0.62,
           "h": 0.82
         }
-      }
-    },
-    {
-      "title": "4台の違いを表で",
-      "scene": {
-        "type": "table",
-        "heading": "SE2から替えると、何が変わる？",
-        "columns": [
-          "",
-          "SE2",
-          "SE3",
-          "12",
-          "13 mini"
-        ],
-        "emphasis": [],
-        "rows": [
-          {
-            "cells": [
-              "5G",
-              "×",
-              "○",
-              "○",
-              "○"
-            ],
-            "cue": "5Gは、SE2だけ"
-          },
-          {
-            "cells": [
-              "画面",
-              "4.7 液晶",
-              "4.7 液晶",
-              "6.1 有機EL",
-              "5.4 有機EL"
-            ],
-            "cue": "画面とカメラは"
-          },
-          {
-            "cells": [
-              "超広角",
-              "×",
-              "×",
-              "○",
-              "○"
-            ],
-            "cue": "大きく変わるのは"
-          },
-          {
-            "cells": [
-              "MagSafe",
-              "×",
-              "×",
-              "○",
-              "○"
-            ],
-            "cue": "MagSafeは、12と13 miniだけ"
-          },
-          {
-            "cells": [
-              "重さ",
-              "148g",
-              "144g",
-              "162g",
-              "140g"
-            ],
-            "cue": "いちばん軽いのは"
-          }
-        ]
       }
     },
     {
