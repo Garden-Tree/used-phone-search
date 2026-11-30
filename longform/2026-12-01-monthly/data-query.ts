@@ -14,6 +14,14 @@
  */
 import "dotenv/config";
 import type { Prisma } from "@prisma/client";
+const NOT_JUNK = { conditionRank: { notIn: ["J", "j", "ジャンク"] } };
+async function underCount(m: string, gb: number, lim: number) {
+  const w = { AND: [await modelWhere(m), { storage: gb }, NOT_JUNK] };
+  const all = await prisma.deviceInventory.count({ where: w });
+  const u = await prisma.deviceInventory.count({ where: { AND: [w, { price: { lte: lim } }] } });
+  const ranks = await prisma.deviceInventory.groupBy({ by: ["conditionRank"], where: { AND: [w, { price: { lte: lim } }] }, _count: { _all: true } });
+  console.log(`   1つ上 ${m} ${gb}GB を${lim}円以下: ${u}/${all}件 ランク ${ranks.map((r) => `${r.conditionRank ?? "-"}:${r._count._all}`).join(" ")}`);
+}
 import prisma from "@/lib/prisma";
 import { groupMinPrice, medianPrice, modelWhere } from "@/lib/modelInventory";
 import { getModelMarket, type ModelMarket } from "@/lib/marketStats";
@@ -27,7 +35,9 @@ import { ALL_STORAGE } from "@/lib/priceHistory";
 type Where = Prisma.DeviceInventoryWhereInput;
 
 /** 予算（円）。帯は (max(前の予算, 予算−GAP), 予算] */
-const BUDGETS = [40000, 70000, 100000, 130000, 200000];
+const BUDGETS = [50000, 70000, 90000, 110000, 150000];
+/** 予算をこえてよい額（11/30 ユーザー「プラマイ5000円まではOK」）。帯は (前の予算+OVER, 予算+OVER] */
+const OVER = 5000;
 /** 「予算ぴったり」の幅（shorts/themes/budget.ts の BUDGET_GAP と同じ 1万円） */
 const GAP = 10000;
 /** 在庫がこの件数以上の機種だけ（今月のおすすめなので、電池や店を選べるだけの在庫がある機種。10/26 の 12 Pro Max は260件で外れる） */
@@ -42,7 +52,7 @@ const MONTH_DAYS = daysArg > 0 ? Number(process.argv[daysArg + 1]) : 30;
 
 const yearOf = (m: string) => Number(specOf(m)?.released.replace("年", "") ?? 0);
 const isRecentEnough = (m: string) => yearOf(m) >= 2020 && m !== "iPhone SE (第2世代)";
-const floorOf = (i: number) => Math.max(i > 0 ? BUDGETS[i - 1] : 0, BUDGETS[i] - GAP);
+const floorOf = (i: number) => i > 0 ? BUDGETS[i - 1] + OVER : BUDGETS[i] - GAP + OVER;
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 const DAY = 86400000;
 
@@ -71,7 +81,7 @@ async function main() {
   const show = new Set<string>();
   console.log(`\n== 予算の帯（相場がいちばん高い機種＝BEST。在庫${MIN_STOCK}件以上・12 シリーズ以降と SE 第3世代）`);
   for (let i = 0; i < BUDGETS.length; i++) {
-    const [lo, hi] = [floorOf(i), BUDGETS[i]];
+    const [lo, hi] = [floorOf(i), BUDGETS[i] + OVER];
     const band = cands.filter(([, r]) => r.medianPrice > lo && r.medianPrice <= hi)
       .sort(([a, ra], [b, rb]) => rb.medianPrice - ra.medianPrice || yearOf(b) - yearOf(a));
     console.log(`${lo / 10000}万超〜${hi / 10000}万円: ${band.length === 0 ? "なし" : band.slice(0, PER_BAND).map(([m, r], k) => `${k === 0 ? "BEST " : ""}${m} ${r.medianPrice}(${r.medianStorage}GB・${r.count}件)`).join(" / ")}`);
@@ -82,10 +92,17 @@ async function main() {
       console.log(`   予算を少しこえる: ${over[0]} ${over[1].medianPrice}(${over[1].medianStorage}GB・${over[1].count}件)`);
       show.add(over[0]);
     }
+    // 1つ上の機種が、予算+OVER 以下でいくつあるか（ジャンク除く・相場の容量・ランクの内訳）。台詞「傷を気にしなければ1つ上も」
+    const up = cands.filter(([, r]) => r.medianPrice > hi).sort(([, a], [, b]) => a.medianPrice - b.medianPrice)[0];
+    if (up) await underCount(up[0], up[1].medianStorage ?? 0, hi);
+  }
+  await underCount("iPhone 17", 256, 135000);
+  await underCount("iPhone 17", 256, 130000);
+  for (let i = 0; i < 0; i++) {
   }
 
   // 冒頭の値動き・買わない3台に出す機種
-  ["iPhone 12 mini", "iPhone 13 mini", "iPhone 13 Pro", "iPhone 15 Pro", "iPhone 16e", "iPhone 14 Pro", "iPhone 14 Pro Max", "iPhone 15 Pro Max", "iPhone 16", "iPhone 16 Pro", "iPhone 16 Pro Max", "iPhone 17", "iPhone 17 Pro", "iPhone 17e", "iPhone 18 Pro", "iPhone 18 Pro Max"].forEach((m) => market.has(m) && show.add(m));
+  ["iPhone 12 mini", "iPhone 13 mini", "iPhone 13", "iPhone 13 Pro", "iPhone 15 Pro", "iPhone 16e", "iPhone 14 Pro", "iPhone 14 Pro Max", "iPhone 15 Pro Max", "iPhone 16", "iPhone 16 Pro", "iPhone 16 Pro Max", "iPhone 17", "iPhone 17 Pro", "iPhone 17e", "iPhone 18 Pro", "iPhone 18 Pro Max"].forEach((m) => market.has(m) && show.add(m));
 
   // 新品（Apple で売っている容量）と、同じ容量の中古の相場（ジャンクも含むサイトの中央値・在庫5件以上）
   console.log("== 新品との差（中古の中央値 − Apple の新品。0以上＝いま買わない）");
