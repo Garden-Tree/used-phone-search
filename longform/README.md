@@ -128,6 +128,7 @@ npx tsx longform/clip-short.tsx <dir> <開始-終了,…> "<題1>" "<題2>" <名
 
 - `script.ts` が章・【画面】・台詞に分ける（行の間0.25秒・章の間1.1秒・速さ1.15）
 - 読み違いは `shorts/voice.ts` の READING_FIXES か `script.ts` の forVoice。キャッシュの `spoken`・`kana` で確かめる
+- **声を書き出したら毎回、文字起こしで読みを確かめる**（12/1 ユーザー）: `python longform/transcribe-check.py <dir>`（Whisper small・CPU）。似ている度合いの低い行から `transcribe-check.txt` に出るので、聞こえと kana を見て READING_FIXES に足す
 - 辞書（`shorts/voice-dict.json`）を足すとキャッシュが外れる（`stale`）→ 書き出す前に voice-draft.ts。VOICEVOX まわりは `shorts/README.md`
 
 ## 立ち絵

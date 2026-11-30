@@ -14,7 +14,7 @@ description: used.gadelog.com の YouTube（@used_gadelog「中古スマホ一�
 3. **公式の値**: web-fetch のサブエージェントで Apple の技術仕様（`lib/iphoneSpecs.ts` の specId）
 4. **台本** `script.md`: `## m:ss 題`・`【画面】…`・台詞（つむぎ＝解説・ずんだもん＝聞き手「〜のだ」）。最後に概要欄（下書き）と出どころ
 5. **data.json**: 章ごとの scene。cue は台詞の一部
-6. **声**: VOICEVOX を起動 → `voice-draft.ts`。読み違いは READING_FIXES か forVoice
+6. **声**: VOICEVOX を起動 → `voice-draft.ts`。読み違いは READING_FIXES か forVoice。**書き出したら毎回 `python longform/transcribe-check.py <dir>` で文字起こしし、おかしな読みがないか見る**（12/1〜）
 7. **見本**: `timeline.ts` → `render.ts <dir> stills`（contact.png ではみ出し・重なりを見る）
 8. **書き出し**: `video.tsx <dir>` → `video.tsx <dir> check`
 9. **公開の前日に数字を取り直す**（2）。変わったら直して書き出し直す
