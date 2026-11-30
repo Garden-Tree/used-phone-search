@@ -198,7 +198,7 @@ const d34 = (tag: string, size = 120, top = "中古iPhone") => (
     <Tag x={EDGE + 4} y={492} text={tag} size={size} color={RED} pad={22} spacing={-5} />
   </Frame>
 );
-const d3 = d34("2026年12月"), d4 = d34("16e −9200円", 112);
+const d3 = d34("2026年12月"), d4 = d34("新品より高い3台", 112);  // 11/30: 16e −9200円 は取り直しで消えた
 // ---- bfa（2026-11-28-bf-amazon-iphone・11/26）: Air の写真を右に。札はセール価格を見てから（11/27 0時〜）
 const bfa = (tag: string, size = 112, top = "ブラックフライデー") => (
   <Frame>

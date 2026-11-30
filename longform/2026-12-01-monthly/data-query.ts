@@ -85,7 +85,7 @@ async function main() {
   }
 
   // 冒頭の値動き・買わない3台に出す機種
-  ["iPhone 12 mini", "iPhone 13 mini", "iPhone 14 Pro", "iPhone 14 Pro Max", "iPhone 15 Pro Max", "iPhone 16", "iPhone 16 Pro", "iPhone 16 Pro Max", "iPhone 17", "iPhone 17 Pro", "iPhone 17e", "iPhone 18 Pro", "iPhone 18 Pro Max"].forEach((m) => market.has(m) && show.add(m));
+  ["iPhone 12 mini", "iPhone 13 mini", "iPhone 13 Pro", "iPhone 15 Pro", "iPhone 16e", "iPhone 14 Pro", "iPhone 14 Pro Max", "iPhone 15 Pro Max", "iPhone 16", "iPhone 16 Pro", "iPhone 16 Pro Max", "iPhone 17", "iPhone 17 Pro", "iPhone 17e", "iPhone 18 Pro", "iPhone 18 Pro Max"].forEach((m) => market.has(m) && show.add(m));
 
   // 新品（Apple で売っている容量）と、同じ容量の中古の相場（ジャンクも含むサイトの中央値・在庫5件以上）
   console.log("== 新品との差（中古の中央値 − Apple の新品。0以上＝いま買わない）");

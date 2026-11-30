@@ -1,7 +1,7 @@
 {
-  "date": "2026-11-28",
+  "date": "2026-11-30",
   "shops": 18,
-  "source": "script.md（data-query.log・2026/11/28 16時ごろ・18店）。11/30 に取り直す",
+  "source": "script.md（data-query.log・2026/11/30 18時・18店）",
   "thumbnail": {
     "lines": [
       "12月の中古iPhone",
@@ -9,10 +9,10 @@
     ],
     "badge": [
       {
-        "text": "16e"
+        "text": "新品より高い"
       },
       {
-        "text": "−9,200円",
+        "text": "3台",
         "red": true
       }
     ],
@@ -36,7 +36,7 @@
           {
             "label": "中古の真ん中",
             "median": 126819,
-            "sub": "489件",
+            "sub": "466件",
             "cue": "17eの中古は",
             "say": "中古",
             "pick": true,
@@ -53,33 +53,33 @@
         "unit": "円",
         "rows": [
           {
-            "label": "17 Pro Max",
-            "median": 9800,
+            "label": "16 Pro Max",
+            "median": 10300,
             "sub": "256GB",
             "cue": "下がった額がいちばん",
+            "say": "16 Pro Max"
+          },
+          {
+            "label": "17 Pro Max",
+            "median": 8800,
+            "sub": "256GB",
+            "cue": "17 Pro Maxも、ほとんど",
             "say": "17 Pro Max"
           },
           {
-            "label": "16e",
-            "median": 9200,
-            "sub": "128GB・−8.6%",
-            "cue": "16eも、ほとんど",
-            "say": "16e"
+            "label": "15 Pro Max",
+            "median": 6700,
+            "sub": "256GB",
+            "cue": "15 Pro Maxも"
           },
           {
             "label": "14 Pro",
             "median": 5500,
             "sub": "128GB",
             "cue": "ぜんぶ下がった"
-          },
-          {
-            "label": "16",
-            "median": 4520,
-            "sub": "128GB",
-            "cue": "ぜんぶ下がった"
           }
         ],
-        "note": "10/29→11/28・相場の容量どうし。店は16→18に増えた"
+        "note": "10/31→11/30・相場の容量どうし。店は16→18に増えた"
       }
     },
     {
@@ -143,45 +143,45 @@
       }
     },
     {
-      "title": "7万円：13 Proと14",
+      "title": "7万円：14と13 Pro",
       "scene": {
         "type": "versus",
-        "heading": "7万円なら、13 Pro？14？",
+        "heading": "7万円なら、14？13 Pro？",
         "left": {
           "title": "中古の14",
-          "value": "64,300円",
-          "sub": "電池85%以上が4割",
-          "cue": "14がほとんど同じ"
+          "value": "65,780円",
+          "sub": "電池85%以上が4割近く",
+          "cue": "決まりで選ぶと、14"
         },
         "right": {
           "title": "中古の13 Pro",
           "value": "65,780円",
           "sub": "120Hz・3倍の望遠",
-          "cue": "決まりで選ぶと、13 Pro"
+          "cue": "13 Proがまったく同じ"
         },
         "win": {
           "side": "left",
           "label": "電池は14が選びやすい",
-          "cue": "14が4割以上"
+          "cue": "14が4割近く"
         }
       }
     },
     {
-      "title": "10万円：16eと15",
+      "title": "10万円：15と16e",
       "scene": {
         "type": "versus",
-        "heading": "10万円なら、16e？15？",
+        "heading": "10万円なら、15？16e？",
         "left": {
           "title": "中古の15",
           "value": "91,700円",
           "sub": "MagSafe・超広角あり",
-          "cue": "15は、16eより"
+          "cue": "決まりで選ぶと、15"
         },
         "right": {
           "title": "中古の16e",
-          "value": "97,980円",
+          "value": "106,980円",
           "sub": "A18・ビデオ再生 26時間",
-          "cue": "決まりで選ぶと16e",
+          "cue": "16eは、約10万7,000円",
           "crosses": [
             {
               "text": "MagSafe",
@@ -194,9 +194,9 @@
           ]
         },
         "win": {
-          "side": "right",
-          "label": "電池は6時間長い",
-          "cue": "6時間長いの"
+          "side": "left",
+          "label": "15は約1.5万円安い",
+          "cue": "16eより約1万5,000円安い"
         }
       }
     },
@@ -216,7 +216,7 @@
         "points": [
           {
             "text": "A17 Pro・Apple Intelligence",
-            "sub": "相場 129,180円（256GB）",
+            "sub": "相場 128,980円（256GB）",
             "cue": "16eと同じで"
           },
           {
@@ -231,7 +231,7 @@
           },
           {
             "text": "電池85%以上は4台に1台",
-            "sub": "書いてある在庫 25%",
+            "sub": "書いてある在庫 24%",
             "cue": "85%以上と書いてある"
           }
         ],
@@ -262,13 +262,13 @@
         "heading": "13万円なら、15 Pro？16？",
         "left": {
           "title": "中古の15 Pro",
-          "value": "129,180円",
+          "value": "128,980円",
           "sub": "120Hz・3倍の望遠",
           "cue": "15 Proで、電池"
         },
         "right": {
           "title": "中古の16 256GB",
-          "value": "133,180円",
+          "value": "133,980円",
           "sub": "電池85%以上が7割",
           "cue": "16の256GBもある",
           "crosses": [
@@ -305,7 +305,7 @@
         "points": [
           {
             "text": "6.9インチ・4倍と8倍",
-            "sub": "相場 198,980円（256GB）",
+            "sub": "相場 199,980円（256GB）",
             "cue": "画面は6.9インチ"
           },
           {
@@ -369,19 +369,19 @@
             "cue": "12は17時間"
           },
           {
-            "label": "13 Pro",
-            "value": 22,
-            "cue": "13 Proと15 Pro"
+            "label": "14",
+            "value": 20,
+            "cue": "14と15は"
+          },
+          {
+            "label": "15",
+            "value": 20,
+            "cue": "14と15は"
           },
           {
             "label": "15 Pro",
             "value": 23,
-            "cue": "13 Proと15 Pro"
-          },
-          {
-            "label": "16e",
-            "value": 26,
-            "cue": "16eは26時間"
+            "cue": "15 Proは23時間"
           },
           {
             "label": "17 Pro Max",
@@ -417,19 +417,19 @@
           {
             "label": "18 Pro",
             "a": 219800,
-            "b": 224480,
-            "diffLabel": "+4,680円",
+            "b": 227780,
+            "diffLabel": "+7,980円",
             "cue": "17e、18 Pro"
           },
           {
             "label": "18 Pro Max",
             "a": 239800,
-            "b": 247780,
-            "diffLabel": "+7,980円",
-            "cue": "18 Pro Maxは"
+            "b": 247800,
+            "diffLabel": "+8,000円",
+            "cue": "18 Proも18 Pro Maxも"
           }
         ],
-        "note": "新品は apple.com・中古は 2026/11/28 の中央値"
+        "note": "新品は apple.com・中古は 2026/11/30 の中央値"
       }
     },
     {
@@ -447,15 +447,15 @@
           },
           {
             "title": "7万円",
-            "value": "13 Pro",
-            "sub": "14もほぼ同じ値段",
-            "cue": "7万円は13 Pro"
+            "value": "iPhone 14",
+            "sub": "13 Proも同じ値段",
+            "cue": "7万円は14"
           },
           {
             "title": "10万円",
-            "value": "16e",
-            "sub": "15なら MagSafe",
-            "cue": "10万円は16e",
+            "value": "iPhone 15",
+            "sub": "MagSafe・超広角",
+            "cue": "10万円は15",
             "pick": true
           },
           {
