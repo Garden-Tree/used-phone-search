@@ -15,6 +15,7 @@ import { RAKUTEN_WORLDMOBILE_SHOP, normalizeWorldmobileItem } from "@/lib/rakute
 import { normalizeIosysMac, normalizeJanparaMac, normalizeSofmapMac } from "@/lib/rakutenMac";
 import { MAC_DESKTOP_TITLE_RE } from "@/lib/macCatalog";
 import { normalizeGeoAndroid, normalizeIosysAndroid, normalizeJanparaAndroid, normalizeSofmapAndroid } from "@/lib/rakutenAndroid";
+import { GALAXY_TAB_NAME, normalizeGeoGalaxyTab, normalizeIosysGalaxyTab, normalizeJanparaGalaxyTab, normalizeMtmGalaxyTab, normalizeSofmapGalaxyTab } from "@/lib/rakutenGalaxyTab";
 import { WEAR_NAME, normalizeGeoWatch, normalizeIosysWatch, normalizeIosysWear, normalizeJanparaWatch, normalizeJanparaWear, normalizeNewsedtechWatch, normalizeSofmapWatch } from "@/lib/rakutenWatch";
 
 export type { RakutenItem };
@@ -67,25 +68,32 @@ function byDeviceBase(iphone: Normalize, ipad: ByShop, pixel: ByShop, galaxy: By
     : iphone(item);
 }
 
+/**
+ * Galaxy Tab（2026-12-02〜）: 商品名に Galaxy Tab を含むものは先にタブレット用の読み取りを試し、行にならなければ（null）今までの読み取りにそのまま回す
+ * （今まで行になっていた商品は変わらない。Galaxy Tab の商品は今までどの読み取りでも行になっていなかった。lib/rakutenGalaxyTab.ts）
+ */
+const withTab = (tab: ByShop, shopName: string, base: Normalize): Normalize =>
+  (item) => (GALAXY_TAB_NAME.test(item.name) ? tab(shopName, item) ?? base(item) : base(item));
+
 /** ニューズドテック: Apple Watch（2026-10-15〜）は normalizeNewsedtechItem の前で Watch 用に振り分ける */
 const normalizeNewsedtechOrWatch: Normalize = (item) => (/Apple[ ]?Watch/i.test(item.name) ? normalizeNewsedtechWatch(item) : normalizeNewsedtechItem(item));
 
-/** 楽天市場 商品検索API で取り込むショップ（キーは楽天の shopCode）。iPhone・iPad・Pixel・Galaxy・MacBook（ゲオ以外）・Xperia・AQUOS・OPPO・Xiaomi（ゲオ・じゃんぱら・ソフマップ・イオシス）・Apple Watch（ゲオ・じゃんぱら・ソフマップ・イオシス・ニューズドテック）・Galaxy Watch・Pixel Watch（じゃんぱら・イオシス。2026-11-13〜）を同じショップ名で持つ */
+/** 楽天市場 商品検索API で取り込むショップ（キーは楽天の shopCode）。iPhone・iPad・Pixel・Galaxy・MacBook（ゲオ以外）・Xperia・AQUOS・OPPO・Xiaomi（ゲオ・じゃんぱら・ソフマップ・イオシス）・Apple Watch（ゲオ・じゃんぱら・ソフマップ・イオシス・ニューズドテック）・Galaxy Watch・Pixel Watch（じゃんぱら・イオシス。2026-11-13〜）・Galaxy Tab（ゲオ・じゃんぱら・ソフマップ・イオシス・エムティーエム。2026-12-02〜）を同じショップ名で持つ */
 export const RAKUTEN_SHOPS: Record<string, RakutenShop> = {
   "geo-mobile": {
     shopName: RAKUTEN_GEO_SHOP,
     alsoReplace: [LEGACY_GEO_SHOP],
-    normalize: byDevice(normalizeRakutenGeoItem, normalizeGeoIpad, normalizeGeoPixel, normalizeGeoGalaxy, RAKUTEN_GEO_SHOP, undefined, normalizeGeoAndroid, normalizeGeoWatch),
+    normalize: withTab(normalizeGeoGalaxyTab, RAKUTEN_GEO_SHOP, byDevice(normalizeRakutenGeoItem, normalizeGeoIpad, normalizeGeoPixel, normalizeGeoGalaxy, RAKUTEN_GEO_SHOP, undefined, normalizeGeoAndroid, normalizeGeoWatch)),
   },
   janpara: {
     shopName: RAKUTEN_JANPARA_SHOP,
     alsoReplace: [],
-    normalize: byDevice(normalizeJanparaItem, normalizeJanparaIpad, normalizeJanparaPixel, normalizeJanparaGalaxy, RAKUTEN_JANPARA_SHOP, normalizeJanparaMac, normalizeJanparaAndroid, normalizeJanparaWatch, normalizeJanparaWear),
+    normalize: withTab(normalizeJanparaGalaxyTab, RAKUTEN_JANPARA_SHOP, byDevice(normalizeJanparaItem, normalizeJanparaIpad, normalizeJanparaPixel, normalizeJanparaGalaxy, RAKUTEN_JANPARA_SHOP, normalizeJanparaMac, normalizeJanparaAndroid, normalizeJanparaWatch, normalizeJanparaWear)),
   },
   "akiba-u-shop": {
     shopName: RAKUTEN_SOFMAP_SHOP,
     alsoReplace: [],
-    normalize: byDevice(normalizeSofmapItem, normalizeSofmapIpad, normalizeSofmapPixel, normalizeSofmapGalaxy, RAKUTEN_SOFMAP_SHOP, normalizeSofmapMac, normalizeSofmapAndroid, normalizeSofmapWatch),
+    normalize: withTab(normalizeSofmapGalaxyTab, RAKUTEN_SOFMAP_SHOP, byDevice(normalizeSofmapItem, normalizeSofmapIpad, normalizeSofmapPixel, normalizeSofmapGalaxy, RAKUTEN_SOFMAP_SHOP, normalizeSofmapMac, normalizeSofmapAndroid, normalizeSofmapWatch)),
   },
   // ニューズドテック（2026-10-08〜）。1号店・2号店とも同じ書き方で、画面では1つの店として出す
   "kamaya-awards": { shopName: RAKUTEN_NEWSEDTECH_SHOP, alsoReplace: [], sharedShopName: true, normalize: normalizeNewsedtechOrWatch },
@@ -93,10 +101,10 @@ export const RAKUTEN_SHOPS: Record<string, RakutenShop> = {
   // カメラのキタムラ（2026-10-08〜）
   emedama: { shopName: RAKUTEN_KITAMURA_SHOP, alsoReplace: [], normalize: normalizeKitamuraItem },
   // エムティーエム（2026-10-09〜）
-  ekosuta: { shopName: RAKUTEN_MTM_SHOP, alsoReplace: [], normalize: normalizeMtmItem },
+  ekosuta: { shopName: RAKUTEN_MTM_SHOP, alsoReplace: [], normalize: withTab(normalizeMtmGalaxyTab, RAKUTEN_MTM_SHOP, normalizeMtmItem) },
   // イオシス（2026-10-08〜）。公式サイトと同じ商品は、取り込みのあと scripts/link-duplicate-shops.ts が公式の行に添えて消す
   // Galaxy Watch・Pixel Watch（2026-11-13〜）は Watch 用の読み取りを試し、行にならなければ今までの振り分けへ
-  "pc-good": { shopName: RAKUTEN_IOSYS_SHOP, alsoReplace: [], normalize: (item) => (/MacBook/i.test(item.name) || MAC_DESKTOP_TITLE_RE.test(item.name) ? normalizeIosysMac(item) : /Apple[ ]?Watch/i.test(item.name) ? normalizeIosysWatch(item) : (WEAR_NAME.test(item.name) ? normalizeIosysWear(item) : null) ?? (ANDROID_NAME.test(item.name) ? normalizeIosysAndroid(item) : normalizeIosysItem(item))) },
+  "pc-good": { shopName: RAKUTEN_IOSYS_SHOP, alsoReplace: [], normalize: withTab(normalizeIosysGalaxyTab, RAKUTEN_IOSYS_SHOP, (item) => (/MacBook/i.test(item.name) || MAC_DESKTOP_TITLE_RE.test(item.name) ? normalizeIosysMac(item) : /Apple[ ]?Watch/i.test(item.name) ? normalizeIosysWatch(item) : (WEAR_NAME.test(item.name) ? normalizeIosysWear(item) : null) ?? (ANDROID_NAME.test(item.name) ? normalizeIosysAndroid(item) : normalizeIosysItem(item)))) },
   // ショップ・インバース・WORLDMOBILE（2026-11-22〜）。1台ずつのページだけ（ランク・電池を選ぶページは価格が1台に決まらないので取り込まない）
   "shop-inverse": { shopName: RAKUTEN_INVERSE_SHOP, alsoReplace: [], normalize: normalizeInverseItem },
   worldmobile: { shopName: RAKUTEN_WORLDMOBILE_SHOP, alsoReplace: [], normalize: normalizeWorldmobileItem },

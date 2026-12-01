@@ -18,6 +18,7 @@
     "test:oppo-xiaomi": "tsx scripts/test-oppo-xiaomi.ts",
     "test:watch": "tsx scripts/test-watch.ts",
     "test:galaxy-pixel-watch": "tsx scripts/test-galaxy-pixel-watch.ts",
+    "test:galaxy-tab": "tsx scripts/test-galaxy-tab.ts",
     "x:images": "tsx scripts/make-x-images.tsx",
     "x:market": "tsx scripts/make-x-market-images.tsx",
     "report:monthly": "tsx scripts/make-monthly-report.ts"

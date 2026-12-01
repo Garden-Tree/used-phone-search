@@ -115,6 +115,7 @@
 - Mac: `lib/macCatalog.ts`（`canonicalMacModel`・`parseMacSpec`。Intel は落ちる）
 - Android: `lib/rakutenAndroid.ts`（型番優先。`xperia/aquos/oppo/xiaomiCatalog.ts`）。テスト `npm run test:android`・`test:oppo-xiaomi`
 - Watch: `lib/rakutenWatch.ts`・`watchCatalog.ts`（storage＝mm・carrier＝通信方式）。Galaxy／Pixel Watch は機種名を "Samsung Galaxy Watch…"・"Google Pixel Watch…" で始める（スマホと混ざらないように）。ケーブル欠品は `missingCharger` で札。テスト `npm run test:watch`・`test:galaxy-pixel-watch`
+- Galaxy Tab: `lib/rakutenGalaxyTab.ts`・`galaxyTabCatalog.ts`（機種名は "Samsung Galaxy Tab…"・国内版の Wi-Fi だけ・carrier＝Wi-Fiモデル）。楽天の検索語は Galaxy のまま。テスト `npm run test:galaxy-tab`
 - 新しい iPhone: `lib/catalog.ts` に追加・比較の組は `lib/compare.ts`。機種ページ・OGP・sitemap は自動
 - Amazon の検索には Android・Watch を含めない
 
