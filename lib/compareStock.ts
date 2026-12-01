@@ -1,4 +1,4 @@
-import prisma from "@/lib/prisma";
+import { getModelNameCounts } from "@/lib/modelNames";
 import { matchesModel } from "@/lib/modelMatch";
 import { COMPARE_PAIRS } from "@/lib/compare";
 import { ALL_DEVICE_PAGE_MODELS } from "@/lib/catalog";
@@ -17,15 +17,12 @@ let cached: Promise<Map<string, number>> | null = null;
 export function getModelStockCounts(): Promise<Map<string, number>> {
   if (!cached) {
     cached = (async () => {
-      const rows = await prisma.deviceInventory.groupBy({
-        by: ["modelName"],
-        where: { isSoldOut: false },
-        _count: { _all: true },
-      });
+      // 販売中の件数は lib/modelNames.ts（検索用 JSON・機種名の一覧と同じ表を使い回す）
+      const rows = (await getModelNameCounts()).filter((r) => r.live > 0);
       const models = new Set([...COMPARE_PAIRS.flat(), ...ALL_DEVICE_PAGE_MODELS]);
       const out = new Map<string, number>();
       for (const m of models) {
-        out.set(m, rows.filter((r) => matchesModel(m, r.modelName)).reduce((n, r) => n + r._count._all, 0));
+        out.set(m, rows.filter((r) => matchesModel(m, r.modelName)).reduce((n, r) => n + r.live, 0));
       }
       return out;
     })();

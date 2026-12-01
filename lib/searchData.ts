@@ -1,4 +1,7 @@
-import prisma from "@/lib/prisma";
+import { Prisma } from "@prisma/client";
+import prisma, { retryRead } from "@/lib/prisma";
+import { getModelNameCounts } from "@/lib/modelNames";
+import { expandUrl, loadRakutenTail, shortUrlColumns } from "@/lib/urlShorten";
 import { ALL_DEVICE_PAGE_MODELS, deviceOf, modelToSlug, type Device } from "@/lib/catalog";
 import { matchesModel } from "@/lib/modelMatch";
 
@@ -45,6 +48,12 @@ export type InventoryIndex = {
 
 const OTHER_PREFIX = "other-";
 
+type RawInventoryRow = {
+  modelName: string; storage: number; color: string; conditionRank: string; batteryHealth: number | null;
+  networkStatus: string | null; simUnlocked: boolean; carrier: string | null; shopName: string; price: number;
+  pc: number; u: string; altPrice: number | null; altUrl: string | null; memoryGB: number | null;
+};
+
 // 機種名の先頭で種類を見分ける（DB 版の検索の startsWith と同じく大文字小文字を区別）。どれでもない名前は検索に出さない
 const deviceOfName = (name: string): Device | null =>
   name.startsWith("iPhone") ? "iphone" : name.startsWith("iPad") ? "ipad" : name.startsWith("Pixel") ? "pixel" : name.startsWith("Galaxy") ? "galaxy" : name.startsWith("MacBook") || name.startsWith("Mac mini") || name.startsWith("iMac") || name.startsWith("Mac Studio") ? "mac" : name.startsWith("Xperia") ? "xperia" : name.startsWith("AQUOS") ? "aquos" : name.startsWith("Apple Watch") ? "watch" : name.startsWith("OPPO ") ? "oppo" : name.startsWith("Xiaomi ") ? "xiaomi" : name.startsWith("Samsung Galaxy Watch") ? "galaxy-watch" : name.startsWith("Google Pixel Watch") ? "pixel-watch" : null;
@@ -62,7 +71,7 @@ let bucketsPromise: Promise<Map<string, string[]>> | null = null;
 
 function buckets(): Promise<Map<string, string[]>> {
   bucketsPromise ??= (async () => {
-    const rows = await prisma.deviceInventory.groupBy({ by: ["modelName"], where: { isSoldOut: false } });
+    const rows = (await getModelNameCounts()).filter((r) => r.live > 0);
     const map = new Map<string, string[]>();
     for (const { modelName } of rows) {
       const page = ALL_DEVICE_PAGE_MODELS.find((m) => matchesModel(m, modelName));
@@ -81,15 +90,18 @@ export async function inventoryFile(key: string): Promise<InventoryFile> {
   const model = key.startsWith(OTHER_PREFIX) ? null : ALL_DEVICE_PAGE_MODELS.find((m) => modelToSlug(m) === key) ?? null;
   if (names.length === 0) return { model, shops: [], rows: [] };
 
-  const items = await prisma.deviceInventory.findMany({
-    where: { modelName: { in: names }, isSoldOut: false },
-    select: {
-      modelName: true, storage: true, color: true, conditionRank: true, batteryHealth: true,
-      networkStatus: true, simUnlocked: true, carrier: true, shopName: true, price: true, url: true,
-      altPrice: true, altUrl: true, memoryGB: true,
-    },
-    orderBy: [{ price: "asc" }, { id: "asc" }],
-  });
+  // url は SQL で長い共通の頭・末尾を取って読み、ここで元に戻す（lib/urlShorten.ts。書き出す JSON と url は変わらない）。
+  // 読む列は JSON に入れるものだけ。並びは price → id（Prisma の orderBy と同じ）
+  await loadRakutenTail((q) => retryRead("rakutenTail", () => prisma.$queryRaw<{ t: string | null }[]>(q)));
+  const cols = shortUrlColumns();
+  const items = await retryRead("findMany", () =>
+    prisma.$queryRaw<RawInventoryRow[]>`
+      SELECT "modelName", storage, color, "conditionRank", "batteryHealth", "networkStatus", "simUnlocked", carrier, "shopName", price,
+        ${cols}, "altPrice", "altUrl", "memoryGB"
+      FROM "DeviceInventory"
+      WHERE "modelName" IN (${Prisma.join(names)}) AND NOT "isSoldOut"
+      ORDER BY price ASC, id ASC`,
+  ).then((rows) => rows.map(({ pc, u, ...rest }) => ({ ...rest, url: expandUrl(pc, u) })));
   const shops = [...new Set(items.map((i) => i.shopName))];
   return {
     model,
@@ -108,8 +120,7 @@ export async function inventoryFile(key: string): Promise<InventoryFile> {
 
 export async function inventoryIndex(): Promise<InventoryIndex> {
   const map = await buckets();
-  const counts = await prisma.deviceInventory.groupBy({ by: ["modelName"], where: { isSoldOut: false }, _count: { _all: true } });
-  const countOf = new Map(counts.map((c) => [c.modelName, c._count._all]));
+  const countOf = new Map((await getModelNameCounts()).map((c) => [c.modelName, c.live]));
   const files: InventoryIndex["files"] = {};
   for (const key of inventoryFileKeys()) {
     const other = key.startsWith(OTHER_PREFIX);

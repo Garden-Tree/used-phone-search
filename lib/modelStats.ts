@@ -68,7 +68,17 @@ export const getModelStats = cache(async (model: string): Promise<ModelStats> =>
     groupMinPrice(where, "conditionRank"),
     groupMinPrice(where, "shopName"),
     // 同じ店が同じ条件・同じ値段で何台も出していると同じ行が並ぶ（iPad 第9世代の Be-Stock が5行。11/2）ので、多めに取って1行にまとめる
-    prisma.deviceInventory.findMany({ where, orderBy: [{ price: "asc" }, { id: "asc" }], take: 30 }),
+    prisma.deviceInventory.findMany({
+      where,
+      // Device 型の列だけ（createdAt・updatedAt は画面で使わない）。30件のままなのは、uniqueDevices で畳んだあと6件に足りなくなるのを避けるため
+      select: {
+        id: true, manufacturer: true, modelName: true, storage: true, color: true, conditionRank: true, batteryHealth: true,
+        networkStatus: true, simUnlocked: true, carrier: true, shopName: true, price: true, url: true, isSoldOut: true,
+        altPrice: true, altUrl: true, memoryGB: true,
+      },
+      orderBy: [{ price: "asc" }, { id: "asc" }],
+      take: 30,
+    }),
   ]);
   const count = agg._count._all;
   const primary = count > 0 ? await primaryMedian(where, byStorage) : null;

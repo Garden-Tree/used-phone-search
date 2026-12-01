@@ -38,7 +38,18 @@ export function pcShopLabels(items: PcItem[]): string[] {
 export const PC_MIN_INDEX_ITEMS = 20;
 
 /** 在庫のある中古パソコン。表がまだない（取り込み前）・DB に届かないときは空（ページは「準備中」で noindex） */
-export async function getPcItems(): Promise<PcItem[]> {
+export function getPcItems(): Promise<PcItem[]> {
+  // 書き出しは /pc・予算別3ページ・サイトマップが同じ表を何度も読む（1回 約2MB）ので、プロセスごとに1回だけ DB に聞く。
+  // 呼び出し側は配列を並べ替えない（filter・map のみ）。DB に届かなかった回（空）は覚えず、次の呼び出しでやり直す
+  if (!pcItemsPromise) {
+    pcItemsPromise = readPcItems();
+    pcItemsPromise.then((items) => { if (items === null) pcItemsPromise = null; });
+  }
+  return pcItemsPromise.then((items) => items ?? []);
+}
+let pcItemsPromise: Promise<PcItem[] | null> | null = null;
+
+async function readPcItems(): Promise<PcItem[] | null> {
   try {
     const items = await prisma.pcInventory.findMany({
       where: { isSoldOut: false },
@@ -53,7 +64,7 @@ export async function getPcItems(): Promise<PcItem[]> {
     return items.map((p) => ({ ...p, productName: p.productName.replace(/^(\S+)\s+\1(?=\s)/i, "$1") }));
   } catch (e) {
     console.warn("PcInventory を読めませんでした（取り込み前か DB の障害）", e);
-    return [];
+    return null;
   }
 }
 

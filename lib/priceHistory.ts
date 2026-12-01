@@ -72,6 +72,7 @@ export async function getPriceHistory(modelSlug: string, days = 180): Promise<Pr
   try {
     const rows = await prisma.priceSnapshot.findMany({
       where: { modelSlug, date: { gte: since } },
+      select: { date: true, storage: true, minPrice: true, medianPrice: true, count: true },
       orderBy: { date: "asc" },
     });
     const history: PriceHistory = {};

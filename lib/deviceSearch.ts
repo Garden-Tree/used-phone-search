@@ -1,6 +1,6 @@
 import type { Prisma } from "@prisma/client";
 import { ranksAtLeast } from "@/lib/rankFilter";
-import prisma from "@/lib/prisma";
+import { getModelNameCounts } from "@/lib/modelNames";
 import { findSearchDevice, matchesModel } from "@/lib/modelMatch";
 import { MAC_DESKTOP_PREFIXES } from "@/lib/macCatalog";
 
@@ -41,18 +41,10 @@ export async function resolveModelNames(models: string[]): Promise<string[] | un
   return names.filter((name) => models.some((m) => matchesModel(m, name)));
 }
 
-// モデル名の一覧はスクレイピング時（6時間ごと）にしか増減しないので、数分間メモリに保持する
-const MODEL_NAMES_TTL_MS = 5 * 60 * 1000;
-let modelNamesCache: { names: string[]; expiresAt: number } | null = null;
-
+// モデル名の一覧はスクレイピング時（6時間ごと）にしか増減しないので、プロセスで使い回す（同時呼び出しも同じ Promise。lib/modelNames.ts）。
+// findMany の distinct は全行を取得してから JS 側で重複を除くため遅い。SQL の GROUP BY で DB 側で集約する
 async function allModelNames(): Promise<string[]> {
-  if (modelNamesCache && modelNamesCache.expiresAt > Date.now()) return modelNamesCache.names;
-  // findMany の distinct は全行を取得してから JS 側で重複を除くため遅い（約1.8万行で数秒）。
-  // groupBy は SQL の GROUP BY になり、DB 側で集約される
-  const rows = await prisma.deviceInventory.groupBy({ by: ["modelName"] });
-  const names = rows.map((r) => r.modelName);
-  modelNamesCache = { names, expiresAt: Date.now() + MODEL_NAMES_TTL_MS };
-  return names;
+  return (await getModelNameCounts()).map((r) => r.modelName);
 }
 
 /**
