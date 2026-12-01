@@ -437,3 +437,4 @@
 - 12/2 XR・XS まだ使う？を 12/3 12:00 に予約（8wRcYh7III8・サムネ A/B X1/X2・終了画面 12・11 と 13）。切り抜き2本を作成（月1から clip-over3 49秒・clip-pro15vs16 34秒。予約は OK 待ち）
 - 12/2 切り抜き2本を予約: IseibkPGgHA（新品より高い3台・12/2 18:00）・VwOCVfaUYn8（15 Proか16か・12/4 18:00）。関連動画は月1（8aCta8Mm1mg）
 - 12/2 スマホの機種ページの回線を「中古の○○＋回線で月いくら？」（ModelSimCalc・案C: 〜3/20/40/100GB を選ぶと各社の月あたり・2年の総額・公式ボタン）に置き換え（相場がある機種だけ・価格なしは SimTile のまま・ほかのページは SimTile）。placement=model_sim・shop_click に data_gb。side_sim と比べる
+- 12/2 Galaxy Tab をブランチ galaxy-tab に（9機種・約40件・Samsung 日本の公式の仕様だけ）。マージは 12/3 のコア更新の確認のあと
