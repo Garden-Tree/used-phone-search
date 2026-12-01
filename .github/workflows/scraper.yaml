@@ -57,7 +57,32 @@ permissions:
   actions: write
 
 jobs:
+  # 定期実行は予備（12/1〜）: サーバーの取得が終わると workflow_dispatch で起動する（1日4回）。定期実行（1日4回）も全部回すと
+  # 1日7回ほどになり、Neon の転送量（11月 13GB）と Yahoo API の回数上限（429）が倍近くになる。直近5時間に workflow_dispatch の
+  # 実行があれば、定期実行は何もせず終わる（失敗した回も数える。失敗の多くは Yahoo だけで、書き出しと配置はされている）
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          since=$(date -u -d "5 hours ago" +%Y-%m-%dT%H:%M:%SZ)
+          n=$(gh run list --repo "${{ github.repository }}" --workflow scraper.yaml --event workflow_dispatch --limit 20 --json createdAt,conclusion \
+            -q "[.[] | select(.createdAt >= \"$since\" and .conclusion != \"cancelled\")] | length")
+          if [ "${n:-0}" -gt 0 ]; then
+            echo "直近5時間に workflow_dispatch が ${n} 回あるので、定期実行は飛ばす"; echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "直近5時間に workflow_dispatch がないので実行する"; echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
   run-scraper:
+    needs: gate
+    if: ${{ needs.gate.outputs.run == 'true' }}
     runs-on: ubuntu-latest
     # 取得・スクレイパーが固まったときに6時間（既定）居座って、次の定期実行を待たせないように
     timeout-minutes: 60
@@ -304,12 +329,12 @@ jobs:
         run: bash scripts/ci-deploy.sh deploy
 
       # IndexNow（Bing・Yandex など）にサイトマップの全 URL を知らせる（scripts/indexnow.ts。失敗しても警告だけ）。
-      # 1日1回にする: 定期実行（schedule）のうち、この時点の UTC が 0〜5 時の回だけ＝cron '0 */6' の 0:00 UTC（日本時間 9 時）の回。
-      # 遅れて起動しても 6 時間の幅があり、次の 6:00 UTC の回とは重ならない。手動実行・楽天のやり直し（workflow_dispatch）では送らない。
+      # 1日1回にする: この時点の UTC が 0〜5 時の回だけ（日本時間 9 時台）。12/1〜 定期実行は予備なので、サーバーからの起動（やり直し・site_only 以外）でも送る。
+      # 同じ日の 0〜5 時に2回配置したときは2回送る（害はない）。楽天のやり直し・site_only では送らない。
       # 0 時の回が飛ばされた日は送らない（翌日に送る。価格は毎日変わるので全件をまとめて送れば足りる）
       - name: IndexNow に更新を知らせる（1日1回）
         id: indexnow
-        if: ${{ !cancelled() && steps.deploy.outcome == 'success' && github.event_name == 'schedule' }}
+        if: ${{ !cancelled() && steps.deploy.outcome == 'success' && (github.event_name == 'schedule' || (inputs.site_only != 'true' && (inputs.rakuten_retry || '0') == '0')) }}
         continue-on-error: true
         run: |
           hour=$(date -u +%H)
