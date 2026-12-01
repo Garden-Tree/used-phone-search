@@ -34,6 +34,8 @@ export default function ShopClickTracker() {
         link_type: d.linkType ?? "",
         // 枠ごとのクリック（10/31〜）: 近くの data-placement（例 good_pick＝ランクB以上・電池85%以上の1台）。なければ空
         placement: link.closest<HTMLElement>("[data-placement]")?.dataset.placement ?? "",
+        // 回線の計算の枠（12/2〜 model_sim）だけ、選んだ月のデータ量（GB）
+        ...(d.gb ? { data_gb: Number(d.gb) } : {}),
       });
     };
     // 中クリック（新しいタブ）も拾う

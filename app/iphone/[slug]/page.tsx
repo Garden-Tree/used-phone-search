@@ -75,6 +75,7 @@ import { WatchGenerations, WatchOs27Line } from "@/app/components/WatchPeerTable
 import ScreenPeers from "@/app/components/ScreenPeers";
 import { SIM_PLANS } from "@/lib/simPlans";
 import SimTile from "@/app/components/SimTile";
+import ModelSimCalc from "@/app/components/ModelSimCalc";
 import { nextGeneration } from "@/lib/nextGeneration";
 import { kaitoriPath } from "@/lib/kaitoriModel";
 import { searchRel } from "@/lib/searchRel";
@@ -619,7 +620,8 @@ export default async function ModelPage({ params }: Props) {
     </div>
   ) : null;
   // 回線のタイル（app/components/SimTile.tsx）。スマホは要約の下・買取の上に出す（ページの下の方では回線のクリックが3週で2件だった）。
-  const simTile = showSim ? <SimTile model={model} /> : null;
+  // 12/2〜 相場があるページは「中古の機種＋回線で月いくら？」（ModelSimCalc・案C）に置き換え。相場がないページ（価格なし）は今までの SimTile
+  const simTile = showSim ? (hasPrices ? <ModelSimCalc model={model} bodyPrice={stats.medianPrice!} storageText={stats.medianStorage ? storageLabel(stats.medianStorage, model) : null} updatedText={updatedText} /> : <SimTile model={model} />) : null;
   // withBuyback=false はスマホ用（買取・回線は上に出したので、ここでは「直す？買い替える？」＋修理だけ）
   const prTiles = (extra: string, withBuyback = true) =>
     (showSim && withBuyback) || (showBuyback && withBuyback) || showRepair ? (
@@ -1193,7 +1195,7 @@ export default async function ModelPage({ params }: Props) {
           {(hasPrices || simTile) && (
             // 回線が上・最安値の枠が下（開いたときに価格のカードの直下へ「最安値・在庫を見る」が2回並ばないように）
             <div className="sticky top-[68px] flex flex-col gap-2.5">
-              {simTile && <div data-placement="side_sim">{simTile}</div>}
+              {simTile && (hasPrices ? simTile : <div data-placement="side_sim">{simTile}</div>)}
               {hasPrices && (
                 <div className="bg-white border border-line rounded-xl px-3.5 py-3 flex items-center justify-between gap-3">
                   <span className="flex flex-col min-w-0">
