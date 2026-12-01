@@ -4,7 +4,7 @@
 
 - 行の wav は <フォルダ>/voice-draft/list.txt の順（無音 sil-*.wav は飛ばす）。台詞は同じ名前の .json の text
 - 台詞と文字起こしをひらがなにそろえずに比べる（漢字とかなの違いでも下がる）。似ている度合いの低い行から出すので、上から耳で聞く・kana を見る
-- 出力: 画面と <フォルダ>/transcribe-check.txt。CPU で small は 9分の動画で数分
+- 出力: 画面と <フォルダ>/transcribe-check.txt・transcribe-check.json（全行。確認画面 longform/review が読む）。CPU で small は 9分の動画で数分
 """
 import difflib, json, pathlib, re, sys, unicodedata
 import whisper
@@ -31,17 +31,18 @@ for i, w in enumerate(wavs, 1):
     r = m.transcribe(str(w), language="ja", fp16=False, temperature=0, condition_on_previous_text=False)
     heard = r["text"].strip()
     ratio = difflib.SequenceMatcher(None, norm(text), norm(heard)).ratio()
-    rows.append((ratio, i, text, heard, meta.get("kana", "")))
+    rows.append((ratio, i, text, heard, meta.get("kana", ""), str(w)))
     if i % 25 == 0:
         print(f"{i}/{len(wavs)}", file=sys.stderr)
 
 rows.sort()
 out = []
-for ratio, i, text, heard, kana in rows:
+for ratio, i, text, heard, kana, _ in rows:
     if not show_all and ratio >= 0.85:
         continue
     out.append(f"[{ratio:.2f}] #{i}\n  台詞: {text}\n  聞こえ: {heard}\n  kana: {kana}")
 out.append(f"\n{len(rows)} 行中 {sum(1 for r in rows if r[0] < 0.85)} 行が 0.85 未満")
 txt = "\n".join(out)
+(d / "transcribe-check.json").write_text(json.dumps([dict(index=i, wav=wp, text=t, heard=h, score=round(r, 3), kana=k) for r, i, t, h, k, wp in sorted(rows, key=lambda x: x[1])], ensure_ascii=False, indent=1), encoding="utf-8")
 (d / "transcribe-check.txt").write_text(txt + "\n", encoding="utf-8")
 sys.stdout.buffer.write((txt + "\n").encode("utf-8"))
