@@ -27,7 +27,7 @@ def item(label, price, cue):
     return {"label": label, "parts": [{"label": "本体", "value": price}, {"label": "XRを売る", "value": sell, "minus": True}], "cue": cue}
 ch.append({"title": "替えるといくら？XRを売って足すお金", "scene": {"type": "costs", "heading": "XRを美品で売って替えると、いくら？", "unit": "円",
   "items": [{"label": "電池交換", "parts": [{"label": "電池交換", "value": 15600}], "cue": "XRを売ったお金を引いて", "pick": True},
-            item("中古の12", 36080, "中古の12なら"), item("中古の13 Pro", 65780, "13 Proなら約"), item("中古の15", 91700, "15なら約")],
+            item("中古の12", 36080, "中古の12なら"), item("中古の13 Pro", 65780, "13 Proなら約"), item("中古の15", 90600, "15なら約")],
   "diff": {"from": 0, "to": 1, "label": "差 13,130円", "cue": "差は1万円ちょっと"},
   "legend": [{"label": "払う", "color": "#3E3BB8"}, {"label": "XRを売って戻る", "color": "#1E8A6E", "minus": True}]}})
 C12 = "iPhone 12 Green — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons"
@@ -48,9 +48,9 @@ ch.append({"title": "XSの人は、12で何が変わる？", "scene": {"type": "
            {"cells": ["5G", "×", "○"], "cue": "でも5GとMagSafe"},
            {"cells": ["MagSafe", "×", "○"], "cue": "でも5GとMagSafe"}]}})
 ch.append({"title": "安い11じゃだめ？", "scene": {"type": "versus", "heading": "中古の11じゃだめ？",
-  "left": {"title": "中古の11", "value": "29,800円", "sub": "iOS 27対応でいちばん古い", "cue": "11と12の差は", "crosses": [{"text": "5G", "cue": "11には、5Gが"}, {"text": "MagSafe", "cue": "MagSafeもないよ"}]},
+  "left": {"title": "中古の11", "value": "29,980円", "sub": "iOS 27対応でいちばん古い", "cue": "11と12の差は", "crosses": [{"text": "5G", "cue": "11には、5Gが"}, {"text": "MagSafe", "cue": "MagSafeもないよ"}]},
   "right": {"title": "中古の12", "value": "36,080円", "sub": "5G・有機EL・MagSafe", "cue": "11と12の差は"},
-  "win": {"side": "right", "label": "差は6,280円", "cue": "6,000円で、1年"}}})
+  "win": {"side": "right", "label": "差は6,100円", "cue": "6,000円で、1年"}}})
 ch.append({"title": "電池の長さで比べると", "scene": {"type": "gauges", "heading": "Appleの仕様のビデオ再生の時間", "unit": "時間", "max": 23,
   "items": [{"label": "XS", "value": 14, "cue": "ビデオ再生で並べる"}, {"label": "XR", "value": 16, "cue": "ビデオ再生で並べる"},
             {"label": "12", "value": 17, "cue": "どれも、XRやXSより"}, {"label": "15", "value": 20, "cue": "どれも、XRやXSより"},
@@ -68,22 +68,22 @@ ch.append({"title": "中古の15で変わること", "scene": {"type": "photo", 
              {"text": "USB-C", "sub": "MacやiPadと同じケーブル", "cue": "充電はUSB-C"},
              {"text": "48MP・2倍の光学ズームイン", "sub": "XRは12MP", "cue": "カメラは48MP"},
              {"text": "Dynamic Island", "sub": "タイマーや音楽が出る", "cue": "上の黒い部分に"},
-             {"text": "足すお金 +84,350円", "sub": "XRを売って", "cue": "足すのは約8万円"}],
+             {"text": "足すお金 +83,250円", "sub": "XRを売って", "cue": "足すのは約8万円"}],
   "images": [{"src": D+"commons/iphone15-usbc-port-kyu3.jpg", "credit": "USB-C port of iPhone 15 — Kyu3 / CC BY-SA 4.0 / Wikimedia Commons", "crop": {"x": 0.25, "y": 0.28, "w": 0.5, "h": 0.36}, "cue": "充電はUSB-C"},
              {"src": D+"commons/iphone15-pd.jpg", "credit": "Apple " + C15, "crop": {"x": 0.0, "y": 0.12, "w": 0.3, "h": 0.76}, "cue": "上の黒い部分に"}]}})
 ch.append({"title": "替えるならこの3台", "scene": {"type": "lineup", "heading": "XR・XSから替えるなら",
   "items": [{"title": "安さ：中古の12", "value": "+28,730円", "sub": "5G・有機EL・MagSafe", "cue": "安く替えるなら"},
             {"title": "望遠：中古の13 Pro", "value": "+58,430円", "sub": "3倍望遠・120Hz・22時間", "cue": "望遠と電池なら", "pick": True},
-            {"title": "新しさ：中古の15", "value": "+84,350円", "sub": "USB-C・48MP", "cue": "いちばん新しい機種なら"}],
+            {"title": "新しさ：中古の15", "value": "+83,250円", "sub": "USB-C・48MP", "cue": "いちばん新しい機種なら"}],
   "stamp": {"text": "迷ったら／13 Pro", "cue": "迷ったら13 Proかな", "x": 0.57, "y": 0.1, "size": 240}}})
 ch.append({"title": "答え：XR・XSは替えどき", "scene": {"type": "flow", "heading": "iPhone XR・XS、まだ使う？", "q": "どう替える？", "keepAll": True,
   "branches": [{"label": "安く", "answer": "中古の12", "sub": "+28,730円", "cue": "安く済ませるなら12"},
                {"label": "望遠・電池", "answer": "中古の13 Pro", "sub": "+58,430円", "cue": "望遠と電池なら13 Pro", "pick": True},
-               {"label": "新しさ", "answer": "中古の15", "sub": "+84,350円", "cue": "新しさなら15"}]}})
+               {"label": "新しさ", "answer": "中古の15", "sub": "+83,250円", "cue": "新しさなら15"}]}})
 ch.append({"title": "次におすすめの動画", "scene": {"type": "endScreen", "heading": "次はこちらの動画がおすすめ",
   "videos": [{"id": "70oYNTqwgRU", "title": "iPhone 12・11、まだ使う？電池交換は同じ1万5,600円、答えは逆"},
              {"id": "vzlNKTznOTY", "title": "iPhone 13、まだ使う？電池交換は1万5,600円｜売って中古の15なら+5万9,100円"}]}})
-data = {"date": "2026-11-27", "shops": 18, "source": "script.md（data-query.log・集計 2026/11/27 19:19 JST・18店）。公開の前日に取り直す",
+data = {"date": "2026-12-01", "shops": 18, "source": "script.md（data-query.log・集計 2026/12/2 0:01 JST・18店）。公開の前日に取り直す",
   "thumbnail": {"lines": ["iPhone XR・XS", "まだ使う？"], "badge": [{"text": "電池交換"}, {"text": "売値の2倍", "red": True}], "footer": "替えるなら12・13 Pro・15【2026年12月】"},
   "chapters": ch}
 json.dump(data, open("longform/2026-12-02-xrxs-keep/data.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
