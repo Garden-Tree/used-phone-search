@@ -424,3 +424,4 @@
 - 12/1 読みの直し（ユーザー）: 何でも→なんでも・上がっ→あがっ、文字起こしで いちばん上→うえ・7時間→なな（READING_FIXES）。声を書き出したら毎回 longform/transcribe-check.py（Whisper）で文字起こしして読みを確かめる（README・スキル）
 - 12/1 横動画の確認画面 longform/review（字幕・読み・聞こえ・画面の数字・行ごとの OK/NG とメモ → review.json）。transcribe-check.py は transcribe-check.json も書く
 - 12/1 12月の月1を公開（8aCta8Mm1mg・サムネA/B D3/D4・終了画面・固定コメント）。iPhone の予算別ページの動画を 11月→12月に（lib/videos.ts monthly202612）
+- 12/1 14 まだ使う？（wfkUgsa8R_o）のサムネA/B を開始: A1 電池1.7万円 / A2 替えるなら+5万円
