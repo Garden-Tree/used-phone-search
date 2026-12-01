@@ -53,6 +53,8 @@ export const VIDEOS = {
   bfAir: { id: "HCX_rp7YzvQ", title: "ブラックフライデー、Amazonの新品iPhone Airと中古どっちが安い？1TBは新品が安い【2026年11月】", minutes: 8, asOf: "2026-11-27", heading: "セールの新品 Air と中古の比較を動画で見る" },
   // 11/28 12:00 公開（14 まだ使う？電池交換か、15・16e・17 に替えるか。/iphone/iphone-14 に）
   keep14: { id: "wfkUgsa8R_o", title: "iPhone 14、まだ使う？電池交換は1万7,200円｜替えるなら15・16e・17で何が増えて、何が減る？【2026年11月】", minutes: 8, asOf: "2026-11-27", heading: "iPhone 14 をまだ使うか・替えるかを動画で見る" },
+  // 12/1 公開（月次の BEST5・12月。5・7・9・11・15万円＝13・13 Pro・15・15 Pro・17。iPhone の予算別ページに出す）
+  monthly202612: { id: "8aCta8Mm1mg", title: "中古iPhoneおすすめBEST5【2026年12月】5万・7万・9万・11万・15万円の正解と、新品より高い3台", minutes: 9, asOf: "2026-11-30", heading: "予算別のBEST5を動画で見る" },
 } satisfies Record<string, Video>;
 
 /**

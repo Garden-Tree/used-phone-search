@@ -113,7 +113,7 @@
 | 2026-11-24 | stockipad | 春日部つむぎ | 実写 | 中古でいちばん多いiPadはiPad（第9世代）！在庫2,534件ランキング |  |  |  |  |
 | 2026-11-25 | stockup | ずんだもん | AI | 先週から在庫がいちばん増えた中古iPhoneはAir！+53件ランキング |  |  |  |  |
 
-## 横動画（42本・台本だけの回を含む）
+## 横動画（44本・台本だけの回を含む）
 
 | 日付 | フォルダ | タイトル | 要約 | 視聴 | ID |
 |---|---|---|---|---|---|
@@ -152,10 +152,12 @@
 | 2026-11-28 | bf-amazon-iphone | ブラックフライデー、Amazonの新品iPhone Airと中古どっちが安い？1TBは新品が安い【2026年11月】 | 【PR】Amazon の新品（ブラックフライデー） iPhone Air 256GB: https://www.amazon.co.jp/dp/B0FQG1QPLW?tag=gar |  |  |
 | 2026-11-28 | iphone12-keep | iPhone 12・11、まだ使う？電池交換は同じ1万5,600円、答えは逆｜替えるなら13・15・17e【2026年11月】 | iPhone 12 の買取価格: https://used.gadelog.com/iphone/iphone-12/kaitori?utm_source=youtube&utm_ |  |  |
 | 2026-11-28 | iphone14-keep | iPhone 14、まだ使う？電池交換は1万7,200円｜替えるなら15・16e・17で何が増えて、何が減る？【2026年11月】 | iPhone 14 の買取価格: https://used.gadelog.com/iphone/iphone-14/kaitori?utm_source=youtube&utm_ |  |  |
+| 2026-11-30 | bf-16plus | iPhone 16 Plus、AmazonのBFで新品が中古より1.2万円安い｜17 Pro Maxは容量で逆転【12/7まで】 | 大手中古ショップ18店・約7万件の在庫の相場から、いま買うならどの中古iPhoneがいいかを予算別に選びました。 |  |  |
 | 2026-12-01 | iphonese3-keep | iPhone SE（第3世代）、まだ使う？電池交換は1万2,000円｜替えるなら14 Pro・15・17eで何が増える？【2026年11月】 | iPhone SE（第3世代）の買取価格: https://used.gadelog.com/iphone/iphone-se-3rd-gen/kaitori?utm_source |  |  |
-| 2026-12-01 | monthly | 【2026年12月】中古iPhone、買っていい5台・いま買わない3台｜17 Pro Maxが1か月で8,800円下がった | 全機種の中古相場: https://used.gadelog.com/?utm_source=youtube&utm_medium=social&utm_campaign=long |  |  |
+| 2026-12-01 | monthly | 中古iPhoneおすすめBEST5【2026年12月】5万・7万・9万・11万・15万円の正解と、新品より高い3台 | 全機種の中古相場: https://used.gadelog.com/?utm_source=youtube&utm_medium=social&utm_campaign=long |  |  |
 | 2026-12-01 | monthly-fx | 【2026年12月】中古iPhone、買っていい5台・いま買わない3台｜17 Pro Maxが1か月で8,800円下がった | 全機種の中古相場: https://used.gadelog.com/?utm_source=youtube&utm_medium=social&utm_campaign=long |  |  |
 | 2026-12-02 | xrxs-keep | iPhone XR・XS、まだ使う？電池交換は売値の2倍｜iOS 27が来ない今、替えるなら12・13 Pro・15【2026年12月】 | iPhone XR の買取価格: https://used.gadelog.com/iphone/iphone-xr/kaitori?utm_source=youtube&utm_ |  |  |
 | 2026-12-03 | iphone16e-review | （youtube.txt なし・台本／構成案のみ） | | | |
 | 2026-12-04 | battery-long | （youtube.txt なし・台本／構成案のみ） | | | |
 | 2026-12-05 | iphone-guide | （youtube.txt なし・台本／構成案のみ） | | | |
+| 2026-12-05 | se2-keep | iPhone SE（第2世代）、まだ使う？電池交換は売値の約1.7倍｜あと1.2万円でSE3、小さいままなら13 mini【2026年12月】 | 大手中古ショップ18店・約7万件の在庫の相場から、いま買うならどの中古iPhoneがいいかを予算別に選びました。 |  |  |
