@@ -434,3 +434,4 @@
 - 12/2 中古PCだけ更新を減らす案はやらない（PC 一覧は1回読みにしたので減る量が小さい・仕組みが増える）。12/5 に Neon の転送量を見て、5GB を超えそうなら店名コード→夜の回を飛ばす
 - 12/2 公式の値の月次見直し: ahamo を 40GB 3,135・60GB 4,125・120GB 5,115円の3段階に（12/1 改定）・アイサポ SE3 電池 4,280円・Pencil に iPad mini (A20 Pro)。他は同じで確認日を 12/2 に。Y!mobile（403）と Apple 修理料金（JS）は未確認（ideas/2026-12-02-sources.md）
 - 12/2 ドキュメント棚卸し（2回目）: x-ops を案A（下書きだけ・候補は x-reply/x-people-candidates.ts）に書き直し・IndexNow と定期実行（予備）・Neon Launch・retired の X 返信・voicevox の消したスキル参照・サムネの表を直す。79,240→75,295 バイト（ideas/2026-12-02-doc-inventory.md）
+- 12/2 XR・XS まだ使う？を 12/3 12:00 に予約（8wRcYh7III8・サムネ A/B X1/X2・終了画面 12・11 と 13）。切り抜き2本を作成（月1から clip-over3 49秒・clip-pro15vs16 34秒。予約は OK 待ち）
