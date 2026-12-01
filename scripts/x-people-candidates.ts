@@ -41,3 +41,5 @@ type E = { id: string; url: string; displayText: string; createdAt: number; repl
   }
   if (!rows.length) console.log(`直近 ${HOURS} 時間に候補なし`);
 })();
+
+export {};

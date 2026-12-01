@@ -7,7 +7,7 @@
    楽天 商品検索API → 公開フォルダの推測されにくいフォルダに <shopCode>.json.gz（config.php の output_dir）
    └→ 全店終わったら workflow_dispatch で Actions を起動
                                    ↓
-[GitHub Actions scraper.yaml]  上の起動＋定期 0/6/12/18 UTC（数時間遅れ・取りこぼしあり）
+[GitHub Actions scraper.yaml]  上の起動（定期 0/6/12/18 UTC は予備・gate ジョブ）
  1. スクレイプ（にこスマ・エムモバ）→ Neon（店ごとに洗い替え）
  2. 楽天 json.gz を取得（Secrets RAKUTEN_DATA_URL）→ scripts/ingest-rakuten.ts。Yahoo・Amazon も取り込み
  3. iPad の機種名 → 公式とモール店の突き合わせ（link-duplicate-shops.ts）→ 価格推移 → check-health.ts
@@ -55,8 +55,8 @@
 | いつ | どこ | 何を | ログ |
 | --- | --- | --- | --- |
 | 2:40/8:40/14:40/20:40 | サーバー cron | 楽天取得 → Actions 起動 | `~/rakuten-sync/fetch.log`（`saved:`・`dispatch: HTTP 204`） |
-| 上の直後＋定期 | Actions | 取得・取り込み・書き出し・配置 | 失敗時は GitHub から通知 |
-| 毎日9時の回だけ | Actions | IndexNow | `IndexNow: HTTP 200` |
+| 上の直後（定期は予備） | Actions | 取得・取り込み・書き出し・配置 | 失敗時は GitHub から通知 |
+| UTC 0〜5時の回（日本9時台） | Actions | IndexNow | `IndexNow: HTTP 200` |
 | 毎日10:00 | サーバー cron | healthcheck.php | 問題時だけメール |
 | 毎日7:56 | サーバー cron（ブログ用） | WP キャッシュ削除 | 出力なし |
 
@@ -94,8 +94,8 @@
 
 ### サイトを今すぐ更新したい
 - `gh workflow run scraper.yaml --ref main`（約16分）。コード・見た目だけなら `-f site_only=true`（約6〜7分）
-- **手動実行は1日1回まで**（1回で Neon を約45MB 読む・12/1 の削減後。前は約77MB）。実行は1本ずつ
-- 定期実行（0/6/12/18 UTC）は予備（12/1〜）: 直近5時間にサーバーからの起動（workflow_dispatch）があれば、gate のジョブで止まる。11月は両方が回って1日約7回・Neon 転送 13GB・Yahoo の 429 が出ていた
+- **手動実行は1日1回まで**（1回で Neon を約45MB 読む）。実行は1本ずつ
+- 定期実行（0/6/12/18 UTC）は予備: 直近5時間に workflow_dispatch の実行があれば gate のジョブで止まる（両方回すと Neon 転送と Yahoo の 429 が倍になる）
 
 ## データ源ごとのメモ
 
@@ -147,14 +147,14 @@
 - リンクは A8（飛び先は店のドメインの中だけ）
 
 ### IndexNow
-- `scripts/indexnow.ts` が `out/sitemap.xml` の URL を送る。9時の定期実行の回だけ・失敗は警告
+- `scripts/indexnow.ts` が `out/sitemap.xml` の URL を送る。UTC 0〜5時の回だけ（site_only・楽天のやり直しは除く）・失敗は警告
 - 鍵 `public/619cc190a530a2739b8c46ad71b82fb9.txt` は公開前提。消さない（変えるならファイル名・中身・`KEY` を一緒に）
 - 403＝鍵が取れない・422＝ホスト違い・429＝送りすぎ。件数だけ: `npx tsx scripts/indexnow.ts --dry-run`
 
 ## DB
 
 - スキーマ変更: `prisma/schema.prisma` → `npx prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --script` → `npx prisma db push`。**`.env` は本番 DB**。破壊的な差分はユーザーに確認
-- Neon 無料枠は転送量 月5GB。**在庫をまとめて取り出さない**。集計は `lib/modelInventory.ts` の `groupMinPrice`・`medianPrice`。超えると取り込み・書き出しが止まる（サイトは前回のまま）
+- Neon は Launch（Free＝転送 月5GB・超えると書き出しが止まる。戻すかは STATE）。**在庫をまとめて取り出さない**。集計は `lib/modelInventory.ts` の `groupMinPrice`・`medianPrice`
 - ローカルの `next build` も本番 DB を使う。確認は Docker の DB で
 
 ## デプロイ

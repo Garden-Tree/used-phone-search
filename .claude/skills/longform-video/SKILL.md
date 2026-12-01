@@ -14,9 +14,9 @@ description: used.gadelog.com の YouTube（@used_gadelog「中古スマホ一�
 3. **公式の値**: web-fetch のサブエージェントで Apple の技術仕様（`lib/iphoneSpecs.ts` の specId）
 4. **台本** `script.md`: `## m:ss 題`・`【画面】…`・台詞（つむぎ＝解説・ずんだもん＝聞き手「〜のだ」）。最後に概要欄（下書き）と出どころ
 5. **data.json**: 章ごとの scene。cue は台詞の一部
-6. **声**: VOICEVOX を起動 → `voice-draft.ts`。読み違いは READING_FIXES か forVoice。**書き出したら毎回 `python longform/transcribe-check.py <dir>` で文字起こしし、おかしな読みがないか見る**（12/1〜）
+6. **声**: VOICEVOX を起動 → `voice-draft.ts` → **毎回 `python longform/transcribe-check.py <dir>`**（読みの直し方は README「声と読み」）
 7. **見本**: `timeline.ts` → `render.ts <dir> stills`（contact.png ではみ出し・重なりを見る）
-8. **書き出し**: `video.tsx <dir>` → `video.tsx <dir> check`
+8. **書き出し**: `video.tsx <dir>` → `video.tsx <dir> check` → 確認画面 `longform/review`（README「4.」）
 9. **公開の前日に数字を取り直す**（2）。変わったら直して書き出し直す
 10. **サムネ**: スキル `youtube-thumbnail`
 11. **アップロード**: `video.mp4` を `upload-<日付>-<名前>.mp4` にコピー → Chrome の専用プロファイル「used」（list_connected_browsers の Browser 1 を select_browser）の Studio。チャンネル「中古スマホ一括検索」か確かめる。エクスプローラーでファイルを見せ**ユーザーにドラッグしてもらう**（10MB 超は file_upload できない）。上げた後に長さを確かめる

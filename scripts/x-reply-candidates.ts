@@ -33,3 +33,5 @@ type St = { url: string; text: string; created_timestamp: number; views?: number
   }
   if (!rows.length) console.log(`直近 ${HOURS} 時間に話題の投稿なし`);
 })();
+
+export {};
