@@ -1,8 +1,8 @@
 /**
- * iPad ごとの対応する Apple Pencil。Apple 公式「Apple Pencil の互換性」（下の URL・ページの公開日 2026/03/31）で確かめた値だけ。
+ * iPad ごとの対応する Apple Pencil。Apple 公式「Apple Pencil の互換性」（下の URL・ページの公開日 2026/11/08）で確かめた値だけ。
  * 名前は lib/ipadCatalog.ts の機種名。毎月1日の出典見直しで確認し直す。
  */
-export const IPAD_PENCIL_CHECKED = "2026-10-21";
+export const IPAD_PENCIL_CHECKED = "2026-12-02";
 export const IPAD_PENCIL_SOURCE = "https://support.apple.com/ja-jp/108937";
 
 export type Pencil = "Pro" | "USB-C" | "第2世代" | "第1世代";
@@ -37,6 +37,7 @@ const PENCIL: Record<string, Pencil[]> = {
   "iPad Air (第5世代)": USBC_2ND,
   "iPad Air (第4世代)": USBC_2ND,
   "iPad Air (第3世代)": ["第1世代"],
+  "iPad mini (A20 Pro)": PRO_USBC,
   "iPad mini (A17 Pro)": PRO_USBC,
   "iPad mini (第6世代)": USBC_2ND,
   "iPad mini (第5世代)": ["第1世代"],

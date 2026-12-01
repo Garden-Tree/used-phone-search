@@ -6,7 +6,7 @@
  *   仕様 https://www.apple.com/jp/ipad-mini/specs/ ・旧型 A17 Pro は https://support.apple.com/ja-jp/121456
  * Apple の販売一覧に A17 Pro はもうない（10/27・buy-ipad/ipad-mini は A20 Pro だけ）。
  */
-export const IPAD_MINI_A20_CHECKED = "2026-10-27";
+export const IPAD_MINI_A20_CHECKED = "2026-12-02";
 export const IPAD_MINI_A20_NAME = "iPad mini (A20 Pro)";
 export const IPAD_MINI_A20_RELEASE = "2026-11-06";
 export const IPAD_MINI_A20_PRICE_SOURCE = "https://www.apple.com/jp/shop/buy-ipad/ipad-mini";

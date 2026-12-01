@@ -5,7 +5,7 @@
  *   構成 https://www.apple.com/jp/macbook-air/specs/ （13インチ: 10コアCPU・8コアGPU・16GB・512GB／10コアGPU・16GB・1TB。1TB 以上は 10コアGPU）
  * Pro 14インチ M6（16GB・1TB 339,800円）と同じメモリ・SSD で比べるのは 13インチの 16GB・1TB。
  */
-export const MBA_M5_CHECKED = "2026-10-29";
+export const MBA_M5_CHECKED = "2026-12-02";
 export const MBA_M5_NAME = "MacBook Air 13インチ M5";
 /** 13インチ M5（10コアGPU）16GB・1TB の価格（税込） */
 export const MBA_M5_PRICE_1TB = 242800;

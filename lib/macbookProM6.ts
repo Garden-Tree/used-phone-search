@@ -7,7 +7,7 @@
  *   仕様 https://www.apple.com/jp/macbook-pro/specs/ ・旧型 M4 は https://support.apple.com/ja-jp/121552
  * Apple の販売一覧に 14インチ M5（無印）はもうない（10/28）。
  */
-export const MBP_M6_CHECKED = "2026-10-28";
+export const MBP_M6_CHECKED = "2026-12-02";
 export const MBP_M6_NAME = "MacBook Pro 14インチ M6";
 export const MBP_M6_RELEASE = "2026-11-06";
 /** いちばん安い構成（16GB・1TB）の価格（税込） */

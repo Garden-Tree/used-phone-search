@@ -5,7 +5,7 @@
  * から出るので、その応答（ページに出る表と同じもの）で確かめた。AppleCare+ の料金は載せない。
  * 載っていない機種（Apple の表にない iPhone 11 Pro・XS など）は出さない。
  */
-export const APPLE_REPAIR_CHECKED = "2026-10-21";
+export const APPLE_REPAIR_CHECKED = "2026-12-02";
 
 export const APPLE_REPAIR_SOURCE = {
   battery: "https://support.apple.com/ja-jp/iphone/repair/battery-replacement",

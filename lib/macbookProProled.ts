@@ -7,7 +7,7 @@
  *   仕様 https://www.apple.com/jp/macbook-pro/proled-xdr-display/specs/ （今のミニLED と M6 は https://www.apple.com/jp/macbook-pro/specs/）
  * 今のミニLED の 14インチ M5 Pro は併売・値下げなし。M6 の値は lib/macbookProM6.ts。
  */
-export const MBP_PROLED_CHECKED = "2026-10-29";
+export const MBP_PROLED_CHECKED = "2026-12-02";
 export const MBP_PROLED_NAME = "PROLED XDR ディスプレイ搭載 MacBook Pro 14インチ M5 Pro";
 export const MBP_PROLED_RELEASE = "2026-11-06";
 /** 14インチ M5 Pro（15コア CPU・16コア GPU）のいちばん安い構成（24GB・1TB）の価格（税込） */

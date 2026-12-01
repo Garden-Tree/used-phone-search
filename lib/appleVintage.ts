@@ -1,13 +1,13 @@
 /**
  * Apple の修理を受けられる期間（ビンテージ製品・オブソリート製品）。iPhone だけ。
- * 出典: Apple「ビンテージ製品とオブソリート製品」https://support.apple.com/ja-jp/102772 （ページの公開日 2026/10/19・10/28 に開いて確認）
+ * 出典: Apple「ビンテージ製品とオブソリート製品」https://support.apple.com/ja-jp/102772 （ページの公開日 2026/10/19・10/28・12/2 に開いて確認）
  *   - Apple が販売店への供給をやめた日から最低5年は修理・部品を受けられる。部品の在庫しだいで最長7年
  *   - ビンテージ製品＝供給をやめてから5年以上7年未満。オブソリート製品＝7年以上（ハードウェア修理なし）
  *   - 一覧にない機種＝まだ供給中か、やめてから5年未満（修理を受けられる期間）
  * 一覧は Apple が更新する。毎月1日に開き直す（STATE の確認台帳）。
  */
 export const APPLE_VINTAGE_SOURCE = "https://support.apple.com/ja-jp/102772";
-export const APPLE_VINTAGE_CHECKED = "2026-10-28";
+export const APPLE_VINTAGE_CHECKED = "2026-12-02";
 
 export type RepairStatus = "service" | "vintage" | "obsolete";
 

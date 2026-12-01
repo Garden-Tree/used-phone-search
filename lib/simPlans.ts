@@ -39,7 +39,7 @@ export type SimPlan = {
 };
 
 /** 月額を公式で確かめた日（全社。ショートの rakutenmobile も読む） */
-export const SIM_PRICES_CHECKED = "2026-10-26";
+export const SIM_PRICES_CHECKED = "2026-12-02";
 
 /** 2年の目安に使う段の基準（GB）。この量以上を使える段のうち月額がいちばん低い段を「代表の段」にする（全社同じ決め方） */
 export const REP_TIER_GB = 20;
@@ -62,14 +62,14 @@ export const ALL_SIM_PLANS: SimPlan[] = [
     linkType: "rakuten",
     // 楽天モバイルのショッキングピンク（白い文字のコントラスト比 4.5 以上）
     style: { background: "#D9005B", color: "#FFFFFF", border: "3px solid #D9005B" },
-    // Rakuten最強プラン 3GBまで 1,078円・20GBまで 2,178円・無制限 3,278円（10/26 公式・税込）
+    // Rakuten最強プラン 3GBまで 1,078円・20GBまで 2,178円・無制限 3,278円（10/26・12/2 公式・税込）
     tiers: [
       { label: "3GB", gb: 3, monthly: 1078 },
       { label: "20GB", gb: 20, monthly: 2178 },
       { label: "無制限", gb: Infinity, monthly: 3278 },
     ],
     priceSource: "https://network.mobile.rakuten.co.jp/fee/saikyo-plan/",
-    checked: "2026-10-26",
+    checked: "2026-12-02",
   }),
   plan({
     // A8「ahamo」（s00000022488001・サイト 002 のテキストリンク。10/12 提携）
@@ -84,10 +84,15 @@ export const ALL_SIM_PLANS: SimPlan[] = [
       color: "#111827",
       border: "3px solid transparent",
     },
-    // 30GB 2,970円。**2026/12/1 から 40GB 3,135円〜120GB 5,115円の段階制に改定**（公式の告知）→ 12/1 に tiers を直す
-    tiers: [{ label: "30GB", gb: 30, monthly: 2970 }],
+    // 2026/12/1 から3段階（旧 30GB 2,970円・大盛り廃止）: 40GB以下 3,135円・60GB以下 4,125円・120GB以下 5,115円（12/2 公式・税込。
+    // ドコモの報道発表 https://www.docomo.ne.jp/info/news_release/2026/09/25_00.html の別紙と同じ値）
+    tiers: [
+      { label: "40GB", gb: 40, monthly: 3135 },
+      { label: "60GB", gb: 60, monthly: 4125 },
+      { label: "120GB", gb: 120, monthly: 5115 },
+    ],
     priceSource: "https://ahamo.com/plan/",
-    checked: "2026-10-26",
+    checked: "2026-12-02",
   }),
   plan({
     // A8「X-mobile（グリーンプラン）」（s00000027731001。10/26 提携・新規開通 6,000円。10/28 にリンクを入れた）
@@ -111,7 +116,7 @@ export const ALL_SIM_PLANS: SimPlan[] = [
       { label: "100GB", gb: 100, monthly: 9328 },
     ],
     priceSource: "https://xmobile.ne.jp/plan/",
-    checked: "2026-10-26",
+    checked: "2026-12-02",
   }),
   // UQ mobile は入れない（A8 で過去に否認。ユーザー 10/26「連携しても通らない」）
   plan({
@@ -124,14 +129,14 @@ export const ALL_SIM_PLANS: SimPlan[] = [
     // 色は 10/28 ユーザー OK
     style: { background: "#D6001C", color: "#FFFFFF", border: "3px solid #D6001C" },
     // シンプル3 S 5GB 3,278円・M 30GB 4,378円・L 35GB 5,478円（月額基本使用料・2026/6/2 改定後。10/26 公式・税込・割引前）。
-    // 料金のページ（/plan/）は金額が JS で入るため読めず、公式の改定の告知ページで確かめた
+    // 料金のページ（/plan/）は金額が JS で入るため読めず、公式の改定の告知ページで確かめた。12/2 は「used」の Chrome で /plan/ を読み、S 3,278・M 4,378・L 5,478 円（税込・割引前）で一致
     tiers: [
       { label: "5GB", gb: 5, monthly: 3278, plan: "シンプル3 S" },
       { label: "30GB", gb: 30, monthly: 4378, plan: "シンプル3 M" },
       { label: "35GB", gb: 35, monthly: 5478, plan: "シンプル3 L" },
     ],
-    priceSource: "https://www.ymobile.jp/sp/price_info_2026/",
-    checked: "2026-10-26",
+    priceSource: "https://www.ymobile.jp/plan/",
+    checked: "2026-12-02",
   }),
   // LIBMO（A8 s00000017964001・10/26 提携・リンク a8mat=4BEPPX+D9HOPM+3UM0+5YRHE）は 10/28 夕方も公式サイトが「脆弱性情報を受けた予防的なセキュリティ対策」でアクセス停止中（mainte-mypage.libmo.jp へ転送・申し込みできない）のため入れていない。再開したら料金を確かめて入れる
 ];

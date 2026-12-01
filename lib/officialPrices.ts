@@ -5,7 +5,7 @@
  * Galaxy S26+ と Pixel 10 Pro / Pro XL の 512GB は、価格を確実に読み取れなかったので載せていない。
  * 容量は GB（1TB=1024。DB・lib/format.ts の storageLabel と同じ）。
  */
-export const OFFICIAL_PRICES_CHECKED = "2026-10-19";
+export const OFFICIAL_PRICES_CHECKED = "2026-12-02";
 
 type Entry = { shop: string; url: string; prices: Record<number, number> };
 

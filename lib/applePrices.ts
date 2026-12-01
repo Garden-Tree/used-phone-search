@@ -4,7 +4,7 @@
  * Apple が販売を終えた機種は、公式で確かめられないので意図的に載せない（載っていない機種は比較を出さない）。
  * 容量は GB（1TB=1024・2TB=2048。DB・lib/format.ts の storageLabel と同じ）。
  */
-export const APPLE_PRICES_CHECKED = "2026-10-19";
+export const APPLE_PRICES_CHECKED = "2026-12-02";
 
 const BASE = "https://www.apple.com/jp/shop/buy-iphone";
 
