@@ -12,14 +12,15 @@ import { medianLabel, yen } from "@/lib/format";
 import { shopLabels, type Shop } from "@/lib/shops";
 import { OPPO_CATALOG, OPPO_MODELS } from "@/lib/oppoCatalog";
 import { XIAOMI_CATALOG, XIAOMI_MODELS } from "@/lib/xiaomiCatalog";
-import { activeAquosShops, activeOppoShops, activeXiaomiShops, activeXperiaShops } from "@/lib/activeShops";
+import { activeAquosShops, activeGalaxyTabShops, activeOppoShops, activeXiaomiShops, activeXperiaShops } from "@/lib/activeShops";
+import { GALAXY_TAB_CATALOG, GALAXY_TAB_MODELS, galaxyTabLine } from "@/lib/galaxyTabCatalog";
 
 /**
  * 中古Xperia（/xperia）・中古AQUOS（/aquos）の機種一覧（2026-10-15〜）。中身は同じなので1つの部品にして、
  * app/xperia/page.tsx・app/aquos/page.tsx から使う（/galaxy の一覧と同じ作り。目的別・予算別・比較ページはまだない）。
- * 中古OPPO（/oppo）・中古Xiaomi（/xiaomi）も同じ部品（2026-11-12〜）
+ * 中古OPPO（/oppo）・中古Xiaomi（/xiaomi）も同じ部品（2026-11-12〜）。中古Galaxy Tab（/galaxy-tab）も同じ部品（2026-12-02〜。発売の代わりに画面サイズ・Sペンの行）
  */
-export type AndroidKind = "xperia" | "aquos" | "oppo" | "xiaomi";
+export type AndroidKind = "xperia" | "aquos" | "oppo" | "xiaomi" | "galaxy-tab";
 
 export const ANDROID_HUB = {
   xperia: {
@@ -71,6 +72,19 @@ export const ANDROID_HUB = {
     releasedNote: "発売は日本で最初に出た売り場の発売日（かっこ内が売り場）",
     sourceNote: <>型番は au「<a href="https://www.au.com/support/service/mobile/manual/smartphone/xiaomi/" target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-800">Xiaomiの製品情報一覧</a>」とソフトバンクのオンラインマニュアル、発売は各社の発表と Xiaomi「<a href="https://www.mi.com/jp/" target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-800">Xiaomi Japan</a>」</>,
   },
+  // Galaxy Tab（2026-12-02〜）。Wi-Fi モデルだけ。発売年月は公式で確かめられないので、行の下は画面サイズ・画面の種類・Sペン（lib/galaxyTabCatalog.ts）
+  "galaxy-tab": {
+    label: "Galaxy Tab",
+    path: "/galaxy-tab",
+    name: "中古Galaxy Tab",
+    models: GALAXY_TAB_MODELS,
+    catalog: GALAXY_TAB_CATALOG,
+    shops: activeGalaxyTabShops,
+    seriesNote: "Galaxy Tab S・A シリーズの Wi-Fi モデル",
+    since: "日本で売られた Wi-Fi モデル",
+    releasedNote: "画面サイズ・画面の種類・Sペンの付属は、Samsung 日本の公式で確かめられた機種だけ載せています（発売年月は載せていません）",
+    sourceNote: <>出典は Samsung「<a href="https://www.samsung.com/jp/tablets/all-tablets/" target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-800">Galaxy Tab の一覧</a>」と型番ごとのサポートページ・製品ページ</>,
+  },
 } as const;
 
 /** 検索結果に出る説明文（店の数・店名は、いま在庫がある店だけ） */
@@ -79,6 +93,9 @@ export const androidDescribe = (kind: AndroidKind, shops: Shop[]) =>
 
 /** "2025-10" → "2025年10月発売"、"2023" → "2023年発売"。au 先行の機種は注記を添える */
 function releasedLabel(model: string): string | null {
+  // Galaxy Tab（2026-12-02〜）は発売の代わりに「14.6インチ・有機EL・Sペン付属」
+  const tab = galaxyTabLine(model);
+  if (tab) return tab;
   const info = androidInfoOf(model);
   if (!info?.released) return null;
   const [y, m] = info.released.split("-");

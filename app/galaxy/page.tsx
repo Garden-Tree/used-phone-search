@@ -154,6 +154,10 @@ export default async function GalaxyIndexPage() {
             </div>
           </section>
         ))}
+        {/* タブレット（2026-12-02〜）は別の一覧 */}
+        <p className="my-4">
+          <Link href="/galaxy-tab" className="font-bold text-brand-600 hover:underline underline-offset-4">タブレットは中古Galaxy Tabの相場一覧へ &rarr;</Link>
+        </p>
         <p className="my-4">
           <Link href="/galaxy/guide" className="font-bold text-brand-600 hover:underline underline-offset-4">中古Galaxyの選び方 完全ガイド（S・A・Z Fold・Z Flip・キャリア版とSIMフリー） &rarr;</Link>
         </p>

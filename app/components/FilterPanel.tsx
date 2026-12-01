@@ -2,7 +2,7 @@
 
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
-import { GALAXY_WATCH_SHOPS, MAC_SHOPS, PIXEL_WATCH_SHOPS, SHOPS, WATCH_SHOPS } from '@/lib/shops';
+import { GALAXY_TAB_SHOPS, GALAXY_WATCH_SHOPS, MAC_SHOPS, PIXEL_WATCH_SHOPS, SHOPS, WATCH_SHOPS } from '@/lib/shops';
 import { WATCH_CARRIERS, WATCH_SIZE_OPTIONS } from '@/lib/watchCatalog';
 import { MAC_QUERY_RE } from '@/lib/macCatalog';
 import { GALAXY_WATCH_CARRIERS, GALAXY_WATCH_SIZE_OPTIONS } from '@/lib/galaxyWatchCatalog';
@@ -79,7 +79,9 @@ export default function FilterPanel({ activeShopNames }: { activeShopNames?: str
   const watch = appleWatch || galaxyWatch || pixelWatch;
   const watchSizes = galaxyWatch ? GALAXY_WATCH_SIZE_OPTIONS : pixelWatch ? PIXEL_WATCH_SIZE_OPTIONS : WATCH_SIZE_OPTIONS;
   const watchCarriers: readonly string[] = galaxyWatch ? GALAXY_WATCH_CARRIERS : pixelWatch ? PIXEL_WATCH_CARRIERS : WATCH_CARRIERS;
-  const kindShops = mac ? MAC_SHOPS : galaxyWatch ? GALAXY_WATCH_SHOPS : pixelWatch ? PIXEL_WATCH_SHOPS : watch ? WATCH_SHOPS : null;
+  // Galaxy Tab（2026-12-02〜）: Galaxy Tab を扱う店だけ（容量・ランクなどの項目は iPad と同じ）
+  const galaxyTab = searchParams.get('device') === 'galaxy-tab' || /^\s*samsung\s*galaxy\s*tab/i.test(searchParams.get('model') ?? '');
+  const kindShops = mac ? MAC_SHOPS : galaxyWatch ? GALAXY_WATCH_SHOPS : pixelWatch ? PIXEL_WATCH_SHOPS : watch ? WATCH_SHOPS : galaxyTab ? GALAXY_TAB_SHOPS : null;
   const shopOptions = kindShops ? activeOptions.filter((o) => o.id === 'all' || o.id === currentShop || kindShops.some((s) => s.name === o.id)) : activeOptions;
   const updateParams = useUpdateParams();
 
