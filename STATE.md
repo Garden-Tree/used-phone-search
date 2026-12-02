@@ -64,7 +64,7 @@
 
 ```
 1. 競合の薄い機種群（Pixel Tablet・Surface・AirPods）
-2. まだ使う？まとめ版→12・13 Pro
+2. まだ使う？まとめ→12・13 Pro→mini
 ```
 
 ## 期限のあるもの

@@ -15,7 +15,9 @@ ch.append({"title": "ずんだもんのSE2、朝から大ピンチ", "scene": {"
          {"cue": "電池がだいぶ弱って", "after": True, "off": 0.05, "se": "sad"}]}})
 ch.append({"title": "電池交換か、買い替えか", "scene": {"type": "flow", "heading": "SE2、どうする？", "q": "SE2、どうする？", "keepAll": True,
   "branches": [{"label": "直す", "answer": "電池交換", "sub": "Appleで1万2,000円", "cue": "Appleで電池を替える"},
-               {"label": "替える", "answer": "中古のSE3", "sub": "あと約1万2,000円", "cue": "SE2を売って、あと", "pick": True}]}})
+               {"label": "替える", "answer": "中古のSE3", "sub": "あと約1万2,000円", "cue": "SE2を売って、あと", "pick": True},
+               {"label": "画面とカメラ", "answer": "中古の12", "sub": "6.1インチ・超広角", "cue": "画面とカメラなら12"},
+               {"label": "小さいまま", "answer": "中古の13 mini", "sub": "5.4インチ・140g", "cue": "小さいままなら13 mini"}]}})
 ch.append({"title": "SE2は7年目。iOS 27には対応", "scene": {"type": "years", "heading": "発売から今日まで", "start": 2019, "end": 2028, "today": 2026.9, "todayLabel": "2026年12月",
   "rows": [{"label": "iPhone 11", "from": 2019.7, "cue": "SEの第2世代は"}, {"label": "SE 第2世代", "from": 2020.3, "cue": "SEの第2世代は", "pick": True},
            {"label": "iPhone 12", "from": 2020.8, "cue": "SEの第2世代は"}, {"label": "SE 第3世代", "from": 2022.2, "cue": "SEの第2世代は"}], "sweep": "今年で7年目"}})
