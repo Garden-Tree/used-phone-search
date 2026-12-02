@@ -243,7 +243,6 @@ function describeDevice(d: Device): string {
 
 
 /** 段組み（columns-2）の中の1枚: 途中で折らず、下に余白 */
-const BALANCE = "min-[1360px]:break-inside-avoid min-[1360px]:mb-4";
 export default async function ModelPage({ params }: Props) {
   const { slug } = await params;
   const model = slugToModel(slug);
@@ -745,22 +744,24 @@ export default async function ModelPage({ params }: Props) {
                   <WatchGenerations model={model} peers={wPeers} day={peerDay} />
                 </div>
               )}
-              {/* 容量×ランク・どの店が安い？・状態ランクの内訳。2列の PC（1360px〜）では段組みにして左右の高さをそろえる
-                  （グリッドの行だと低い方の下が 200〜450px 空いた。11/2）。それより狭い画面では display: contents で今までどおり縦に並ぶ */}
-              <div className={`contents ${showHeat || showShops ? "min-[1360px]:block min-[1360px]:columns-2 min-[1360px]:gap-4" : ""} min-[1360px]:col-span-2 md:order-1`}>
-                {showHeat && (
-                  <div className={`md:order-1 ${BALANCE}`}>
-                    <HeatCells title={heatTitle} ranks={heatRanks} rows={heatRows} labelWidth={mac ? 88 : 52} />
+              {/* 12/2〜 左に「容量×ランク」と「状態ランクの内訳」、右に「どの店が安い？」（内訳が店の下にあって左の下が空いていた。ユーザー）。
+                  2列の PC（1360px〜）だけ左右の列にし、それより狭い画面は display: contents で 容量×ランク → 内訳 → 店 の順に縦に並ぶ */}
+              <div className={`contents ${showShops ? "min-[1360px]:grid min-[1360px]:grid-cols-2 min-[1360px]:gap-4 min-[1360px]:items-start" : ""} min-[1360px]:col-span-2 md:order-1`}>
+                <div className="contents min-[1360px]:flex min-[1360px]:flex-col min-[1360px]:gap-4">
+                  {showHeat && (
+                    <div className="md:order-1">
+                      <HeatCells title={heatTitle} ranks={heatRanks} rows={heatRows} labelWidth={mac ? 88 : 52} />
+                    </div>
+                  )}
+                  <div className="md:order-2">
+                    <StackedBar breakdown={breakdown} rankMin={rankMin} rankHref={(r) => searchHref(model, { rank: r })} />
                   </div>
-                )}
+                </div>
                 {showShops && (
-                  <div className={`md:order-2 ${BALANCE}`}>
+                  <div className="md:order-3">
                     <ShopBars rows={shopRows} hrefOf={(shopName) => searchHref(model, { shop: shopName })} />
                   </div>
                 )}
-                <div className={`md:order-3 ${BALANCE}`}>
-                  <StackedBar breakdown={breakdown} rankMin={rankMin} rankHref={(r) => searchHref(model, { rank: r })} />
-                </div>
               </div>
 
               <section id="list" className="md:order-5 min-[1360px]:col-span-2 flex flex-col gap-2 scroll-mt-16">

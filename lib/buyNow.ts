@@ -1,6 +1,6 @@
 import { cache } from "react";
 import prisma from "@/lib/prisma";
-import { ALL_DEVICE_PAGE_MODELS, modelToSlug } from "@/lib/catalog";
+import { ALL_DEVICE_PAGE_MODELS, modelPagePath, modelToSlug } from "@/lib/catalog";
 import { ALL_STORAGE } from "@/lib/priceHistory";
 import { getModelStats } from "@/lib/modelStats";
 import { getModelMarket } from "@/lib/marketStats";
@@ -100,7 +100,7 @@ const getBuyNowFacts = cache(async (model: string): Promise<BuyNowFacts | null> 
 });
 
 /** 機種ページの数字タイル1枚分。tone: up=上昇（赤）・down=下落／お得（緑青）・flat=色なし */
-export type StatTile = { label: string; value: string; sub?: string; tone: "up" | "down" | "flat" };
+export type StatTile = { label: string; value: string; sub?: string; tone: "up" | "down" | "flat"; href?: string };
 
 const signedYen = (n: number) => `${n > 0 ? "+" : n < 0 ? "−" : "±"}${Math.abs(n).toLocaleString()}円`;
 
@@ -132,7 +132,8 @@ export const getBuyNowStats = cache(async (model: string): Promise<StatTile[]> =
 
     // 4. 1世代前の相場（このモデルとの差は、1世代前から見た値）
     if (f.prev) {
-      tiles.push({ label: `1世代前 ${f.prev.name}`, value: yen(f.prev.median), sub: `差 ${signedYen(f.prev.median - f.median)}`, tone: "flat" });
+      // 12/2〜 その機種のページへのリンク（ユーザー）
+      tiles.push({ label: `1世代前 ${f.prev.name}`, value: yen(f.prev.median), sub: `差 ${signedYen(f.prev.median - f.median)}`, tone: "flat", href: modelPagePath(f.prev.name) });
     }
   } catch (error) {
     rethrowDuringBuild(error);

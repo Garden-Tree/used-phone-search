@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { ALL_DEVICE_PAGE_MODELS, IPHONE_CATALOG, modelPagePath, slugToModel } from "@/lib/catalog";
 import { IPAD_MODELS } from "@/lib/ipadCatalog";
 import { PIXEL_MODELS } from "@/lib/pixelCatalog";
@@ -140,6 +141,9 @@ const card = "bg-white border border-line rounded-xl";
 /** 在庫の総数を「7.1万」のように（1万未満はそのまま） */
 const manLabel = (n: number) => (n >= 10000 ? `${(Math.floor(n / 1000) / 10).toFixed(1)}万` : n.toLocaleString());
 
+/** n 個のタイルを、1段 max 個までで何段かに分けたときの1段の数（12 個なら PC 6×2・スマホ 4×3。段の数を先に決めて、1段の数をなるべく少なく） */
+const hubCols = (n: number, max: number) => Math.max(1, Math.ceil(n / Math.ceil(n / Math.max(1, max))));
+
 export default async function Home() {
   const [counts, prices, drops, popular, pcCount] = await Promise.all([shopCounts(), modelPrices(), getPriceDrops(7, 6), popularMarket(), countPcItems()]);
   // 店の数・一覧は、いま在庫がある店だけ（lib/activeShops.ts）
@@ -160,6 +164,7 @@ export default async function Home() {
   });
   const hubs = hubsOf(HUB_ORDER);
   const moreHubs = hubsOf(HUB_ORDER_MORE);
+  const allHubs = [...hubs, ...moreHubs];
 
   // 値下がり（記録が足りないときは空で、節ごと出さない）。カタログから外した機種は除く
   const dropRows = drops.flatMap((d) => {
@@ -236,22 +241,10 @@ export default async function Home() {
       </section>
 
       <main className="max-w-[1360px] mx-auto px-4 pb-6">
-        {/* シリーズのタイル */}
-        <nav aria-label="シリーズから探す" className="pt-4 grid grid-cols-4 md:grid-cols-8 gap-2">
-          {hubs.map((h) => (
-            <Link
-              key={h.path}
-              href={h.path}
-              className={`${HUB_COLORS[h.label]} text-white rounded-xl py-3 px-1.5 flex flex-col items-center gap-0.5 hover:opacity-90`}
-            >
-              <span className="text-[13px] font-bold text-center leading-tight">{h.label}</span>
-              {h.n > 0 && <span className="text-[10px] opacity-85">{h.n.toLocaleString()}</span>}
-            </Link>
-          ))}
-        </nav>
-        {/* OPPO・Xiaomi（2026-11-12〜）。上の8つの後ろに2段目として */}
-        <nav aria-label="ほかのメーカーから探す" className="mt-2 grid grid-cols-4 md:grid-cols-8 gap-2">
-          {moreHubs.map((h) => (
+        {/* シリーズのタイル。12/2〜 1つの格子にまとめ、段ごとの数をそろえる（PC は2段・スマホは4つ前後ずつ。前は上8・下4でちぐはぐ。ユーザー） */}
+        <nav aria-label="シリーズから探す" style={{ "--hc": hubCols(allHubs.length, 4), "--hcm": hubCols(allHubs.length, Math.ceil(allHubs.length / 2)) } as CSSProperties}
+          className="pt-4 grid grid-cols-[repeat(var(--hc),minmax(0,1fr))] md:grid-cols-[repeat(var(--hcm),minmax(0,1fr))] gap-2">
+          {allHubs.map((h) => (
             <Link
               key={h.path}
               href={h.path}
