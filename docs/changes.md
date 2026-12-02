@@ -448,3 +448,4 @@
 - 12/2 夜 SE2 まだ使う？を前倒しで公開（Mn2FL3O2lac・12/5 予定だった。A/B T1/T2・終了画面 SE3 と 12・11・再生リスト選び方）。横動画を年末まで毎日出す試し（ユーザー）。lib/videos.ts に se2Keep（SE2 のページ）。数字を取り直して SE3 +約2,000円
 - 12/2 Gemini 3回目（詳細分析）から: チャンネルの立ち位置を毎回一言（12/4〜・サイト案内の前）・終了画面の台詞で次に勧める1本を名指し（README）。ネタ: 安い個体で結局いくら損・保証1年と最安の差・整備済み/認定中古と相場（ideas/2026-12-02-gemini.md）。題で答えを言わない・数字を丸める案はやらない（伸びた回は数字入り）
 - 12/2 Antigravity 対応・ドキュメント表現の自然化: `AGENTS.md` へ運用ルールを統合し、`GEMINI.md`（`STATE.md` 自動読み込み）と `.agents/skills.json`（`.claude/skills` 共有）を追加。各 docs・README・スキルの Claude Code 依存記述と不自然な日本語表現を修正
+- 12/2 Clarity タグ修正（`app/layout.tsx`）: `<Script id="clarity">` が `window.clarity` を DOM 要素で上書きし本番で `TypeError: a[c] is not a function` でクラッシュしていた（過去30日1セッションのみ）→ `id="ms-clarity"` に変更・`<body>` 内へ移動・`afterInteractive` に修正（台帳 Clarity 確認を 12/9 へ延期）。あわせて 11月指標・収益・競合・新機種在庫を調査（`ideas/2026-12-02.md`。A8 にこスマ初成約 ¥3,118・UQ は否認消失・優先タスク順を Surface→AirPods→Pixel Tablet に整理）

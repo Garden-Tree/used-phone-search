@@ -52,18 +52,18 @@
 | **12/5** | Neon 転送量（12/2〜） | 5GB 超→店名コード→夜間停止 |
 | **毎月1日** | 出典確認・相場レポート | 変化なしでもログ |
 | **毎週月** | AI 検索クエリ | 2週未回答→作成 |
-| 12/3 | Clarity | 16・iPad 第9世代 |
+| 12/9 | Clarity（12/2 修正後） | 16・iPad 第9世代・`/search` |
 | **毎朝** | GSC `gsc-queue`（未登録のみ） | GA は日本のみ |
 
 ## 外部条件待ち
 
-- **審査中**: A8（UQ 他）／VC 3件
+- **審査中**: A8（JUNKWORLD）／VC 3件
 - **Galaxy Tab**: `galaxy-tab`（9機種・約40件）。12/3 以降に判断
 
 ## 次の優先タスク
 
 ```
-1. 競合の薄い機種群（Pixel Tablet・Surface・AirPods）
+1. 競合の薄い機種群（Surface・AirPods・Pixel Tablet）
 2. 12/4 12・13Pro → 12/5 mini → 12/6 まとめ
 ```
 
