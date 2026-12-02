@@ -1,34 +1,38 @@
 ---
 name: longform-video
-description: used.gadelog.com の YouTube（@used_gadelog「中古スマホ一括検索」）の横動画（8分以上）を作って公開する。構成案 → 数字の集計 → 公式の値の確認 → 台本 → data.json（グラフ・写真・差し替え）→ 声 → 書き出し（並べて作る・使い回し）→ 確認 → サムネ → Studio でアップロード・終了画面・公開 → 固定コメント → lib/videos.ts まで。ユーザーが「横動画作って」「◯◯の動画の台本」「書き出して」「公開して」などと言ったときに使う。
+description: >-
+  used.gadelog.com の YouTube チャンネル（@used_gadelog「中古スマホ一括検索」）向けの横動画（8分以上）を制作して公開する。
+  構成案作成 → データ集計 → 公式スペック確認 → 台本執筆 → data.json 作成 → 音声生成 → 動画書き出し → レビュー確認 →
+  サムネイル制作 → YouTube Studio でのアップロード・終了画面設定・公開 → 固定コメント投稿 → lib/videos.ts 登録までを一貫して行う。
+  ユーザーが「横動画作って」「◯◯の動画の台本」「書き出して」「公開して」などと依頼したときに使う。
 ---
 
-# 横動画を作って出す
+# 横動画の制作・公開手順
 
-決まりは `longform/README.md`「1.」、コマンドは「2.」。ネタはスキル `video-ideas`、サムネは `youtube-thumbnail`。報告は日本語・短く。
+制作ルールは `longform/README.md`「1.」、コマンド一覧は同「2.」を参照。企画出しはスキル `video-ideas`、サムネイルは `youtube-thumbnail` を使う。報告は日本語で簡潔に行う。
 
-## 手順
+## 制作フロー
 
-1. **構成案** `longform/<公開予定日>-<名前>/outline.md`: ねらい・数字・機能の表（公式の出典）・タイトル案3つ・チャプター案
-2. **数字**: 前の回の `data-query.ts` を写して `MAIN`・`PEERS` を変える → `npx tsx <dir>/data-query.ts > <dir>/data-query.log`（findMany しない）
-3. **公式の値**: web-fetch のサブエージェントで Apple の技術仕様（`lib/iphoneSpecs.ts` の specId）
-4. **台本** `script.md`: `## m:ss 題`・`【画面】…`・台詞（つむぎ＝解説・ずんだもん＝聞き手「〜のだ」）。最後に概要欄（下書き）と出どころ
-5. **data.json**: 章ごとの scene。cue は台詞の一部
-6. **声**: VOICEVOX を起動 → `voice-draft.ts` → **毎回 `python longform/transcribe-check.py <dir>`**（読みの直し方は README「声と読み」）
-7. **見本**: `timeline.ts` → `render.ts <dir> stills`（contact.png ではみ出し・重なりを見る）
-8. **書き出し**: `video.tsx <dir>` → `video.tsx <dir> check` → 確認画面 `longform/review`（README「4.」）
-9. **公開の前日に数字を取り直す**（2）。変わったら直して書き出し直す
-10. **サムネ**: スキル `youtube-thumbnail`
-11. **アップロード**: `video.mp4` を `upload-<日付>-<名前>.mp4` にコピー → Chrome の専用プロファイル「used」（list_connected_browsers の Browser 1 を select_browser）の Studio。チャンネル「中古スマホ一括検索」か確かめる。エクスプローラーでファイルを見せ**ユーザーにドラッグしてもらう**（10MB 超は file_upload できない）。上げた後に長さを確かめる
-12. **Studio**（サブエージェント）: タイトル・説明（README「説明欄」の形でキー入力）・サムネ（A/B）・子ども向けでない・AI の使用・タグ・カテゴリ「科学と技術」・終了画面（endscreen.txt）・公開／予約（2日後まで）
-13. **公開のあと**: 固定コメント・`lib/videos.ts` に足す（push はユーザーの OK）・`npx tsx scripts/video-index.ts`・STATE.md と docs/changes.md
+1. **構成案作成**（`longform/<公開予定日>-<名前>/outline.md`）: 企画の狙い・主要データ・機能比較表（公式出典付き）・タイトル案3本・チャプター案をまとめる。
+2. **価格データの集計**: 前回の `data-query.ts` をベースに `MAIN`・`PEERS` を書き換え、`npx tsx <dir>/data-query.ts > <dir>/data-query.log` を実行する（`findMany` で全件取得しない）。
+3. **公式スペックの確認**: Web 取得またはリサーチ用サブエージェントで Apple 公式技術仕様を確認する（`lib/iphoneSpecs.ts` の `specId` 参照）。
+4. **台本執筆**（`script.md`）: `## m:ss 見出し`・`【画面】…`・台詞（春日部つむぎ＝解説役、ずんだもん＝聞き手「〜のだ」）で記述し、末尾に概要欄（下書き）と出典一覧を添える。
+5. **`data.json` 作成**: 章ごとの `scene` を定義する。`cue` には台詞内の一致フレーズを指定する。
+6. **音声生成と読みチェック**: VOICEVOX を起動 → `npx tsx longform/voice-draft.ts <dir>` → **毎回必ず `python longform/transcribe-check.py <dir>` を実行**（読み修正の方法は `longform/README.md`「音声と読み上げ調整」を参照）。
+7. **静止画プレビュー確認**: `npx tsx longform/timeline.ts <dir>` → `npx tsx longform/render.ts <dir> stills`（`contact.png` で文字のはみ出し・重なりを目視確認）。
+8. **動画書き出しとレビュー**: `npx tsx longform/video.tsx <dir>` → `npx tsx longform/video.tsx <dir> check` → レビュー画面 `longform/review` で確認（`longform/README.md`「4.」参照）。
+9. **公開前日のデータ再取得**: 手順2を再実行し、価格が大きく変わっていれば台本・`data.json`・概要欄を修正して再書き出しする。
+10. **サムネイル制作**: スキル `youtube-thumbnail` に従って作成する。
+11. **YouTube Studio へのアップロード**: `video.mp4` を `upload-<日付>-<名前>.mp4` にコピー → ブラウザで YouTube Studio を開く（Claude Code は専用 Chrome プロファイル「used」＝`list_connected_browsers` の Browser 1 を `select_browser`、Antigravity は `browser` サブエージェントを使用）。チャンネルが「中古スマホ一括検索」であることを確認し、エクスプローラーで動画ファイルを開いて**ユーザーにドラッグ＆ドロップしてもらう**（10MB 超のファイルはブラウザのファイル送信機能でアップロードできないため）。アップロード完了後、動画尺が正しいか確認する。
+12. **Studio 設定（ブラウザ操作用サブエージェント）**: タイトル・概要欄（`longform/README.md`「概要欄」の形式でキーボード入力）・サムネイル（A/B テスト）・「子ども向けではありません」・AI 利用開示・タグ・カテゴリ「科学と技術」・終了画面（`endscreen.txt` 準拠）・公開または予約公開（2日後まで）を設定する。
+13. **公開後の後処理**: 固定コメントを投稿 → `lib/videos.ts` へ登録（push はユーザーの承認後）→ `npx tsx scripts/video-index.ts` で一覧を更新 → `STATE.md` と `docs/changes.md` を更新する。
 
-## 台本で気をつけること
+## 台本執筆の注意点
 
-- 乗り換えの手間（eSIM はクイックスタートで移せる・公式の条件つき）に触れる
-- 1本に話を詰めない（別の切り口は別の回に）
-- 例は見る人の場面で言う（「お子さんがいる人なら、運動会で離れた席から」）
-- 相づちの「そう」は直前の相手の台詞に答えるときだけ
-- 「効く」は使わない。何がどう良くなるかを言う
-- 読みの直しの例: 山や海→やまやうみ・少し上→すこしうえ・保険に入れる→はいれる
-- 別の画面配置のスキル（anything-frontend-art-direction）は使わない
+- 乗り換え時の手間にも触れる（eSIM はクイックスタートで移行可能など、公式条件付きで説明）。
+- 1本に複数の論点を詰め込みすぎない（別の切り口は別動画に分ける）。
+- 機能の例えは視聴者の生活シーンに落とす（「お子さんがいるなら運動会で離れた席から撮るとき」など）。
+- 相づちの「そう」は、直前の相手の台詞に直接応じるときだけ使う。
+- 抽象的な「効く」は使わず、何がどう良くなるかを具体的に書く。
+- 読み間違い修正の例: 山や海→やまやうみ、少し上→すこしうえ、保険に入れる→はいれる。
+- 別の画面レイアウト用スキル（`anything-frontend-art-direction` 等）は使用しない。
