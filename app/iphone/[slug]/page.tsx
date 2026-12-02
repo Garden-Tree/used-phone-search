@@ -27,6 +27,7 @@ import {
 } from "@/lib/catalog";
 import { getBatteryRows, getMedianAt, getMemorySsdRankMatrix, getModelStats, getStorageMedians, getStorageRankMatrix, macCellKey, type MemorySsdRankMatrix, type PriceRow, type StorageRankMatrix } from "@/lib/modelStats";
 import { MAC_DESKTOP_INFO, MAC_INFO } from "@/lib/macCatalog";
+import { SURFACE_INFO, SURFACE_LIFECYCLE_URL, SURFACE_OS_URL, SURFACE_SKU_URL, isSurfaceSupported, surfaceJaMonth } from "@/lib/surfaceCatalog";
 import { WATCH_INFO, WATCHOS27_IPHONE, isWatchOS27 } from "@/lib/watchCatalog";
 import { GALAXY_WATCH_INFO, GALAXY_WATCH_SOURCE } from "@/lib/galaxyWatchCatalog";
 import { PIXEL_WATCH_INFO, PIXEL_WATCH_SOURCE } from "@/lib/pixelWatchCatalog";
@@ -251,24 +252,27 @@ export default async function ModelPage({ params }: Props) {
   const device = deviceOf(model);
   // MacBook（2026-10-15〜）: 容量×ランクの代わりにメモリ／SSD×ランク、結論はバッテリーの条件なし、予算別ページはまだない
   const mac = device === "mac";
+  // Microsoft Surface（2026-12-02〜）: MacBook と同じくメモリ／ストレージ×ランク、バッテリーの条件なし、予算別・買取・回線は出さない
+  const surface = device === "surface";
   // Apple Watch（2026-10-15〜）: サイズ（mm）×ランクの表、結論はバッテリーの条件なし（MacBook と同じ）、予算別・検品・買取・回線の枠は出さない
   // Galaxy Watch・Pixel Watch（2026-11-13〜）も同じ形（サイズ×ランク・バッテリーの条件なし）。watchOS・世代ごとの表など Apple Watch だけのものは appleWatch
   const appleWatch = device === "watch";
   const watch = appleWatch || device === "galaxy-watch" || device === "pixel-watch";
-  // Xperia・AQUOS・Apple Watch（2026-10-15〜）・OPPO・Xiaomi（2026-11-12〜）も予算別ページはまだない
-  const budgetDevice: BudgetDevice | null = device === "mac" || device === "xperia" || device === "aquos" || watch || device === "oppo" || device === "xiaomi" ? null : device;
+  const noBatteryFilter = mac || surface || watch;
+  // Xperia・AQUOS・Apple Watch（2026-10-15〜）・OPPO・Xiaomi（2026-11-12〜）・Surface（2026-12-02〜）も予算別ページはまだない
+  const budgetDevice: BudgetDevice | null = device === "mac" || surface || device === "xperia" || device === "aquos" || watch || device === "oppo" || device === "xiaomi" ? null : device;
   const emptyMatrix: StorageRankMatrix = { storages: [], ranks: [], cells: new Map() };
   const [stats, historyRaw, batteryRows, storageRows, matrix, macMatrix, budget, goodDevice, statTiles, yearDevice] = await Promise.all([
     getModelStats(model),
     getPriceHistory(slug),
     getBatteryRows(model),
     getStorageMedians(model),
-    mac ? Promise.resolve(emptyMatrix) : getStorageRankMatrix(model),
-    mac ? getMemorySsdRankMatrix(model) : Promise.resolve(null),
+    mac || surface ? Promise.resolve(emptyMatrix) : getStorageRankMatrix(model),
+    mac || surface ? getMemorySsdRankMatrix(model) : Promise.resolve(null),
     budgetDevice ? smallestBudgetFor(model, budgetDevice) : Promise.resolve(null),
-    getGoodDevice(model, !(mac || watch)),
+    getGoodDevice(model, !noBatteryFilter),
     getBuyNowStats(model),
-    getYearWarrantyDevice(model, !(mac || watch)),
+    getYearWarrantyDevice(model, !noBatteryFilter),
   ]);
   const goodMin = goodDevice?.price ?? null;
   // 今日の記録の件数は、いまの在庫の件数に合わせる（11/10〜。記録は取り込みの途中の時点なので、容量別の表と1件ずれていた）
@@ -284,8 +288,8 @@ export default async function ModelPage({ params }: Props) {
   const [shopRows, breakdown, rankSMax]: [ShopBarRow[], Breakdown, number | null] = stats.count > 0
     ? await Promise.all([getShopBars(model), getBreakdown(model), getRankSMax(model)])
     : [[], emptyBreakdown, null];
-  const heatRanks = mac && macMatrix ? macMatrix.ranks : matrix.ranks;
-  const heatRows = mac && macMatrix ? memorySsdHeat(model, macMatrix) : storageHeat(model, matrix);
+  const heatRanks = (mac || surface) && macMatrix ? macMatrix.ranks : matrix.ranks;
+  const heatRows = (mac || surface) && macMatrix ? memorySsdHeat(model, macMatrix) : storageHeat(model, matrix);
   const sparkPoints = recentPoints(history[0] ?? []);
   // Google の表示減の検証（11/12〜・ideas/2026-11-12.md「午後: 表示減の原因の検証」）: この機種だけ 10/19 の版の構成に近づける
   // （相場の推移・週ごと・同じ予算・出典のガイド・条件ごとの最安の3行・回線のタイルを出さない）。2週で GSC の表示が戻るかを見る。対照は iPad Pro 11インチ (第4世代)
@@ -295,6 +299,7 @@ export default async function ModelPage({ params }: Props) {
   const spec = specOf(model);
   const macInfo = MAC_INFO[model];
   const deskInfo = MAC_DESKTOP_INFO[model];
+  const surfaceInfo = SURFACE_INFO[model];
   const watchInfo = WATCH_INFO[model];
   // Galaxy Watch・Pixel Watch の基本情報（公式で確かめた値だけ。lib/galaxyWatchCatalog.ts・pixelWatchCatalog.ts）
   const galaxyWatchInfo = GALAXY_WATCH_INFO[model];
@@ -344,6 +349,8 @@ export default async function ModelPage({ params }: Props) {
         ? (IPADOS27_MODELS.has(model) ? `${model}は iPadOS 27 に対応しています。` : `${model}は iPadOS 27 には対応していません。`)
         : mac
           ? `${model}は macOS 27 Golden Gate に対応しています。`
+        : surfaceInfo
+          ? `${model}は Windows 11 に対応しています（Microsoft 公式）。ドライバーとファームウェアの更新期限は${surfaceJaMonth(surfaceInfo.supportEnd)}${surfaceInfo.supportEnd >= nowYm ? "まで" : "で終了"}です。`
         : appleWatch
           ? (isWatchOS27(model) ? `${model}は watchOS 27 に対応しています（Apple 公式）。使うには、${WATCHOS27_IPHONE}が必要です。` : `${model}は watchOS 27 には対応していません（Apple 公式）。`)
         : isAndroidJp(model)
@@ -360,7 +367,7 @@ export default async function ModelPage({ params }: Props) {
   const newCheckedJa = isIphone ? appleCheckedJa() : officialCheckedJa();
   const faqs = hasStock && stats.minPrice !== null
     ? buildFaq({
-        model, isIphone, isMac: mac, isWatch: watch, minPrice: stats.minPrice, medianPrice: stats.medianPrice, medianStorage: stats.medianStorage,
+        model, isIphone, isMac: mac, isSurface: surface, isWatch: watch, minPrice: stats.minPrice, medianPrice: stats.medianPrice, medianStorage: stats.medianStorage,
         cheapestNote: cheapestDevice ? describeDevice(cheapestDevice) : null,
         goodMin, count: stats.count, shopCount: stats.shopCount, updatedText, byShop: stats.byShop, supportAnswer, newVsUsed: newRows, newSourceName: newSource?.name, newCheckedJa,
         // iPhone と iPad（iPad も じゃんぱら・ソフマップ・にこスマ・モバステなどが電池の%を書く。10/25〜）
@@ -394,12 +401,14 @@ export default async function ModelPage({ params }: Props) {
   const newMin = newRows[0];
   const verdict = hasStock ? buyVerdict({ model, trend, supported, osName, newDiff: newMin ? newMin.diff : null }) : [];
   // 「今買うべき？」（10/25〜。10/27〜 数字と記号だけ。lib/modelGuide.ts の buyFacts）: 最安値・相場・件数は要約カードにあるので出さない
-  const battery85 = !(mac || watch) ? (() => { const b = batteryRows.find((r) => r.key === "85"); return b ? { minPrice: b.minPrice, count: b.count } : null; })() : null;
+  const battery85 = !noBatteryFilter ? (() => { const b = batteryRows.find((r) => r.key === "85"); return b ? { minPrice: b.minPrice, count: b.count } : null; })() : null;
   // 最新 OS・アップデートは「iOS 27: ○」の形で（確かめた種類だけ）
+  const surfaceSup = isSurfaceSupported(model, nowYm);
   const osFacts: BuyFact[] =
     pixel && pixelUntil && pixelLeft !== undefined ? [{ label: "アップデート保証", value: pixelLeft > 0 ? `${jaMonth(pixelUntil)}まで` : "終了", tone: pixelLeft > 0 ? "flat" : "up" }]
     : isAndroidJp(model) ? androidUpdates
     : mac ? [{ label: "macOS 27", value: "○", tone: "down" }]
+    : surfaceInfo && surfaceSup !== undefined ? [{ label: "Windows 11", value: "○", tone: "down" }, { label: "ドライバー更新", value: surfaceSup ? `${surfaceJaMonth(surfaceInfo.supportEnd)}まで` : "終了", tone: surfaceSup ? "flat" : "up" }]
     : osName && supported !== undefined ? [{ label: osName, value: supported ? "○" : "×", tone: supported ? "down" : "up" }]
     : [];
   const facts = hasStock ? buyFacts({ trend, os: osFacts, battery85 }) : [];
@@ -416,7 +425,7 @@ export default async function ModelPage({ params }: Props) {
   }
   // 週ごとの相場の表（10/25〜。グラフの下。相場の容量の記録、なければ全容量）
   const weekly = weeklyRows(medianSeries);
-  const storageKind = watch ? "サイズ" : mac ? "SSD" : "容量";
+  const storageKind = watch ? "サイズ" : mac ? "SSD" : surface ? "ストレージ" : "容量";
   const galaxy = device === "galaxy";
   // Galaxy は「同じ予算」の代わりに「同じ ○インチの相場」（11/12〜。lib/peerMarkets.ts）。Apple Watch は世代ごとの相場と watchOS 27 の線
   const [wPeers, sPeers] = await Promise.all([
@@ -521,8 +530,8 @@ export default async function ModelPage({ params }: Props) {
       <div className={`bg-[#ECFDF5] border border-[#A7F3D0] flex items-center gap-2.5 ${pc ? "rounded-[10px] px-3 py-2.5" : "rounded-xl px-3.5 py-3"}`}>
         {!pc && <Check className="w-[22px] h-[22px] text-safe shrink-0" aria-hidden="true" />}
         <div className="flex flex-col">
-          <span className="text-[11px] text-[#065F46]">{mac || watch ? "ランクB以上なら" : "ランクB以上・バッテリー85%以上なら"}</span>
-          <Link href={mac || watch ? searchHref(model, { minRank: "B" }) : searchHref(model, { minRank: "B", minBattery: "85" })} rel="nofollow" className="text-lg font-bold text-safe hover:underline underline-offset-2">
+          <span className="text-[11px] text-[#065F46]">{noBatteryFilter ? "ランクB以上なら" : "ランクB以上・バッテリー85%以上なら"}</span>
+          <Link href={noBatteryFilter ? searchHref(model, { minRank: "B" }) : searchHref(model, { minRank: "B", minBattery: "85" })} rel="nofollow" className="text-lg font-bold text-safe hover:underline underline-offset-2">
             {yen(goodMin)}〜
           </Link>
         </div>
@@ -534,7 +543,7 @@ export default async function ModelPage({ params }: Props) {
   const pickRows = cheapestDevice && yearDevice && !legacyLayout
     ? [
         { label: "どれでも", device: cheapestDevice, placement: "first_any" },
-        ...(goodDevice ? [{ label: mac || watch ? "ランクB以上" : "ランクB以上・電池85%以上", device: goodDevice, placement: "first_good" }] : []),
+        ...(goodDevice ? [{ label: noBatteryFilter ? "ランクB以上" : "ランクB以上・電池85%以上", device: goodDevice, placement: "first_good" }] : []),
         { label: "＋保証1年の店", device: yearDevice, placement: "first_warranty" },
       ]
     : null;
@@ -570,7 +579,7 @@ export default async function ModelPage({ params }: Props) {
 
   // ---- 回線・買取（PR）のタイル。リンク・data-shop-click・rel は今までと同じ。1x1 の計測画像は下で1回だけ出す ----
   const showSim = hasStock && !legacyLayout && (device === "iphone" || device === "pixel" || device === "galaxy" || device === "xperia" || device === "aquos" || device === "oppo" || device === "xiaomi");
-  const showBuyback = hasStock && !mac && !watch;
+  const showBuyback = hasStock && !mac && !surface && !watch;
   const showRepair = hasStock && device === "iphone";
   // 「直す？買い替える？」の1つ上の世代の相場（この機種の相場と同じ容量。在庫3件以上のときだけ。DB は件数と中央値の1行）
   const nextModel = showRepair ? nextGeneration(model) : null;
@@ -632,15 +641,15 @@ export default async function ModelPage({ params }: Props) {
     ) : null;
 
   // ---- 図のカード ----
-  const heatTitle = mac ? "メモリ／SSD × ランクの最安値" : watch ? "サイズ × ランクの最安値" : "容量 × ランクの最安値";
+  const heatTitle = mac ? "メモリ／SSD × ランクの最安値" : surface ? "メモリ／ストレージ × ランクの最安値" : watch ? "サイズ × ランクの最安値" : "容量 × ランクの最安値";
   const showHeat = hasStock && heatRows.length > 0;
   const showShops = hasStock && shopRows.length > 2;
   const showSpark = sparkPoints.length >= 2;
 
   const priceLists = (
     <>
-      {/* MacBook・Apple Watch はバッテリーの表記がない店が多いので、在庫がなければ出さない。Mac デスクトップは電池がないので出さない（11/15〜） */}
-      {!deskInfo && !((mac || watch) && batteryRows.length === 0) && (
+      {/* MacBook・Surface・Apple Watch はバッテリーの表記がない店が多いので、在庫がなければ出さない。Mac デスクトップは電池がないので出さない（11/15〜） */}
+      {!deskInfo && !(noBatteryFilter && batteryRows.length === 0) && (
         <Accordion title="バッテリー最大容量別の最安値" hint="80〜95%">
           {/* 多くの店で最大容量は値段に反映されていないので、少し足すだけで状態のよい個体が買えることを見せる */}
           <PriceList rows={batteryRows} labelOf={(k) => `${k}%以上`}
@@ -750,7 +759,7 @@ export default async function ModelPage({ params }: Props) {
                 <div className="contents min-[1360px]:flex min-[1360px]:flex-col min-[1360px]:gap-4">
                   {showHeat && (
                     <div className="md:order-1">
-                      <HeatCells title={heatTitle} ranks={heatRanks} rows={heatRows} labelWidth={mac ? 88 : 52} />
+                      <HeatCells title={heatTitle} ranks={heatRanks} rows={heatRows} labelWidth={mac || surface ? 88 : 52} />
                     </div>
                   )}
                   <div className="md:order-2">
@@ -769,8 +778,8 @@ export default async function ModelPage({ params }: Props) {
                 <div className="flex gap-1.5 overflow-x-auto">
                   {[
                     { label: "すべて", href: searchHref(model), current: true },
-                    // MacBook・Apple Watch はバッテリーを書かない店が多い（イオシス・ソフマップ・ゲオ）ので、代わりにランクB以上
-                    mac || watch
+                    // MacBook・Surface・Apple Watch はバッテリーを書かない店が多い（イオシス・ソフマップ・ゲオ）ので、代わりにランクB以上
+                    noBatteryFilter
                       ? { label: "ランクB以上", href: searchHref(model, { minRank: "B" }) }
                       : { label: "バッテリー85%以上", href: searchHref(model, { minBattery: "85" }) },
                     { label: "ランクA以上", href: searchHref(model, { minRank: "A" }) },
@@ -787,7 +796,7 @@ export default async function ModelPage({ params }: Props) {
                   {/* 条件つきの1台を先に（11/6〜・案2B）。11/8〜 電池85%以上の1台と保証1年の店（lib/shops.ts の yearWarranty）の1台を同じカードの2行に
                       （別の枠だった保証1年の1台は1週0クリック。同じ商品なら1行に見出し2つ）。placement は good_pick／warranty_pick のまま */}
                   <PickPair
-                    good={goodDevice ? { device: goodDevice, label: mac || watch ? "ランクB以上で最安" : "電池85%以上で最安", placement: "good_pick" } : null}
+                    good={goodDevice ? { device: goodDevice, label: noBatteryFilter ? "ランクB以上で最安" : "電池85%以上で最安", placement: "good_pick" } : null}
                     year={yearDevice ? { device: yearDevice, label: "保証1年で最安", placement: "warranty_pick" } : null}
                     baseline={stats.minPrice} />
                   {(goodDevice || yearDevice) && <p className="px-3.5 pt-3 pb-1 text-[12px] font-bold text-ink-sub">条件なしでいちばん安い</p>}
@@ -872,13 +881,13 @@ export default async function ModelPage({ params }: Props) {
                             <Link href={searchHref(model, { shop: r.key })} rel="nofollow" className="flex items-center justify-between gap-2 hover:bg-ground">
                               <span className="flex flex-col gap-0.5 min-w-0">
                                 <span className="text-[13px] font-bold">{r.key}</span>
-                                {s && (mac || watch
+                                {s && (noBatteryFilter
                                   ? <span className="text-[11px] text-safe">{s.warrantyShort}</span>
                                   : <span className="text-[11px] text-safe">{s.warrantyShort}・{s.redRomShort}</span>)}
                               </span>
                               <span className="text-[15px] font-bold text-price whitespace-nowrap">{yen(r.minPrice)}</span>
                             </Link>
-                            {s && (mac || watch
+                            {s && (noBatteryFilter
                               ? <p className="mt-1 text-[11px] text-ink-mute leading-snug">保証は商品ごとに違います。詳しくは<a href={s.guaranteeUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-brand-600">{s.label}の公式ページ</a>で確認してください。</p>
                               : <p className="mt-1 text-[11px] text-ink-mute leading-snug">保証: {s.warranty}／赤ロム: {s.redRom}</p>)}
                           </div>
@@ -962,6 +971,29 @@ export default async function ModelPage({ params }: Props) {
                         サポート（{deskInfo.family === "mini" ? "Mac mini" : deskInfo.family === "iMac" ? "iMac" : "Mac Studio"} の識別）
                       </a>
                       ・<a href="https://www.apple.com/jp/os/macos/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-brand-600">macOS の対応機種</a>
+                    </p>
+                  </Accordion>
+                )}
+                {/* Surface の基本情報（Microsoft 公式ドキュメントで確認した値だけ。lib/surfaceCatalog.ts の SURFACE_INFO） */}
+                {surfaceInfo && (
+                  <Accordion title={`${model}の基本情報`} hint={`${surfaceJaMonth(surfaceInfo.released)}発売`}>
+                    <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
+                      <dt className="text-ink-mute font-bold">発売</dt>
+                      <dd>{surfaceJaMonth(surfaceInfo.released)}</dd>
+                      <dt className="text-ink-mute font-bold">画面サイズ</dt>
+                      <dd>{surfaceInfo.screen}</dd>
+                      <dt className="text-ink-mute font-bold">タイプ</dt>
+                      <dd>{surfaceInfo.formNote}</dd>
+                      <dt className="text-ink-mute font-bold">対応 OS</dt>
+                      <dd>Windows 11 に対応</dd>
+                      <dt className="text-ink-mute font-bold">ドライバー更新期限</dt>
+                      <dd>{surfaceJaMonth(surfaceInfo.supportEnd)}{surfaceInfo.supportEnd >= nowYm ? "まで" : "（終了）"}</dd>
+                    </dl>
+                    <p className="mt-3 text-[11px] text-ink-mute leading-relaxed">
+                      出典: Microsoft Learn「<a href={SURFACE_LIFECYCLE_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-brand-600">Surface デバイス ドライバーとファームウェアのライフサイクル</a>」・
+                      「<a href={SURFACE_OS_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-brand-600">Surface でサポートされている OS</a>」・
+                      「<a href={SURFACE_SKU_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-brand-600">システム SKU リファレンス</a>」。
+                      CPU や付属品（キーボード・電源アダプタ）の有無は在庫ごとに異なるため、各店の商品ページで確認してください。
                     </p>
                   </Accordion>
                 )}

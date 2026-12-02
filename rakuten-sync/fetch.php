@@ -53,6 +53,14 @@ const MAC_SHOP_CODES = ['janpara', 'akiba-u-shop', 'pc-good'];
 // ソフマップ 約96＝4・約39＝2・約3＝1、イオシス 約34＝2・約2＝1・約17＝1（イオシスの iMac・Mac Studio は MacBook などの関連が当たるだけ）
 // → 3店で 約 19 要求（1店あたり 3〜8）。API は 1円以上で引くので、件数が少し多くなっても 1店あたりの上限 1500 には遠い。取得時間は 1店あたり +数秒〜10秒
 const MAC_DESKTOP_KEYWORDS = ['Mac mini', 'iMac', 'Mac Studio'];
+// Microsoft Surface（Pro / Laptop / Laptop Go / Go）は 2026-12-02〜（add-surface）。Mac と同じ3店だけ（読み取りは lib/rakutenSurface.ts。表は DeviceInventory）。
+// 既存の PC_SHOP_KEYWORDS（じゃんぱら 'LCD'・ソフマップ/イオシス 'ノートパソコン'）では Surface Pro / Go 等のタブレット型を中心に 80〜90% を取りこぼすため、
+// スマホ・Mac 側の <shopCode>.json.gz に 'Surface' 検索語を足す（付属品・対象外機種は受け口の lib/surfaceCatalog.ts が落とす）。
+// 要求数の見込み（2026-12-02 の楽天の店内検索「Surface」全件・1ページ30件）:
+//   じゃんぱら 687件＝23要求、ソフマップ 513件＝18要求、イオシス 121件＝5要求 → 3店計 約 46 要求（+約 50 秒）。
+// いずれの店も 1ショップあたりの上限 MAX_REQUESTS=1500 に十分収まる
+const SURFACE_KEYWORDS = ['Surface'];
+const SURFACE_SHOP_CODES = ['janpara', 'akiba-u-shop', 'pc-good'];
 // Xperia・AQUOS は 2026-10-15〜、ゲオ・じゃんぱら・ソフマップ・イオシスの4店だけ（読み取りは lib/rakutenAndroid.ts）。
 // ニューズドテック・キタムラ・エムティーエムは件数が少ないので引かない。
 // 要求数の概算（MAX_REQUESTS=1500 に収まるか）: ゲオは Xperia 約1,200件・AQUOS 約1,250件の追加で、1ページ30件 → 約 41＋42 ＝ 約 85 要求
@@ -272,6 +280,7 @@ function syncShop(array $config, string $shopCode, bool $dryRun): bool
     }
 
     $keywords = in_array($shopCode, MAC_SHOP_CODES, true) ? array_merge(KEYWORDS, ['MacBook'], MAC_DESKTOP_KEYWORDS) : KEYWORDS;
+    if (in_array($shopCode, SURFACE_SHOP_CODES, true)) $keywords = array_merge($keywords, SURFACE_KEYWORDS);
     if (in_array($shopCode, ANDROID_SHOP_CODES, true)) $keywords = array_merge($keywords, ANDROID_KEYWORDS);
     if (in_array($shopCode, WATCH_SHOP_CODES, true)) $keywords = array_merge($keywords, WATCH_KEYWORDS);
     foreach ($keywords as $keyword) {

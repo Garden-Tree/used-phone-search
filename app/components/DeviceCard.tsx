@@ -6,6 +6,7 @@ import { BUILD_TIME } from '@/lib/buildTime';
 import { storageLabel } from '@/lib/format';
 import { isSmartwatch, missingCharger } from '@/lib/watchCatalog';
 import { MAC_NAME_RE } from '@/lib/macCatalog';
+import { SURFACE_NAME_RE } from '@/lib/surfaceCatalog';
 
 // Define the type for the device object
 export type Device = {
@@ -108,8 +109,8 @@ export function MissingChargerTag({ device }: { device: Pick<Device, 'modelName'
 }
 
 export function deviceKind(d: Pick<Device, 'modelName'>) {
-  // Mac デスクトップ（Mac mini・iMac・Mac Studio。2026-11-15〜）も MacBook と同じくメモリ／SSD
-  return { mac: MAC_NAME_RE.test(d.modelName), watch: isSmartwatch(d.modelName) };
+  // Mac デスクトップ（Mac mini・iMac・Mac Studio。2026-11-15〜）も MacBook と同じくメモリ／SSD、Surface（2026-12-02〜）もメモリ／ストレージ
+  return { mac: MAC_NAME_RE.test(d.modelName), surface: SURFACE_NAME_RE.test(d.modelName), watch: isSmartwatch(d.modelName) };
 }
 
 /** カードの1行目「（機種名）容量・色」。1TB 以上は TB（11/9〜。それまで iPhone は 1024GB と出ていた）。DeviceCard と PickPair で共有 */
@@ -124,10 +125,10 @@ export function specLine(d: Device, showModel: boolean): string {
 export default function DeviceCard({ device, showModel = true }: { device: Device; showModel?: boolean }) {
   const shop = findShop(device.shopName);
   const bat = batteryLabel(device);
-  const { mac, watch } = deviceKind(device);
+  const { mac, surface, watch } = deviceKind(device);
   const spec = specLine(device, showModel);
   const showNetwork = !!device.networkStatus && device.networkStatus !== '不明' && device.networkStatus !== '-';
-  const tag = shop ? (mac || watch ? shop.warrantyShort : `${shop.warrantyShort}・${shop.redRomShort}`) : '';
+  const tag = shop ? (mac || surface || watch ? shop.warrantyShort : `${shop.warrantyShort}・${shop.redRomShort}`) : '';
   const sold = device.isSoldOut;
 
   // 同じ商品のモール店のリンク。売り場は URL のホストで見分ける（楽天: イオシス、Yahoo!ショッピング: エムモバ）。知らないホストは出さない
@@ -164,9 +165,9 @@ export default function DeviceCard({ device, showModel = true }: { device: Devic
               )}
               {missingCharger(device) && <>{device.carrier || bat ? ' ' : ''}<MissingChargerTag device={device} /></>}
             </span>
-          ) : mac ? (
+          ) : mac || surface ? (
             <span className="text-xs text-gray-700">
-              {device.memoryGB ? `メモリ ${device.memoryGB}GB・` : ''}SSD {storageLabel(device.storage)}
+              {device.memoryGB ? `メモリ ${device.memoryGB}GB・` : ''}{mac ? 'SSD ' : 'ストレージ '}{storageLabel(device.storage)}
               {bat && (
                 <>
                   {' ・ '}

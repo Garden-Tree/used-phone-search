@@ -2,9 +2,10 @@
 
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
-import { GALAXY_WATCH_SHOPS, MAC_SHOPS, PIXEL_WATCH_SHOPS, SHOPS, WATCH_SHOPS } from '@/lib/shops';
+import { GALAXY_WATCH_SHOPS, MAC_SHOPS, PIXEL_WATCH_SHOPS, SHOPS, SURFACE_SHOPS, WATCH_SHOPS } from '@/lib/shops';
 import { WATCH_CARRIERS, WATCH_SIZE_OPTIONS } from '@/lib/watchCatalog';
 import { MAC_QUERY_RE } from '@/lib/macCatalog';
+import { SURFACE_QUERY_RE } from '@/lib/surfaceCatalog';
 import { GALAXY_WATCH_CARRIERS, GALAXY_WATCH_SIZE_OPTIONS } from '@/lib/galaxyWatchCatalog';
 import { PIXEL_WATCH_CARRIERS, PIXEL_WATCH_SIZE_OPTIONS } from '@/lib/pixelWatchCatalog';
 
@@ -17,6 +18,9 @@ export const BATTERY_OPTIONS = [80, 85, 90, 95];
 export const MAC_STORAGE_OPTIONS = [256, 512, 1024, 2048];
 // 96GB 以上は Mac Studio（と MacBook Pro の Max）向け（11/15〜。parseMacDesktopSpec は 512GB まで読む）
 export const MAC_MEMORY_OPTIONS = [8, 16, 24, 32, 36, 48, 64, 96, 128, 192, 256, 512];
+// Surface の絞り込み（2026-12-02〜）。Go 系の 4GB / 64GB・128GB から Pro / Laptop の 32GB / 1TB まで
+export const SURFACE_STORAGE_OPTIONS = [64, 128, 256, 512, 1024];
+export const SURFACE_MEMORY_OPTIONS = [4, 8, 16, 32];
 // 楽天市場店は「じゃんぱら（楽天）」のように短く出す
 const SHOP_OPTIONS = [
   { id: 'all', name: 'すべて' },
@@ -68,6 +72,8 @@ export default function FilterPanel({ activeShopNames }: { activeShopNames?: str
   // MacBook を見ているとき（?device=mac または機種が MacBook）は、MacBook を扱う店だけ・容量は SSD・メモリの項目を足す
   // Mac デスクトップ（Mac mini・iMac・Mac Studio。2026-11-15〜）も同じ
   const mac = searchParams.get('device') === 'mac' || MAC_QUERY_RE.test(searchParams.get('model') ?? '');
+  // Surface（2026-12-02〜）: Surface を扱う3店だけ・ストレージ容量とメモリの項目を足す
+  const surface = searchParams.get('device') === 'surface' || SURFACE_QUERY_RE.test(searchParams.get('model') ?? '');
   const activeOptions = activeShopNames
     ? SHOP_OPTIONS.filter((o) => o.id === 'all' || o.id === currentShop || activeShopNames.includes(o.id))
     : SHOP_OPTIONS;
@@ -79,7 +85,7 @@ export default function FilterPanel({ activeShopNames }: { activeShopNames?: str
   const watch = appleWatch || galaxyWatch || pixelWatch;
   const watchSizes = galaxyWatch ? GALAXY_WATCH_SIZE_OPTIONS : pixelWatch ? PIXEL_WATCH_SIZE_OPTIONS : WATCH_SIZE_OPTIONS;
   const watchCarriers: readonly string[] = galaxyWatch ? GALAXY_WATCH_CARRIERS : pixelWatch ? PIXEL_WATCH_CARRIERS : WATCH_CARRIERS;
-  const kindShops = mac ? MAC_SHOPS : galaxyWatch ? GALAXY_WATCH_SHOPS : pixelWatch ? PIXEL_WATCH_SHOPS : watch ? WATCH_SHOPS : null;
+  const kindShops = mac ? MAC_SHOPS : surface ? SURFACE_SHOPS : galaxyWatch ? GALAXY_WATCH_SHOPS : pixelWatch ? PIXEL_WATCH_SHOPS : watch ? WATCH_SHOPS : null;
   const shopOptions = kindShops ? activeOptions.filter((o) => o.id === 'all' || o.id === currentShop || kindShops.some((s) => s.name === o.id)) : activeOptions;
   const updateParams = useUpdateParams();
 
@@ -134,9 +140,9 @@ export default function FilterPanel({ activeShopNames }: { activeShopNames?: str
         </div>
       </Group>
 
-      <Group title={mac ? 'SSD容量' : watch ? 'サイズ' : '容量'}>
+      <Group title={mac ? 'SSD容量' : surface ? 'ストレージ容量' : watch ? 'サイズ' : '容量'}>
         <div className="flex flex-wrap gap-2">
-          {(mac ? MAC_STORAGE_OPTIONS : watch ? watchSizes : STORAGE_OPTIONS).map((val) => {
+          {(mac ? MAC_STORAGE_OPTIONS : surface ? SURFACE_STORAGE_OPTIONS : watch ? watchSizes : STORAGE_OPTIONS).map((val) => {
             const isActive = searchParams.get('storage') === String(val);
             return (
               <button key={val} type="button" aria-pressed={isActive} onClick={() => toggleValue('storage', String(val))} className={chipClass(isActive)}>
@@ -162,10 +168,10 @@ export default function FilterPanel({ activeShopNames }: { activeShopNames?: str
         </Group>
       )}
 
-      {mac && (
+      {(mac || surface) && (
         <Group title="メモリ">
           <div className="flex flex-wrap gap-2">
-            {MAC_MEMORY_OPTIONS.map((val) => {
+            {(mac ? MAC_MEMORY_OPTIONS : SURFACE_MEMORY_OPTIONS).map((val) => {
               const isActive = searchParams.get('memory') === String(val);
               return (
                 <button key={val} type="button" aria-pressed={isActive} onClick={() => toggleValue('memory', String(val))} className={chipClass(isActive)}>

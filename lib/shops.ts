@@ -33,6 +33,8 @@ export type Shop = {
   /** Galaxy Watch・Pixel Watch も取り込んでいるか（2026-11-13〜。楽天のじゃんぱら・イオシスだけ。イオシスは楽天市場店（alias）の在庫。ほかの店は 11/13 の店内検索で0件） */
   galaxyWatch?: boolean;
   pixelWatch?: boolean;
+  /** Microsoft Surface（Pro / Laptop / Laptop Go / Go）も取り込んでいるか（2026-12-02〜。楽天のじゃんぱら・ソフマップ・イオシスの3店だけ） */
+  surface?: boolean;
   /**
    * バッテリー最大容量の表記。
    * exact: 数値（85% など）／ over80: 「80%以上」「80%未満」だけ（DB には 80・79、未使用品は 100）／
@@ -58,16 +60,16 @@ export type Shop = {
 };
 
 export const SHOPS: Shop[] = [
-  { name: "イオシス", label: "イオシス", galaxyWatch: true, pixelWatch: true, watch: true, xperia: true, aquos: true, oppo: true, xiaomi: true, mac: true, galaxy: true, pixel: true, ipad: true, battery: "over80",
+  { name: "イオシス", label: "イオシス", surface: true, galaxyWatch: true, pixelWatch: true, watch: true, xperia: true, aquos: true, oppo: true, xiaomi: true, mac: true, galaxy: true, pixel: true, ipad: true, battery: "over80",
     warranty: "中古3ヶ月（未使用品は6ヶ月）", redRom: "保証期間に関わらず対象", warrantyShort: "保証3ヶ月", redRomShort: "赤ロム保証",
     guaranteeUrl: "https://iosys.co.jp/guide/support/guarantee.html" },
-  { name: "じゃんぱら（楽天市場店）", label: "じゃんぱら", note: "楽天市場店", marketplace: "rakuten", galaxyWatch: true, pixelWatch: true, watch: true, xperia: true, aquos: true, oppo: true, xiaomi: true, mac: true, pixel: true, galaxy: true, ipad: true, battery: "exact",
+  { name: "じゃんぱら（楽天市場店）", label: "じゃんぱら", note: "楽天市場店", marketplace: "rakuten", surface: true, galaxyWatch: true, pixelWatch: true, watch: true, xperia: true, aquos: true, oppo: true, xiaomi: true, mac: true, pixel: true, galaxy: true, ipad: true, battery: "exact",
     warranty: "商品ごと（iPhone は多くが1ヶ月）", redRom: "永久保証", warrantyShort: "保証 商品ごと", redRomShort: "赤ロム永久",
     guaranteeUrl: "https://www.janpara.co.jp/contents/faq/" },
   { name: "ゲオモバイル（楽天市場店）", label: "ゲオモバイル", note: "楽天市場店", marketplace: "rakuten", watch: true, xperia: true, aquos: true, oppo: true, xiaomi: true, pixel: true, galaxy: true, ipad: true, battery: "none",
     warranty: "到着後30日以内の返品・交換", redRom: "永久保証（期間を問わず交換・返金）", warrantyShort: "30日返品", redRomShort: "赤ロム永久",
     guaranteeUrl: "https://www.rakuten.ne.jp/gold/geo-mobile/info_henpin.html" },
-  { name: "ソフマップ（楽天市場店）", label: "ソフマップ", note: "楽天市場店", marketplace: "rakuten", watch: true, xperia: true, aquos: true, oppo: true, xiaomi: true, mac: true, pixel: true, galaxy: true, ipad: true, battery: "exact",
+  { name: "ソフマップ（楽天市場店）", label: "ソフマップ", note: "楽天市場店", marketplace: "rakuten", surface: true, watch: true, xperia: true, aquos: true, oppo: true, xiaomi: true, mac: true, pixel: true, galaxy: true, ipad: true, battery: "exact",
     warranty: "初期不良は到着後30日以内に返金（返品保証10日間）", redRom: "到着から3年以内は返品可（商品ページに記載）", warrantyShort: "初期不良30日", redRomShort: "赤ロム 3年以内返品可",
     guaranteeUrl: "https://www.rakuten.co.jp/akiba-u-shop/info.html" },
   { name: "ニューズドテック（楽天市場店）", label: "ニューズドテック", note: "楽天市場店", marketplace: "rakuten", watch: true, pixel: true, galaxy: true, ipad: true, battery: "none",
@@ -136,7 +138,7 @@ export const SHOPS: Shop[] = [
  * 同じ商品は公式のカードに「楽天市場でも販売」「Yahoo!ショッピングでも販売」として添える（scripts/link-duplicate-shops.ts）。公式で取れなかった商品だけがこの名前で残る
  */
 export const ALIAS_SHOPS: Shop[] = [
-  { name: "イオシス（楽天市場店）", label: "イオシス", note: "楽天市場店", alias: "イオシス", marketplace: "rakuten", watch: true, xperia: true, aquos: true, oppo: true, xiaomi: true, mac: true, galaxy: true, pixel: true, ipad: true, battery: "over80",
+  { name: "イオシス（楽天市場店）", label: "イオシス", note: "楽天市場店", alias: "イオシス", marketplace: "rakuten", surface: true, watch: true, xperia: true, aquos: true, oppo: true, xiaomi: true, mac: true, galaxy: true, pixel: true, ipad: true, battery: "over80",
     warranty: "中古3ヶ月（未使用品は6ヶ月。商品名に記載）", redRom: "保証期間に関わらず対象", warrantyShort: "保証3ヶ月", redRomShort: "赤ロム保証",
     guaranteeUrl: "https://www.rakuten.co.jp/pc-good/info.html" },
   { name: "エムコム（Yahoo!ショッピング店）", label: "エムコム", note: "Yahoo!ショッピング店", pixel: true, galaxy: true, ipad: true, battery: "over80",
@@ -180,12 +182,14 @@ export const WATCH_SHOPS = SHOPS.filter((s) => s.watch);
 /** Galaxy Watch・Pixel Watch を扱う店（じゃんぱら・イオシス。2026-11-13〜） */
 export const GALAXY_WATCH_SHOPS = SHOPS.filter((s) => s.galaxyWatch);
 export const PIXEL_WATCH_SHOPS = SHOPS.filter((s) => s.pixelWatch);
+/** Microsoft Surface を扱う店（じゃんぱら・ソフマップ・イオシス。2026-12-02〜） */
+export const SURFACE_SHOPS = SHOPS.filter((s) => s.surface);
 
 /** Mac デスクトップ（Mac mini・iMac・Mac Studio。2026-11-15〜）を扱う店。楽天市場店の3店（じゃんぱら・ソフマップ・イオシス）だけで、MacBook だけの店（PC WRAP・Qualit）は入れない */
 export const MAC_DESKTOP_SHOPS = SHOPS.filter((s) => s.mac);
 
 export const shopsFor = (model: string): Shop[] =>
-  /^Samsung Galaxy Watch/.test(model) ? GALAXY_WATCH_SHOPS : /^Google Pixel Watch/.test(model) ? PIXEL_WATCH_SHOPS : /^iPad/.test(model) ? IPAD_SHOPS : /^Pixel/.test(model) ? PIXEL_SHOPS : /^Galaxy/.test(model) ? GALAXY_SHOPS : /^MacBook/.test(model) ? MAC_SHOPS : /^(?:Mac mini|iMac|Mac Studio)/.test(model) ? MAC_DESKTOP_SHOPS : /^Xperia/.test(model) ? XPERIA_SHOPS : /^AQUOS/.test(model) ? AQUOS_SHOPS : /^OPPO /.test(model) ? OPPO_SHOPS : /^Xiaomi /.test(model) ? XIAOMI_SHOPS : /^Apple Watch/.test(model) ? WATCH_SHOPS : SHOPS;
+  /^Samsung Galaxy Watch/.test(model) ? GALAXY_WATCH_SHOPS : /^Google Pixel Watch/.test(model) ? PIXEL_WATCH_SHOPS : /^Surface /.test(model) ? SURFACE_SHOPS : /^iPad/.test(model) ? IPAD_SHOPS : /^Pixel/.test(model) ? PIXEL_SHOPS : /^Galaxy/.test(model) ? GALAXY_SHOPS : /^MacBook/.test(model) ? MAC_SHOPS : /^(?:Mac mini|iMac|Mac Studio)/.test(model) ? MAC_DESKTOP_SHOPS : /^Xperia/.test(model) ? XPERIA_SHOPS : /^AQUOS/.test(model) ? AQUOS_SHOPS : /^OPPO /.test(model) ? OPPO_SHOPS : /^Xiaomi /.test(model) ? XIAOMI_SHOPS : /^Apple Watch/.test(model) ? WATCH_SHOPS : SHOPS;
 
 /** 「イオシス・じゃんぱら・…」 */
 export const shopLabels = (shops: Shop[] = SHOPS): string => shops.map((s) => s.label).join("・");
