@@ -15,8 +15,8 @@ ch.append({"title": "ずんだもんのSE2、朝から大ピンチ", "scene": {"
          {"cue": "電池がだいぶ弱って", "after": True, "off": 0.05, "se": "sad"}]}})
 ch.append({"title": "電池交換か、買い替えか", "scene": {"type": "flow", "heading": "SE2、どうする？", "q": "SE2、どうする？", "keepAll": True,
   "branches": [{"label": "直す", "answer": "電池交換", "sub": "Appleで1万2,000円", "cue": "Appleで電池を替える"},
-               {"label": "替える", "answer": "中古のSE3", "sub": "あと約1万2,000円", "cue": "SE2を売って、あと", "pick": True},
-               {"label": "画面とカメラ", "answer": "中古の12", "sub": "6.1インチ・超広角", "cue": "画面とカメラなら12"},
+               {"label": "替える", "answer": "中古のSE3", "sub": "あと約1万4,000円", "cue": "SE2を売って、あと", "pick": True},
+               {"label": "大きい画面", "answer": "中古の12", "sub": "6.1インチ・超広角", "cue": "画面とカメラなら12"},
                {"label": "小さいまま", "answer": "中古の13 mini", "sub": "5.4インチ・140g", "cue": "小さいままなら13 mini"}]}})
 ch.append({"title": "SE2は7年目。iOS 27には対応", "scene": {"type": "years", "heading": "発売から今日まで", "start": 2019, "end": 2028, "today": 2026.9, "todayLabel": "2026年12月",
   "rows": [{"label": "iPhone 11", "from": 2019.7, "cue": "SEの第2世代は"}, {"label": "SE 第2世代", "from": 2020.3, "cue": "SEの第2世代は", "pick": True},
@@ -24,23 +24,23 @@ ch.append({"title": "SE2は7年目。iOS 27には対応", "scene": {"type": "yea
 ch.append({"title": "電池交換は1万2,000円、売ると約7,000円", "scene": {"type": "bars", "heading": "電池交換と、売った値段", "unit": "円",
   "rows": [{"label": "電池交換", "median": 12000, "sub": "SE2・Appleで", "cue": "交換代のほうが", "say": "1万2,000円", "pick": True, "pickLabel": "1.7倍"},
            {"label": "SE2を売る", "median": 7000, "sub": "64GB・良品", "cue": "傷の少ない状態で売る", "say": "約7,000円"},
-           {"label": "中古のSE2", "median": 21980, "sub": "64GB・相場", "cue": "64GBで、約2万2,000円", "say": "約2万2,000円"}]}})
+           {"label": "中古のSE2", "median": 21429, "sub": "64GB・相場", "cue": "64GBで、約2万1,000円", "say": "約2万1,000円"}]}})
 ch.append({"title": "電池の数字は、どこで見る？", "scene": {"type": "screen", "heading": "バッテリーの画面はこんなイメージ", "title": "バッテリーの状態と充電",
   "rows": [{"label": "最大容量", "value": "82%"}, {"label": "ピークパフォーマンス性能", "value": "通常"}],
   "points": [{"row": 0, "text": "最大容量の数字", "sub": "小さいほど電池が弱っている", "cue": "最大容量という数字"},
              {"row": 0, "text": "中古はお店の説明でも見る", "sub": "書いてあるか", "cue": "お店の説明に"}]}})
 ch.append({"title": "中古のSE2、電池はどのくらい？", "scene": {"type": "bars", "heading": "中古のSE2 64GB、電池の数字は？", "unit": "件",
-  "rows": [{"label": "90%以上", "median": 162, "cue": "85%以上は、10台に4台"},
-           {"label": "85〜89%", "median": 192, "cue": "85%以上は、10台に4台"},
-           {"label": "80〜84%", "median": 428, "cue": "いちばん多いのは80%台"},
+  "rows": [{"label": "90%以上", "median": 173, "cue": "85%以上は、10台に4台"},
+           {"label": "85〜89%", "median": 203, "cue": "85%以上は、10台に4台"},
+           {"label": "80〜84%", "median": 448, "cue": "いちばん多いのは80%台"},
            {"label": "80%未満", "median": 68, "cue": "いちばん多いのは80%台"}]}})
 sell = 7000
 def item(label, price, cue):
     return {"label": label, "parts": [{"label": "本体", "value": price}, {"label": "SE2を売る", "value": sell, "minus": True}], "cue": cue}
 ch.append({"title": "替えるといくら？SE2を売って足すお金", "scene": {"type": "costs", "heading": "SE2を売って替えると、いくら？", "unit": "円",
   "items": [{"label": "電池交換", "parts": [{"label": "電池交換", "value": 12000}], "cue": "SE2を売ったお金を引いて", "pick": True},
-            item("中古のSE3", 31141, "中古のSE3なら"), item("中古の12", 36080, "12なら約"), item("中古の13 mini", 48580, "13 miniなら約")],
-  "diff": {"from": 0, "to": 1, "label": "差 12,141円", "cue": "約1万2,000円。それで"},
+            item("中古のSE3", 33148, "中古のSE3なら"), item("中古の12", 36080, "12なら約"), item("中古の13 mini", 47800, "13 miniなら約")],
+  "diff": {"from": 0, "to": 1, "label": "差 14,148円", "cue": "約1万4,000円。それで"},
   "legend": [{"label": "払う", "color": "#3E3BB8"}, {"label": "SE2を売って戻る", "color": "#1E8A6E", "minus": True}]}})
 CSE3F = "iPhone SE 3rd Gen — Toad40 / CC BY-SA 4.0 / Wikimedia Commons"
 CSE3B = "iPhone SE 3 Starlight back — メイド理世 / CC BY-SA 4.0 / Wikimedia Commons"
@@ -49,7 +49,7 @@ ch.append({"title": "中古のSE3：見た目そのまま、5GとA15", "scene": 
              {"text": "5G", "sub": "SE2はLTEまで", "cue": "まず通信"},
              {"text": "A15 Bionic", "sub": "SE2はA13", "cue": "中のチップも"},
              {"text": "ビデオ再生 15時間", "sub": "SE2は13時間", "cue": "13時間から15時間"},
-             {"text": "足すお金 +24,141円", "sub": "SE2を売って", "cue": "見た目そのままで"}],
+             {"text": "足すお金 +26,148円", "sub": "SE2を売って", "cue": "見た目そのままで"}],
   "images": [{"src": D+"commons/iphone-se2-white-back-a13bionic.jpg", "credit": "iPhone SE (第2世代) と iPhone 8 の比較 — A13Bionic / CC BY-SA 4.0 / Wikimedia Commons（左が SE 第2世代）", "crop": {"x": 0.06, "y": 0.18, "w": 0.3, "h": 0.6}, "cue": "本体の大きさも"},
              {"src": D+"commons/iphone-se3-back-starlight-meidoriyo.jpg", "credit": CSE3B, "crop": {"x": 0.2, "y": 0.08, "w": 0.6, "h": 0.5}, "cue": "まず通信"}]}})
 C12 = "iPhone 12 Green — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons"
@@ -66,7 +66,7 @@ mini = {"type": "photo", "heading": "中古の13 miniは小さいまま画面が
              {"text": "140g", "sub": "SE2は148g", "cue": "重さも140グラム"},
              {"text": "超広角・ナイトモード", "sub": "チップはA15", "cue": "12と同じで"},
              {"text": "ビデオ再生 17時間", "sub": "SE2は13時間", "cue": "12と同じで"},
-             {"text": "足すお金 +41,580円", "sub": "SE2を売って", "cue": "約4万2,000円"}]}
+             {"text": "足すお金 +40,800円", "sub": "SE2を売って", "cue": "約4万1,000円"}]}
 if MINI:
     mini.update({"src": MINI[0], "credit": MINI[1], **({"crop": MINI[2]} if MINI[2] else {})})
 else:
@@ -80,14 +80,14 @@ ch.append({"title": "もう少し出せるなら、中古の15", "scene": {"type
   "points": [{"text": "USB-C", "sub": "MacやiPadと同じケーブル", "cue": "まず充電がUSB-C"},
              {"text": "48MP・Dynamic Island", "sub": "タイマーや音楽が出る", "cue": "カメラは48MP"},
              {"text": "ビデオ再生 20時間", "sub": "SE2は13時間", "cue": "ビデオ再生は20時間"},
-             {"text": "足すお金 +84,700円", "sub": "SE2を売って", "cue": "約8万5,000円"}],
+             {"text": "足すお金 +83,980円", "sub": "SE2を売って", "cue": "約8万4,000円"}],
   "images": [{"src": D+"commons/iphone15-usbc-port-kyu3.jpg", "credit": "USB-C port of iPhone 15 — Kyu3 / CC BY-SA 4.0 / Wikimedia Commons", "crop": {"x": 0.25, "y": 0.28, "w": 0.5, "h": 0.36}, "cue": "まず充電がUSB-C"},
              {"src": D+"commons/iphone15-back-blue-meidoriyo.jpg", "credit": C15, "crop": {"x": 0.18, "y": 0.1, "w": 0.6, "h": 0.42}, "cue": "カメラは48MP"}]}})
 ch.append({"title": "答え：電池だけなら交換、5GがほしいならSE3", "scene": {"type": "flow", "heading": "iPhone SE 第2世代、まだ使う？", "q": "何に困ってる？", "keepAll": True,
   "branches": [{"label": "電池だけ", "answer": "電池交換", "sub": "12,000円", "cue": "電池交換で十分"},
-               {"label": "そのまま", "answer": "中古のSE3", "sub": "+24,141円", "cue": "大きさも変えたくない", "pick": True},
+               {"label": "そのまま", "answer": "中古のSE3", "sub": "+26,148円", "cue": "大きさも変えたくない", "pick": True},
                {"label": "画面とカメラ", "answer": "中古の12", "sub": "+29,080円", "cue": "画面とカメラをよくしたい"},
-               {"label": "小さいまま", "answer": "中古の13 mini", "sub": "+41,580円", "cue": "小さいままがいいなら"}]}})
+               {"label": "小さいまま", "answer": "中古の13 mini", "sub": "+40,800円", "cue": "小さいままがいいなら"}]}})
 ch.append({"title": "次におすすめの動画", "scene": {"type": "endScreen", "heading": "次はこちらの動画がおすすめ",
   "videos": [{"id": "oKXwnypRDVs", "title": "iPhone SE（第3世代）、まだ使う？電池交換は1万2,000円"},
              {"id": "70oYNTqwgRU", "title": "iPhone 12・11、まだ使う？電池交換は同じ1万5,600円、答えは逆"}]}})
@@ -105,7 +105,7 @@ bgm = [{"from": 1, "file": S+"nandeshou.mp3", "vol": 0.094, "credit": C_NAN},   
        {"from": 11, "file": S+"nichiyou-no-gogo.mp3", "vol": 0.091, "credit": C_NIC},  # 電池の比べ
        {"from": 12, "file": S+"pastel-house.mp3", "vol": 0.038, "credit": C_PAS},
        {"from": 13, "file": S+"morning-loop.mp3", "vol": 0.046, "credit": C_MOR}]   # まとめ
-data = {"date": "2026-11-29", "shops": 18, "source": "script.md（data-query.log・集計 2026/11/29 21:06 JST・18店）。公開の前日に取り直す",
+data = {"date": "2026-12-02", "shops": 18, "source": "script.md（data-query.log・集計 2026/12/2 14:06 JST・18店）。公開の前日に取り直す",
   "thumbnail": {"lines": ["iPhone SE 第2世代", "まだ使う？"], "badge": [{"text": "電池交換"}, {"text": "1.2万円", "red": True}], "footer": "替えるならSE3・12・13 mini【2026年12月】"},
   "bgm": bgm, "chapters": ch}
 json.dump(data, open("longform/2026-12-05-se2-keep/data.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)

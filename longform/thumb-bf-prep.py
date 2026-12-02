@@ -56,6 +56,11 @@ SETS = {
     "xrkeep": dict(dir=HERE / "assets" / "commons", src="iphonexr-coral-rot.jpg", cut="iphonexr-coral-cut.png",
                    cutline="iphonexr-coral-cutline.png", edges=(), layers="xrkeep-layers", shrink=8, bright=(1.15, 1.05), sat=1.05,
                    glow=(255, 190, 160, 0.45, 45), place={"xrk-big": (380, -8, 850, 30)}),
+    # se2keep（12/2 追加）: 横動画 2026-12-05-se2-keep（13・SE3・14・XR と同じ形）。iPhone SE 第2世代（(PRODUCT)RED）の背面・机の上の端末全体
+    #   Seth Whales / CC BY-SA 4.0（Commons「IPhone SE (2020) Product Red.jpg」）
+    "se2keep": dict(dir=HERE / "assets" / "commons", src="iphone-se2-back-red-sethwhales.jpg", cut="iphone-se2-red-back-cut.png",
+                    cutline="iphone-se2-red-back-cutline.png", edges=(), layers="se2keep-layers", shrink=8, bright=(1.1, 1.05), sat=1.0,
+                    glow=(255, 170, 170, 0.4, 45), place={"se2k-big": (420, -8, 800, 0)}),
     # 13buy（11/27 追加）: 13 の今買い？。13keep と同じ iPhone 13（スターライト）の切り抜き（Tatsuo Yamashita / CC BY 2.0）を明るくした層
     "13buy": dict(dir=HERE / "assets" / "commons", src="iphone13-tora.jpg", cut="iphone13-tora-flat.png",
                   cutline="iphone13-tora-flat-cutline.png", edges=(), layers="13buy-layers", bright=(1.3, 1.12), sat=1.1,
