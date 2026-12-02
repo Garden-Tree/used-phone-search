@@ -44,6 +44,7 @@ export const VIDEOS = {
   // 11/24 12:00 公開（15 は今買いか。14 との差は USB-C と A16・保証1年の店。/iphone/iphone-15 に）
   iphone15Now: { id: "4P5c1LG_57s", title: "中古iPhone 15は今買い？相場9万980円｜14との差2.6万円はUSB-Cの差【2026年11月】", minutes: 9, asOf: "2026-11-22", heading: "iPhone 15 がいま買いかを動画で見る" },
   // 11/23 公開（SE 3 まだ使う？電池交換か、14 Pro・15・17e に替えるか。/iphone/iphone-se-3rd-gen に）
+  se2Keep: { id: "Mn2FL3O2lac", title: "iPhone SE（第2世代）、まだ使う？電池交換は売値の約1.7倍｜あと1.4万円でSE3、小さいままなら13 mini【2026年12月】", minutes: 9, asOf: "2026-12-02", heading: "SE 2 をまだ使うか・替えるかを動画で見る" },
   se3Keep: { id: "oKXwnypRDVs", title: "iPhone SE（第3世代）、まだ使う？電池交換は1万2,000円｜替えるなら14 Pro・15・17eで何が増える？【2026年11月】", minutes: 8, asOf: "2026-11-23", heading: "SE 3 をまだ使うか・替えるかを動画で見る" },
   // 11/25 12:00 公開（17e を新品で買うか、同じ値段の中古の 15 Pro・16 か。/iphone/iphone-17e・iphone-15-pro に）
   e17VsUsed: { id: "ARXtjpbIF2E", title: "17eを新品で買う？同じ12.5万円で中古の15 Pro・16？｜増える機能と、新品にしかないもの【2026年11月】", minutes: 8, asOf: "2026-11-23", heading: "新品の17eと中古の15 Pro・16の比較を動画で見る" },
@@ -70,6 +71,7 @@ export function videoForModel(model: string): Video | null {
   if (model === "iPhone 12") return VIDEOS.iphone12Now;
   if (model === "iPhone 15") return VIDEOS.iphone15Now;
   if (model === "iPhone SE (第3世代)") return VIDEOS.se3Keep;
+  if (model === "iPhone SE (第2世代)") return VIDEOS.se2Keep;
   if (model === "iPhone 11") return VIDEOS.keep1211;
   if (model === "iPhone 14") return VIDEOS.keep14;
   if (model === "iPhone Air") return VIDEOS.bfAir;

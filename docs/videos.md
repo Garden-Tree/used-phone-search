@@ -160,4 +160,4 @@
 | 2026-12-03 | iphone16e-review | （youtube.txt なし・台本／構成案のみ） | | | |
 | 2026-12-04 | battery-long | （youtube.txt なし・台本／構成案のみ） | | | |
 | 2026-12-05 | iphone-guide | （youtube.txt なし・台本／構成案のみ） | | | |
-| 2026-12-05 | se2-keep | iPhone SE（第2世代）、まだ使う？電池交換は売値の約1.7倍｜あと1.2万円でSE3、小さいままなら13 mini【2026年12月】 | 大手中古ショップ18店・約7万件の在庫の相場から、いま買うならどの中古iPhoneがいいかを予算別に選びました。 |  |  |
+| 2026-12-05 | se2-keep | iPhone SE（第2世代）、まだ使う？電池交換は売値の約1.7倍｜あと1.4万円でSE3、小さいままなら13 mini【2026年12月】 | iPhone SE（第2世代）の買取価格: https://used.gadelog.com/iphone/iphone-se-2nd-gen/kaitori?utm_source |  |  |
