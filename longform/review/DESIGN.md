@@ -5,7 +5,7 @@
 ## 使い方
 
 ```
-npx tsx longform/review/server.ts longform/2026-12-01-monthly   # → http://localhost:4300
+npx tsx longform/review/server.ts   # → http://localhost:4300（フォルダを省くといちばん新しく書き出した回・画面の上で切り替え ?dir=）
 ```
 
 - ローカル専用（127.0.0.1 だけで待つ）。Next.js のサイト（app/）とは別。依存を増やさない（node:http と素の HTML/JS）
@@ -58,6 +58,13 @@ npx tsx longform/review/server.ts longform/2026-12-01-monthly   # → http://loc
 - GET /api/data → timeline・transcribe・kana をまとめた JSON
 - POST /api/preview { text, who } → shorts/voice.ts の speakable＋渡された直し → VOICEVOX → wav を返す（キャッシュに書かない）
 - POST /api/review → review.json
+
+## 12/2 の使いやすさの直し
+- 行は1行に詰め、いまの行だけ広げる（聞こえ・字幕・読み・読みの直し・メモ）。要確認の行は聞こえも出す
+- 台詞と聞こえの違いを色で（赤＝台詞にあって聞こえに無い・黄＝聞こえだけ。記号を除いた文字の最長共通部分）
+- 字幕の注意は「1秒に12字超」だけ（28字・1.2秒は書き出しが2行に切るので外した）
+- 1＝OK で次の行へ・2＝NG でメモ欄へ・N＝次のまだ見ていない要確認・R＝この行を動画でもう一度・L＝くり返し・[ ]＝速さ（1〜2倍・ブラウザに覚える）
+- 上に進み具合（見た数・NG・要確認の残り）。絞り込みに件数と「メモあり」
 
 ## やらないこと（v1）
 - 台本・data.json・READING_FIXES の自動書き換え、書き出し直し（Claude が review.json を読んでやる）

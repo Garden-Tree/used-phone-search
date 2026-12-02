@@ -17,8 +17,7 @@
       "runtimeExecutable": "npx",
       "runtimeArgs": [
         "tsx",
-        "longform/review/server.ts",
-        "longform/2026-12-01-monthly"
+        "longform/review/server.ts"
       ],
       "port": 4300
     }

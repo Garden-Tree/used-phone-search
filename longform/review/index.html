@@ -8,17 +8,22 @@
 :root{--bg:#111827;--panel:#1f2937;--line:#374151;--fg:#e5e7eb;--dim:#9ca3af;--red:#ef4444;--dred:#991b1b;--yel:#facc15;--yelbg:#4d3f0a;--ok:#22c55e;--acc:#38bdf8}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,"Yu Gothic UI",sans-serif;height:100vh;display:flex;flex-direction:column;overflow:hidden}
-header{padding:6px 14px;background:#0b1220;border-bottom:1px solid var(--line);display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
-header b{font-size:15px}
-header .n{color:var(--yel)}
+header{padding:6px 12px;background:#0b1220;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+select{background:#0b1220;color:var(--fg);border:1px solid var(--line);border-radius:3px;font:inherit;padding:2px 4px;max-width:340px}
+#prog{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+#bar{width:140px;height:8px;background:#374151;border-radius:4px;overflow:hidden;display:flex}
+#bar i{display:block;height:100%}
+.n{color:var(--yel)}
 #save{margin-left:auto;color:var(--dim);font-size:12px}
-main{flex:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:0}
-#left{display:flex;flex-direction:column;min-height:0;overflow-y:auto;padding:10px 12px;gap:8px;border-right:1px solid var(--line)}
-video{width:100%;max-height:44vh;background:#000;display:block}
-#sub{background:#000;border:1px solid var(--line);padding:10px 14px;min-height:76px;font-size:24px;font-weight:700;text-align:center;line-height:1.4}
-#strip{position:relative;height:46px;background:var(--panel);cursor:pointer;border:1px solid var(--line)}
-#strip .band{position:absolute;top:0;height:20px;border-right:1px solid #000;overflow:hidden;font-size:11px;padding:0 3px;white-space:nowrap;color:#000;opacity:.85}
-#strip .tick{position:absolute;top:22px;height:22px;width:2px;background:#6b7280}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);min-height:0}
+#left{display:flex;flex-direction:column;min-height:0;overflow-y:auto;padding:8px 10px;gap:6px;border-right:1px solid var(--line)}
+#left>*{flex-shrink:0}
+video{width:100%;max-height:58vh;background:#000;display:block}
+#ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#ctl .sep{width:1px;height:18px;background:var(--line);margin:0 2px}
+#strip{position:relative;height:44px;background:var(--panel);cursor:pointer;border:1px solid var(--line);overflow:hidden}
+#strip .band{position:absolute;top:0;height:18px;border-right:1px solid #000;overflow:hidden;font-size:11px;line-height:18px;padding:0 3px;white-space:nowrap;color:#000;opacity:.85}
+#strip .tick{position:absolute;top:21px;height:20px;width:2px;background:#6b7280}
 #strip .tick.warn{background:var(--red);width:3px}
 #strip .tick.ng{background:var(--dred);width:4px;outline:1px solid #fff4}
 #strip .tick.ok{background:var(--ok)}
@@ -34,48 +39,71 @@ textarea,input[type=text]{background:#0b1220;color:var(--fg);border:1px solid va
 textarea{width:100%;resize:vertical}
 button{background:#374151;color:var(--fg);border:1px solid #4b5563;border-radius:3px;padding:2px 8px;cursor:pointer;font:inherit}
 button:hover{background:#4b5563}
+button.act{background:var(--acc);color:#000;border-color:var(--acc)}
 button.on-ok{background:var(--ok);color:#000}
 button.on-ng{background:var(--red);color:#000}
 #right{display:flex;flex-direction:column;min-height:0}
-#filters{padding:6px 10px;border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center}
-#filters button.act{background:var(--acc);color:#000}
+#filters{padding:6px 10px;border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 #list{flex:1;overflow-y:auto}
-.ch{position:sticky;top:0;background:#0b1220;padding:3px 10px;font-weight:700;border-top:1px solid var(--line);border-bottom:1px solid var(--line);z-index:1}
-.row{padding:6px 10px;border-bottom:1px solid #2a3443;border-left:4px solid transparent;cursor:pointer}
-.row.cur{background:#16324a;border-left-color:var(--acc)}
+.ch{position:sticky;top:0;background:#0b1220;padding:3px 10px;font-weight:700;border-top:1px solid var(--line);border-bottom:1px solid var(--line);z-index:1;font-size:13px}
+.row{padding:4px 10px;border-bottom:1px solid #2a3443;border-left:4px solid transparent;cursor:pointer}
+.row.cur{background:#16324a;border-left-color:var(--acc);padding:8px 10px}
 .row.warn{border-left-color:var(--red)}
 .row.ng{border-left-color:var(--dred);background:#2a1414}
 .row.cur.ng{background:#3a1a24}
-.row.okk .st{color:var(--ok)}
-.top{display:flex;gap:8px;align-items:center}
-.t{color:var(--dim);font-variant-numeric:tabular-nums;min-width:42px}
-.who{color:var(--acc);min-width:62px;font-size:12px}
+.row.okk{opacity:.6}
+.row.okk.cur{opacity:1}
+.top{display:flex;gap:6px;align-items:flex-start}
+.t{color:var(--dim);font-variant-numeric:tabular-nums;min-width:36px;font-size:12px;padding-top:2px}
+.who{min-width:18px;font-size:12px;padding-top:2px;font-weight:700}
 .txt{flex:1}
-.f{margin-top:3px;font-size:12px;color:var(--dim)}
+.btns{display:flex;gap:3px;flex-shrink:0}
+.btns button{padding:0 7px}
+.f{margin-top:2px;font-size:12px;color:var(--dim);padding-left:60px}
 .f b{color:var(--fg);font-weight:500}
+del,ins{text-decoration:none;border-radius:2px}
+del{background:#7f1d1d;color:#fecaca}
+ins{background:#4d3f0a;color:var(--yel)}
 .pg{display:inline-block;border:1px solid var(--line);padding:0 5px;margin:1px 3px 1px 0;border-radius:3px;color:var(--fg)}
 .pg.y{border-color:var(--yel)}
-.kana i{font-style:normal;opacity:.4}
-.sc{display:inline-block;padding:0 5px;border-radius:3px;background:#065f46;color:#fff;font-size:11px}
+.kana i{font-style:normal;opacity:.35}
+.sc{display:inline-block;padding:0 5px;border-radius:3px;background:#065f46;color:#fff;font-size:11px;flex-shrink:0;margin-top:2px}
 .sc.warn{background:var(--red)}
-.fix{margin-top:4px;display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.fix{margin-top:4px;display:flex;gap:4px;align-items:center;flex-wrap:wrap;padding-left:60px;font-size:12px}
 .fix input{width:110px}
-.memo{width:100%;margin-top:3px}
+.memo{width:calc(100% - 60px);margin:4px 0 0 60px}
+.memotxt{color:var(--yel);font-size:12px;padding-left:60px}
 .hint{color:var(--dim);font-size:12px}
 .mono{font:12px ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-all;color:var(--dim)}
+#keys{position:fixed;right:12px;top:44px;background:#0b1220;border:1px solid var(--line);padding:10px 14px;z-index:5;display:none;font-size:13px}
+#keys.show{display:block}
+#keys td{border:none;padding:1px 8px 1px 0}
+kbd{background:#374151;border-radius:3px;padding:0 5px;font:12px ui-monospace,Consolas,monospace}
 </style>
 </head>
 <body>
 <header>
-  <b id="title">横動画の確認</b>
-  <span id="summary"></span>
-  <span class="hint">Space 再生/停止 · J/K 前/次の行 · 1 OK · 2 NG · P 行の声</span>
+  <select id="dir" title="確かめる回"></select>
+  <span id="prog"></span>
   <span id="save"></span>
+  <button id="keybtn" title="キー操作">キー ?</button>
 </header>
+<div id="keys"><table>
+  <tr><td><kbd>Space</kbd></td><td>動画の再生／停止</td></tr>
+  <tr><td><kbd>J</kbd> <kbd>K</kbd> ／ <kbd>↑</kbd> <kbd>↓</kbd></td><td>前／次の行</td></tr>
+  <tr><td><kbd>1</kbd></td><td>OK にして次の行へ</td></tr>
+  <tr><td><kbd>2</kbd></td><td>NG にしてメモ欄へ</td></tr>
+  <tr><td><kbd>N</kbd></td><td>次の「まだ見ていない要確認」へ</td></tr>
+  <tr><td><kbd>R</kbd></td><td>この行を動画でもう一度</td></tr>
+  <tr><td><kbd>L</kbd></td><td>この行をくり返す（オン／オフ）</td></tr>
+  <tr><td><kbd>P</kbd></td><td>この行の声だけ</td></tr>
+  <tr><td><kbd>M</kbd></td><td>メモ欄へ（<kbd>Esc</kbd> で戻る）</td></tr>
+  <tr><td><kbd>[</kbd> <kbd>]</kbd></td><td>速さを下げる／上げる</td></tr>
+</table></div>
 <main>
   <section id="left">
-    <video id="v" src="/video" controls preload="metadata"></video>
-    <div id="sub"></div>
+    <video id="v" controls preload="metadata"></video>
+    <div id="ctl"></div>
     <div id="strip"></div>
     <div class="panel" id="scene"></div>
   </section>
@@ -91,13 +119,19 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = (t) => { t = Math.max(0, t); const m = Math.floor(t / 60), s = Math.floor(t % 60); return m + ":" + String(s).padStart(2, "0"); };
 const COLORS = ["#7dd3fc", "#fde68a", "#86efac", "#fca5a5", "#c4b5fd", "#fdba74", "#a5f3fc", "#f9a8d4"];
+const WHO_COLORS = ["#86efac", "#f9a8d4", "#7dd3fc", "#fde68a"];
+const SPEEDS = [1, 1.25, 1.5, 2];
+const store = { get(k, d) { try { const v = localStorage.getItem("review:" + k); return v === null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem("review:" + k, JSON.stringify(v)); } catch {} } };
 const v = $("#v"), au = $("#a");
-let D, review, lines = [], filter = "all", cur = -1, logNums = new Set(), saveTimer = null, userScroll = 0;
+let D, Q = "", review, lines = [], filter = store.get("filter", "all"), cur = -1, logNums = new Set(), saveTimer = null, userScroll = 0, loop = false, whoColor = {};
 
 const keyOf = (l) => l.ch + "-" + l.i;
-const st = (l) => (review.lines[keyOf(l)] || {}).status || "";
+const rv = (l) => review.lines[keyOf(l)] || {};
+const st = (l) => rv(l).status || "";
 const warn = (l) => !!(l.check && l.check.score < 0.85);
-const pagesBad = (l) => (l.pages || []).some((p) => [...p.text].length > 28 || p.end - p.start < 1.2);
+// 字幕のページは書き出しが2行に収まるよう切っている。見るのは「速すぎて読めない」ページだけ（1秒に12字超・短い相づちは除く）
+const pageBad = (p) => [...p.text].length >= 8 && [...p.text].length / Math.max(0.1, p.end - p.start) > 12;
+const pagesBad = (l) => (l.pages || []).some(pageBad);
 
 function setSave(t) { $("#save").textContent = t; }
 function save() {
@@ -106,43 +140,91 @@ function save() {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(async () => {
     try {
-      const r = await fetch("/api/review", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(review) });
+      const r = await fetch("/api/review" + Q, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(review) });
       setSave(r.ok ? "保存済み " + new Date().toLocaleTimeString() : "保存に失敗 " + r.status);
     } catch (e) { setSave("保存に失敗: " + e.message); }
-  }, 150);
+  }, 200);
+  paintProgress();
 }
 
+// ---- 台詞と聞こえの違い（記号と空白を除き、文字の最長共通部分で比べる） ----
+const normCh = (c) => c.normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g, (k) => String.fromCharCode(k.charCodeAt(0) - 0x60));
+const skipCh = (c) => /[\s、。,.!?！？「」『』（）()・…ー〜~:：;；"'”“]/.test(c);
+function diff(a, b) {
+  const A = [...a], B = [...b];
+  const ia = A.map((c, i) => i).filter((i) => !skipCh(A[i])), ib = B.map((c, i) => i).filter((i) => !skipCh(B[i]));
+  const x = ia.map((i) => normCh(A[i])), y = ib.map((i) => normCh(B[i]));
+  const n = x.length, m = y.length, L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = x[i] === y[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const okA = new Set(), okB = new Set();
+  for (let i = 0, j = 0; i < n && j < m;) { if (x[i] === y[j]) { okA.add(ia[i]); okB.add(ib[j]); i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++; }
+  const mark = (C, ok, tag) => { let h = "", open = false; C.forEach((c, i) => { const bad = !skipCh(c) && !ok.has(i); if (bad && !open) { h += `<${tag}>`; open = true; } if (!bad && open) { h += `</${tag}>`; open = false; } h += esc(c); }); return h + (open ? `</${tag}>` : ""); };
+  return { a: mark(A, okA, "del"), b: mark(B, okB, "ins") };
+}
+
+// ---- 読み込み ----
 async function init() {
-  D = await (await fetch("/api/data")).json();
+  const want = new URLSearchParams(location.search).get("dir");
+  D = await (await fetch("/api/data" + (want ? "?dir=" + encodeURIComponent(want) : ""))).json();
+  if (D.error) throw new Error(D.error);
+  Q = "?dir=" + encodeURIComponent(D.dir);
+  if (!want) history.replaceState(null, "", Q);
+  document.title = "確認: " + D.dir.replace(/^longform\//, "");
+  $("#dir").innerHTML = (D.dirs || []).map((d) => `<option value="${esc(d.dir)}" ${d.dir === D.dir ? "selected" : ""}>${esc(d.name)}${d.reviewed ? " ✓" : ""}${d.video ? "" : "（動画なし）"}</option>`).join("");
+  $("#dir").onchange = (e) => { location.search = "?dir=" + encodeURIComponent(e.target.value); };
   const r = D.review && typeof D.review === "object" ? D.review : {};
   review = { video: "video.mp4", lines: {}, readingFixes: [], screenNotes: {}, ...r };
   review.lines = review.lines || {}; review.readingFixes = review.readingFixes || []; review.screenNotes = review.screenNotes || {};
-  $("#title").textContent = "確認: " + D.dir;
   for (const c of D.timeline.chapters) c.lines.forEach((l, i) => { l.ch = c.index; l.i = i + 1; l.chTitle = c.title; lines.push(l); });
   lines.sort((a, b) => a.start - b.start);
+  [...new Set(lines.map((l) => l.who))].forEach((w, k) => { whoColor[w] = WHO_COLORS[k % WHO_COLORS.length]; });
   for (const m of (D.log || "").replace(/(\d),(?=\d{3})/g, "$1").matchAll(/\d{4,}/g)) logNums.add(m[0]);
-  const total = D.timeline.total || Math.max(...lines.map((l) => l.end));
-  D.total = total;
-  const nw = lines.filter(warn).length;
-  $("#summary").innerHTML = `<span id="vlen">台詞 ${fmt(total)}</span> · ${lines.length}行 · <span class="n">要確認 ${nw}</span>` +
-    (D.hasTranscribe ? "" : ' · <span class="n">文字起こし結果なし</span>') + (D.hasVideo ? "" : ' · <span class="n">video.mp4 なし</span>');
-  const v = document.querySelector("video");
-  if (v) v.addEventListener("loadedmetadata", () => { const e = document.getElementById("vlen"); if (e) e.textContent = `動画 ${fmt(v.duration)}（台詞 ${fmt(total)}）`; });
-  buildFilters(); buildStrip(); buildList(); update();
+  D.total = D.timeline.total || Math.max(...lines.map((l) => l.end));
+  if (D.hasVideo) v.src = "/video" + Q; else v.poster = "";
+  v.playbackRate = store.get("speed", 1);
+  buildCtl(); buildFilters(); buildStrip(); buildList(); update(true); paintProgress();
+  if (!D.hasVideo) setSave("video.mp4 がありません（声と字幕だけ確かめられます）");
+  else if (!D.hasTranscribe) setSave("文字起こしの結果なし: python longform/transcribe-check.py " + D.dir);
 }
+
+function paintProgress() {
+  const N = lines.length, ok = lines.filter((l) => st(l) === "ok").length, ng = lines.filter((l) => st(l) === "ng").length;
+  const left = lines.filter((l) => warn(l) && !st(l)).length;
+  $("#prog").innerHTML = `<span id="bar"><i style="width:${ok / N * 100}%;background:var(--ok)"></i><i style="width:${ng / N * 100}%;background:var(--red)"></i></span>` +
+    `<span>見た ${ok + ng}/${N}</span>` + (ng ? `<span style="color:var(--red)">NG ${ng}</span>` : "") +
+    `<span class="${left ? "n" : "hint"}">要確認の残り ${left}</span><span class="hint">動画 ${fmt(D.total)}</span>`;
+  const counts = { all: N, warn: lines.filter(warn).length, ng, todo: N - ok - ng, memo: lines.filter((l) => rv(l).memo).length };
+  document.querySelectorAll("#filters button[data-f]").forEach((b) => { b.querySelector("span").textContent = counts[b.dataset.f]; });
+}
+
+function buildCtl() {
+  const sp = v.playbackRate;
+  $("#ctl").innerHTML = `<button data-c="prev" title="前の行 (J)">◀ 前</button><button data-c="replay" title="この行をもう一度 (R)">↻ この行</button><button data-c="next" title="次の行 (K)">次 ▶</button>` +
+    `<button data-c="loop" class="${loop ? "act" : ""}" title="この行をくり返す (L)">くり返し</button><span class="sep"></span>` +
+    SPEEDS.map((s) => `<button data-c="speed" data-s="${s}" class="${s === sp ? "act" : ""}">${s}×</button>`).join("") +
+    `<span class="sep"></span><button data-c="nextwarn" title="次のまだ見ていない要確認 (N)">次の要確認 ⇥</button>`;
+  $("#ctl").onclick = (e) => {
+    const b = e.target.closest("button[data-c]"); if (!b) return;
+    const c = b.dataset.c;
+    if (c === "prev") go(cur - 1); else if (c === "next") go(cur + 1); else if (c === "replay") replay();
+    else if (c === "loop") { loop = !loop; buildCtl(); } else if (c === "speed") setSpeed(+b.dataset.s); else if (c === "nextwarn") nextWarn();
+  };
+}
+function setSpeed(s) { v.playbackRate = s; store.set("speed", s); buildCtl(); }
 
 function buildFilters() {
   const f = $("#filters");
-  f.innerHTML = [["all", "全部"], ["warn", "要確認"], ["ng", "NG"], ["todo", "未確認"]].map(([k, n]) => `<button data-f="${k}" class="${k === filter ? "act" : ""}">${n}</button>`).join("") + '<span class="hint" id="fcount"></span>';
-  f.onclick = (e) => { const b = e.target.closest("button[data-f]"); if (!b) return; filter = b.dataset.f; buildFilters(); buildList(); update(); };
+  f.innerHTML = [["all", "全部"], ["warn", "要確認"], ["todo", "未確認"], ["ng", "NG"], ["memo", "メモあり"]].map(([k, n]) => `<button data-f="${k}" class="${k === filter ? "act" : ""}">${n} <span></span></button>`).join("") +
+    '<span class="hint">赤字＝台詞にあって聞こえに無い・黄字＝聞こえだけにある</span>';
+  f.onclick = (e) => { const b = e.target.closest("button[data-f]"); if (!b) return; filter = b.dataset.f; store.set("filter", filter); buildFilters(); buildList(); paintProgress(); };
 }
-const pass = (l) => filter === "all" || (filter === "warn" && warn(l)) || (filter === "ng" && st(l) === "ng") || (filter === "todo" && !st(l));
+const pass = (l) => filter === "all" || (filter === "warn" && warn(l)) || (filter === "ng" && st(l) === "ng") || (filter === "todo" && !st(l)) || (filter === "memo" && !!rv(l).memo);
 
 function buildStrip() {
   const s = $("#strip"), T = D.total;
   let h = "";
   D.timeline.chapters.forEach((c, k) => { h += `<div class="band" style="left:${c.start / T * 100}%;width:${(c.end - c.start) / T * 100}%;background:${COLORS[k % COLORS.length]}" title="${esc(c.title)}">${c.index} ${esc(c.title)}</div>`; });
-  lines.forEach((l, n) => { h += `<div class="tick" data-n="${n}" style="left:${l.start / T * 100}%"></div>`; });
+  lines.forEach((l, n) => { h += `<div class="tick" data-n="${n}" style="left:${l.start / T * 100}%" title="${fmt(l.start)} ${esc(l.text)}"></div>`; });
   h += '<div class="head" id="head"></div>';
   s.innerHTML = h;
   s.onclick = (e) => { const r = s.getBoundingClientRect(); seek((e.clientX - r.left) / r.width * T); };
@@ -150,47 +232,62 @@ function buildStrip() {
 function paintTicks() {
   document.querySelectorAll("#strip .tick").forEach((t) => {
     const l = lines[+t.dataset.n];
-    t.className = "tick" + (st(l) === "ng" ? " ng" : warn(l) ? " warn" : st(l) === "ok" ? " ok" : "");
+    t.className = "tick" + (st(l) === "ng" ? " ng" : st(l) === "ok" ? " ok" : warn(l) ? " warn" : "");
   });
 }
 
 function rowHtml(l, n) {
-  const m = l.meta, c = l.check, k = keyOf(l), rv = review.lines[k] || {};
-  const kana = m && m.kana ? esc(m.kana).replace(/(['\/_])/g, "<i>$1</i>") : "";
-  const pages = (l.pages || []).map((p) => { const bad = [...p.text].length > 28 || p.end - p.start < 1.2; return `<span class="pg${bad ? " y" : ""}" title="${[...p.text].length}字 ${(p.end - p.start).toFixed(2)}秒">${esc(p.text)}</span>`; }).join("");
+  const m = l.meta, c = l.check, k = keyOf(l), r = rv(l), isCur = n === cur;
+  const d = c ? diff(l.text, c.heard) : null;
+  const sc = c ? `<span class="sc ${c.score < 0.85 ? "warn" : ""}" title="台詞と聞こえの近さ（0.85 未満＝要確認）">${c.score.toFixed(2)}</span>` : "";
+  const cls = ["row", st(l) === "ng" ? "ng" : warn(l) && !st(l) ? "warn" : "", st(l) === "ok" ? "okk" : "", isCur ? "cur" : ""].join(" ");
+  let h = `<div class="${cls}" data-n="${n}">
+  <div class="top"><span class="t">${fmt(l.start)}</span><span class="who" style="color:${whoColor[l.who]}" title="${esc(l.who)}">${esc([...l.who][0])}</span>
+   <span class="txt">${d && (isCur || warn(l)) ? d.a : esc(l.text)}</span>${sc}
+   <span class="btns"><button data-a="play" title="この行の声だけ (P)">▶</button><button data-a="ok" class="${st(l) === "ok" ? "on-ok" : ""}" title="OK (1)">✓</button><button data-a="ng" class="${st(l) === "ng" ? "on-ng" : ""}" title="NG (2)">✗</button></span></div>`;
+  if (c && (isCur || (warn(l) && st(l) !== "ok"))) h += `<div class="f">聞こえ: <b>${d.b}</b></div>`;
+  if (isCur || pagesBad(l)) {
+    const pages = (l.pages || []).map((p) => `<span class="pg${pageBad(p) ? " y" : ""}" title="${[...p.text].length}字 ${(p.end - p.start).toFixed(2)}秒（1秒に${([...p.text].length / Math.max(0.1, p.end - p.start)).toFixed(1)}字）">${esc(p.text)}</span>`).join("");
+    if (isCur || pages) h += `<div class="f">字幕${pagesBad(l) ? '<span class="n">（1秒に12字超＝速くて読みにくい）</span>' : ""}: ${pages || "-"}</div>`;
+  }
   const fx = review.readingFixes.filter((x) => x.line === k).map((x) => `${esc(x.from)}→${esc(x.to)}`).join(" / ");
-  return `<div class="row ${st(l) === "ng" ? "ng" : warn(l) ? "warn" : ""} ${st(l) === "ok" ? "okk" : ""}" data-n="${n}">
-  <div class="top"><span class="t">${fmt(l.start)}</span><span class="who">${esc(l.who)}</span><span class="txt">${esc(l.text)}</span>
-   <button data-a="play" title="この行の声だけ (P)">▶</button>
-   <button data-a="ok" class="${st(l) === "ok" ? "on-ok" : ""}">✓</button><button data-a="ng" class="${st(l) === "ng" ? "on-ng" : ""}">✗</button></div>
-  <div class="f">字幕: ${pages || "-"}</div>
-  <div class="f kana">読み: <b>${kana || "-"}</b></div>
-  <div class="f">聞こえ: ${c ? `<b>${esc(c.heard)}</b> <span class="sc ${c.score < 0.85 ? "warn" : ""}">${c.score.toFixed(2)}${c.score < 0.85 ? " 要確認" : ""}</span>` : "-"}${l.estimated ? " · 秒は推定" : ""}${l.stale ? " · 古い" : ""}</div>
+  if (isCur) {
+    const kana = m && m.kana ? esc(m.kana).replace(/(['\/_])/g, "<i>$1</i>") : "";
+    h += `<div class="f kana">読み: <b>${kana || "-"}</b>${l.estimated ? " · 秒は推定" : ""}${l.stale ? ' · <span class="n">声が古い</span>' : ""}</div>
   <div class="fix">読みの直し <input type="text" data-r="from" placeholder="何でも"> → <input type="text" data-r="to" placeholder="なんでも">
    <button data-a="try">試聴</button><button data-a="savefix">保存</button> <span class="hint" data-r="msg">${fx ? "保存済み: " + fx : ""}</span></div>
-  <input type="text" class="memo" data-a="memo" placeholder="メモ" value="${esc(rv.memo || "")}">
-</div>`;
+  <input type="text" class="memo" data-a="memo" placeholder="メモ（M）" value="${esc(r.memo || "")}">`;
+  } else {
+    if (r.memo) h += `<div class="memotxt">メモ: ${esc(r.memo)}</div>`;
+    if (fx) h += `<div class="memotxt">読みの直し: ${fx}</div>`;
+  }
+  return h + "</div>";
 }
 
 function buildList() {
   let h = "", last = null, shown = 0;
   lines.forEach((l, n) => {
-    if (!pass(l)) return;
+    if (!pass(l) && n !== cur) return;
     shown++;
     if (l.ch !== last) { last = l.ch; h += `<div class="ch">章${l.ch} ${esc(l.chTitle)}</div>`; }
     h += rowHtml(l, n);
   });
   $("#list").innerHTML = h || '<div class="hint" style="padding:12px">該当する行がありません</div>';
-  const fc = $("#fcount"); if (fc) fc.textContent = shown + "/" + lines.length + "行";
   paintTicks();
-  highlight(true);
+  scrollCur(true);
 }
 
 function rowEl(n) { return document.querySelector(`#list .row[data-n="${n}"]`); }
-function highlight(scroll) {
-  document.querySelectorAll("#list .row.cur").forEach((e) => e.classList.remove("cur"));
+function scrollCur(force) {
   const e = rowEl(cur);
-  if (e) { e.classList.add("cur"); if (scroll && Date.now() - userScroll > 2500) e.scrollIntoView({ block: "center", behavior: "smooth" }); }
+  if (e && (force || Date.now() - userScroll > 2500)) e.scrollIntoView({ block: "center", behavior: force ? "auto" : "smooth" });
+}
+function rerow(n) { const e = rowEl(n); if (e && lines[n]) e.outerHTML = rowHtml(lines[n], n); }
+function setCur(n) {
+  if (n === cur) return;
+  const prev = cur; cur = n;
+  if (filter !== "all" && ((prev >= 0 && !pass(lines[prev])) || (n >= 0 && !rowEl(n)))) { buildList(); return; }
+  rerow(prev); rerow(n); scrollCur(false);
 }
 $("#list").addEventListener("wheel", () => { userScroll = Date.now(); }, { passive: true });
 
@@ -200,27 +297,32 @@ function lineAt(t) {
   return k;
 }
 function seek(t) { v.currentTime = Math.max(0, t); update(true); }
+function go(n) { if (lines[n]) { userScroll = 0; seek(lines[n].start + 0.01); } }
+function replay() { if (lines[cur]) { au.pause(); seek(lines[cur].start + 0.01); v.play(); } }
+function nextWarn() {
+  for (let k = 1; k <= lines.length; k++) { const n = (cur + k) % lines.length; if (warn(lines[n]) && !st(lines[n])) { go(n); return; } }
+  setSave("まだ見ていない要確認はありません");
+}
+/** 今の絞り込みで次に出る行 */
+function nextShown(n) { for (let k = n + 1; k < lines.length; k++) if (pass(lines[k]) && (filter === "all" || !st(lines[k]) || filter === "ng" || filter === "memo")) return k; return -1; }
 
 let lastCh = null;
 function update(force) {
   const t = v.currentTime || 0;
-  const n = lineAt(t);
-  const l = lines[n];
-  // 字幕
-  let sub = "";
-  if (l) { const p = (l.pages || []).find((p) => t >= p.start && t < p.end) || ((l.pages || []).length === 0 && t < l.end ? { text: l.text } : null); sub = p ? p.text : ""; }
-  $("#sub").textContent = sub;
+  if (loop && lines[cur] && !v.paused && t >= lines[cur].end + 0.15) { v.currentTime = lines[cur].start + 0.01; return; }
+  const n = loop && lines[cur] && t >= lines[cur].start - 0.05 && t < lines[cur].end + 0.3 ? cur : lineAt(t);
   $("#head").style.left = t / D.total * 100 + "%";
-  if (n !== cur || force) { cur = n; highlight(true); }
+  if (n !== cur) setCur(n); else if (force) scrollCur(true);
+  const l = lines[n];
   const ch = l ? l.ch : D.timeline.chapters[0].index;
   if (ch !== lastCh) { lastCh = ch; buildScene(ch); }
 }
 v.addEventListener("timeupdate", () => update());
 v.addEventListener("seeked", () => update());
 v.addEventListener("play", () => { au.pause(); });
-(function raf() { if (!v.paused) update(); requestAnimationFrame(raf); })();
+(function raf() { if (D && !v.paused) update(); requestAnimationFrame(raf); })();
 
-// 画面パネル
+// ---- 画面パネル ----
 function walkNums(o, out) {
   if (typeof o === "number") out.push(o);
   else if (typeof o === "string") { for (const m of o.replace(/(\d),(?=\d{3})/g, "$1").matchAll(/\d{4,}/g)) out.push(m[0]); }
@@ -229,24 +331,21 @@ function walkNums(o, out) {
 }
 const numMissing = (x) => { const s = String(Math.abs(x)).replace(/\.\d+$/, ""); return s.length >= 4 && !logNums.has(s); };
 function cell(val) {
-  if (val === null || val === undefined || val === "") return '<td class="">-</td>';
+  if (val === null || val === undefined || val === "") return "<td>-</td>";
   if (typeof val === "number" || typeof val === "string" && /^[\d,]{4,}$/.test(val)) {
     const n = typeof val === "number" ? val : Number(val.replace(/,/g, ""));
     const bad = numMissing(n);
     return `<td class="num ${bad ? "y" : ""}" ${bad ? 'title="data-query.log に無い数字"' : ""}>${esc(val.toLocaleString ? val.toLocaleString() : val)}</td>`;
   }
-  if (typeof val === "object") {
-    const nums = []; walkNums(val, nums);
-    const bad = nums.some(numMissing);
-    return `<td class="${bad ? "y" : ""}"><span class="mono">${esc(JSON.stringify(val))}</span></td>`;
-  }
   const nums = []; walkNums(val, nums);
-  return `<td class="${nums.some(numMissing) ? "y" : ""}">${esc(val)}</td>`;
+  const bad = nums.some(numMissing);
+  if (typeof val === "object") return `<td class="${bad ? "y" : ""}"><span class="mono">${esc(JSON.stringify(val))}</span></td>`;
+  return `<td class="${bad ? "y" : ""}">${esc(val)}</td>`;
 }
 function objTable(arr) {
   if (!arr.length) return "";
   if (arr.some((x) => !x || typeof x !== "object" || Array.isArray(x))) return `<div class="mono">${esc(JSON.stringify(arr, null, 1))}</div>`;
-  const keys = [...new Set(arr.flatMap((x) => Object.keys(x)))];
+  const keys = [...new Set(arr.flatMap((x) => Object.keys(x)))].filter((k) => arr.some((x) => x[k] !== undefined && x[k] !== null && x[k] !== ""));
   return `<table><tr>${keys.map((k) => `<th>${esc(k)}</th>`).join("")}</tr>${arr.map((x) => `<tr>${keys.map((k) => cell(x[k])).join("")}</tr>`).join("")}</table>`;
 }
 function buildScene(chIndex) {
@@ -254,7 +353,7 @@ function buildScene(chIndex) {
   const el = $("#scene");
   if (!c) { el.innerHTML = ""; return; }
   const sc = c.scene || {};
-  let h = `<h3>章${c.index} 「${esc(c.title)}」の画面 · ${esc(sc.type)} · ${fmt(c.start)}–${fmt(c.end)}</h3>`;
+  let h = `<h3>章${c.index}「${esc(c.title)}」の画面 <span class="hint">${esc(sc.type)} · ${fmt(c.start)}–${fmt(c.end)}</span></h3>`;
   if (sc.heading) h += `<div><b>${esc(sc.heading)}</b>${sc.unit ? ` <span class="hint">単位 ${esc(sc.unit)}</span>` : ""}</div>`;
   const skip = new Set(["type", "heading", "unit", "reveal", "mention", "marks"]);
   for (const [k, val] of Object.entries(sc)) {
@@ -267,26 +366,24 @@ function buildScene(chIndex) {
   }
   if ((c.cues || []).length) h += `<div class="hint" style="margin-top:6px">cues: ${esc((c.cues || []).join(" / "))}</div>`;
   h += `<div class="hint" style="margin-top:6px">黄色 = data-query.log に無い数字（4桁以上）</div>`;
-  h += `<div style="margin-top:6px">画面の直し <textarea id="scnote" rows="2" placeholder="画面の直したいところ">${esc(review.screenNotes[c.index] || "")}</textarea></div>`;
+  h += `<div style="margin-top:6px">画面の直し <textarea id="scnote" rows="2" placeholder="この章の画面で直したいところ">${esc(review.screenNotes[c.index] || "")}</textarea></div>`;
   el.innerHTML = h;
-  $("#scnote").oninput = (e) => { review.screenNotes[c.index] = e.target.value; save(); };
+  $("#scnote").oninput = (e) => { review.screenNotes[c.index] = e.target.value; if (!e.target.value) delete review.screenNotes[c.index]; save(); };
 }
 
-// 行の操作
-function setStatus(n, s) {
+// ---- 行の操作 ----
+function setStatus(n, s, advance) {
   const l = lines[n]; if (!l) return;
   const k = keyOf(l), o = review.lines[k] || {};
   o.status = o.status === s ? "" : s;
   review.lines[k] = o;
   if (!o.status && !o.memo) delete review.lines[k];
-  save(); rerow(n);
+  save(); paintTicks();
+  if (advance && o.status === "ok") { const nx = nextShown(n); if (nx >= 0) { go(nx); if (filter !== "all") buildList(); return; } }
+  if (filter !== "all" && filter !== "ng" && filter !== "memo") buildList(); else rerow(n);
+  if (advance && o.status === "ng") focusMemo();
 }
-function rerow(n) {
-  const e = rowEl(n);
-  paintTicks();
-  if (filter !== "all") { buildList(); return; }
-  if (e) { e.outerHTML = rowHtml(lines[n], n); highlight(false); }
-}
+function focusMemo() { const e = rowEl(cur); const m = e && e.querySelector(".memo"); if (m) { v.pause(); m.focus(); m.select(); } }
 function playLine(n) {
   const l = lines[n]; if (!l || !l.audio) return;
   v.pause();
@@ -301,8 +398,8 @@ async function tryFix(n, row) {
   if (from) fixes.push({ from, to });
   msg.textContent = "合成中…";
   try {
-    const r = await fetch("/api/preview", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: l.text, who: l.who, speaker: l.meta && l.meta.speaker ? l.meta.speaker.id : undefined, fixes, speed: D.timeline.speed }) });
-    if (!r.ok) { let e = ""; try { e = (await r.json()).error; } catch {} msg.textContent = "失敗: " + e; return; }
+    const r = await fetch("/api/preview" + Q, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: l.text, who: l.who, speaker: l.meta && l.meta.speaker ? l.meta.speaker.id : undefined, fixes, speed: D.timeline.speed }) });
+    if (!r.ok) { let e = ""; try { e = (await r.json()).error; } catch {} msg.textContent = "失敗: " + e + "（VOICEVOX は起動している？）"; return; }
     const blob = await r.blob();
     v.pause(); au.src = URL.createObjectURL(blob); au.play();
     msg.textContent = "読み: " + decodeURIComponent(r.headers.get("X-Kana") || "");
@@ -312,9 +409,7 @@ function saveFix(n, row) {
   const from = row.querySelector('[data-r="from"]').value.trim(), to = row.querySelector('[data-r="to"]').value.trim();
   if (!from) return;
   review.readingFixes.push({ from, to, line: keyOf(lines[n]) });
-  save();
-  row.querySelector('[data-r="from"]').value = ""; row.querySelector('[data-r="to"]').value = "";
-  row.querySelector('[data-r="msg"]').textContent = "保存済み: " + review.readingFixes.filter((x) => x.line === keyOf(lines[n])).map((x) => x.from + "→" + x.to).join(" / ");
+  save(); rerow(n);
 }
 
 $("#list").addEventListener("click", (e) => {
@@ -327,7 +422,7 @@ $("#list").addEventListener("click", (e) => {
     else if (a === "try") tryFix(n, row); else if (a === "savefix") saveFix(n, row);
     return;
   }
-  seek(lines[n].start + 0.01);
+  go(n);
 });
 $("#list").addEventListener("input", (e) => {
   if (e.target.dataset.a !== "memo") return;
@@ -336,17 +431,28 @@ $("#list").addEventListener("input", (e) => {
   if (!o.status && !o.memo) delete review.lines[k];
   save();
 });
+$("#list").addEventListener("keydown", (e) => {
+  if (!e.target.matches("input")) return;
+  if (e.key === "Escape" || (e.key === "Enter" && e.target.dataset.a === "memo")) { e.target.blur(); e.preventDefault(); }
+  else if (e.key === "Enter" && e.target.dataset.r) { const row = e.target.closest(".row"); tryFix(+row.dataset.n, row); }
+});
+$("#keybtn").onclick = () => $("#keys").classList.toggle("show");
 
 document.addEventListener("keydown", (e) => {
   if (e.target.matches("input,textarea,select") || e.ctrlKey || e.metaKey || e.altKey) return;
   const k = e.key.toLowerCase();
-  const go = (n) => { if (lines[n]) { seek(lines[n].start + 0.01); } };
   if (e.code === "Space") { e.preventDefault(); au.pause(); v.paused ? v.play() : v.pause(); }
-  else if (k === "j") go(Math.max(0, cur - 1));
-  else if (k === "k") go(Math.min(lines.length - 1, cur + 1));
-  else if (k === "1") setStatus(cur, "ok");
-  else if (k === "2") setStatus(cur, "ng");
+  else if (k === "j" || k === "arrowup") { e.preventDefault(); go(Math.max(0, cur - 1)); }
+  else if (k === "k" || k === "arrowdown") { e.preventDefault(); go(Math.min(lines.length - 1, cur + 1)); }
+  else if (k === "1") { e.preventDefault(); setStatus(cur, "ok", true); }
+  else if (k === "2") { e.preventDefault(); setStatus(cur, "ng", true); }
+  else if (k === "n") nextWarn();
+  else if (k === "r") replay();
+  else if (k === "l") { loop = !loop; buildCtl(); }
   else if (k === "p") playLine(cur);
+  else if (k === "m") { e.preventDefault(); focusMemo(); }
+  else if (k === "[" || k === "]") { const i = SPEEDS.indexOf(v.playbackRate); setSpeed(SPEEDS[Math.max(0, Math.min(SPEEDS.length - 1, (i < 0 ? 0 : i) + (k === "]" ? 1 : -1)))]); }
+  else if (k === "?" || k === "/") $("#keys").classList.toggle("show");
 });
 
 init().catch((e) => { document.body.insertAdjacentHTML("beforeend", `<pre style="color:#f87171;padding:12px">読み込みに失敗: ${esc(e.message)}</pre>`); });

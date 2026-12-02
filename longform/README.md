@@ -150,4 +150,4 @@ npx tsx longform/clip-short.tsx <dir> <開始-終了,…> "<題1>" "<題2>" <名
 
 # 4. 書き出したあとの確認画面（review）
 
-`npx tsx longform/review/server.ts longform/<日付>-<名前>` → http://localhost:4300 。字幕・読み・聞こえ・画面を行ごとに見て、判定とメモを `<dir>/review.json` に残す。設計は `longform/review/DESIGN.md`。
+`npx tsx longform/review/server.ts` → http://localhost:4300（いちばん新しく書き出した回が開く。上の選択で切り替え）。字幕・読み・聞こえ・画面を行ごとに見て、判定とメモを `<dir>/review.json` に残す。キーは画面の「キー ?」。設計は `longform/review/DESIGN.md`。
