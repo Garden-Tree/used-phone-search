@@ -1,0 +1,508 @@
+{
+  "date": "2026-12-03",
+  "shops": 18,
+  "source": "script.md（data-query.log・集計 2026/12/3 15:16 JST・18店）。12/4 に取り直す",
+  "thumbnail": {
+    "lines": [
+      "iPhone 13 mini・12 mini",
+      "まだ使う？"
+    ],
+    "badge": [
+      {
+        "text": "電池交換"
+      },
+      {
+        "text": "1.56万円",
+        "red": true
+      }
+    ],
+    "footer": "13 miniは続投、替えるなら15か17e【2026年12月】"
+  },
+  "bgm": [
+    {
+      "from": 1,
+      "file": "longform/assets/sound/nandeshou.mp3",
+      "vol": 0.094,
+      "credit": "BGM: なんでしょう？ by KK（OpenTracks https://opentracks.com/bgm/detail/710）"
+    },
+    {
+      "from": 2,
+      "file": "longform/assets/sound/pastel-house.mp3",
+      "vol": 0.038,
+      "credit": "BGM: パステルハウス by かずち（OpenTracks）"
+    },
+    {
+      "from": 5,
+      "file": "longform/assets/sound/nichiyou-no-gogo.mp3",
+      "vol": 0.091,
+      "credit": "BGM: 日曜の午後 by KK（OpenTracks）"
+    },
+    {
+      "from": 6,
+      "file": "longform/assets/sound/pastel-house.mp3",
+      "vol": 0.038,
+      "credit": "BGM: パステルハウス by かずち（OpenTracks）"
+    },
+    {
+      "from": 9,
+      "file": "longform/assets/sound/nichiyou-no-gogo.mp3",
+      "vol": 0.091,
+      "credit": "BGM: 日曜の午後 by KK（OpenTracks）"
+    },
+    {
+      "from": 10,
+      "file": "longform/assets/sound/morning-loop.mp3",
+      "vol": 0.046,
+      "credit": "BGM: Morning by しゃろう（OpenTracks）"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "ずんだもんのmini、お昼で電池が赤い",
+      "scene": {
+        "type": "problems",
+        "heading": "ずんだもんのiPhone mini、大ピンチ",
+        "who": "iPhone 12 mini・13 mini 6〜7年目",
+        "img": "longform/assets/irasutoya/battery-low.png",
+        "items": [
+          {
+            "text": "お昼で電池が赤色",
+            "cue": "電池が赤色なのだ"
+          },
+          {
+            "text": "大きいiPhoneはイヤ",
+            "cue": "どれも大きいのだ"
+          },
+          {
+            "text": "小さいiPhoneは13 miniが最後",
+            "cue": "13 miniが最後だもんね"
+          }
+        ],
+        "fx": [
+          {
+            "cue": "電池が赤色なのだ",
+            "off": -0.5,
+            "se": "dodon",
+            "zoom": {
+              "x": 0.06,
+              "y": 0.88,
+              "s": 2.4
+            },
+            "cut": true,
+            "shake": 0.6,
+            "overlay": "longform/assets/fx/burst-zunda.png"
+          },
+          {
+            "cue": "どれも大きいのだ",
+            "after": true,
+            "off": 0.05,
+            "se": "sad"
+          }
+        ]
+      }
+    },
+    {
+      "title": "電池交換は同じ1万5,600円、でも答えが違う",
+      "scene": {
+        "type": "flow",
+        "heading": "13 mini・12 mini、どうする？",
+        "q": "どれを選ぶ？",
+        "keepAll": true,
+        "branches": [
+          {
+            "label": "電池だけ",
+            "answer": "電池交換",
+            "sub": "Appleで1万5,600円",
+            "cue": "電池交換で続投がいちばん",
+            "pick": true
+          },
+          {
+            "label": "小さいまま",
+            "answer": "中古の13 mini",
+            "sub": "売って +約3.3万円",
+            "cue": "同じ大きさの13 miniに上げる"
+          },
+          {
+            "label": "大きくても",
+            "answer": "中古の15",
+            "sub": "売って +約6.4万円",
+            "cue": "少し大きくなってもいいなら中古の15"
+          },
+          {
+            "label": "電池重視",
+            "answer": "新品の17e",
+            "sub": "売って +約9.7万円",
+            "cue": "電池持ちを最優先するなら新品の17e"
+          }
+        ]
+      }
+    },
+    {
+      "title": "13 miniが最後のmini、iOS 27は対応",
+      "scene": {
+        "type": "years",
+        "heading": "発売から今日まで",
+        "start": 2020,
+        "end": 2029,
+        "today": 2026.9,
+        "todayLabel": "2026年12月",
+        "rows": [
+          {
+            "label": "iPhone 12 mini",
+            "from": 2020.87,
+            "cue": "12 miniが2020年で",
+            "pick": true
+          },
+          {
+            "label": "iPhone 13 mini",
+            "from": 2021.7,
+            "cue": "13 miniが2021年で",
+            "pick": true
+          },
+          {
+            "label": "iPhone 15",
+            "from": 2023.7,
+            "cue": "5.4インチのiPhoneは1台も"
+          },
+          {
+            "label": "iPhone 17e",
+            "from": 2026.15,
+            "cue": "5.4インチのiPhoneは1台も"
+          }
+        ],
+        "sweep": "2020年で7年目"
+      }
+    },
+    {
+      "title": "12 miniは売っても1.5万円、電池交換のほうが高い",
+      "scene": {
+        "type": "bars",
+        "heading": "売値と、電池交換",
+        "unit": "円",
+        "rows": [
+          {
+            "label": "13 miniを売る",
+            "median": 28000,
+            "sub": "128GB・良品",
+            "cue": "13 miniの128ギガが約2万8,000円",
+            "say": "約2万8,000円"
+          },
+          {
+            "label": "Appleの電池交換",
+            "median": 15600,
+            "sub": "12 mini・13 mini共通",
+            "cue": "電池交換の1万5,600円より",
+            "say": "15,600円"
+          },
+          {
+            "label": "12 miniを売る",
+            "median": 15000,
+            "sub": "64GB・良品",
+            "cue": "12 miniの64ギガが約1万5,000円",
+            "say": "約1万5,000円",
+            "pick": true,
+            "pickLabel": "-600円"
+          }
+        ]
+      }
+    },
+    {
+      "title": "売って替えるといくら足す？",
+      "scene": {
+        "type": "costs",
+        "heading": "売って替えると、いくら足す？",
+        "unit": "円",
+        "items": [
+          {
+            "label": "電池交換",
+            "parts": [
+              {
+                "label": "Apple公式",
+                "value": 15600
+              }
+            ],
+            "cue": "足すお金を並べるね",
+            "pick": true
+          },
+          {
+            "label": "中古の13 mini",
+            "parts": [
+              {
+                "label": "本体128GB",
+                "value": 47800
+              },
+              {
+                "label": "12 mini売却",
+                "value": 15000,
+                "minus": true
+              }
+            ],
+            "cue": "12 miniから中古の13 mini"
+          },
+          {
+            "label": "中古の15",
+            "parts": [
+              {
+                "label": "本体128GB",
+                "value": 91700
+              },
+              {
+                "label": "13 mini売却",
+                "value": 28000,
+                "minus": true
+              }
+            ],
+            "cue": "13 miniから中古の15"
+          },
+          {
+            "label": "新品の17e",
+            "parts": [
+              {
+                "label": "Apple 256GB",
+                "value": 124800
+              },
+              {
+                "label": "13 mini売却",
+                "value": 28000,
+                "minus": true
+              }
+            ],
+            "cue": "13 miniから新品の17e"
+          }
+        ],
+        "legend": [
+          {
+            "label": "払う",
+            "color": "#3E3BB8"
+          },
+          {
+            "label": "売って戻る",
+            "color": "#1E8A6E",
+            "minus": true
+          }
+        ]
+      }
+    },
+    {
+      "title": "12 miniからなら13 mini：+約3.3万円で電池2時間長く",
+      "scene": {
+        "type": "photo",
+        "heading": "中古の13 miniは同じ大きさで電池が長い",
+        "src": "longform/assets/commons/iphone13mini-display-chinofutaba-up.jpg",
+        "credit": "IPhone 13 mini display — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
+        "points": [
+          {
+            "text": "足すお金 +32,800円",
+            "sub": "12 mini 64GBを売って",
+            "cue": "約3万3,000円だよ"
+          },
+          {
+            "text": "大きさは同じ 131.5mm",
+            "sub": "高さも幅も12 miniと同じ",
+            "cue": "高さも幅もまったく同じ"
+          },
+          {
+            "text": "ビデオ再生 17時間",
+            "sub": "12 miniより+2時間",
+            "cue": "15時間から17時間"
+          },
+          {
+            "text": "A15 Bionic",
+            "sub": "12 miniはA14",
+            "cue": "A14からA15に上がる"
+          },
+          {
+            "text": "注意: 140g・Lightning",
+            "sub": "12 miniより7g重い",
+            "cue": "133グラムから140グラム"
+          }
+        ]
+      }
+    },
+    {
+      "title": "SE第3世代はminiより大きい",
+      "scene": {
+        "type": "bars",
+        "heading": "本体の高さを比べると",
+        "unit": "mm",
+        "rows": [
+          {
+            "label": "12 mini・13 mini",
+            "median": 131.5,
+            "sub": "5.4インチ",
+            "cue": "SE第3世代もあるのだ",
+            "say": "131.5mm"
+          },
+          {
+            "label": "SE（第3世代）",
+            "median": 138.4,
+            "sub": "4.7インチ・Touch ID",
+            "cue": "本体の高さは138.4ミリ",
+            "say": "138.4mm",
+            "pick": true,
+            "pickLabel": "+7mm"
+          },
+          {
+            "label": "iPhone 17e",
+            "median": 146.7,
+            "sub": "6.1インチ",
+            "cue": "15と17eはminiより",
+            "say": "146.7mm"
+          },
+          {
+            "label": "iPhone 15",
+            "median": 147.6,
+            "sub": "6.1インチ",
+            "cue": "15と17eはminiより",
+            "say": "147.6mm"
+          }
+        ]
+      }
+    },
+    {
+      "title": "大きくなってもいいなら15：USB-Cで2倍望遠",
+      "scene": {
+        "type": "photo",
+        "heading": "中古の15はUSB-Cと2倍望遠",
+        "src": "longform/assets/commons/iphone15-back-blue-meidoriyo.jpg",
+        "credit": "Back view of iPhone 15 Blue — メイド理世 / CC BY-SA 4.0 / Wikimedia Commons",
+        "points": [
+          {
+            "text": "足すお金 +63,700円",
+            "sub": "13 mini 128GBを売って",
+            "cue": "約6万4,000円だよ"
+          },
+          {
+            "text": "USB-C・48MP・2倍望遠",
+            "sub": "ケーブル1本で充電",
+            "cue": "充電がUSB-Cになる"
+          },
+          {
+            "text": "ビデオ再生 20時間",
+            "sub": "13 miniより+3時間",
+            "cue": "17時間から20時間"
+          },
+          {
+            "text": "注意: 171g・高さ+16mm",
+            "sub": "6.1インチ・31g重い",
+            "cue": "高さが16ミリ伸びて"
+          },
+          {
+            "text": "Apple Intelligence 非対応",
+            "sub": "A16 Bionic",
+            "cue": "Apple Intelligenceには対応していない"
+          }
+        ],
+        "images": [
+          {
+            "src": "longform/assets/commons/iphone15-usbc-port-kyu3.jpg",
+            "credit": "USB-C port of iPhone 15 — Kyu3 / CC BY-SA 4.0 / Wikimedia Commons",
+            "crop": {
+              "x": 0.25,
+              "y": 0.28,
+              "w": 0.5,
+              "h": 0.36
+            },
+            "cue": "充電がUSB-Cになる"
+          }
+        ]
+      }
+    },
+    {
+      "title": "電池持ち最優先なら17e：新品が中古より安い",
+      "scene": {
+        "type": "photo",
+        "heading": "iPhone 17eは新品が中古より安い",
+        "src": "longform/assets/commons/iphone17e-back-chinofutaba.jpg",
+        "credit": "IPhone 17e backside — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
+        "points": [
+          {
+            "text": "足すお金 +96,800円",
+            "sub": "13 miniを売って新品256GB",
+            "cue": "約9万7,000円だよ"
+          },
+          {
+            "text": "新品124,800円＜中古12.7万円",
+            "sub": "中古256GBの中央値 126,819円",
+            "cue": "新品のほうが安いの"
+          },
+          {
+            "text": "ビデオ再生 26時間",
+            "sub": "13 miniより+9時間",
+            "cue": "ビデオ再生が26時間"
+          },
+          {
+            "text": "169g・AI・アクションボタン",
+            "sub": "A19チップ",
+            "cue": "重さは169グラム"
+          },
+          {
+            "text": "注意: eSIMのみ・高さ+15mm",
+            "sub": "SIMカードは使えない",
+            "cue": "17eはeSIMだけ"
+          }
+        ],
+        "images": [
+          {
+            "src": "longform/assets/commons/iphone17e-pink-kyu3a.jpg",
+            "credit": "IPhone 17e Soft Pink Model — Kyu3a / CC BY-SA 4.0 / Wikimedia Commons",
+            "cue": "eSIMだけなの"
+          }
+        ]
+      }
+    },
+    {
+      "title": "答え：13 miniは電池交換、替えるなら15か17e",
+      "scene": {
+        "type": "flow",
+        "heading": "iPhone 13 mini・12 mini、まだ使う？",
+        "q": "いまの悩みは？",
+        "keepAll": true,
+        "branches": [
+          {
+            "label": "電池だけ",
+            "answer": "電池交換",
+            "sub": "15,600円",
+            "cue": "電池交換がいちばん堅い",
+            "pick": true
+          },
+          {
+            "label": "小さいまま",
+            "answer": "中古の13 mini",
+            "sub": "+32,800円",
+            "cue": "13 miniに上げるかだね"
+          },
+          {
+            "label": "USB-C・望遠",
+            "answer": "中古の15",
+            "sub": "+63,700円",
+            "cue": "USB-Cと望遠の中古の15"
+          },
+          {
+            "label": "電池・AI",
+            "answer": "新品の17e",
+            "sub": "+96,800円",
+            "cue": "電池持ちとAIの新品の17e"
+          }
+        ]
+      }
+    },
+    {
+      "title": "次におすすめの動画",
+      "scene": {
+        "type": "endScreen",
+        "heading": "次はこちらの動画がおすすめ",
+        "videos": [
+          {
+            "id": "oKXwnypRDVs",
+            "title": "iPhone SE（第3世代）、まだ使う？電池交換は1万2,000円"
+          },
+          {
+            "id": "8aCta8Mm1mg",
+            "title": "中古iPhoneおすすめBEST5【2026年12月】5万・7万・9万・11万・15万円の正解"
+          }
+        ]
+      }
+    }
+  ]
+}
