@@ -44,6 +44,8 @@ export const VIDEOS = {
   // 11/24 12:00 公開（15 は今買いか。14 との差は USB-C と A16・保証1年の店。/iphone/iphone-15 に）
   iphone15Now: { id: "4P5c1LG_57s", title: "中古iPhone 15は今買い？相場9万980円｜14との差2.6万円はUSB-Cの差【2026年11月】", minutes: 9, asOf: "2026-11-22", heading: "iPhone 15 がいま買いかを動画で見る" },
   // 11/23 公開（SE 3 まだ使う？電池交換か、14 Pro・15・17e に替えるか。/iphone/iphone-se-3rd-gen に）
+  // 12/3 12:00 公開（XR・XS まだ使う？電池交換か、12・13 Pro・15 に替えるか。/iphone/iphone-xr・iphone-xs に）
+  xrxsKeep: { id: "8wRcYh7III8", title: "iPhone XR・XS、まだ使う？電池交換は売値の2倍｜iOS 27が来ない今、替えるなら12・13 Pro・15【2026年12月】", minutes: 8, asOf: "2026-12-01", heading: "XR・XS をまだ使うか・替えるかを動画で見る" },
   se2Keep: { id: "Mn2FL3O2lac", title: "iPhone SE（第2世代）、まだ使う？電池交換は売値の約1.7倍｜あと1.4万円でSE3、小さいままなら13 mini【2026年12月】", minutes: 9, asOf: "2026-12-02", heading: "SE 2 をまだ使うか・替えるかを動画で見る" },
   se3Keep: { id: "oKXwnypRDVs", title: "iPhone SE（第3世代）、まだ使う？電池交換は1万2,000円｜替えるなら14 Pro・15・17eで何が増える？【2026年11月】", minutes: 8, asOf: "2026-11-23", heading: "SE 3 をまだ使うか・替えるかを動画で見る" },
   // 11/25 12:00 公開（17e を新品で買うか、同じ値段の中古の 15 Pro・16 か。/iphone/iphone-17e・iphone-15-pro に）
@@ -72,6 +74,7 @@ export function videoForModel(model: string): Video | null {
   if (model === "iPhone 15") return VIDEOS.iphone15Now;
   if (model === "iPhone SE (第3世代)") return VIDEOS.se3Keep;
   if (model === "iPhone SE (第2世代)") return VIDEOS.se2Keep;
+  if (model === "iPhone XR" || model === "iPhone XS") return VIDEOS.xrxsKeep;
   if (model === "iPhone 11") return VIDEOS.keep1211;
   if (model === "iPhone 14") return VIDEOS.keep14;
   if (model === "iPhone Air") return VIDEOS.bfAir;
