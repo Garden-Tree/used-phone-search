@@ -1,0 +1,535 @@
+{
+  "date": "2026-12-03",
+  "shops": 18,
+  "source": "script.md（data-query.log・集計 2026/12/3 13:27 JST・18店）。12/3 に取り直し済み",
+  "thumbnail": {
+    "lines": [
+      "iPhone 12 Pro・13 Pro",
+      "まだ使う？"
+    ],
+    "badge": [
+      {
+        "text": "電池交換"
+      },
+      {
+        "text": "1.5万円",
+        "red": true
+      }
+    ],
+    "footer": "13 Proは続投、替えるなら15 Proか17【2026年12月】"
+  },
+  "bgm": [
+    {
+      "from": 1,
+      "file": "longform/assets/sound/nandeshou.mp3",
+      "vol": 0.094,
+      "credit": "BGM: なんでしょう？ by KK（OpenTracks https://opentracks.com/bgm/detail/710）"
+    },
+    {
+      "from": 2,
+      "file": "longform/assets/sound/pastel-house.mp3",
+      "vol": 0.038,
+      "credit": "BGM: パステルハウス by かずち（OpenTracks）"
+    },
+    {
+      "from": 5,
+      "file": "longform/assets/sound/nichiyou-no-gogo.mp3",
+      "vol": 0.091,
+      "credit": "BGM: 日曜の午後 by KK（OpenTracks）"
+    },
+    {
+      "from": 6,
+      "file": "longform/assets/sound/pastel-house.mp3",
+      "vol": 0.038,
+      "credit": "BGM: パステルハウス by かずち（OpenTracks）"
+    },
+    {
+      "from": 9,
+      "file": "longform/assets/sound/nichiyou-no-gogo.mp3",
+      "vol": 0.091,
+      "credit": "BGM: 日曜の午後 by KK（OpenTracks）"
+    },
+    {
+      "from": 10,
+      "file": "longform/assets/sound/morning-loop.mp3",
+      "vol": 0.046,
+      "credit": "BGM: Morning by しゃろう（OpenTracks）"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "ずんだもんのPro、重くて夕方に電池切れ",
+      "scene": {
+        "type": "problems",
+        "heading": "ずんだもんのiPhone Pro、大ピンチ",
+        "who": "iPhone 12 Pro・13 Pro 6〜7年目",
+        "img": "longform/assets/irasutoya/battery-low.png",
+        "items": [
+          {
+            "text": "夕方になると電池が赤色",
+            "cue": "電池が赤色なのだ"
+          },
+          {
+            "text": "200g超えで小指が疲れる",
+            "cue": "200グラム超えてて"
+          },
+          {
+            "text": "充電ケーブルだけLightningのまま",
+            "cue": "Lightningが残ってる"
+          }
+        ],
+        "fx": [
+          {
+            "cue": "電池が赤色なのだ",
+            "off": -0.5,
+            "se": "dodon",
+            "zoom": {
+              "x": 0.06,
+              "y": 0.88,
+              "s": 2.4
+            },
+            "cut": true,
+            "shake": 0.6,
+            "overlay": "longform/assets/fx/burst-zunda.png"
+          },
+          {
+            "cue": "小指がもげる前に",
+            "after": true,
+            "off": 0.05,
+            "se": "sad"
+          }
+        ]
+      }
+    },
+    {
+      "title": "電池交換は同じ1万5,600円、でも答えが違う",
+      "scene": {
+        "type": "flow",
+        "heading": "12 Pro・13 Pro、どうする？",
+        "q": "どれを選ぶ？",
+        "keepAll": true,
+        "branches": [
+          {
+            "label": "電池だけ",
+            "answer": "電池交換",
+            "sub": "Appleで1万5,600円",
+            "cue": "電池だけの悩みなら交換",
+            "pick": true
+          },
+          {
+            "label": "安く上げる",
+            "answer": "中古の13 Pro",
+            "sub": "売って +約4.2万円",
+            "cue": "13 Proに上げる手もある"
+          },
+          {
+            "label": "軽さ・USB-C",
+            "answer": "中古の15 Pro",
+            "sub": "売って +約7.7万円",
+            "cue": "中古の15 Pro"
+          },
+          {
+            "label": "望遠なし",
+            "answer": "iPhone 17",
+            "sub": "無印で120Hz・177g",
+            "cue": "無印の17だよ"
+          }
+        ]
+      }
+    },
+    {
+      "title": "12 Proは7年目・13 Proは6年目、iOS 27は対応",
+      "scene": {
+        "type": "years",
+        "heading": "発売から今日まで",
+        "start": 2020,
+        "end": 2029,
+        "today": 2026.9,
+        "todayLabel": "2026年12月",
+        "rows": [
+          {
+            "label": "iPhone 12 Pro",
+            "from": 2020.8,
+            "cue": "12 Proが2020年で",
+            "pick": true
+          },
+          {
+            "label": "iPhone 13 Pro",
+            "from": 2021.7,
+            "cue": "13 Proが2021年で",
+            "pick": true
+          },
+          {
+            "label": "iPhone 15 Pro",
+            "from": 2023.7,
+            "cue": "13 Proが2021年で"
+          },
+          {
+            "label": "iPhone 17",
+            "from": 2025.7,
+            "cue": "13 Proが2021年で"
+          }
+        ],
+        "sweep": "2020年で7年目"
+      }
+    },
+    {
+      "title": "売値は1.6倍違う、中古の電池は5台に1台だけ",
+      "scene": {
+        "type": "bars",
+        "heading": "128GBの売値と、電池交換",
+        "unit": "円",
+        "rows": [
+          {
+            "label": "13 Proを売る",
+            "median": 38000,
+            "sub": "128GB・良品",
+            "cue": "13 Proが約3万8,000円",
+            "say": "約3万8,000円",
+            "pick": true,
+            "pickLabel": "1.6倍"
+          },
+          {
+            "label": "12 Proを売る",
+            "median": 24000,
+            "sub": "128GB・良品",
+            "cue": "12 Proが約2万4,000円",
+            "say": "約2万4,000円"
+          },
+          {
+            "label": "Appleの電池交換",
+            "median": 15600,
+            "sub": "12 Pro・13 Pro共通",
+            "cue": "5台に1台くらい",
+            "say": "15,600円"
+          }
+        ]
+      }
+    },
+    {
+      "title": "売って替えるといくら足す？",
+      "scene": {
+        "type": "costs",
+        "heading": "売って替えると、いくら足す？",
+        "unit": "円",
+        "items": [
+          {
+            "label": "電池交換",
+            "parts": [
+              {
+                "label": "Apple公式",
+                "value": 15600
+              }
+            ],
+            "cue": "足すお金を並べるね",
+            "pick": true
+          },
+          {
+            "label": "中古の13 Pro",
+            "parts": [
+              {
+                "label": "本体128GB",
+                "value": 65780
+              },
+              {
+                "label": "12 Pro売却",
+                "value": 24000,
+                "minus": true
+              }
+            ],
+            "cue": "12 Proから中古の13 Pro"
+          },
+          {
+            "label": "中古の15 Pro",
+            "parts": [
+              {
+                "label": "本体128GB",
+                "value": 115280
+              },
+              {
+                "label": "13 Pro売却",
+                "value": 38000,
+                "minus": true
+              }
+            ],
+            "cue": "13 Proから中古の15 Pro"
+          },
+          {
+            "label": "中古の17",
+            "parts": [
+              {
+                "label": "本体256GB",
+                "value": 152730
+              },
+              {
+                "label": "13 Pro売却",
+                "value": 42000,
+                "minus": true
+              }
+            ],
+            "cue": "中古の17が約11万1,000円"
+          }
+        ],
+        "legend": [
+          {
+            "label": "払う",
+            "color": "#3E3BB8"
+          },
+          {
+            "label": "売って戻る",
+            "color": "#1E8A6E",
+            "minus": true
+          }
+        ]
+      }
+    },
+    {
+      "title": "12 Proからなら13 Pro：+約4.2万円で120Hzと電池+5時間",
+      "scene": {
+        "type": "photo",
+        "heading": "中古の13 Proは120Hzと電池が別物",
+        "src": "longform/assets/commons/iphone13pro-sierra-rear.jpg",
+        "credit": "iPhone 13 Pro Sierra blue rear — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
+        "points": [
+          {
+            "text": "足すお金 +41,780円",
+            "sub": "12 Pro 128GBを売って",
+            "cue": "約4万2,000円だよ"
+          },
+          {
+            "text": "最大120Hz ProMotion",
+            "sub": "12 Proは60Hz",
+            "cue": "最大120ヘルツのProMotion"
+          },
+          {
+            "text": "光学3倍ズーム",
+            "sub": "12 Proは2倍まで",
+            "cue": "2倍から3倍に伸びる"
+          },
+          {
+            "text": "ビデオ再生 22時間",
+            "sub": "12 Proより+5時間",
+            "cue": "17時間から22時間"
+          },
+          {
+            "text": "注意: 203g・Lightning",
+            "sub": "12 Proより16g重い",
+            "cue": "187グラムから203グラム"
+          }
+        ],
+        "images": [
+          {
+            "src": "longform/assets/commons/iphone13pro-camera-lens.jpg",
+            "credit": "iPhone 13 Pro camera lens group — 人工知能 / CC BY-SA 4.0 / Wikimedia Commons",
+            "cue": "2倍から3倍に伸びる"
+          }
+        ]
+      }
+    },
+    {
+      "title": "本命の15 Pro：16g軽くなってUSB-CとAI対応",
+      "scene": {
+        "type": "photo",
+        "heading": "中古の15 Proは軽さとUSB-CとAIが揃う",
+        "src": "longform/assets/commons/iphone15pro-back-naturaltitanium-meidoriyo.jpg",
+        "credit": "Back view of iPhone 15 Pro Natural titanium — メイド理世 / CC BY-SA 4.0 / Wikimedia Commons",
+        "crop": {
+          "x": 0.29,
+          "y": 0.155,
+          "w": 0.36,
+          "h": 0.3
+        },
+        "points": [
+          {
+            "text": "足すお金 +77,280円",
+            "sub": "13 Pro 128GBを売って",
+            "cue": "約7万7,000円だよ"
+          },
+          {
+            "text": "187g チタニウム",
+            "sub": "13 Proより16g軽い",
+            "cue": "203グラムから187グラム"
+          },
+          {
+            "text": "USB-C・48MP・アクション",
+            "sub": "ケーブル1本で充電",
+            "cue": "ついにUSB-Cになる"
+          },
+          {
+            "text": "Apple Intelligence 対応",
+            "sub": "A17 Proチップ",
+            "cue": "Apple Intelligenceにも対応"
+          },
+          {
+            "text": "注意: 電池23h・望遠3倍",
+            "sub": "13 Proから変化は小さい",
+            "cue": "22時間から23時間"
+          }
+        ],
+        "images": [
+          {
+            "src": "longform/assets/commons/iphone15-usbc-port-kyu3.jpg",
+            "credit": "USB-C port of iPhone 15 — Kyu3 / CC BY-SA 4.0 / Wikimedia Commons",
+            "crop": {
+              "x": 0.25,
+              "y": 0.28,
+              "w": 0.5,
+              "h": 0.36
+            },
+            "cue": "ついにUSB-Cになる"
+          },
+          {
+            "src": "longform/assets/commons/iphone15pro-front-dynamicisland-sploopydoppy.jpg",
+            "credit": "iPhone Dynamic Island — SploopyDoppy / CC0 / Wikimedia Commons（iPhone 15 Pro）",
+            "cue": "Apple Intelligenceにも対応"
+          }
+        ]
+      }
+    },
+    {
+      "title": "望遠がいらないなら17：無印なのに120Hzで30時間",
+      "scene": {
+        "type": "photo",
+        "heading": "iPhone 17は無印なのに120Hzで超軽量",
+        "src": "longform/assets/commons/iphone17-back-lavender-azuresaturn.jpg",
+        "credit": "iPhone 17 (Lavender) — AzureSaturn / CC0 / Wikimedia Commons",
+        "crop": {
+          "x": 0.08,
+          "y": 0.1,
+          "w": 0.84,
+          "h": 0.62
+        },
+        "points": [
+          {
+            "text": "足すお金 +110,730円",
+            "sub": "13 Pro 256GBを売って",
+            "cue": "約11万1,000円だよ"
+          },
+          {
+            "text": "無印でも120Hz ProMotion",
+            "sub": "6.3インチ有機EL",
+            "cue": "最大120ヘルツのProMotionがついた"
+          },
+          {
+            "text": "177g・ビデオ再生30時間",
+            "sub": "13 Proより26g軽い",
+            "cue": "重さが177グラム"
+          },
+          {
+            "text": "注意: 望遠レンズなし",
+            "sub": "光学ズームは2倍まで",
+            "cue": "望遠レンズがないこと"
+          },
+          {
+            "text": "新品159,800円と約7千円差",
+            "sub": "中古256GB 152,730円",
+            "cue": "差が約7,000円しかない"
+          }
+        ],
+        "images": [
+          {
+            "src": "longform/assets/commons/iphone17-black-ahmadalikarim.jpg",
+            "credit": "Black iPhone 17 — Ahmad Ali Karim / CC0 / Wikimedia Commons",
+            "crop": {
+              "x": 0.1,
+              "y": 0.1,
+              "w": 0.8,
+              "h": 0.6
+            },
+            "cue": "ビデオ再生30時間"
+          }
+        ]
+      }
+    },
+    {
+      "title": "5倍望遠がほしいなら16 Pro",
+      "scene": {
+        "type": "gauges",
+        "heading": "ビデオ再生の時間と望遠を比べると",
+        "unit": "時間",
+        "max": 32,
+        "items": [
+          {
+            "label": "12 Pro 2倍",
+            "value": 17,
+            "cue": "約12万5,000円だよ"
+          },
+          {
+            "label": "13 Pro 3倍",
+            "value": 22,
+            "cue": "約12万5,000円だよ"
+          },
+          {
+            "label": "15 Pro 3倍",
+            "value": 23,
+            "cue": "3倍から5倍になる"
+          },
+          {
+            "label": "16 Pro 5倍",
+            "value": 27,
+            "cue": "27時間まで伸びる",
+            "pick": true
+          },
+          {
+            "label": "17 2倍",
+            "value": 30,
+            "cue": "15 Proか17のほうが合う"
+          }
+        ]
+      }
+    },
+    {
+      "title": "答え：13 Proは電池交換、替えるなら15 Proか17",
+      "scene": {
+        "type": "flow",
+        "heading": "iPhone 12 Pro・13 Pro、まだ使う？",
+        "q": "いまの悩みは？",
+        "keepAll": true,
+        "branches": [
+          {
+            "label": "電池だけ",
+            "answer": "電池交換",
+            "sub": "15,600円",
+            "cue": "電池交換がいちばん堅い",
+            "pick": true
+          },
+          {
+            "label": "安く上げる",
+            "answer": "中古の13 Pro",
+            "sub": "+41,780円",
+            "cue": "13 Proに上げると大きく変わる"
+          },
+          {
+            "label": "軽さ・USB-C",
+            "answer": "中古の15 Pro",
+            "sub": "+77,280円",
+            "cue": "中古の15 Pro、望遠は使わない"
+          },
+          {
+            "label": "望遠なし",
+            "answer": "iPhone 17",
+            "sub": "+110,730円",
+            "cue": "120ヘルツと電池持ちが欲しいなら17"
+          }
+        ]
+      }
+    },
+    {
+      "title": "次におすすめの動画",
+      "scene": {
+        "type": "endScreen",
+        "heading": "次はこちらの動画がおすすめ",
+        "videos": [
+          {
+            "id": "8aCta8Mm1mg",
+            "title": "中古iPhoneおすすめBEST5【2026年12月】5万・7万・9万・11万・15万円の正解"
+          },
+          {
+            "id": "vzlNKTznOTY",
+            "title": "iPhone 13、まだ使う？電池交換は1万5,600円"
+          }
+        ]
+      }
+    }
+  ]
+}

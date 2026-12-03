@@ -61,6 +61,11 @@ SETS = {
     "se2keep": dict(dir=HERE / "assets" / "commons", src="iphone-se2-back-red-sethwhales.jpg", cut="iphone-se2-red-back-cut.png",
                     cutline="iphone-se2-red-back-cutline.png", edges=(), layers="se2keep-layers", shrink=8, bright=(1.1, 1.05), sat=1.0,
                     glow=(255, 170, 170, 0.4, 45), place={"se2k-big": (420, -8, 800, 0)}),
+    # pro1213keep（12/3 追加）: 横動画 2026-12-04-iphone12pro-13pro-keep（13・SE3・14・XR・SE2 と同じ形）。iPhone 13 Pro（シエラブルー）の背面・ケースなし
+    #   NutzerAusBerlin / CC0（Commons「IPhone 13 Pro 20260925 Sierrablau.jpg」）。12/3 にケース入り（茅野ふたば）から差し替え（ユーザー）
+    "pro1213keep": dict(dir=HERE / "assets" / "commons", src="iphone13pro-sierra-nocase-nutzer.jpg", cut="iphone13pro-nocase-cut.png",
+                        cutline="iphone13pro-nocase-cutline.png", edges=(), layers="pro1213keep-layers", shrink=8, bright=(1.15, 1.05), sat=1.15,
+                        glow=(150, 190, 255, 0.55, 45), place={"p13k-big": (380, -8, 850, 30)}),
     # 13buy（11/27 追加）: 13 の今買い？。13keep と同じ iPhone 13（スターライト）の切り抜き（Tatsuo Yamashita / CC BY 2.0）を明るくした層
     "13buy": dict(dir=HERE / "assets" / "commons", src="iphone13-tora.jpg", cut="iphone13-tora-flat.png",
                   cutline="iphone13-tora-flat-cutline.png", edges=(), layers="13buy-layers", bright=(1.3, 1.12), sat=1.1,

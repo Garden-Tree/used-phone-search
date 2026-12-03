@@ -113,7 +113,7 @@
 | 2026-11-24 | stockipad | 春日部つむぎ | 実写 | 中古でいちばん多いiPadはiPad（第9世代）！在庫2,534件ランキング |  |  |  |  |
 | 2026-11-25 | stockup | ずんだもん | AI | 先週から在庫がいちばん増えた中古iPhoneはAir！+53件ランキング |  |  |  |  |
 
-## 横動画（44本・台本だけの回を含む）
+## 横動画（45本・台本だけの回を含む）
 
 | 日付 | フォルダ | タイトル | 要約 | 視聴 | ID |
 |---|---|---|---|---|---|
@@ -159,5 +159,6 @@
 | 2026-12-02 | xrxs-keep | iPhone XR・XS、まだ使う？電池交換は売値の2倍｜iOS 27が来ない今、替えるなら12・13 Pro・15【2026年12月】 | iPhone XR の買取価格: https://used.gadelog.com/iphone/iphone-xr/kaitori?utm_source=youtube&utm_ |  |  |
 | 2026-12-03 | iphone16e-review | （youtube.txt なし・台本／構成案のみ） | | | |
 | 2026-12-04 | battery-long | （youtube.txt なし・台本／構成案のみ） | | | |
+| 2026-12-04 | iphone12pro-13pro-keep | iPhone 12 Pro・13 Pro、まだ使う？電池1.6万円の答え｜13 Proは続投、替えるなら15 Proか17【2026年12月】 | iPhone 15 Pro の店ごとの在庫と最安値: https://used.gadelog.com/iphone/iphone-15-pro?utm_source=youtub |  |  |
 | 2026-12-05 | iphone-guide | （youtube.txt なし・台本／構成案のみ） | | | |
 | 2026-12-05 | se2-keep | iPhone SE（第2世代）、まだ使う？電池交換は売値の約1.7倍｜あと1.4万円でSE3、小さいままなら13 mini【2026年12月】 | iPhone SE（第2世代）の買取価格: https://used.gadelog.com/iphone/iphone-se-2nd-gen/kaitori?utm_source |  |  |
