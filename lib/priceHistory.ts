@@ -37,7 +37,8 @@ export async function recordPriceSnapshots(date = jstToday()) {
         minPrice: Math.min(...groups.map((g) => g.minPrice)),
         count: groups.reduce((n, g) => n + g.count, 0),
       },
-      ...groups.map((g) => ({
+      // AirPods など storage=0 統一の機種は ALL_STORAGE と同じなので重複 upsert を省く
+      ...groups.filter((g) => Number(g.key) !== ALL_STORAGE).map((g) => ({
         storage: Number(g.key),
         where: { AND: [where, { storage: Number(g.key) }] },
         minPrice: g.minPrice,

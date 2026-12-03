@@ -1,6 +1,7 @@
 import { findShop, type Shop } from "@/lib/shops";
 import { medianLabel, storageLabel, yen } from "@/lib/format";
 import { isSmartwatch } from "@/lib/watchCatalog";
+import { isAirpods } from "@/lib/airpodsCatalog";
 import type { PriceRow } from "@/lib/modelStats";
 import { appleCheckedJa, type NewVsUsedRow } from "@/lib/applePrices";
 
@@ -33,14 +34,18 @@ export function modelDescription(model: string, stats: { minPrice: number | null
   const mac = /^(?:MacBook|Mac mini|iMac|Mac Studio)/.test(model);
   // Apple Watch（2026-10-15〜）は容量の代わりにケースのサイズ（mm）・通信方式（GPS／GPS+Cellular）で比べる
   const watch = isSmartwatch(model);
+  // Apple AirPods（2026-12-03〜）は容量・電池%がなく、状態ランクとショップで比べる（片耳・ケース単品除外済み）
+  const airpods = isAirpods(model);
+  if (stats.minPrice === null && airpods) return `${model}の中古在庫を大手中古ショップから一括比較。片耳・充電ケース単品を除いた本体セットの状態ランク別・ショップ別の最安値をまとめています。`;
   if (stats.minPrice === null && watch) return `${model}の中古在庫を大手中古ショップから一括比較。ケースのサイズ・通信方式・状態ランク別の最安値をまとめています。`;
   if (stats.minPrice === null) return mac ? `${model}の中古在庫を大手中古ショップから一括比較。メモリ・SSD・状態ランク別の最安値をまとめています。` : `${model}の中古在庫を大手中古ショップから一括比較。容量・状態ランク別の最安値をまとめています。`;
   const top = topStockLabels(stats.byShop).join("・");
   // 相場は在庫がいちばん多い容量の中央値なので容量を添える（容量をまぜた値が高く出るのを防ぐ。10/16〜）
   const med = `${medianLabel(stats.medianStorage, model)}${yen(stats.medianPrice ?? stats.minPrice)}`;
   // 先頭は容量（Watch はサイズ）ごとの最安値（小さい順に3つまで）。「最安」1つだけより自分の容量の値段が分かる（10/18〜。検索のクリック率の改善）
-  const caps = (stats.byStorage ?? []).filter((r) => r.count > 0).sort((a, b) => Number(a.key) - Number(b.key)).slice(0, 3);
+  const caps = (stats.byStorage ?? []).filter((r) => r.count > 0 && Number(r.key) > 0).sort((a, b) => Number(a.key) - Number(b.key)).slice(0, 3);
   const head = caps.length >= 2 ? caps.map((r) => `${storageLabel(r.key, model)} ${yen(r.minPrice)}〜`).join("・") : `最安${yen(stats.minPrice)}`;
+  if (airpods) return `${model}の中古は最安${yen(stats.minPrice)}・${med}。${top}など${stats.shopCount}店の${stats.count.toLocaleString()}件（本体セットのみ）を状態ランク・ショップ別に比較（毎日更新）。`;
   if (watch) return `${model}の中古は${head}・${med}。${top}など${stats.shopCount}店の${stats.count.toLocaleString()}件をケースのサイズ・通信方式・状態ランクで比較（毎日更新）。`;
   if (mac) return `${model}の中古は最安${yen(stats.minPrice)}・${med}。${top}など${stats.shopCount}店の${stats.count.toLocaleString()}件をメモリ・SSD・状態ランクで比較（毎日更新）。`;
   return `${model}の中古は${head}・${med}。${top}など${stats.shopCount}店の${stats.count.toLocaleString()}件を容量・状態ランク・バッテリーで比較（毎日更新）。`;
@@ -55,6 +60,8 @@ export function buildFaq(p: {
   isMac?: boolean;
   /** Apple Watch（2026-10-15〜）。ランクB以上の最安値（バッテリーの条件なし）・保証の言い回し・買うときの注意を Watch 用にする */
   isWatch?: boolean;
+  /** Apple AirPods（2026-12-03〜）。ランクB以上の最安値（バッテリーの条件なし）・保証の言い回し・買うときの注意を AirPods 用にする */
+  isAirpods?: boolean;
   minPrice: number;
   medianPrice: number | null;
   medianStorage?: number | null;
@@ -80,16 +87,18 @@ export function buildFaq(p: {
   ios27?: boolean;
 }): Faq[] {
   const { model } = p;
+  const noRedRom = Boolean(p.isMac || p.isWatch || p.isAirpods);
+  const medianDesc = p.isAirpods ? "相場（中央値）" : `相場（在庫がいちばん多い${p.medianStorage ? storageLabel(p.medianStorage, model) : "容量"}の中央値）`;
   const a1 = [
     `${model}の中古の最安値は${yen(p.minPrice)}${p.cheapestNote ? `（${p.cheapestNote}）` : ""}です。`,
-    p.medianPrice !== null ? `相場（在庫がいちばん多い${p.medianStorage ? storageLabel(p.medianStorage, model) : "容量"}の中央値）は${yen(p.medianPrice)}です。` : "",
-    p.goodMin !== null ? `${p.isMac || p.isWatch ? "ランクB以上" : "ランクB以上・バッテリー85%以上"}に絞ると${yen(p.goodMin)}〜です。` : "",
+    p.medianPrice !== null ? `${medianDesc}は${yen(p.medianPrice)}です。` : "",
+    p.goodMin !== null ? `${noRedRom ? "ランクB以上" : "ランクB以上・バッテリー85%以上"}に絞ると${yen(p.goodMin)}〜です。` : "",
     `現在${p.shopCount}店に${p.count.toLocaleString()}件の在庫があります${p.updatedText ? `（${p.updatedText}時点）` : ""}。`,
   ].join("");
 
   const cheap3 = foldShops(p.byShop).sort((a, b) => a.minPrice - b.minPrice).slice(0, 3);
   const a2 = `${model}の最安値が低い店は、${cheap3
-    .map((s) => `${s.label}（${yen(s.minPrice)}${s.shop ? (p.isMac || p.isWatch ? `・${s.shop.warrantyShort}` : `・${s.shop.warrantyShort}・${s.shop.redRomShort}`) : ""}）`)
+    .map((s) => `${s.label}（${yen(s.minPrice)}${s.shop ? (noRedRom ? `・${s.shop.warrantyShort}` : `・${s.shop.warrantyShort}・${s.shop.redRomShort}`) : ""}）`)
     .join("、")}の順です。価格と在庫は毎日変わるので、買う前に各店の最新の価格をご確認ください。`;
 
   const battery = "多くの店でバッテリー最大容量は値段に反映されていないので、同じ値段なら最大容量が高い個体を選ぶと得をします。";
@@ -101,14 +110,16 @@ export function buildFaq(p: {
   // Galaxy Watch・Pixel Watch（2026-11-13〜）は通信方式の呼び方が違う（Bluetooth／LTE、Wi-Fi／LTE）
   const [carriers, cellular] = /^Samsung Galaxy Watch/.test(model) ? ["Bluetooth／LTE", "LTE モデル"] : /^Google Pixel Watch/.test(model) ? ["Wi-Fi／LTE", "LTE モデル"] : ["GPS／GPS+Cellular", "GPS+Cellular"];
   const watchNote = `通信方式（${carriers}）とケースのサイズは買ってから変えられないので、先に決めてから値段を比べるのがおすすめです。${cellular} が単体で通信するには、携帯会社の回線契約が別に必要です。` + "状態ランクは外装の傷の目安で、基準は店ごとに違います。保証は店・商品ごとに違うので、買う前に商品ページで確認してください。";
-  const a4 = p.isWatch ? watchNote : p.isMac ? macNote : p.isIphone ? `${battery}${rank}${red}` : `${battery}${rank}`;
+  // AirPods: 左右＋充電ケースのセットのみ掲載。バッテリー最大容量%の記載がないため、ランク・保証・付属品（イヤーチップやケーブル等）を確認する
+  const airpodsNote = "このページでは片耳のみ・充電ケース単品を除外し、本体セットだけを載せています。AirPods はバッテリー最大容量（%）の記載がない店が多く、電池は消耗品のため、できるだけ新しい世代や状態ランクの高い個体・保証付きの店を選ぶのがおすすめです。イヤーチップや充電ケーブルなど付属品の有無は商品ページで確認してください。";
+  const a4 = p.isAirpods ? airpodsNote : p.isWatch ? watchNote : p.isMac ? macNote : p.isIphone ? `${battery}${rank}${red}` : `${battery}${rank}`;
 
   const faqs: Faq[] = [
     { q: `${model}の中古はいくらで買えますか？`, a: a1 },
     { q: `${model}の中古はどこで買うのが安いですか？`, a: a2 },
   ];
   // 検索されやすい聞き方の質問（2026-10-19〜。答えは上と同じ集計の数字）
-  const medianPart = p.medianPrice !== null ? `、相場（在庫がいちばん多い${p.medianStorage ? storageLabel(p.medianStorage, model) : "容量"}の中央値）は${yen(p.medianPrice)}` : "";
+  const medianPart = p.medianPrice !== null ? `、${medianDesc}は${yen(p.medianPrice)}` : "";
   faqs.push({ q: `${model}の中古はいくらで買える？`, a: `${model}の中古は最安${yen(p.minPrice)}${medianPart}です。${p.shopCount}店の${p.count.toLocaleString()}件の在庫から集計しています。` });
   if (p.battery85 && p.battery85.count > 0) {
     faqs.push({ q: `バッテリー85%以上の中古${model}は何件ある？いくらから？`, a: `バッテリー最大容量が85%以上と分かる${model}の中古は${p.battery85.count.toLocaleString()}件あり、最安は${yen(p.battery85.minPrice)}です。` });

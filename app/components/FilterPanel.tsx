@@ -2,9 +2,10 @@
 
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
-import { GALAXY_WATCH_SHOPS, MAC_SHOPS, PIXEL_WATCH_SHOPS, SHOPS, WATCH_SHOPS } from '@/lib/shops';
+import { AIRPODS_SHOPS, GALAXY_WATCH_SHOPS, MAC_SHOPS, PIXEL_WATCH_SHOPS, SHOPS, WATCH_SHOPS } from '@/lib/shops';
 import { WATCH_CARRIERS, WATCH_SIZE_OPTIONS } from '@/lib/watchCatalog';
 import { MAC_QUERY_RE } from '@/lib/macCatalog';
+import { AIRPODS_QUERY_RE } from '@/lib/airpodsCatalog';
 import { GALAXY_WATCH_CARRIERS, GALAXY_WATCH_SIZE_OPTIONS } from '@/lib/galaxyWatchCatalog';
 import { PIXEL_WATCH_CARRIERS, PIXEL_WATCH_SIZE_OPTIONS } from '@/lib/pixelWatchCatalog';
 
@@ -76,10 +77,11 @@ export default function FilterPanel({ activeShopNames }: { activeShopNames?: str
   // Galaxy Watch・Pixel Watch（2026-11-13〜）も同じ形（サイズと通信方式の選択肢は機種群ごと。lib/galaxyWatchCatalog.ts・pixelWatchCatalog.ts）
   const galaxyWatch = searchParams.get('device') === 'galaxy-watch' || /^\s*samsung\s*galaxy\s*watch/i.test(searchParams.get('model') ?? '');
   const pixelWatch = searchParams.get('device') === 'pixel-watch' || /^\s*google\s*pixel\s*watch/i.test(searchParams.get('model') ?? '');
+  const airpods = searchParams.get('device') === 'airpods' || AIRPODS_QUERY_RE.test(searchParams.get('model') ?? '');
   const watch = appleWatch || galaxyWatch || pixelWatch;
   const watchSizes = galaxyWatch ? GALAXY_WATCH_SIZE_OPTIONS : pixelWatch ? PIXEL_WATCH_SIZE_OPTIONS : WATCH_SIZE_OPTIONS;
   const watchCarriers: readonly string[] = galaxyWatch ? GALAXY_WATCH_CARRIERS : pixelWatch ? PIXEL_WATCH_CARRIERS : WATCH_CARRIERS;
-  const kindShops = mac ? MAC_SHOPS : galaxyWatch ? GALAXY_WATCH_SHOPS : pixelWatch ? PIXEL_WATCH_SHOPS : watch ? WATCH_SHOPS : null;
+  const kindShops = mac ? MAC_SHOPS : airpods ? AIRPODS_SHOPS : galaxyWatch ? GALAXY_WATCH_SHOPS : pixelWatch ? PIXEL_WATCH_SHOPS : watch ? WATCH_SHOPS : null;
   const shopOptions = kindShops ? activeOptions.filter((o) => o.id === 'all' || o.id === currentShop || kindShops.some((s) => s.name === o.id)) : activeOptions;
   const updateParams = useUpdateParams();
 
@@ -134,18 +136,20 @@ export default function FilterPanel({ activeShopNames }: { activeShopNames?: str
         </div>
       </Group>
 
-      <Group title={mac ? 'SSD容量' : watch ? 'サイズ' : '容量'}>
-        <div className="flex flex-wrap gap-2">
-          {(mac ? MAC_STORAGE_OPTIONS : watch ? watchSizes : STORAGE_OPTIONS).map((val) => {
-            const isActive = searchParams.get('storage') === String(val);
-            return (
-              <button key={val} type="button" aria-pressed={isActive} onClick={() => toggleValue('storage', String(val))} className={chipClass(isActive)}>
-                {watch ? `${val}mm` : val >= 1024 ? `${val / 1024}TB` : `${val}GB`}
-              </button>
-            );
-          })}
-        </div>
-      </Group>
+      {!airpods && (
+        <Group title={mac ? 'SSD容量' : watch ? 'サイズ' : '容量'}>
+          <div className="flex flex-wrap gap-2">
+            {(mac ? MAC_STORAGE_OPTIONS : watch ? watchSizes : STORAGE_OPTIONS).map((val) => {
+              const isActive = searchParams.get('storage') === String(val);
+              return (
+                <button key={val} type="button" aria-pressed={isActive} onClick={() => toggleValue('storage', String(val))} className={chipClass(isActive)}>
+                  {watch ? `${val}mm` : val >= 1024 ? `${val / 1024}TB` : `${val}GB`}
+                </button>
+              );
+            })}
+          </div>
+        </Group>
+      )}
 
       {watch && (
         <Group title="通信方式">
@@ -209,19 +213,21 @@ export default function FilterPanel({ activeShopNames }: { activeShopNames?: str
         </div>
       </Group>
 
-      <Group title="バッテリー最大容量">
-        <div className="flex flex-wrap gap-2">
-          {BATTERY_OPTIONS.map((val) => {
-            const isActive = searchParams.get('minBattery') === String(val);
-            return (
-              <button key={val} type="button" aria-pressed={isActive} onClick={() => toggleValue('minBattery', String(val))} className={chipClass(isActive)}>
-                {val}%以上
-              </button>
-            );
-          })}
-        </div>
-        <p className="text-xs text-ink-mute leading-relaxed">値段に差が出にくいのに使い心地を大きく左右するので、まず見たい項目です。未使用品（ランクS）は常に含みます。「80%以上」とだけ書く店の在庫は「80%以上」に入ります（85%以上には入りません）</p>
-      </Group>
+      {!airpods && (
+        <Group title="バッテリー最大容量">
+          <div className="flex flex-wrap gap-2">
+            {BATTERY_OPTIONS.map((val) => {
+              const isActive = searchParams.get('minBattery') === String(val);
+              return (
+                <button key={val} type="button" aria-pressed={isActive} onClick={() => toggleValue('minBattery', String(val))} className={chipClass(isActive)}>
+                  {val}%以上
+                </button>
+              );
+            })}
+          </div>
+          <p className="text-xs text-ink-mute leading-relaxed">値段に差が出にくいのに使い心地を大きく左右するので、まず見たい項目です。未使用品（ランクS）は常に含みます。「80%以上」とだけ書く店の在庫は「80%以上」に入ります（85%以上には入りません）</p>
+        </Group>
+      )}
     </div>
   );
 }

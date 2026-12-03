@@ -30,6 +30,7 @@ import { MAC_DESKTOP_INFO, MAC_INFO } from "@/lib/macCatalog";
 import { WATCH_INFO, WATCHOS27_IPHONE, isWatchOS27 } from "@/lib/watchCatalog";
 import { GALAXY_WATCH_INFO, GALAXY_WATCH_SOURCE } from "@/lib/galaxyWatchCatalog";
 import { PIXEL_WATCH_INFO, PIXEL_WATCH_SOURCE } from "@/lib/pixelWatchCatalog";
+import { AIRPODS_COMPARE_URL, AIRPODS_IDENTIFY_URL, AIRPODS_INFO } from "@/lib/airpodsCatalog";
 import { SPEC_ROWS, specOf, specSourceName, specUrl } from "@/lib/iphoneSpecs";
 import { IPADOS27_MODELS } from "@/lib/ipadSpecs";
 import { PIXEL_INFO, jaMonth, updateUntil, updateYearsLeft } from "@/lib/pixelCatalog";
@@ -269,20 +270,22 @@ export default async function ModelPage({ params }: Props) {
   // Galaxy Watch・Pixel Watch（2026-11-13〜）も同じ形（サイズ×ランク・バッテリーの条件なし）。watchOS・世代ごとの表など Apple Watch だけのものは appleWatch
   const appleWatch = device === "watch";
   const watch = appleWatch || device === "galaxy-watch" || device === "pixel-watch";
-  // Xperia・AQUOS・Apple Watch（2026-10-15〜）・OPPO・Xiaomi（2026-11-12〜）も予算別ページはまだない
-  const budgetDevice: BudgetDevice | null = device === "mac" || device === "xperia" || device === "aquos" || watch || device === "oppo" || device === "xiaomi" ? null : device;
+  // Apple AirPods（2026-12-03〜）: storage=0 統一（容量なし）、結論はバッテリーの条件なし（Mac/Watch と同じ）、予算別・検品・買取・回線の枠は出さない
+  const airpods = device === "airpods";
+  // Xperia・AQUOS・Apple Watch（2026-10-15〜）・OPPO・Xiaomi（2026-11-12〜）・AirPods（2026-12-03〜）も予算別ページはまだない
+  const budgetDevice: BudgetDevice | null = device === "mac" || device === "xperia" || device === "aquos" || watch || airpods || device === "oppo" || device === "xiaomi" ? null : device;
   const emptyMatrix: StorageRankMatrix = { storages: [], ranks: [], cells: new Map() };
   const [stats, historyRaw, batteryRows, storageRows, matrix, macMatrix, budget, goodDevice, statTiles, yearDevice] = await Promise.all([
     getModelStats(model),
     getPriceHistory(slug),
-    getBatteryRows(model),
-    getStorageMedians(model),
-    mac ? Promise.resolve(emptyMatrix) : getStorageRankMatrix(model),
+    airpods ? Promise.resolve([] as PriceRow[]) : getBatteryRows(model),
+    airpods ? Promise.resolve([]) : getStorageMedians(model),
+    mac || airpods ? Promise.resolve(emptyMatrix) : getStorageRankMatrix(model),
     mac ? getMemorySsdRankMatrix(model) : Promise.resolve(null),
     budgetDevice ? smallestBudgetFor(model, budgetDevice) : Promise.resolve(null),
-    getGoodDevice(model, !(mac || watch)),
+    getGoodDevice(model, !(mac || watch || airpods)),
     getBuyNowStats(model),
-    getYearWarrantyDevice(model, !(mac || watch)),
+    getYearWarrantyDevice(model, !(mac || watch || airpods)),
   ]);
   const goodMin = goodDevice?.price ?? null;
   // 今日の記録の件数は、いまの在庫の件数に合わせる（11/10〜。記録は取り込みの途中の時点なので、容量別の表と1件ずれていた）
@@ -313,6 +316,7 @@ export default async function ModelPage({ params }: Props) {
   // Galaxy Watch・Pixel Watch の基本情報（公式で確かめた値だけ。lib/galaxyWatchCatalog.ts・pixelWatchCatalog.ts）
   const galaxyWatchInfo = GALAXY_WATCH_INFO[model];
   const pixelWatchInfo = PIXEL_WATCH_INFO[model];
+  const airpodsInfo = AIRPODS_INFO[model];
   const hub = DEVICE_HUB[device];
   const listPath = hub.path;
   // Mac デスクトップ（2026-11-15〜）は /mac の中の「Mac デスクトップ」の欄へ（パンくずの名前だけ変える。MacBook のページは今までどおり）
@@ -374,7 +378,7 @@ export default async function ModelPage({ params }: Props) {
   const newCheckedJa = isIphone ? appleCheckedJa() : officialCheckedJa();
   const faqs = hasStock && stats.minPrice !== null
     ? buildFaq({
-        model, isIphone, isMac: mac, isWatch: watch, minPrice: stats.minPrice, medianPrice: stats.medianPrice, medianStorage: stats.medianStorage,
+        model, isIphone, isMac: mac, isWatch: watch, isAirpods: airpods, minPrice: stats.minPrice, medianPrice: stats.medianPrice, medianStorage: stats.medianStorage,
         cheapestNote: cheapestDevice ? describeDevice(cheapestDevice) : null,
         goodMin, count: stats.count, shopCount: stats.shopCount, updatedText, byShop: stats.byShop, supportAnswer, newVsUsed: newRows, newSourceName: newSource?.name, newCheckedJa,
         // iPhone と iPad（iPad も じゃんぱら・ソフマップ・にこスマ・モバステなどが電池の%を書く。10/25〜）
@@ -408,7 +412,7 @@ export default async function ModelPage({ params }: Props) {
   const newMin = newRows[0];
   const verdict = hasStock ? buyVerdict({ model, trend, supported, osName, newDiff: newMin ? newMin.diff : null }) : [];
   // 「今買うべき？」（10/25〜。10/27〜 数字と記号だけ。lib/modelGuide.ts の buyFacts）: 最安値・相場・件数は要約カードにあるので出さない
-  const battery85 = !(mac || watch) ? (() => { const b = batteryRows.find((r) => r.key === "85"); return b ? { minPrice: b.minPrice, count: b.count } : null; })() : null;
+  const battery85 = !(mac || watch || airpods) ? (() => { const b = batteryRows.find((r) => r.key === "85"); return b ? { minPrice: b.minPrice, count: b.count } : null; })() : null;
   // 最新 OS・アップデートは「iOS 27: ○」の形で（確かめた種類だけ）
   const osFacts: BuyFact[] =
     pixel && pixelUntil && pixelLeft !== undefined ? [{ label: "アップデート保証", value: pixelLeft > 0 ? `${jaMonth(pixelUntil)}まで` : "終了", tone: pixelLeft > 0 ? "flat" : "up" }]
@@ -529,14 +533,14 @@ export default async function ModelPage({ params }: Props) {
 
   const priceBand = hasPrices ? <PriceBand min={stats.minPrice!} median={stats.medianPrice!} rankSMin={rankSMin} rankSMax={rankSMax} /> : null;
 
-  // 安心ライン: 条件に合う在庫がなければ出さない（MacBook・Apple Watch はバッテリーの条件なし）
+  // 安心ライン: 条件に合う在庫がなければ出さない（MacBook・Apple Watch・AirPods はバッテリーの条件なし）
   const safeLine = (pc: boolean) =>
     goodMin === null ? null : (
       <div className={`bg-[#ECFDF5] border border-[#A7F3D0] flex items-center gap-2.5 ${pc ? "rounded-[10px] px-3 py-2.5" : "rounded-xl px-3.5 py-3"}`}>
         {!pc && <Check className="w-[22px] h-[22px] text-safe shrink-0" aria-hidden="true" />}
         <div className="flex flex-col">
-          <span className="text-[11px] text-[#065F46]">{mac || watch ? "ランクB以上なら" : "ランクB以上・バッテリー85%以上なら"}</span>
-          <Link href={mac || watch ? searchHref(model, { minRank: "B" }) : searchHref(model, { minRank: "B", minBattery: "85" })} rel="nofollow" className="text-lg font-bold text-safe hover:underline underline-offset-2">
+          <span className="text-[11px] text-[#065F46]">{mac || watch || airpods ? "ランクB以上なら" : "ランクB以上・バッテリー85%以上なら"}</span>
+          <Link href={mac || watch || airpods ? searchHref(model, { minRank: "B" }) : searchHref(model, { minRank: "B", minBattery: "85" })} rel="nofollow" className="text-lg font-bold text-safe hover:underline underline-offset-2">
             {yen(goodMin)}〜
           </Link>
         </div>
@@ -548,7 +552,7 @@ export default async function ModelPage({ params }: Props) {
   const pickRows = cheapestDevice && yearDevice && !legacyLayout
     ? [
         { label: "どれでも", device: cheapestDevice, placement: "first_any" },
-        ...(goodDevice ? [{ label: mac || watch ? "ランクB以上" : "ランクB以上・電池85%以上", device: goodDevice, placement: "first_good" }] : []),
+        ...(goodDevice ? [{ label: mac || watch || airpods ? "ランクB以上" : "ランクB以上・電池85%以上", device: goodDevice, placement: "first_good" }] : []),
         { label: "＋保証1年の店", device: yearDevice, placement: "first_warranty" },
       ]
     : null;
@@ -584,7 +588,7 @@ export default async function ModelPage({ params }: Props) {
 
   // ---- 回線・買取（PR）のタイル。リンク・data-shop-click・rel は今までと同じ。1x1 の計測画像は下で1回だけ出す ----
   const showSim = hasStock && !legacyLayout && (device === "iphone" || device === "pixel" || device === "galaxy" || device === "xperia" || device === "aquos" || device === "oppo" || device === "xiaomi");
-  const showBuyback = hasStock && !mac && !watch;
+  const showBuyback = hasStock && !mac && !watch && !airpods;
   const showRepair = hasStock && device === "iphone";
   // 「直す？買い替える？」の1つ上の世代の相場（この機種の相場と同じ容量。在庫3件以上のときだけ。DB は件数と中央値の1行）
   const nextModel = showRepair ? nextGeneration(model) : null;
@@ -647,14 +651,14 @@ export default async function ModelPage({ params }: Props) {
 
   // ---- 図のカード ----
   const heatTitle = mac ? "メモリ／SSD × ランクの最安値" : watch ? "サイズ × ランクの最安値" : "容量 × ランクの最安値";
-  const showHeat = hasStock && heatRows.length > 0;
+  const showHeat = !airpods && hasStock && heatRows.length > 0;
   const showShops = hasStock && shopRows.length > 2;
   const showSpark = sparkPoints.length >= 2;
 
   const priceLists = (
     <>
-      {/* MacBook・Apple Watch はバッテリーの表記がない店が多いので、在庫がなければ出さない。Mac デスクトップは電池がないので出さない（11/15〜） */}
-      {!deskInfo && !((mac || watch) && batteryRows.length === 0) && (
+      {/* MacBook・Apple Watch はバッテリーの表記がない店が多いので、在庫がなければ出さない。Mac デスクトップ・AirPods は電池%がないので出さない */}
+      {!deskInfo && !airpods && !((mac || watch) && batteryRows.length === 0) && (
         <Accordion title="バッテリー最大容量別の最安値" hint="80〜95%">
           {/* 多くの店で最大容量は値段に反映されていないので、少し足すだけで状態のよい個体が買えることを見せる */}
           <PriceList rows={batteryRows} labelOf={(k) => `${k}%以上`}
@@ -783,8 +787,8 @@ export default async function ModelPage({ params }: Props) {
                 <div className="flex gap-1.5 overflow-x-auto">
                   {[
                     { label: "すべて", href: searchHref(model), current: true },
-                    // MacBook・Apple Watch はバッテリーを書かない店が多い（イオシス・ソフマップ・ゲオ）ので、代わりにランクB以上
-                    mac || watch
+                    // MacBook・Apple Watch・AirPods はバッテリー%を書かない店が多いので、代わりにランクB以上
+                    mac || watch || airpods
                       ? { label: "ランクB以上", href: searchHref(model, { minRank: "B" }) }
                       : { label: "バッテリー85%以上", href: searchHref(model, { minBattery: "85" }) },
                     { label: "ランクA以上", href: searchHref(model, { minRank: "A" }) },
@@ -801,7 +805,7 @@ export default async function ModelPage({ params }: Props) {
                   {/* 条件つきの1台を先に（11/6〜・案2B）。11/8〜 電池85%以上の1台と保証1年の店（lib/shops.ts の yearWarranty）の1台を同じカードの2行に
                       （別の枠だった保証1年の1台は1週0クリック。同じ商品なら1行に見出し2つ）。placement は good_pick／warranty_pick のまま */}
                   <PickPair
-                    good={goodDevice ? { device: goodDevice, label: mac || watch ? "ランクB以上で最安" : "電池85%以上で最安", placement: "good_pick" } : null}
+                    good={goodDevice ? { device: goodDevice, label: mac || watch || airpods ? "ランクB以上で最安" : "電池85%以上で最安", placement: "good_pick" } : null}
                     year={yearDevice ? { device: yearDevice, label: "保証1年で最安", placement: "warranty_pick" } : null}
                     baseline={stats.minPrice} />
                   {(goodDevice || yearDevice) && <p className="px-3.5 pt-3 pb-1 text-[12px] font-bold text-ink-sub">条件なしでいちばん安い</p>}
@@ -830,7 +834,7 @@ export default async function ModelPage({ params }: Props) {
                     <Sparkline points={sparkPoints} />
                     <details className="group bg-white border border-line rounded-xl">
                       <summary className="min-h-11 flex items-center justify-between gap-3 px-3.5 text-[13px] cursor-pointer list-none [&::-webkit-details-marker]:hidden hover:bg-ground rounded-xl">
-                        <span className="font-bold">容量別・長い期間のグラフ</span>
+                        <span className="font-bold">{airpods ? "長い期間のグラフ" : "容量別・長い期間のグラフ"}</span>
                         <ChevronDown className="w-4 h-4 text-ink-mute transition-transform group-open:rotate-180" aria-hidden="true" />
                       </summary>
                       <div className="px-3.5 pb-3.5"><PriceHistoryChart history={history} model={model} defaultStorage={stats.medianStorage} /></div>
@@ -886,13 +890,13 @@ export default async function ModelPage({ params }: Props) {
                             <Link href={searchHref(model, { shop: r.key })} rel="nofollow" className="flex items-center justify-between gap-2 hover:bg-ground">
                               <span className="flex flex-col gap-0.5 min-w-0">
                                 <span className="text-[13px] font-bold">{r.key}</span>
-                                {s && (mac || watch
+                                {s && (mac || watch || airpods
                                   ? <span className="text-[11px] text-safe">{s.warrantyShort}</span>
                                   : <span className="text-[11px] text-safe">{s.warrantyShort}・{s.redRomShort}</span>)}
                               </span>
                               <span className="text-[15px] font-bold text-price whitespace-nowrap">{yen(r.minPrice)}</span>
                             </Link>
-                            {s && (mac || watch
+                            {s && (mac || watch || airpods
                               ? <p className="mt-1 text-[11px] text-ink-mute leading-snug">保証は商品ごとに違います。詳しくは<a href={s.guaranteeUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-brand-600">{s.label}の公式ページ</a>で確認してください。</p>
                               : <p className="mt-1 text-[11px] text-ink-mute leading-snug">保証: {s.warranty}／赤ロム: {s.redRom}</p>)}
                           </div>
@@ -1026,6 +1030,27 @@ export default async function ModelPage({ params }: Props) {
                     <p className="mt-3 text-[11px] text-ink-mute leading-relaxed">
                       出典: <a href={(galaxyWatchInfo ? GALAXY_WATCH_SOURCE : PIXEL_WATCH_SOURCE).url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-brand-600">{(galaxyWatchInfo ? GALAXY_WATCH_SOURCE : PIXEL_WATCH_SOURCE).name}</a>
                       。日本で売られているモデルの情報です。
+                    </p>
+                  </Accordion>
+                )}
+                {/* Apple AirPods の基本スペック（2026-12-03〜。Apple 公式で確認した値だけ。lib/airpodsCatalog.ts） */}
+                {airpodsInfo && (
+                  <Accordion title={`${model}の基本スペック`} hint={`${airpodsInfo.year}年発売`}>
+                    <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
+                      <dt className="text-ink-mute font-bold">発売年</dt>
+                      <dd>{airpodsInfo.year}年</dd>
+                      <dt className="text-ink-mute font-bold">チップ</dt>
+                      <dd>{airpodsInfo.chip}</dd>
+                      <dt className="text-ink-mute font-bold">アクティブノイズキャンセリング</dt>
+                      <dd>{airpodsInfo.anc ? "あり" : "なし"}</dd>
+                      <dt className="text-ink-mute font-bold">充電端子・ケース</dt>
+                      <dd>{airpodsInfo.connector}</dd>
+                    </dl>
+                    <p className="mt-3 text-[11px] text-ink-mute leading-relaxed">
+                      出典: Apple{" "}
+                      <a href={AIRPODS_IDENTIFY_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-brand-600">サポート（AirPods のモデルを調べる）</a>
+                      ・<a href={airpodsInfo.specUrl ?? AIRPODS_COMPARE_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-brand-600">{airpodsInfo.specUrl ? "技術仕様" : "AirPods を比較する"}</a>
+                      。このページは左右＋充電ケースが揃った本体セットのみ集計しています。
                     </p>
                   </Accordion>
                 )}

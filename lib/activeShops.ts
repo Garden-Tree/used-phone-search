@@ -1,6 +1,6 @@
 import prisma from "@/lib/prisma";
 import { MAC_DESKTOP_PREFIXES, isMacDesktop } from "@/lib/macCatalog";
-import { AQUOS_SHOPS, GALAXY_WATCH_SHOPS, MAC_DESKTOP_SHOPS, MAC_SHOPS, OPPO_SHOPS, PIXEL_WATCH_SHOPS, SHOPS, WATCH_SHOPS, XIAOMI_SHOPS, XPERIA_SHOPS, findShop, shopsFor, type Shop } from "@/lib/shops";
+import { AIRPODS_SHOPS, AQUOS_SHOPS, GALAXY_WATCH_SHOPS, MAC_DESKTOP_SHOPS, MAC_SHOPS, OPPO_SHOPS, PIXEL_WATCH_SHOPS, SHOPS, WATCH_SHOPS, XIAOMI_SHOPS, XPERIA_SHOPS, findShop, shopsFor, type Shop } from "@/lib/shops";
 
 /**
  * いま在庫が1件以上見える（isSoldOut=false）店だけの一覧。ページに出す「○店」の数はこれで数える。
@@ -154,7 +154,13 @@ export async function activeMacDesktopShops(): Promise<Shop[]> {
   return MAC_DESKTOP_SHOPS.filter((s) => names.has(s.name));
 }
 
-/** 機種の種類（iPad なら iPad を扱う店など）ごとの、いま在庫がある店。MacBook・Xperia・AQUOS・Apple Watch はその種類の在庫がある店 */
+/** Apple AirPods の在庫がいまある店（AIRPODS_SHOPS のうち。2026-12-03〜。機種名は "AirPods" で始まる） */
+export async function activeAirpodsShops(): Promise<Shop[]> {
+  const names = await activePrefixShopNames("AirPods", AIRPODS_SHOPS);
+  return AIRPODS_SHOPS.filter((s) => names.has(s.name));
+}
+
+/** 機種の種類（iPad なら iPad を扱う店など）ごとの、いま在庫がある店。MacBook・Xperia・AQUOS・Apple Watch・AirPods はその種類の在庫がある店 */
 export const activeShopsFor = (model: string) =>
   /^MacBook/.test(model) ? activeMacShops()
   : isMacDesktop(model) ? activeMacDesktopShops()
@@ -165,6 +171,7 @@ export const activeShopsFor = (model: string) =>
   : /^Apple Watch/.test(model) ? activeWatchShops()
   : /^Samsung Galaxy Watch/.test(model) ? activeGalaxyWatchShops()
   : /^Google Pixel Watch/.test(model) ? activePixelWatchShops()
+  : /^AirPods(?:\s|$)/.test(model) ? activeAirpodsShops()
   : activeShops(shopsFor(model));
 
 export async function isShopActive(name: string): Promise<boolean> {
