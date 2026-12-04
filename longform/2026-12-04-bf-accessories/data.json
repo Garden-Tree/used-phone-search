@@ -1,0 +1,434 @@
+{
+  "date": "2026-12-04",
+  "shops": 18,
+  "source": "amazon-prices.md（2026/12/4 04:20 JST Amazon.co.jp 実測）・lib/appleRepairPrices.ts（12/2 確認）",
+  "thumbnail": {
+    "lines": [
+      "ブラックフライデー",
+      "スマホ周辺機器5選"
+    ],
+    "badge": [
+      {
+        "text": "12/7まで"
+      },
+      {
+        "text": "Anker他",
+        "red": true
+      }
+    ],
+    "footer": "65W 3ポート充電器が2,990円【2026年12月】"
+  },
+  "bgm": [
+    {
+      "from": 1,
+      "file": "longform/assets/sound/nandeshou.mp3",
+      "vol": 0.094,
+      "credit": "BGM: なんでしょう？ by KK（OpenTracks https://opentracks.com/bgm/detail/710）"
+    },
+    {
+      "from": 2,
+      "file": "longform/assets/sound/pastel-house.mp3",
+      "vol": 0.038,
+      "credit": "BGM: パステルハウス by かずち（OpenTracks）"
+    },
+    {
+      "from": 4,
+      "file": "longform/assets/sound/nichiyou-no-gogo.mp3",
+      "vol": 0.091,
+      "credit": "BGM: 日曜の午後 by KK（OpenTracks）"
+    },
+    {
+      "from": 7,
+      "file": "longform/assets/sound/pastel-house.mp3",
+      "vol": 0.038,
+      "credit": "BGM: パステルハウス by かずち（OpenTracks）"
+    },
+    {
+      "from": 10,
+      "file": "longform/assets/sound/morning-loop.mp3",
+      "vol": 0.046,
+      "credit": "BGM: Morning by しゃろう（OpenTracks）"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "中古iPhoneの箱を開けたら本体だけだったのだ",
+      "scene": {
+        "type": "problems",
+        "heading": "中古スマホを買ったのに、何も入っていない",
+        "who": "中古iPhone・長く使うユーザー",
+        "img": "longform/assets/irasutoya/charging.png",
+        "items": [
+          {
+            "text": "充電器もケーブルも別売り",
+            "cue": "充電器もケーブルも別売り"
+          },
+          {
+            "text": "ケースとフィルムがないと危険",
+            "cue": "ケースもガラスフィルムも無い"
+          },
+          {
+            "text": "Ankerだけでも種類が多すぎる",
+            "cue": "種類が多すぎて選べない"
+          }
+        ],
+        "fx": [
+          {
+            "cue": "iPhone本体しか入っていない",
+            "off": -0.5,
+            "se": "dodon",
+            "zoom": {
+              "x": 0.06,
+              "y": 0.88,
+              "s": 2.4
+            },
+            "cut": true,
+            "shake": 0.6,
+            "overlay": "longform/assets/fx/burst-zunda.png"
+          },
+          {
+            "cue": "種類が多すぎて選べない",
+            "after": true,
+            "off": 0.05,
+            "se": "sad"
+          }
+        ]
+      }
+    },
+    {
+      "title": "今日まとめる周辺機器5ジャンルと予算マップ",
+      "scene": {
+        "type": "flow",
+        "heading": "12月7日まで・周辺機器5ジャンル",
+        "q": "どれを揃える？",
+        "keepAll": true,
+        "branches": [
+          {
+            "label": "電池対策",
+            "answer": "MagSafeモババ",
+            "sub": "4,490〜6,990円",
+            "cue": "Ankerの3モデルが4,490円"
+          },
+          {
+            "label": "充電環境",
+            "answer": "充電器＋ケーブル",
+            "sub": "約4,300円",
+            "cue": "合わせて約4,300円でそろう",
+            "pick": true
+          },
+          {
+            "label": "落下防止",
+            "answer": "MagSafeリング",
+            "sub": "1,869円",
+            "cue": "MagSafeリングの1,869円"
+          },
+          {
+            "label": "画面保護",
+            "answer": "ケース＋フィルム",
+            "sub": "約4,000円〜",
+            "cue": "ケースとガラスフィルム"
+          }
+        ]
+      }
+    },
+    {
+      "title": "セールで買う前に必ず見る3つの注意点",
+      "scene": {
+        "type": "checklist",
+        "heading": "ブラックフライデーで買う前の3つ",
+        "items": [
+          {
+            "text": "セールは12月7日 23時59分まで",
+            "sub": "人気カラーは途中で品切れも",
+            "cue": "1つ目は期間"
+          },
+          {
+            "text": "販売元がAmazonや公式ストアか",
+            "sub": "公式欠品で高い出品に注意",
+            "cue": "2つ目が一番大事"
+          },
+          {
+            "text": "端子とMagSafe対応を確認",
+            "sub": "15以降はUSB-C・12以降MagSafe",
+            "cue": "3つ目は、自分のiPhone"
+          }
+        ]
+      }
+    },
+    {
+      "title": "1つ目：Anker MagSafeモバイルバッテリー3択",
+      "scene": {
+        "type": "bars",
+        "heading": "Anker MagSafeモババと電池交換の比較",
+        "unit": "円",
+        "rows": [
+          {
+            "label": "Zolo 10000",
+            "median": 4490,
+            "sub": "ワイヤレス7.5W・有線30W",
+            "cue": "4,490円",
+            "say": "4,490円"
+          },
+          {
+            "label": "Nano Slim 5000",
+            "median": 5490,
+            "sub": "Qi2 15W・超うす型8.6mm",
+            "cue": "5,490円",
+            "say": "5,490円",
+            "pick": true,
+            "pickLabel": "薄型110g"
+          },
+          {
+            "label": "MagGo Slim 10000",
+            "median": 6990,
+            "sub": "Qi2 15W・大容量・15mm",
+            "cue": "6,990円",
+            "say": "6,990円"
+          },
+          {
+            "label": "Apple 電池交換",
+            "median": 15600,
+            "sub": "iPhone 12・13系 公式料金",
+            "cue": "1万5,600円",
+            "say": "1万5,600円"
+          }
+        ]
+      }
+    },
+    {
+      "title": "モババ3台の違い：Qi2と厚さで選び方が決まる",
+      "scene": {
+        "type": "table",
+        "heading": "Anker MagSafeモババ3台の違い",
+        "columns": [
+          "モデル",
+          "価格",
+          "充電速度",
+          "厚さ・重さ"
+        ],
+        "emphasis": [2],
+        "rows": [
+          {
+            "cells": [
+              "Zolo 10000",
+              "4,490円",
+              "7.5W",
+              "21mm / 223g"
+            ],
+            "cue": "Zoloはワイヤレスが7.5W"
+          },
+          {
+            "cells": [
+              "Nano Slim 5000",
+              "5,490円",
+              "Qi2 15W",
+              "8.6mm / 110g"
+            ],
+            "cue": "Nano SlimとMagGo Slim"
+          },
+          {
+            "cells": [
+              "MagGo Slim 10000",
+              "6,990円",
+              "Qi2 15W",
+              "15mm / 207g"
+            ],
+            "cue": "旅行や1日外にいる日"
+          }
+        ]
+      }
+    },
+    {
+      "title": "2つ目：Anker 65W充電器は3ポートと300円差",
+      "scene": {
+        "type": "versus",
+        "heading": "Anker 65W急速充電器、差はたった300円",
+        "left": {
+          "title": "Nano II 65W",
+          "value": "2,690円",
+          "sub": "USB-C×1・単ポート",
+          "cue": "Nano II 65Wが2,690円"
+        },
+        "right": {
+          "title": "PowerPort III 65W Pod",
+          "value": "2,990円",
+          "sub": "C×2＋A×1・130g",
+          "cue": "なんと2,990円なの"
+        },
+        "win": {
+          "side": "right",
+          "label": "+300円で3ポート",
+          "cue": "差がたった300円"
+        }
+      }
+    },
+    {
+      "title": "3つ目：絡まないケーブルは1.8mのPowerLine III Flow",
+      "scene": {
+        "type": "bigNumber",
+        "heading": "Anker PowerLine III Flow USB-C",
+        "items": [
+          {
+            "label": "ブラックフライデー価格",
+            "value": "1,290",
+            "unit": "円",
+            "cue": "1,290円だよ"
+          },
+          {
+            "label": "最大出力・耐久",
+            "value": "240W",
+            "unit": "2.5万回",
+            "cue": "最大240W対応"
+          },
+          {
+            "label": "おすすめ長さ",
+            "value": "1.8",
+            "unit": "m",
+            "cue": "1.8mなら余裕"
+          }
+        ]
+      }
+    },
+    {
+      "title": "4つ目：MagSafeリングはAnker在庫切れでESRが狙い目",
+      "scene": {
+        "type": "bars",
+        "heading": "MagSafeスマホリング、実売価格の差",
+        "unit": "円",
+        "rows": [
+          {
+            "label": "ESR MagSafeリング",
+            "median": 1869,
+            "sub": "縦横スタンド・リング2個付",
+            "cue": "1,869円だよ",
+            "say": "1,869円",
+            "pick": true,
+            "pickLabel": "公式BF"
+          },
+          {
+            "label": "Anker 610 MagGo",
+            "median": 3980,
+            "sub": "公式欠品・非公式 送料込",
+            "cue": "送料こみ3,980円",
+            "say": "3,980円"
+          }
+        ]
+      }
+    },
+    {
+      "title": "5つ目：ケースとガラスフィルムで画面修理4.6万円を防ぐ",
+      "scene": {
+        "type": "table",
+        "heading": "保護アイテムとApple画面修理の比較",
+        "columns": [
+          "アイテム",
+          "価格",
+          "特徴"
+        ],
+        "emphasis": [1],
+        "rows": [
+          {
+            "cells": [
+              "NIMASO フィルム 13・14等",
+              "1,519円",
+              "2枚入・ガイド枠付"
+            ],
+            "cue": "1,519円"
+          },
+          {
+            "cells": [
+              "NIMASO フィルム 15・16",
+              "1,899円",
+              "2枚入・自動除塵枠"
+            ],
+            "cue": "1,899円だよ"
+          },
+          {
+            "cells": [
+              "ESR 隠しスタンドケース",
+              "2,316円",
+              "MagSafe・3倍MIL"
+            ],
+            "cue": "2,316円"
+          },
+          {
+            "cells": [
+              "TORRAS Ostand Q3",
+              "6,126円",
+              "360度回転スタンド"
+            ],
+            "cue": "6,126円"
+          },
+          {
+            "cells": [
+              "Apple 画面修理",
+              "最大45,800円",
+              "割れ・査定減額に注意"
+            ],
+            "cue": "4万5,800円"
+          }
+        ]
+      }
+    },
+    {
+      "title": "まとめ：予算別おすすめセット、どれを揃える？",
+      "scene": {
+        "type": "flow",
+        "heading": "12月7日まで・予算別おすすめセット",
+        "q": "どれを揃える？",
+        "keepAll": true,
+        "branches": [
+          {
+            "label": "充電だけ",
+            "answer": "最小セット",
+            "sub": "約4,300円",
+            "cue": "約4,300円"
+          },
+          {
+            "label": "電池対策",
+            "answer": "電池安心セット",
+            "sub": "約9,800円",
+            "cue": "約9,800円だよ",
+            "pick": true
+          },
+          {
+            "label": "まとめて",
+            "answer": "全部入りセット",
+            "sub": "約13,500円",
+            "cue": "約1万3,500円"
+          },
+          {
+            "label": "ケース込",
+            "answer": "フル保護セット",
+            "sub": "約15,800円",
+            "cue": "約1万5,800円"
+          }
+        ],
+        "stamp": {
+          "text": "これに／決めた",
+          "cue": "電池安心セットにするのだ",
+          "x": 0.43,
+          "y": 0.495,
+          "size": 150
+        }
+      }
+    },
+    {
+      "title": "次におすすめの動画",
+      "scene": {
+        "type": "endScreen",
+        "heading": "次はこちらの動画がおすすめ",
+        "videos": [
+          {
+            "id": "8aCta8Mm1mg",
+            "title": "中古iPhoneおすすめBEST5【2026年12月】5万・7万・9万・11万・15万円の正解"
+          },
+          {
+            "id": "vzlNKTznOTY",
+            "title": "iPhone 13、まだ使う？電池交換は1万5,600円"
+          }
+        ]
+      }
+    }
+  ]
+}

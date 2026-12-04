@@ -56,13 +56,13 @@
 ## 外部条件待ち
 
 - **審査中**: A8（JUNKWORLD）／VC 3件
-- **マージ待ち**: `galaxy-tab`（9機種・約40件）・`add-surface`（19機種・約593件）。12/3 以降に判断
+- **マージ待ち**: `galaxy-tab`（9機種・約40件）・`add-surface`（19機種・約593件）・`add-airpods`（13機種・約1,693件）。承認後マージ
 
 ## 次の優先タスク
 
 ```
 1. 競合の薄い機種群（Surface・AirPods・Pixel Tablet）
-2. 12/4 12・13Pro → 12/5 mini → 12/6 まとめ
+2. 12/5 mini（公開後に固定コメント・lib/videos.ts）→ 12/6 まとめ
 ```
 
 ## 有効期限

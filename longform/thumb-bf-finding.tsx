@@ -27,8 +27,8 @@ const EDGE = 60;
 const SET = process.argv.find((a) => a.startsWith("--set="))?.slice(6) ?? "bf";
 const ARGV = process.argv.slice(2).filter((a) => !a.startsWith("--set="));
 const CHECK = ARGV[0] === "--check";
-const DIR = SET === "13buy" ? "2026-11-14-iphone13" : SET === "12buy" ? "2026-11-21-iphone12" : SET === "16buy" ? "2026-11-20-iphone16" : SET === "14keep" ? "2026-11-28-iphone14-keep" : SET === "xrkeep" ? "2026-12-02-xrxs-keep" : SET === "se2keep" ? "2026-12-05-se2-keep" : SET === "pro1213keep" ? "2026-12-04-iphone12pro-13pro-keep" : SET === "bfa" ? "2026-11-28-bf-amazon-iphone" : SET === "dec" ? "2026-12-01-monthly" : SET === "12keep" ? "2026-11-28-iphone12-keep" : SET === "se3keep" || SET === "se3keepB" ? "2026-12-01-iphonese3-keep" : SET === "16e" ? "2026-12-03-iphone16e-review" : SET === "13keep" ? "2026-11-22-iphone13-keep" : SET === "15" ? "2026-11-24-iphone15" : "2026-11-26-blackfriday";
-const LAYERS = SET === "13buy" ? "13buy-layers" : SET === "12buy" ? "12buy-layers" : SET === "16buy" ? "16buy-layers" : SET === "14keep" ? "14keep-layers" : SET === "xrkeep" ? "xrkeep-layers" : SET === "se2keep" ? "se2keep-layers" : SET === "pro1213keep" ? "pro1213keep-layers" : SET === "bfa" ? "bfa-layers" : SET === "dec" ? "dec-layers" : SET === "12keep" ? "12keep-layers" : SET === "se3keepB" ? "se3keepB-layers" : SET === "se3keep" ? "se3keep-layers" : SET === "16e" ? "16e-layers" : SET === "13keep" ? "13keep-layers" : SET === "15" ? "15-layers" : "bf-layers";
+const DIR = SET === "13buy" ? "2026-11-14-iphone13" : SET === "12buy" ? "2026-11-21-iphone12" : SET === "16buy" ? "2026-11-20-iphone16" : SET === "14keep" ? "2026-11-28-iphone14-keep" : SET === "xrkeep" ? "2026-12-02-xrxs-keep" : SET === "se2keep" ? "2026-12-05-se2-keep" : SET === "pro1213keep" ? "2026-12-04-iphone12pro-13pro-keep" : SET === "mini1213keep" ? "2026-12-05-iphone13mini-12mini-keep" : SET === "bfacc" ? "2026-12-04-bf-accessories" : SET === "bfa" ? "2026-11-28-bf-amazon-iphone" : SET === "dec" ? "2026-12-01-monthly" : SET === "12keep" ? "2026-11-28-iphone12-keep" : SET === "se3keep" || SET === "se3keepB" ? "2026-12-01-iphonese3-keep" : SET === "16e" ? "2026-12-03-iphone16e-review" : SET === "13keep" ? "2026-11-22-iphone13-keep" : SET === "15" ? "2026-11-24-iphone15" : "2026-11-26-blackfriday";
+const LAYERS = SET === "13buy" ? "13buy-layers" : SET === "12buy" ? "12buy-layers" : SET === "16buy" ? "16buy-layers" : SET === "14keep" ? "14keep-layers" : SET === "xrkeep" ? "xrkeep-layers" : SET === "se2keep" ? "se2keep-layers" : SET === "pro1213keep" ? "pro1213keep-layers" : SET === "mini1213keep" ? "mini1213keep-layers" : SET === "bfacc" ? "bfacc-layers" : SET === "bfa" ? "bfa-layers" : SET === "dec" ? "dec-layers" : SET === "12keep" ? "12keep-layers" : SET === "se3keepB" ? "se3keepB-layers" : SET === "se3keep" ? "se3keep-layers" : SET === "16e" ? "16e-layers" : SET === "13keep" ? "13keep-layers" : SET === "15" ? "15-layers" : "bf-layers";
 const OUTC = (c: string) => (CHECK && c === BLACK ? "#808080" : c);
 
 function Layer({ name }: { name: string }) {
@@ -283,6 +283,30 @@ const pp = (tag: string) => (
 );
 const p1 = pp("電池1.6万円"), p2 = pp("売値は1.6倍差");
 
+// ---- mini1213keep（2026-12-05-iphone13mini-12mini-keep・12/4）: pro1213keep と同じ大文字型。iPhone 13 mini（グリーン）背面。A/B は札だけ変える
+//   数字は script.md のもの: 電池交換 15,600円（Apple・12 mini・13 mini 共通）・12 mini 売値 15,000円（にこスマ 64GB 良品）で交換代が売値超え
+const mm = (tag: string) => (
+  <Frame>
+    <Layer name="m13k-big" />
+    <T x={EDGE + 4} y={60}><Outlined text="13 mini・12 mini" size={110} color={WHITE} w={6} spacing={-6} /></T>
+    <T x={EDGE + 9} y={208}><Outlined text="まだ使う？" size={204} color={YELLOW} w={10} spacing={-10} /></T>
+    <Tag x={EDGE} y={470} text={tag} size={124} color={RED} pad={16} spacing={-6} />
+  </Frame>
+);
+const m1 = mm("電池1.6万円"), m2 = mm("12は売値超え");
+
+// ---- bfacc（2026-12-04-bf-accessories・12/4）: BF スマホ周辺機器5選。右に iPhone 16 ウルトラマリン＋MagSafe・USB-C。A/B は札だけ変える
+const bfaccPlan = (tag: string) => (
+  <Frame>
+    {CHECK ? null : <img src={`data:image/png;base64,${readFileSync(join(__dirname, "assets", "16buy-layers", "16b-big.png")).toString("base64")}`} width={W} height={H} alt="" style={{ position: "absolute", left: 0, top: 0 }} />}
+    <Layer name="magsafe" />
+    <T x={EDGE + 4} y={60}><Outlined text="ブラックフライデー" size={104} color={WHITE} w={6} spacing={-6} /></T>
+    <T x={EDGE + 6} y={200}><Outlined text="周辺機器5選" size={172} color={YELLOW} w={9} spacing={-8} /></T>
+    <Tag x={EDGE} y={462} text={tag} size={114} color={RED} pad={18} spacing={-5} />
+  </Frame>
+);
+const bf1 = bfaccPlan("Anker 2,990円"), bf2 = bfaccPlan("65Wが300円差");
+
 // ---- se3keep（2026-12-01-iphonese3-keep・11/23）: 13keep の K3 と同じ形。iPhone SE 第3世代（赤）の前面。数字は script.md のもの: 電池交換 12,000円
 const s1 = (
   <Frame>
@@ -335,7 +359,7 @@ const f3 = (
 
 (async () => {
   const fonts = await notoSansJp(readFileSync(__filename, "utf8"));
-  const plans: [string, ReactNode][] = SET === "13buy" ? [["I1", i13a], ["I2", i13b]] : SET === "12buy" ? [["I1", i12a], ["I2", i12b]] : SET === "16buy" ? [["I1", i16a], ["I2", i16b]] : SET === "14keep" ? [["A1", a1], ["A2", a2]] : SET === "xrkeep" ? [["X1", x1], ["X2", x2]] : SET === "se2keep" ? [["T1", t1], ["T2", t2]] : SET === "pro1213keep" ? [["P1", p1], ["P2", p2]] : SET === "bfa" ? [["B1", b1], ["B2", b2]] : SET === "dec" ? [["D1", d1], ["D2", d2], ["D3", d3], ["D4", d4]] : SET === "12keep" ? [["N1", n1], ["N2", n2]] : SET === "se3keepB" ? [["S2", s2]] : SET === "se3keep" ? [["S1", s1]] : SET === "15" ? [["F1", f1], ["F2", f2], ["F3", f3]] : SET === "13keep" ? [["K1", k1], ["K2", k2], ["K3", k3]] : SET === "16e" ? [["R1", e1], ["R2", e2], ["R3", e3], ["R4", e4], ["R5", e5]] : [["R1", r1], ["R2", r2], ["R3", r3]];
+  const plans: [string, ReactNode][] = SET === "13buy" ? [["I1", i13a], ["I2", i13b]] : SET === "12buy" ? [["I1", i12a], ["I2", i12b]] : SET === "16buy" ? [["I1", i16a], ["I2", i16b]] : SET === "14keep" ? [["A1", a1], ["A2", a2]] : SET === "xrkeep" ? [["X1", x1], ["X2", x2]] : SET === "se2keep" ? [["T1", t1], ["T2", t2]] : SET === "pro1213keep" ? [["P1", p1], ["P2", p2]] : SET === "mini1213keep" ? [["M1", m1], ["M2", m2]] : SET === "bfacc" ? [["BF1", bf1], ["BF2", bf2]] : SET === "bfa" ? [["B1", b1], ["B2", b2]] : SET === "dec" ? [["D1", d1], ["D2", d2], ["D3", d3], ["D4", d4]] : SET === "12keep" ? [["N1", n1], ["N2", n2]] : SET === "se3keepB" ? [["S2", s2]] : SET === "se3keep" ? [["S1", s1]] : SET === "15" ? [["F1", f1], ["F2", f2], ["F3", f3]] : SET === "13keep" ? [["K1", k1], ["K2", k2], ["K3", k3]] : SET === "16e" ? [["R1", e1], ["R2", e2], ["R3", e3], ["R4", e4], ["R5", e5]] : [["R1", r1], ["R2", r2], ["R3", r3]];
   const checkDir = CHECK ? ARGV[1] : "";
   if (CHECK) mkdirSync(checkDir, { recursive: true });
   for (const [name, node] of plans) {

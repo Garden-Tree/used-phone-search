@@ -67,6 +67,17 @@ export function forVoice(text: string): string {
     [/BEST\s*5/g, "ベストファイブ"],
     // 「2つ上」「1つ上」の「上」を「ジョウ」と読む（売って買い替えると・11/3 ユーザー指示。ショートの READING_FIXES と同じ直し）
     [/([1-3])つ上/g, (_m: string, n: string) => `${{ "1": "ひとつ", "2": "ふたつ", "3": "みっつ" }[n]}うえ`],
+    // 周辺機器・電源系ブランド・単位（12/4 BF 周辺機器回）
+    [/USB-A/g, "ユーエスビーエー"],
+    [/Anker/g, "アンカー"], [/MagGo/g, "マグゴー"], [/Power Bank/g, "パワーバンク"],
+    [/PowerPort\s*III/g, "パワーポートスリー"], [/PowerPort/g, "パワーポート"],
+    [/PowerLine\s*III/g, "パワーラインスリー"], [/PowerLine/g, "パワーライン"],
+    [/3-Port/g, "スリーポート"], [/Nano II/g, "ナノツー"], [/\bNano\b/g, "ナノ"], [/\bZolo\b/g, "ゾロ"],
+    [/\bSlim\b/g, "スリム"], [/\bFlow\b/g, "フロー"], [/\bPod\b/g, "ポッド"], [/Qi2/g, "チーツー"],
+    [/\bESR\b/g, "イーエスアール"], [/TORRAS/g, "トラス"], [/Ostand/g, "オースタンド"], [/Q3\s*Spin/g, "キュースリースピン"],
+    [/NIMASO/g, "ニマソ"],
+    [/\bMIL\b/g, "ミル"], [/(\d[\d,]*)mAh/g, "$1ミリアンペアアワー"],
+    [/(\d+(?:\.\d+)?)W(?![A-Za-z])/g, "$1ワット"], [/(\d+(?:\.\d+)?)mm\b/g, "$1ミリ"], [/(\d+(?:\.\d+)?)m(?![A-Za-z])/g, "$1メートル"],
   ];
   return words.reduce((t, [re, to]) => t.replace(re, to as string), text);
 }

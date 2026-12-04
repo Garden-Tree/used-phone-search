@@ -16,7 +16,6 @@ check: .claude/tmp/bf-cut-check.png（暗い地・黄の地に置いた切り抜
 import sys
 from pathlib import Path
 
-import cv2
 import numpy as np
 from PIL import Image, ImageFilter
 
@@ -66,6 +65,15 @@ SETS = {
     "pro1213keep": dict(dir=HERE / "assets" / "commons", src="iphone13pro-sierra-nocase-nutzer.jpg", cut="iphone13pro-nocase-cut.png",
                         cutline="iphone13pro-nocase-cutline.png", edges=(), layers="pro1213keep-layers", shrink=8, bright=(1.15, 1.05), sat=1.15,
                         glow=(150, 190, 255, 0.55, 45), place={"p13k-big": (380, -8, 850, 30)}),
+    # mini1213keep（12/4 追加）: 横動画 2026-12-05-iphone13mini-12mini-keep。iPhone 13 mini（グリーン）の背面・透過PNG
+    #   DYVER / CC BY-SA 4.0（Commons「IPhone 13 Mini Grün Freigestellt.png」）。既存透過の余白・影を除去して使用
+    "mini1213keep": dict(dir=HERE / "assets" / "commons", src="iphone13mini-green-dyver.png", cut="iphone13mini-green-cut.png",
+                         cutline="iphone13mini-green-cutline.png", edges=(), layers="mini1213keep-layers", bright=(1.6, 1.12), sat=1.25,
+                         glow=(150, 235, 180, 0.55, 45), place={"m13k-big": (340, -8, 875, 25)}),
+    # bfacc（12/4 追加）: 横動画 2026-12-04-bf-accessories。MagSafe＋USB-Cケーブル（James Tamim / CC BY-SA 4.0）を赤背景から切り抜き
+    "bfacc": dict(dir=HERE / "assets" / "commons", src="magsafe-usbc-jamestamim.jpg", cut="magsafe-usbc-cut.png",
+                  cutline="magsafe-usbc-cutline.png", edges=(), layers="bfacc-layers", bright=(1.05, 1.08), sat=0.85,
+                  glow=(160, 210, 255, 0.45, 40), place={"magsafe": (560, 0, 785, 295)}),
     # 13buy（11/27 追加）: 13 の今買い？。13keep と同じ iPhone 13（スターライト）の切り抜き（Tatsuo Yamashita / CC BY 2.0）を明るくした層
     "13buy": dict(dir=HERE / "assets" / "commons", src="iphone13-tora.jpg", cut="iphone13-tora-flat.png",
                   cutline="iphone13-tora-flat-cutline.png", edges=(), layers="13buy-layers", bright=(1.3, 1.12), sat=1.1,
@@ -110,6 +118,7 @@ ONLY = ARGS[1:]
 
 
 def smooth_closed(pts, sigma):
+    import cv2
     n = len(pts); k = int(sigma * 4) | 1
     g = cv2.getGaussianKernel(k, sigma).ravel()
     out = np.empty_like(pts)
@@ -126,6 +135,7 @@ def resample(pts, n):
 
 
 def cut():
+    import cv2
     from rembg import new_session, remove
     im = Image.open(SRC).convert("RGB")
     rgb = np.asarray(im)

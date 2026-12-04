@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "shops": 18,
-  "source": "script.md（data-query.log・集計 2026/12/3 15:16 JST・18店）。12/4 に取り直す",
+  "source": "script.md（data-query.log・集計 2026/12/4 03:25 JST・18店・iPhone 35,646件）",
   "thumbnail": {
     "lines": [
       "iPhone 13 mini・12 mini",
@@ -58,20 +58,20 @@
   ],
   "chapters": [
     {
-      "title": "ずんだもんのmini、お昼で電池が赤い",
+      "title": "お店のiPhone、どれもデカすぎるのだ",
       "scene": {
         "type": "problems",
-        "heading": "ずんだもんのiPhone mini、大ピンチ",
+        "heading": "miniからの買い替え、大ピンチ",
         "who": "iPhone 12 mini・13 mini 6〜7年目",
-        "img": "longform/assets/irasutoya/battery-low.png",
+        "img": "longform/assets/irasutoya/two-phones.png",
         "items": [
           {
-            "text": "お昼で電池が赤色",
-            "cue": "電池が赤色なのだ"
+            "text": "今のiPhoneはどれも大きい",
+            "cue": "親指が上まで届かない"
           },
           {
-            "text": "大きいiPhoneはイヤ",
-            "cue": "どれも大きいのだ"
+            "text": "電池の減りも早くなってきた",
+            "cue": "電池の減りも早い"
           },
           {
             "text": "小さいiPhoneは13 miniが最後",
@@ -80,7 +80,7 @@
         ],
         "fx": [
           {
-            "cue": "電池が赤色なのだ",
+            "cue": "どれもデカすぎるのだ",
             "off": -0.5,
             "se": "dodon",
             "zoom": {
@@ -93,7 +93,7 @@
             "overlay": "longform/assets/fx/burst-zunda.png"
           },
           {
-            "cue": "どれも大きいのだ",
+            "cue": "このまま使うしかないのだ",
             "after": true,
             "off": 0.05,
             "se": "sad"
@@ -119,7 +119,7 @@
           {
             "label": "小さいまま",
             "answer": "中古の13 mini",
-            "sub": "売って +約3.3万円",
+            "sub": "売って +約3.4万円",
             "cue": "同じ大きさの13 miniに上げる"
           },
           {
@@ -184,7 +184,7 @@
             "label": "13 miniを売る",
             "median": 28000,
             "sub": "128GB・良品",
-            "cue": "13 miniの128ギガが約2万8,000円",
+            "cue": "13 miniの128GBが約2万8,000円",
             "say": "約2万8,000円"
           },
           {
@@ -198,7 +198,7 @@
             "label": "12 miniを売る",
             "median": 15000,
             "sub": "64GB・良品",
-            "cue": "12 miniの64ギガが約1万5,000円",
+            "cue": "12 miniの64GBが約1万5,000円",
             "say": "約1万5,000円",
             "pick": true,
             "pickLabel": "-600円"
@@ -229,7 +229,7 @@
             "parts": [
               {
                 "label": "本体128GB",
-                "value": 47800
+                "value": 48580
               },
               {
                 "label": "12 mini売却",
@@ -284,7 +284,7 @@
       }
     },
     {
-      "title": "12 miniからなら13 mini：+約3.3万円で電池2時間長く",
+      "title": "12 miniからなら13 mini：+約3.4万円で電池2時間長く",
       "scene": {
         "type": "photo",
         "heading": "中古の13 miniは同じ大きさで電池が長い",
@@ -292,9 +292,9 @@
         "credit": "IPhone 13 mini display — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
         "points": [
           {
-            "text": "足すお金 +32,800円",
+            "text": "足すお金 +33,580円",
             "sub": "12 mini 64GBを売って",
-            "cue": "約3万3,000円だよ"
+            "cue": "約3万4,000円だよ"
           },
           {
             "text": "大きさは同じ 131.5mm",
@@ -302,8 +302,8 @@
             "cue": "高さも幅もまったく同じ"
           },
           {
-            "text": "ビデオ再生 17時間",
-            "sub": "12 miniより+2時間",
+            "text": "電池持ち 17時間",
+            "sub": "公式・12 miniより+2時間",
             "cue": "15時間から17時間"
           },
           {
@@ -370,7 +370,7 @@
           {
             "text": "足すお金 +63,700円",
             "sub": "13 mini 128GBを売って",
-            "cue": "約6万4,000円だよ"
+            "cue": "約6万4,000円"
           },
           {
             "text": "USB-C・48MP・2倍望遠",
@@ -378,8 +378,8 @@
             "cue": "充電がUSB-Cになる"
           },
           {
-            "text": "ビデオ再生 20時間",
-            "sub": "13 miniより+3時間",
+            "text": "電池持ち 20時間",
+            "sub": "公式・13 miniより+3時間",
             "cue": "17時間から20時間"
           },
           {
@@ -427,9 +427,9 @@
             "cue": "新品のほうが安いの"
           },
           {
-            "text": "ビデオ再生 26時間",
-            "sub": "13 miniより+9時間",
-            "cue": "ビデオ再生が26時間"
+            "text": "電池持ち 26時間",
+            "sub": "公式・13 miniより+9時間",
+            "cue": "公式で26時間だから"
           },
           {
             "text": "169g・AI・アクションボタン",
@@ -446,7 +446,7 @@
           {
             "src": "longform/assets/commons/iphone17e-pink-kyu3a.jpg",
             "credit": "IPhone 17e Soft Pink Model — Kyu3a / CC BY-SA 4.0 / Wikimedia Commons",
-            "cue": "eSIMだけなの"
+            "cue": "17eはeSIMだけ"
           }
         ]
       }
@@ -469,11 +469,11 @@
           {
             "label": "小さいまま",
             "answer": "中古の13 mini",
-            "sub": "+32,800円",
+            "sub": "+33,580円",
             "cue": "13 miniに上げるかだね"
           },
           {
-            "label": "USB-C・望遠",
+            "label": "USB-C",
             "answer": "中古の15",
             "sub": "+63,700円",
             "cue": "USB-Cと望遠の中古の15"
@@ -484,7 +484,14 @@
             "sub": "+96,800円",
             "cue": "電池持ちとAIの新品の17e"
           }
-        ]
+        ],
+        "stamp": {
+          "text": "これに／決めた",
+          "cue": "13 miniに上げて",
+          "x": 0.43,
+          "y": 0.495,
+          "size": 150
+        }
       }
     },
     {
