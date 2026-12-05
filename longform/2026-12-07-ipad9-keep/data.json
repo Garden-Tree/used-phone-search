@@ -1,0 +1,490 @@
+{
+  "date": "2026-12-05",
+  "shops": 17,
+  "source": "script.md（data-query.log・集計 2026/12/5 20:20 JST・17店・iPad 13,739件）。公開の前日に取り直す",
+  "thumbnail": {
+    "lines": [
+      "iPad 第9世代",
+      "まだ使う？"
+    ],
+    "badge": [
+      {
+        "text": "電池修理"
+      },
+      {
+        "text": "1.6万円",
+        "red": true
+      }
+    ],
+    "footer": "新品A16は7.48万円・Air第5世代も7.1万円【2026年12月】"
+  },
+  "bgm": [
+    {
+      "from": 1,
+      "file": "longform/assets/sound/nandeshou.mp3",
+      "vol": 0.094,
+      "credit": "BGM: なんでしょう？ by KK（OpenTracks https://opentracks.com/bgm/detail/710）"
+    },
+    {
+      "from": 2,
+      "file": "longform/assets/sound/pastel-house.mp3",
+      "vol": 0.038,
+      "credit": "BGM: パステルハウス by かずち（OpenTracks）"
+    },
+    {
+      "from": 6,
+      "file": "longform/assets/sound/nichiyou-no-gogo.mp3",
+      "vol": 0.091,
+      "credit": "BGM: 日曜の午後 by KK（OpenTracks）"
+    },
+    {
+      "from": 10,
+      "file": "longform/assets/sound/pastel-house.mp3",
+      "vol": 0.038,
+      "credit": "BGM: パステルハウス by かずち（OpenTracks）"
+    },
+    {
+      "from": 11,
+      "file": "longform/assets/sound/morning-loop.mp3",
+      "vol": 0.046,
+      "credit": "BGM: Morning by しゃろう（OpenTracks）"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "家中USB-Cなのに、ぼくのiPadだけLightningなのだ",
+      "scene": {
+        "type": "problems",
+        "heading": "iPad 第9世代ユーザーの悩み",
+        "who": "iPad 第9世代 6年目",
+        "img": "longform/assets/irasutoya/charging.png",
+        "items": [
+          {
+            "text": "家中USB-CなのにLightning",
+            "cue": "まだLightningなのだ"
+          },
+          {
+            "text": "Pencil第1世代の充電が手間",
+            "cue": "お尻にぶっ刺して充電"
+          },
+          {
+            "text": "64GBがいっぱいになってきた",
+            "cue": "64GBもそろそろいっぱい"
+          }
+        ],
+        "fx": [
+          {
+            "cue": "Lightningケーブルが見つからない",
+            "off": -0.5,
+            "se": "dodon",
+            "zoom": {
+              "x": 0.06,
+              "y": 0.88,
+              "s": 2.4
+            },
+            "cut": true,
+            "shake": 0.6,
+            "overlay": "longform/assets/fx/burst-zunda.png"
+          },
+          {
+            "cue": "64GBもそろそろいっぱい",
+            "after": true,
+            "off": 0.05,
+            "se": "sad"
+          }
+        ]
+      }
+    },
+    {
+      "title": "結論：電池修理1.6万円か、A16・Air・miniか",
+      "scene": {
+        "type": "flow",
+        "heading": "iPad 第9世代、どうする？",
+        "q": "いまの不満は？",
+        "keepAll": true,
+        "branches": [
+          {
+            "label": "電池だけ",
+            "answer": "電池修理で続投",
+            "sub": "Apple公式 16,000円",
+            "cue": "バッテリー修理1万6,000円で",
+            "pick": true
+          },
+          {
+            "label": "容量・USB-C",
+            "answer": "新品のiPad A16",
+            "sub": "128GB・74,800円",
+            "cue": "新品のiPad A16が"
+          },
+          {
+            "label": "AI・お絵描き",
+            "answer": "中古のAir 第5世代",
+            "sub": "M1・約7.1万円",
+            "cue": "中古のiPad Air第5世代"
+          },
+          {
+            "label": "軽さ重視",
+            "answer": "中古のmini 第6世代",
+            "sub": "293g・約5.7万円",
+            "cue": "中古のiPad mini第6世代"
+          }
+        ]
+      }
+    },
+    {
+      "title": "第9世代は6年目。同じ見た目の第8世代とはOSで分かれた",
+      "scene": {
+        "type": "years",
+        "heading": "過去実績からの見込み・公式保証なし",
+        "start": 2020,
+        "end": 2029,
+        "today": 2026.9,
+        "todayLabel": "2026年12月",
+        "divider": {
+          "after": 0,
+          "label": "iPadOS 27の区切り"
+        },
+        "rows": [
+          {
+            "label": "第8世代 非対応",
+            "from": 2020.7,
+            "cue": "1つ前の第8世代は"
+          },
+          {
+            "label": "第9世代 A13",
+            "from": 2021.7,
+            "cue": "2021年発売だから",
+            "pick": true
+          },
+          {
+            "label": "第10世代 A14",
+            "from": 2022.8,
+            "cue": "第9世代から対応なの"
+          },
+          {
+            "label": "iPad A16",
+            "from": 2025.2,
+            "cue": "これまでのiPadだと"
+          }
+        ],
+        "sweep": "2021年発売だから"
+      }
+    },
+    {
+      "title": "Appleの電池修理は1万6,000円、中古相場は約4.3万円",
+      "scene": {
+        "type": "bars",
+        "heading": "電池修理の料金と、中古の相場",
+        "unit": "円",
+        "rows": [
+          {
+            "label": "電池修理 9",
+            "median": 16000,
+            "sub": "Apple公式・第8世代も同額",
+            "cue": "電池修理1万6,000円のほう",
+            "say": "1万6,000円",
+            "pick": true,
+            "pickLabel": "1.6万円"
+          },
+          {
+            "label": "電池修理 第10〜",
+            "median": 22400,
+            "sub": "A16・Air・miniは共通",
+            "cue": "バッテリー修理が2万2,400円",
+            "say": "2万2,400円"
+          },
+          {
+            "label": "中古 第8世代",
+            "median": 26300,
+            "sub": "32GB・iPadOS 27非対応",
+            "cue": "第8世代は32GBで",
+            "say": "約2万6,000円"
+          },
+          {
+            "label": "中古 第9世代",
+            "median": 43280,
+            "sub": "64GB・在庫2,338件",
+            "cue": "64GBの真ん中の値段",
+            "say": "約4万3,000円"
+          }
+        ]
+      }
+    },
+    {
+      "title": "中古の第9世代、電池の数字は意外と残っている",
+      "scene": {
+        "type": "bars",
+        "heading": "中古 第9世代 64GBの電池分布",
+        "unit": "件",
+        "rows": [
+          {
+            "label": "90%〜",
+            "median": 451,
+            "sub": "数値あり1,231件中",
+            "cue": "85%以上が813件",
+            "pick": true,
+            "pickLabel": "85%↑約66%"
+          },
+          {
+            "label": "85〜89%",
+            "median": 362,
+            "cue": "85%以上が813件"
+          },
+          {
+            "label": "80〜84%",
+            "median": 205,
+            "cue": "3台に2台くらいが85%以上"
+          },
+          {
+            "label": "80%未満",
+            "median": 213,
+            "cue": "数字が書いていない在庫"
+          }
+        ]
+      }
+    },
+    {
+      "title": "第10世代よりA16？新品74,800円と中古の差は1,820円",
+      "scene": {
+        "type": "versus",
+        "heading": "第10世代と新品A16を比べると",
+        "left": {
+          "title": "中古 iPad 第10世代",
+          "value": "63,580円",
+          "sub": "64GB・A14・在庫284件",
+          "cue": "中古の第10世代は"
+        },
+        "right": {
+          "title": "新品 iPad A16",
+          "value": "74,800円",
+          "sub": "128GB・中古72,980円との差1,820円",
+          "cue": "Apple公式の新品でも"
+        },
+        "win": {
+          "side": "right",
+          "label": "容量2倍・新品",
+          "cue": "容量が倍でチップも新しい"
+        }
+      }
+    },
+    {
+      "title": "iPad A16：新品が128GBで74,800円、容量が2倍に",
+      "scene": {
+        "type": "lineup",
+        "heading": "第9世代から新品A16に替えると",
+        "style": "rows",
+        "items": [
+          {
+            "title": "値段：新品 iPad A16",
+            "value": "74,800円",
+            "sub": "電池100%・中古との差1,820円",
+            "cue": "電池100%の新品",
+            "pick": true
+          },
+          {
+            "title": "端子：USB-Cに統一",
+            "value": "ケーブル1本",
+            "sub": "スマホ・PCと同じ充電器でOK",
+            "cue": "USB-Cと128GBの容量"
+          },
+          {
+            "title": "容量：第9世代の2倍",
+            "value": "128GB",
+            "sub": "64GBパンパン問題を解決",
+            "cue": "64GBパンパン問題"
+          },
+          {
+            "title": "注意：AI非対応・477g",
+            "value": "AI なし",
+            "sub": "Pencil第1世代はアダプタ要",
+            "cue": "Apple Intelligenceに対応していない"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Air 第5世代：中古A16より安い7.1万円でM1・AI対応",
+      "scene": {
+        "type": "table",
+        "heading": "第9世代・新品A16・中古Air5の違い",
+        "columns": [
+          "項目",
+          "第9世代",
+          "新品A16",
+          "中古Air5"
+        ],
+        "emphasis": [
+          3
+        ],
+        "rows": [
+          {
+            "cells": [
+              "価格",
+              "43,280円",
+              "74,800円",
+              "71,280円"
+            ],
+            "cue": "64GBの真ん中の値段"
+          },
+          {
+            "cells": [
+              "チップ",
+              "A13",
+              "A16",
+              "M1"
+            ],
+            "cue": "M1チップを積んでいる"
+          },
+          {
+            "cells": [
+              "AI対応",
+              "×",
+              "×",
+              "○"
+            ],
+            "cue": "Apple Intelligenceに対応"
+          },
+          {
+            "cells": [
+              "画面",
+              "非フルラミ",
+              "非フルラミ",
+              "フルラミ"
+            ],
+            "cue": "フルラミネーションだから"
+          },
+          {
+            "cells": [
+              "Pencil",
+              "第1世代",
+              "USB-C等",
+              "第2世代"
+            ],
+            "cue": "Pencil第2世代なら"
+          }
+        ]
+      }
+    },
+    {
+      "title": "mini 第6世代：194g軽い293g。さらに出すならAir M2",
+      "scene": {
+        "type": "bars",
+        "heading": "Wi-Fiモデルの重さを比べると",
+        "unit": "g",
+        "rows": [
+          {
+            "label": "mini 第6世代",
+            "median": 293,
+            "sub": "8.3型・中古 56,980円",
+            "cue": "Wi-Fiモデルで293グラム",
+            "say": "293グラム",
+            "pick": true,
+            "pickLabel": "194g軽い"
+          },
+          {
+            "label": "Air 第5世代",
+            "median": 461,
+            "sub": "10.9型・中古 71,280円",
+            "cue": "487グラムより194グラム"
+          },
+          {
+            "label": "iPad A16",
+            "median": 477,
+            "sub": "10.86型・新品 7.48万円",
+            "cue": "487グラムより194グラム"
+          },
+          {
+            "label": "iPad 第9世代",
+            "median": 487,
+            "sub": "10.2型・中古 43,280円",
+            "cue": "487グラムより194グラム"
+          }
+        ]
+      }
+    },
+    {
+      "title": "中古で選ぶなら見るべき3つのポイント",
+      "scene": {
+        "type": "checklist",
+        "heading": "中古iPadを買う前に見る3つ",
+        "items": [
+          {
+            "text": "電池の最大容量が85%以上か",
+            "sub": "数字が書いてあるお店で選ぶ",
+            "cue": "1つ目は、電池の最大容量"
+          },
+          {
+            "text": "お店の動作保証の長さ",
+            "sub": "初期不良14日〜1年保証と差が大きい",
+            "cue": "2つ目は、お店の動作保証の長さ"
+          },
+          {
+            "text": "Wi-FiかCellularか",
+            "sub": "Cellularは赤ロム永久保証も確認",
+            "cue": "3つ目は、Wi-Fiモデルか"
+          }
+        ]
+      }
+    },
+    {
+      "title": "答え：電池だけなら修理1.6万円、替えるならA16かAir",
+      "scene": {
+        "type": "flow",
+        "heading": "iPad 第9世代、どう決める？",
+        "q": "いまの悩みは？",
+        "keepAll": true,
+        "branches": [
+          {
+            "label": "電池だけ",
+            "answer": "電池修理で続投",
+            "sub": "16,000円",
+            "cue": "1万6,000円のバッテリー修理"
+          },
+          {
+            "label": "容量・USB-C",
+            "answer": "新品のiPad A16",
+            "sub": "128GB・74,800円",
+            "cue": "新品iPad A16が7万4,800円",
+            "pick": true
+          },
+          {
+            "label": "AI・お絵描き",
+            "answer": "中古Air 第5世代",
+            "sub": "約7.1万円",
+            "cue": "中古のAir第5世代"
+          },
+          {
+            "label": "軽さ重視",
+            "answer": "中古mini 第6世代",
+            "sub": "約5.7万円",
+            "cue": "軽さならmini第6世代"
+          }
+        ],
+        "stamp": {
+          "text": "これに／決めた",
+          "cue": "新品のA16にするのだ",
+          "x": 0.43,
+          "y": 0.495,
+          "size": 150
+        }
+      }
+    },
+    {
+      "title": "次におすすめの動画",
+      "scene": {
+        "type": "endScreen",
+        "heading": "次はこちらの動画がおすすめ",
+        "videos": [
+          {
+            "id": "SHyQRQ8wAic",
+            "title": "【中古iPad】いま買うならどれ？ 16店の相場で「使い方別」に選んだ（無印・Air・mini・Pro）"
+          },
+          {
+            "id": "X-QOob6x4N0",
+            "title": "中古iPadは何世代まで買っていい？無印は第9世代から｜相場4.3万円"
+          }
+        ]
+      }
+    }
+  ]
+}
