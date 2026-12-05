@@ -52,7 +52,7 @@ const BGM = existsSync(BGM_LONG) ? BGM_LONG : join(ROOT, "shorts/assets/bgm.mp3"
 const BGM_CREDIT = existsSync(BGM_LONG) ? "BGM: Cyber Society by のる（OpenTracks）" : "BGM: Okay For Now - Televisions（YouTube オーディオライブラリ）";
 /**
  * 場面ごとの BGM（12/5 の回〜・11/29 ユーザー「BGM を数種類。導入とまとめは別の曲」）: data.json の bgm（from＝その曲を始める章の番号 1〜）。
- * 無ければ今までどおり1曲。曲の切り替えは 1.2 秒で重ねる。vol は曲ごとの倍率（既定 BGM_VOLUME）
+ * 無ければ今までどおり1曲。曲の切り替えは前の曲を 1.2 秒で下げきってから次の曲を 1.2 秒で上げる（12/5〜重ねない）。vol は曲ごとの倍率（既定 BGM_VOLUME）
  */
 type BgmSeg = { from: number; file: string; credit: string; vol?: number };
 const BGM_XF = 1.2;
@@ -597,13 +597,14 @@ async function audio(dir: string, tl: Timeline, work: string) {
   // 効果音: 種類ごとに1つの入力を分けて、鳴らす秒へずらす
   const kinds = [...new Set(ses.map((e) => e.kind))].sort();
   const seInputs = kinds.flatMap((k) => ["-i", join(SE_DIR, `${k}.mp3`)]);
-  // BGM: 区間ごとに1つの入力（くり返し）。切り替えは BGM_XF 秒で重ねる。最初は2秒で上げ、最後は4秒で下げる
+  // BGM: 区間ごとに1つの入力（くり返し）。切り替えは BGM_XF 秒で下げて上げる（重ねない）。最初は2秒で上げ、最後は4秒で下げる
   const b0 = 3 + kinds.length;
   const bgmInputs = bgms.flatMap((b) => ["-stream_loop", "-1", "-i", b.file]);
   let bgmGraph = "";
   bgms.forEach((b, i) => {
     const first = i === 0, last = i === bgms.length - 1;
-    const len = (last ? b.end - b.start : b.end - b.start + BGM_XF);
+    // 前の曲は切り替えの秒までに下げきり、次の曲はそこから上げる（重ねない。12/5 ユーザー「まとめ、BGMが被ってる」）
+    const len = b.end - b.start;
     const fin = first ? 2 : BGM_XF, fout = last ? 4 : BGM_XF;
     const ms = Math.round(b.start * 1000);
     bgmGraph += `[${b0 + i}:a]${stereo},atrim=0:${len.toFixed(3)},asetpts=PTS-STARTPTS,volume=${b.vol},afade=t=in:st=0:d=${fin},afade=t=out:st=${(len - fout).toFixed(3)}:d=${fout},adelay=${ms}|${ms}[bg${i}];`;

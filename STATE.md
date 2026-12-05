@@ -62,7 +62,7 @@
 
 ```
 1. 競合の薄い機種群（Surface・AirPods・Pixel Tablet）
-2. 12/5 mini（公開後に固定コメント・lib/videos.ts）→ 12/6 まとめ
+2. 12/5 mini・12/6 まとめ（_ees-4OS8j4）の公開後に固定コメント・lib/videos.ts・A/B 開始の確認
 ```
 
 ## 有効期限

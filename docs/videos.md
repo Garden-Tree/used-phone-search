@@ -164,4 +164,4 @@
 | 2026-12-05 | iphone-guide | （youtube.txt なし・台本／構成案のみ） | | | |
 | 2026-12-05 | iphone13mini-12mini-keep | iPhone 13 mini・12 mini、まだ使う？12 miniは電池交換が売値超え｜小さいまま続けるか、15・17eか【2026年12月】 | iPhone 13 mini の店ごとの在庫と最安値: https://used.gadelog.com/iphone/iphone-13-mini?utm_source=yout |  |  |
 | 2026-12-05 | se2-keep | iPhone SE（第2世代）、まだ使う？電池交換は売値の約1.7倍｜あと1.4万円でSE3、小さいままなら13 mini【2026年12月】 | iPhone SE（第2世代）の買取価格: https://used.gadelog.com/iphone/iphone-se-2nd-gen/kaitori?utm_source |  |  |
-| 2026-12-06 | how-long-summary | （youtube.txt なし・台本／構成案のみ） | | | |
+| 2026-12-06 | how-long-summary | iPhone 13・SE 3・12・11、あと何年使える？全19機種の答え｜電池交換か買い替えか一発判定【2026年12月】 | 全機種の中古相場一覧: https://used.gadelog.com/iphone?utm_source=youtube&utm_medium=social&utm_campa |  |  |

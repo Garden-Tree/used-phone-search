@@ -27,8 +27,8 @@ const EDGE = 60;
 const SET = process.argv.find((a) => a.startsWith("--set="))?.slice(6) ?? "bf";
 const ARGV = process.argv.slice(2).filter((a) => !a.startsWith("--set="));
 const CHECK = ARGV[0] === "--check";
-const DIR = SET === "13buy" ? "2026-11-14-iphone13" : SET === "12buy" ? "2026-11-21-iphone12" : SET === "16buy" ? "2026-11-20-iphone16" : SET === "14keep" ? "2026-11-28-iphone14-keep" : SET === "xrkeep" ? "2026-12-02-xrxs-keep" : SET === "se2keep" ? "2026-12-05-se2-keep" : SET === "pro1213keep" ? "2026-12-04-iphone12pro-13pro-keep" : SET === "mini1213keep" ? "2026-12-05-iphone13mini-12mini-keep" : SET === "bfacc" ? "2026-12-04-bf-accessories" : SET === "bfa" ? "2026-11-28-bf-amazon-iphone" : SET === "dec" ? "2026-12-01-monthly" : SET === "12keep" ? "2026-11-28-iphone12-keep" : SET === "se3keep" || SET === "se3keepB" ? "2026-12-01-iphonese3-keep" : SET === "16e" ? "2026-12-03-iphone16e-review" : SET === "13keep" ? "2026-11-22-iphone13-keep" : SET === "15" ? "2026-11-24-iphone15" : "2026-11-26-blackfriday";
-const LAYERS = SET === "13buy" ? "13buy-layers" : SET === "12buy" ? "12buy-layers" : SET === "16buy" ? "16buy-layers" : SET === "14keep" ? "14keep-layers" : SET === "xrkeep" ? "xrkeep-layers" : SET === "se2keep" ? "se2keep-layers" : SET === "pro1213keep" ? "pro1213keep-layers" : SET === "mini1213keep" ? "mini1213keep-layers" : SET === "bfacc" ? "bfacc-layers" : SET === "bfa" ? "bfa-layers" : SET === "dec" ? "dec-layers" : SET === "12keep" ? "12keep-layers" : SET === "se3keepB" ? "se3keepB-layers" : SET === "se3keep" ? "se3keep-layers" : SET === "16e" ? "16e-layers" : SET === "13keep" ? "13keep-layers" : SET === "15" ? "15-layers" : "bf-layers";
+const DIR = SET === "howlong" ? "2026-12-06-how-long-summary" : SET === "13buy" ? "2026-11-14-iphone13" : SET === "12buy" ? "2026-11-21-iphone12" : SET === "16buy" ? "2026-11-20-iphone16" : SET === "14keep" ? "2026-11-28-iphone14-keep" : SET === "xrkeep" ? "2026-12-02-xrxs-keep" : SET === "se2keep" ? "2026-12-05-se2-keep" : SET === "pro1213keep" ? "2026-12-04-iphone12pro-13pro-keep" : SET === "mini1213keep" ? "2026-12-05-iphone13mini-12mini-keep" : SET === "bfacc" ? "2026-12-04-bf-accessories" : SET === "bfa" ? "2026-11-28-bf-amazon-iphone" : SET === "dec" ? "2026-12-01-monthly" : SET === "12keep" ? "2026-11-28-iphone12-keep" : SET === "se3keep" || SET === "se3keepB" ? "2026-12-01-iphonese3-keep" : SET === "16e" ? "2026-12-03-iphone16e-review" : SET === "13keep" ? "2026-11-22-iphone13-keep" : SET === "15" ? "2026-11-24-iphone15" : "2026-11-26-blackfriday";
+const LAYERS = SET === "howlong" ? "howlong-layers" : SET === "13buy" ? "13buy-layers" : SET === "12buy" ? "12buy-layers" : SET === "16buy" ? "16buy-layers" : SET === "14keep" ? "14keep-layers" : SET === "xrkeep" ? "xrkeep-layers" : SET === "se2keep" ? "se2keep-layers" : SET === "pro1213keep" ? "pro1213keep-layers" : SET === "mini1213keep" ? "mini1213keep-layers" : SET === "bfacc" ? "bfacc-layers" : SET === "bfa" ? "bfa-layers" : SET === "dec" ? "dec-layers" : SET === "12keep" ? "12keep-layers" : SET === "se3keepB" ? "se3keepB-layers" : SET === "se3keep" ? "se3keep-layers" : SET === "16e" ? "16e-layers" : SET === "13keep" ? "13keep-layers" : SET === "15" ? "15-layers" : "bf-layers";
 const OUTC = (c: string) => (CHECK && c === BLACK ? "#808080" : c);
 
 function Layer({ name }: { name: string }) {
@@ -357,9 +357,21 @@ const f3 = (
   </Frame>
 );
 
+// ---- howlong（2026-12-06-how-long-summary・12/4）: 全19機種まとめ。mm・pp と同じ大文字型。右に XR・16・13 の3台を重ねる（hl-stack）。A/B は札だけ変える
+//   数字は script.md のもの: 電池交換代が売値を超える6機種（XR・XS・11・SE2・12・12 mini）・13〜14 は電池交換で続投
+const hl = (tag: string) => (
+  <Frame>
+    <Layer name="hl-stack" />
+    <T x={EDGE + 4} y={60}><Outlined text="iPhone 全機種" size={116} color={WHITE} w={6} spacing={-4} /></T>
+    <T x={EDGE + 9} y={208}><Outlined text="あと何年？" size={176} color={YELLOW} w={10} spacing={-10} /></T>
+    <Tag x={EDGE} y={462} text={tag} size={108} color={RED} pad={16} spacing={-6} />
+  </Frame>
+);
+const h1 = hl("6機種は替えどき"), h2 = hl("13は電池で続投");
+
 (async () => {
   const fonts = await notoSansJp(readFileSync(__filename, "utf8"));
-  const plans: [string, ReactNode][] = SET === "13buy" ? [["I1", i13a], ["I2", i13b]] : SET === "12buy" ? [["I1", i12a], ["I2", i12b]] : SET === "16buy" ? [["I1", i16a], ["I2", i16b]] : SET === "14keep" ? [["A1", a1], ["A2", a2]] : SET === "xrkeep" ? [["X1", x1], ["X2", x2]] : SET === "se2keep" ? [["T1", t1], ["T2", t2]] : SET === "pro1213keep" ? [["P1", p1], ["P2", p2]] : SET === "mini1213keep" ? [["M1", m1], ["M2", m2]] : SET === "bfacc" ? [["BF1", bf1], ["BF2", bf2]] : SET === "bfa" ? [["B1", b1], ["B2", b2]] : SET === "dec" ? [["D1", d1], ["D2", d2], ["D3", d3], ["D4", d4]] : SET === "12keep" ? [["N1", n1], ["N2", n2]] : SET === "se3keepB" ? [["S2", s2]] : SET === "se3keep" ? [["S1", s1]] : SET === "15" ? [["F1", f1], ["F2", f2], ["F3", f3]] : SET === "13keep" ? [["K1", k1], ["K2", k2], ["K3", k3]] : SET === "16e" ? [["R1", e1], ["R2", e2], ["R3", e3], ["R4", e4], ["R5", e5]] : [["R1", r1], ["R2", r2], ["R3", r3]];
+  const plans: [string, ReactNode][] = SET === "howlong" ? [["H1", h1], ["H2", h2]] : SET === "13buy" ? [["I1", i13a], ["I2", i13b]] : SET === "12buy" ? [["I1", i12a], ["I2", i12b]] : SET === "16buy" ? [["I1", i16a], ["I2", i16b]] : SET === "14keep" ? [["A1", a1], ["A2", a2]] : SET === "xrkeep" ? [["X1", x1], ["X2", x2]] : SET === "se2keep" ? [["T1", t1], ["T2", t2]] : SET === "pro1213keep" ? [["P1", p1], ["P2", p2]] : SET === "mini1213keep" ? [["M1", m1], ["M2", m2]] : SET === "bfacc" ? [["BF1", bf1], ["BF2", bf2]] : SET === "bfa" ? [["B1", b1], ["B2", b2]] : SET === "dec" ? [["D1", d1], ["D2", d2], ["D3", d3], ["D4", d4]] : SET === "12keep" ? [["N1", n1], ["N2", n2]] : SET === "se3keepB" ? [["S2", s2]] : SET === "se3keep" ? [["S1", s1]] : SET === "15" ? [["F1", f1], ["F2", f2], ["F3", f3]] : SET === "13keep" ? [["K1", k1], ["K2", k2], ["K3", k3]] : SET === "16e" ? [["R1", e1], ["R2", e2], ["R3", e3], ["R4", e4], ["R5", e5]] : [["R1", r1], ["R2", r2], ["R3", r3]];
   const checkDir = CHECK ? ARGV[1] : "";
   if (CHECK) mkdirSync(checkDir, { recursive: true });
   for (const [name, node] of plans) {

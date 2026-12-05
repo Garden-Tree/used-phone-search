@@ -95,6 +95,7 @@ export function spokenWeight(text: string): number {
       w += [...digits].filter((d) => d !== "0").length * 3.5 + (tok.includes(".") ? 2 : 0);
     } else if (/^[A-Za-z]/.test(tok)) w += tok.length * 1.6;
     else if (/[、。！？]/.test(tok)) w += 1.5;
+    else if (tok === "%") w += 4; // パーセント（12/5 ユーザー: 「85%以上の在庫も71%」のページが早く送られた）
     else if (/[一-鿿]/.test(tok)) w += 1.8; // 漢字
     else if (/[぀-ヿ]/.test(tok)) w += 1; // かな
     else w += 0.3;

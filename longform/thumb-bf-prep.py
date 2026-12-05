@@ -106,15 +106,29 @@ SETS = {
     "bfa": dict(dir=HERE / "assets" / "commons", src="iphoneair-skyblue-ahmadalikarim.jpg", cut="iphoneair-skyblue-cut.png",
                 cutline="iphoneair-skyblue-cutline.png", edges=("bottom",), layers="bfa-layers", bright=(1.9, 1.15), sat=1.6, glow=(150, 200, 255, 0.5, 45),
                 place={"air": (400, 6, 870, 185)}),
+    # howlong（12/4 追加）: 横動画 2026-12-06-how-long-summary（全19機種まとめ）。既存の切り抜き3台を右に重ねて「全機種」を見せる。cut はしない（layer だけ）
+    #   奥から XR（コーラル・茅野ふたば / CC BY-SA 4.0）→ 16（ウルトラマリン・Padgriffin / CC BY 4.0）→ 13（スターライト・Tatsuo Yamashita / CC BY 2.0）
+    #   各台の層（hl-xr・hl-16・hl-13）を作ってから、奥から順に重ねた hl-stack を作る（手前の台の影が奥の台に落ちる）
+    "hlxr": dict(dir=HERE / "assets" / "commons", src="iphonexr-coral-rot.jpg", cut="iphonexr-coral-cut.png",
+                 cutline="iphonexr-coral-cutline.png", edges=(), layers="howlong-layers", bright=(1.15, 1.05), sat=1.05,
+                 glow=(255, 190, 160, 0.4, 40), place={"hl-xr": (232, 8, 884, 80)}),
+    "hl16": dict(dir=HERE / "assets" / "commons", src="iphone16-ultramarine.png", cut="iphone16-ultramarine-cut.png",
+                 cutline="iphone16-ultramarine-cutline.png", edges=(), layers="howlong-layers", bright=(1.2, 1.08), sat=1.15,
+                 glow=(150, 190, 255, 0.4, 40), place={"hl-16": (244, 0, 975, 44)}),
+    "hl13": dict(dir=HERE / "assets" / "commons", src="iphone13-tora.jpg", cut="iphone13-tora-flat.png",
+                 cutline="iphone13-tora-flat-cutline.png", edges=(), layers="howlong-layers", bright=(1.25, 1.1), sat=1.1,
+                 glow=(200, 215, 255, 0.45, 40), place={"hl-13": (250, -8, 1048, 132)}),
+    "howlong": dict(layers="howlong-layers", stack={"hl-stack": [("hlxr", "hl-xr"), ("hl16", "hl-16"), ("hl13", "hl-13")]}),
 }
 SET = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--set=")), "bf")
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--set=")]
 CFG = SETS[SET]
-SRC = CFG["dir"] / CFG["src"]
-CUT = CFG["dir"] / CFG["cut"]
-CUTLINE = CFG["dir"] / CFG["cutline"]
-PLACE = CFG["place"]
 ONLY = ARGS[1:]
+if "stack" not in CFG:
+    SRC = CFG["dir"] / CFG["src"]
+    CUT = CFG["dir"] / CFG["cut"]
+    CUTLINE = CFG["dir"] / CFG["cutline"]
+    PLACE = CFG["place"]
 
 
 def smooth_closed(pts, sigma):
@@ -203,7 +217,19 @@ def place(img, w, rot, resample):
     return im.resize((round(im.width / 2), round(im.height / 2)), Image.LANCZOS)
 
 
-def layer():
+def layer(CFG=CFG, ONLY=ONLY):
+    if "stack" in CFG:  # 複数台（howlong・12/4〜）: 各台の層を作り、奥から順に重ねる
+        out = HERE / "assets" / CFG["layers"]; out.mkdir(exist_ok=True)
+        for name, parts in CFG["stack"].items():
+            L = Image.new("RGBA", (1280, 720), (0, 0, 0, 0))
+            for sub, lname in parts:
+                layer(SETS[sub], [lname])
+                L.alpha_composite(Image.open(out / f"{lname}.png").convert("RGBA"))
+            L.save(out / f"{name}.png")
+            a = L.getchannel("A").point(lambda v: 255 if v > 200 else 0).getbbox()
+            print(name, "端末 x", a[0], "-", a[2], "y", a[1], "-", a[3])
+        return
+    CUT = CFG["dir"] / CFG["cut"]; CUTLINE = CFG["dir"] / CFG["cutline"]; PLACE = CFG["place"]
     out = HERE / "assets" / CFG["layers"]; out.mkdir(exist_ok=True)
     src = Image.open(CUT).convert("RGBA"); ln = Image.open(CUTLINE).convert("L")
     if CFG.get("bright"):  # 端末だけ明るく（11/27〜・地は変えない）。(明るさ, コントラスト)
@@ -250,6 +276,8 @@ def check():
 
 if __name__ == "__main__":
     what = ARGS[0] if ARGS else "all"
+    if "stack" in CFG:  # 複数台のセットは層だけ（切り抜きは各台のセットで）
+        what = "layer"
     if what in ("cut", "all"): cut()
     if what in ("layer", "all"): layer()
     if what in ("check", "all"): check()
