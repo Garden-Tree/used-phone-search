@@ -472,3 +472,5 @@
 - 12/5 13 mini・12 mini まだ使う？（3_C520X12gs・8:32）公開後 → lib/videos.ts の miniKeep（/iphone/iphone-12-mini・iphone-13-mini。12 mini は何世代の回から差し替え、13 mini は動画なしだった）・docs/videos.md 再生成・固定コメント（/iphone/iphone-13-mini・pin_20261205）
 - 12/5 判定: Neon 転送量は 12/1〜で 1.24GB（月約8GB の見込み・11月 13.18GB）。5GB は超えるペース → 次は店名コード（検索 JSON の url 接頭辞）→夜の回を飛ばす。12/6 以降・承認後（ideas/2026-12-05.md）
 - 12/5 夕 GSC 登録リクエスト10件（OPPO Find X3 Pro・Xiaomi 9件）・登録済みで飛ばした23件。Xiaomi は検査済み、次は Galaxy Watch・Pixel Watch の個別ページ（ideas/gsc-queue.md）
+- 12/5 ショートを毎日出す（ユーザー「毎日ショート出したい」）。切り抜きを横動画のある日も毎日1本。12/12 に横動画の関連動画からの視聴と登録で見る。12・13 Pro の切り抜き clip-pro13up（34秒・+4.2万円で120Hzと電池+5時間）を今すぐ公開（BKDCxvyOVYU・19:45・関連動画 bu9teN9Q5uU）
+- 12/5 12/6 の切り抜き clip-mini12sell（29秒・12 miniは売っても電池交換代に届かない）を 12/6 18:00 に予約（V1tNbjdYWuI・関連動画 3_C520X12gs）
