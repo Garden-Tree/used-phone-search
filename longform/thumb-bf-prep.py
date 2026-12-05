@@ -70,6 +70,13 @@ SETS = {
     "mini1213keep": dict(dir=HERE / "assets" / "commons", src="iphone13mini-green-dyver.png", cut="iphone13mini-green-cut.png",
                          cutline="iphone13mini-green-cutline.png", edges=(), layers="mini1213keep-layers", bright=(1.6, 1.12), sat=1.25,
                          glow=(150, 235, 180, 0.55, 45), place={"m13k-big": (340, -8, 875, 25)}),
+    # ipad9keep（12/5 追加）: 横動画 2026-12-07-ipad9-keep（mini1213keep と同じ大文字型）。iPad（第9世代）の前面・ホームボタン・店頭
+    #   Captainmorlypogi1959 / CC BY-SA 4.0（Commons「IPad 9th Generation 2024.jpg」）。横置き＋Smart Keyboard の店頭写真。
+    #   rembg は画面の柄で端末の半分しか取れなかったので cut はしない（layer だけ）。切り抜きは縁の4直線＋角丸で手で作り、
+    #   右へ90度回してある（ホームボタンが下・.claude/tmp/cut-ipad9.py <元画像> <cut.png> <cutline.png> で作成。角の座標は (1036,136)(4683,111)(4498,2522)(1253,2547)・角の半径 95px・内側へ 7px）
+    "ipad9keep": dict(dir=HERE / "assets" / "commons", src="ipad9-cabanatuan-captainmorly.jpg", cut="ipad9-cabanatuan-cut.png",
+                      cutline="ipad9-cabanatuan-cutline.png", edges=(), layers="ipad9keep-layers", shrink=6, bright=(1.1, 1.05), sat=1.05,
+                      glow=(150, 190, 255, 0.5, 45), place={"i9k-big": (360, -6, 905, 70)}),
     # bfacc（12/4 追加）: 横動画 2026-12-04-bf-accessories。MagSafe＋USB-Cケーブル（James Tamim / CC BY-SA 4.0）を赤背景から切り抜き
     "bfacc": dict(dir=HERE / "assets" / "commons", src="magsafe-usbc-jamestamim.jpg", cut="magsafe-usbc-cut.png",
                   cutline="magsafe-usbc-cutline.png", edges=(), layers="bfacc-layers", bright=(1.05, 1.08), sat=0.85,
