@@ -469,3 +469,6 @@
 - 12/5 12/6 まとめ回「iPhone 13・SE 3・12・11、あと何年使える？全19機種」を **12/6 12:00 予約公開**（_ees-4OS8j4・9:01・-14.07 LUFS・サムネ A/B thumb-H1「6機種は替えどき」/thumb-H2「13は電池で続投」（XR 茅野ふたば CC BY-SA 4.0・16 Padgriffin CC BY 4.0・13 Tatsuo Yamashita CC BY 2.0）・A/B は公開後に開始・終了画面 8aCta8Mm1mg と vzlNKTznOTY・再生リスト「まだ使う？シリーズ」・タグ6つ・子ども向けでない・AI いいえ）。固定コメントと lib/videos.ts は公開後
 - 12/5 15:30 の分析（ideas/2026-12-05.md）: 12・13 Pro はインプレッション不足（976・CTR 3.3%）。同日朝の BF 横動画（CTR 1.5%）と重なった。店クリックの7割は /search、にこスマは 87→28 に減少。提案: 横動画は1日1本・PickPair 判定後に機種ページ→/search の導線とにこスマ減の調査
 - 12/5 「横動画は1日1本」を決まりにするのは今はしない（ユーザー）
+- 12/5 13 mini・12 mini まだ使う？（3_C520X12gs・8:32）公開後 → lib/videos.ts の miniKeep（/iphone/iphone-12-mini・iphone-13-mini。12 mini は何世代の回から差し替え、13 mini は動画なしだった）・docs/videos.md 再生成・固定コメント（/iphone/iphone-13-mini・pin_20261205）
+- 12/5 判定: Neon 転送量は 12/1〜で 1.24GB（月約8GB の見込み・11月 13.18GB）。5GB は超えるペース → 次は店名コード（検索 JSON の url 接頭辞）→夜の回を飛ばす。12/6 以降・承認後（ideas/2026-12-05.md）
+- 12/5 夕 GSC 登録リクエスト10件（OPPO Find X3 Pro・Xiaomi 9件）・登録済みで飛ばした23件。Xiaomi は検査済み、次は Galaxy Watch・Pixel Watch の個別ページ（ideas/gsc-queue.md）

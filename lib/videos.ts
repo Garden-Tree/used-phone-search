@@ -48,6 +48,8 @@ export const VIDEOS = {
   xrxsKeep: { id: "8wRcYh7III8", title: "iPhone XR・XS、まだ使う？電池交換は売値の2倍｜iOS 27が来ない今、替えるなら12・13 Pro・15【2026年12月】", minutes: 8, asOf: "2026-12-01", heading: "XR・XS をまだ使うか・替えるかを動画で見る" },
   // 12/4 12:00 公開（12 Pro・13 Pro まだ使う？13 Pro は電池交換、替えるなら 15 Pro・17。/iphone/iphone-12-pro・iphone-13-pro に）
   pro1213Keep: { id: "bu9teN9Q5uU", title: "iPhone 12 Pro・13 Pro、まだ使う？電池1.6万円の答え｜13 Proは続投、替えるなら15 Proか17【2026年12月】", minutes: 8, asOf: "2026-12-03", heading: "12 Pro・13 Pro をまだ使うか・替えるかを動画で見る" },
+  // 12/5 12:00 公開（13 mini・12 mini まだ使う？13 mini は電池交換、替えるなら 15・17e。/iphone/iphone-12-mini・iphone-13-mini に）
+  miniKeep: { id: "3_C520X12gs", title: "iPhone 13 mini・12 mini、まだ使う？12 miniは電池交換が売値超え｜小さいまま続けるか、15・17eか【2026年12月】", minutes: 9, asOf: "2026-12-04", heading: "13 mini・12 mini をまだ使うか・替えるかを動画で見る" },
   se2Keep: { id: "Mn2FL3O2lac", title: "iPhone SE（第2世代）、まだ使う？電池交換は売値の約1.7倍｜あと1.4万円でSE3、小さいままなら13 mini【2026年12月】", minutes: 9, asOf: "2026-12-02", heading: "SE 2 をまだ使うか・替えるかを動画で見る" },
   se3Keep: { id: "oKXwnypRDVs", title: "iPhone SE（第3世代）、まだ使う？電池交換は1万2,000円｜替えるなら14 Pro・15・17eで何が増える？【2026年11月】", minutes: 8, asOf: "2026-11-23", heading: "SE 3 をまだ使うか・替えるかを動画で見る" },
   // 11/25 12:00 公開（17e を新品で買うか、同じ値段の中古の 15 Pro・16 か。/iphone/iphone-17e・iphone-15-pro に）
@@ -78,6 +80,7 @@ export function videoForModel(model: string): Video | null {
   if (model === "iPhone SE (第2世代)") return VIDEOS.se2Keep;
   if (model === "iPhone XR" || model === "iPhone XS") return VIDEOS.xrxsKeep;
   if (model === "iPhone 12 Pro" || model === "iPhone 13 Pro") return VIDEOS.pro1213Keep;
+  if (model === "iPhone 12 mini" || model === "iPhone 13 mini") return VIDEOS.miniKeep;
   if (model === "iPhone 11") return VIDEOS.keep1211;
   if (model === "iPhone 14") return VIDEOS.keep14;
   if (model === "iPhone Air") return VIDEOS.bfAir;
