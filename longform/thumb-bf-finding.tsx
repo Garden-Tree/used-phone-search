@@ -379,7 +379,7 @@ const i9 = (tag: string) => (
     <Tag x={EDGE} y={470} text={tag} size={124} color={RED} pad={16} spacing={-6} />
   </Frame>
 );
-const i91 = i9("電池1.6万円"), i92 = i9("1.6万円は最後");
+const i91 = i9("電池1.6万円"), i92 = i9("中古は4.3万円");
 
 (async () => {
   const fonts = await notoSansJp(readFileSync(__filename, "utf8"));
