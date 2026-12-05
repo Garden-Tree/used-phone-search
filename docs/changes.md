@@ -474,3 +474,4 @@
 - 12/5 夕 GSC 登録リクエスト10件（OPPO Find X3 Pro・Xiaomi 9件）・登録済みで飛ばした23件。Xiaomi は検査済み、次は Galaxy Watch・Pixel Watch の個別ページ（ideas/gsc-queue.md）
 - 12/5 ショートを毎日出す（ユーザー「毎日ショート出したい」）。切り抜きを横動画のある日も毎日1本。12/12 に横動画の関連動画からの視聴と登録で見る。12・13 Pro の切り抜き clip-pro13up（34秒・+4.2万円で120Hzと電池+5時間）を今すぐ公開（BKDCxvyOVYU・19:45・関連動画 bu9teN9Q5uU）
 - 12/5 12/6 の切り抜き clip-mini12sell（29秒・12 miniは売っても電池交換代に届かない）を 12/6 18:00 に予約（V1tNbjdYWuI・関連動画 3_C520X12gs）
+- 12/5 夜 Neon 対策の店名コードを neon-shop-code ブランチに用意（未マージ・12/6 の判定後に承認）。lib/urlShorten.ts に楽天10店の頭（item.rakuten.co.jp/<店>/）を末尾あり・なしで20規則追加、スキーマ・JSON は変えない。在庫あり75,459行の集計で1ビルド約0.68MB減（月0.07〜0.1GB）と小さい。テスト npm run test:url-shorten
