@@ -13,19 +13,21 @@ type Row = { label: string; device: Device; placement: string };
  */
 export default function PickSummary({ rows, embedded = false, compact = false }: { rows: Row[]; embedded?: boolean; compact?: boolean }) {
   const base = rows[0].device.price;
-  // 3行とも同じ容量なら見出しに1回だけ書く（スマホの幅に収める）
+  // 3行とも同じ容量なら見出しに1回だけ書く（スマホの幅に収める）。AirPods（storage=0）は容量なしなので書かない
   const first = rows[0].device;
-  const sameStorage = rows.every((r) => r.device.storage === first.storage);
+  const firstCap = first.storage > 0 ? storageLabel(first.storage, first.modelName) : "";
+  const sameStorage = Boolean(firstCap) && rows.every((r) => r.device.storage === first.storage);
   return (
     <div className={embedded ? "border-t border-line-soft pt-2" : "bg-white border border-line rounded-xl px-3.5 pt-2.5 pb-1"}>
       <p className="flex items-center gap-1.5 text-[11px] text-ink-mute">
-        条件ごとの最安{sameStorage ? `（${storageLabel(first.storage, first.modelName)}）` : ""}
+        条件ごとの最安{sameStorage ? `（${firstCap}）` : ""}
         <span className="text-[10px] font-normal border border-line rounded px-1 py-px leading-none">PR</span>
       </p>
       {rows.map((r, i) => {
         const d = r.device;
         const shop = findShop(d.shopName);
-        const meta = [shop?.label ?? d.shopName, sameStorage ? null : storageLabel(d.storage, d.modelName), `ランク${d.conditionRank}`, d.batteryHealth !== null ? `電池${d.batteryHealth}%` : null]
+        const cap = d.storage > 0 ? storageLabel(d.storage, d.modelName) : "";
+        const meta = [shop?.label ?? d.shopName, sameStorage || !cap ? null : cap, `ランク${d.conditionRank}`, d.batteryHealth !== null ? `電池${d.batteryHealth}%` : null]
           .filter(Boolean) as string[];
         return (
           <a key={r.label} {...shopLinkProps(d)} data-placement={r.placement}

@@ -14,6 +14,7 @@ import ChargerNote from '@/app/components/ChargerNote';
 import { missingCharger } from '@/lib/watchCatalog';
 import { MAC_QUERY_RE } from '@/lib/macCatalog';
 import { SURFACE_QUERY_RE } from '@/lib/surfaceCatalog';
+import { AIRPODS_QUERY_RE } from '@/lib/airpodsCatalog';
 import { ALL_DEVICE_PAGE_MODELS, modelPagePath } from '@/lib/catalog';
 import { SEARCH_DEVICES, findSearchDevice, matchesModel, splitModelQuery } from '@/lib/modelMatch';
 import type { InventoryFile, InventoryIndex } from '@/lib/searchData';
@@ -59,7 +60,7 @@ const loadFile = (key: string) => {
 };
 
 const deviceKeyOf = (name: string) =>
-  /^\s*ipad/i.test(name) ? 'ipad' : /^\s*pixel/i.test(name) ? 'pixel' : /^\s*galaxy/i.test(name) ? 'galaxy' : MAC_QUERY_RE.test(name) ? 'mac' : SURFACE_QUERY_RE.test(name) ? 'surface' : /^\s*xperia/i.test(name) ? 'xperia' : /^\s*aquos/i.test(name) ? 'aquos' : /^\s*apple\s*watch/i.test(name) ? 'watch' : /^\s*samsung\s*galaxy\s*watch/i.test(name) ? 'galaxy-watch' : /^\s*google\s*pixel\s*watch/i.test(name) ? 'pixel-watch' : /^\s*oppo/i.test(name) ? 'oppo' : /^\s*xiaomi/i.test(name) ? 'xiaomi' : 'iphone';
+  /^\s*ipad/i.test(name) ? 'ipad' : /^\s*pixel/i.test(name) ? 'pixel' : /^\s*galaxy/i.test(name) ? 'galaxy' : MAC_QUERY_RE.test(name) ? 'mac' : SURFACE_QUERY_RE.test(name) ? 'surface' : /^\s*xperia/i.test(name) ? 'xperia' : /^\s*aquos/i.test(name) ? 'aquos' : /^\s*apple\s*watch/i.test(name) ? 'watch' : /^\s*samsung\s*galaxy\s*watch/i.test(name) ? 'galaxy-watch' : /^\s*google\s*pixel\s*watch/i.test(name) ? 'pixel-watch' : AIRPODS_QUERY_RE.test(name) ? 'airpods' : /^\s*oppo/i.test(name) ? 'oppo' : /^\s*xiaomi/i.test(name) ? 'xiaomi' : 'iphone';
 
 /** 検索語が時計の機種名か（Apple Watch・Galaxy Watch・Pixel Watch。storage はケースのサイズ） */
 const WATCH_QUERY = /^\s*(?:apple\s*watch|samsung\s*galaxy\s*watch|google\s*pixel\s*watch)/i;
@@ -246,7 +247,8 @@ export default function SearchClient({ activeShopNames }: { activeShopNames?: st
   // 条件がすでに適用されているとき（バッテリー85%以上・ランクB以上／ランクS・A・Bの完全一致）と、いちばん安い在庫がもう条件に当たるとき（同じ行が2回出る）は出さない
   const macView = device.key === 'mac' || models.some((q) => MAC_QUERY_RE.test(q));
   const surfaceView = device.key === 'surface' || models.some((q) => SURFACE_QUERY_RE.test(q));
-  const goodWithBattery = !(macView || surfaceView || watchView);
+  const airpodsView = device.key === 'airpods' || models.some((q) => AIRPODS_QUERY_RE.test(q));
+  const goodWithBattery = !(macView || surfaceView || watchView || airpodsView);
   const rankParam = params.get('rank');
   const goodAlreadyApplied =
     (goodWithBattery && mb !== undefined && mb >= 85) ||

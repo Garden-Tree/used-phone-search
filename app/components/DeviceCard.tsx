@@ -7,6 +7,7 @@ import { storageLabel } from '@/lib/format';
 import { isSmartwatch, missingCharger } from '@/lib/watchCatalog';
 import { MAC_NAME_RE } from '@/lib/macCatalog';
 import { SURFACE_NAME_RE } from '@/lib/surfaceCatalog';
+import { AIRPODS_INFO, AIRPODS_NAME_RE } from '@/lib/airpodsCatalog';
 
 // Define the type for the device object
 export type Device = {
@@ -109,26 +110,33 @@ export function MissingChargerTag({ device }: { device: Pick<Device, 'modelName'
 }
 
 export function deviceKind(d: Pick<Device, 'modelName'>) {
-  // Mac デスクトップ（Mac mini・iMac・Mac Studio。2026-11-15〜）も MacBook と同じくメモリ／SSD、Surface（2026-12-02〜）もメモリ／ストレージ
-  return { mac: MAC_NAME_RE.test(d.modelName), surface: SURFACE_NAME_RE.test(d.modelName), watch: isSmartwatch(d.modelName) };
+  // Mac デスクトップ（Mac mini・iMac・Mac Studio。2026-11-15〜）も MacBook と同じくメモリ／SSD、Surface（2026-12-02〜）もメモリ／ストレージ、AirPods（2026-12-03〜）は容量なし・本体セット
+  return { mac: MAC_NAME_RE.test(d.modelName), surface: SURFACE_NAME_RE.test(d.modelName), watch: isSmartwatch(d.modelName), airpods: AIRPODS_NAME_RE.test(d.modelName) };
 }
 
 /** カードの1行目「（機種名）容量・色」。1TB 以上は TB（11/9〜。それまで iPhone は 1024GB と出ていた）。DeviceCard と PickPair で共有 */
 export function specLine(d: Device, showModel: boolean): string {
   const modelName = d.modelName.replace(/iPhone(\d+)/i, 'iPhone $1');
-  // 色が「-」や空（Mac デスクトップの楽天の商品など）は色の部分を出さない（11/15〜）
+  // 色が「-」や空（Mac デスクトップやイヤホン型 AirPods の楽天の商品など）は色の部分を出さない（11/15〜）
   const color = d.color?.trim();
-  const colorPart = color && color !== '-' ? `・${color}` : '';
+  const hasColor = Boolean(color && color !== '-');
+  // AirPods は storage=0 統一（容量なし）。showModel=false でも空文字にならないよう、色がなければ機種名を出す
+  if (AIRPODS_NAME_RE.test(d.modelName)) {
+    if (showModel) return hasColor ? `${modelName}・${color}` : modelName;
+    return hasColor ? color! : modelName;
+  }
+  const colorPart = hasColor ? `・${color}` : '';
   return `${showModel ? `${modelName} ` : ''}${storageLabel(d.storage, d.modelName)}${colorPart}`;
 }
 
 export default function DeviceCard({ device, showModel = true }: { device: Device; showModel?: boolean }) {
   const shop = findShop(device.shopName);
   const bat = batteryLabel(device);
-  const { mac, surface, watch } = deviceKind(device);
+  const { mac, surface, watch, airpods } = deviceKind(device);
+  const airpodsInfo = airpods ? AIRPODS_INFO[device.modelName] : undefined;
   const spec = specLine(device, showModel);
   const showNetwork = !!device.networkStatus && device.networkStatus !== '不明' && device.networkStatus !== '-';
-  const tag = shop ? (mac || surface || watch ? shop.warrantyShort : `${shop.warrantyShort}・${shop.redRomShort}`) : '';
+  const tag = shop ? (mac || surface || watch || airpods ? shop.warrantyShort : `${shop.warrantyShort}・${shop.redRomShort}`) : '';
   const sold = device.isSoldOut;
 
   // 同じ商品のモール店のリンク。売り場は URL のホストで見分ける（楽天: イオシス、Yahoo!ショッピング: エムモバ）。知らないホストは出さない
@@ -174,6 +182,10 @@ export default function DeviceCard({ device, showModel = true }: { device: Devic
                   <span className={`font-bold ${bat.low ? 'text-warn' : 'text-safe'}`}>電池 {bat.text}</span>
                 </>
               )}
+            </span>
+          ) : airpods ? (
+            <span className="text-xs text-gray-700">
+              {airpodsInfo ? `${airpodsInfo.portShort}・${airpodsInfo.anc ? 'ノイキャンあり' : 'ノイキャンなし'}・本体セット` : '本体セット'}
             </span>
           ) : (
             <span className="text-xs text-gray-700">

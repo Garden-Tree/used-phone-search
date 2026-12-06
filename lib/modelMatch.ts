@@ -10,6 +10,7 @@ import { WATCH_MODELS } from "@/lib/watchCatalog";
 import { GALAXY_WATCH_MODELS } from "@/lib/galaxyWatchCatalog";
 import { PIXEL_WATCH_MODELS } from "@/lib/pixelWatchCatalog";
 import { SURFACE_MODELS } from "@/lib/surfaceCatalog";
+import { AIRPODS_MODELS } from "@/lib/airpodsCatalog";
 
 /**
  * 機種名の照合（DB に依存しない部分）。サーバー（lib/deviceSearch.ts）と、
@@ -132,6 +133,18 @@ export function matchesModel(query: string, modelName: string): boolean {
     const tokens = new Set(rest(name));
     return rest(q).every((word) => tokens.has(word));
   }
+  // Apple AirPods（2026-12-03〜）も取り込み時に lib/airpodsCatalog.ts の正式名にそろえている。
+  // 正式名なら完全一致（「AirPods 4」が「AirPods 4 (ANC)」に、「AirPods 5」が「AirPods 5 (ワイヤレス充電ケース)」に、「AirPods Pro 2 (USB-C)」が「AirPods Pro 2 (Lightning)」に当たらない）。
+  // 正式名でない検索（「AirPods」「AirPods Pro」「AirPods Max」）は、語ごとにまるごと比べる
+  const airpodsQuery = /^\s*airpods\b/i.test(query);
+  if (airpodsQuery || /^airpods\b/i.test(modelName)) {
+    if (!airpodsQuery) return false;
+    const q = query.trim().toLowerCase();
+    const name = modelName.trim().toLowerCase();
+    if (AIRPODS_MODELS.some((m) => m.toLowerCase() === q)) return q === name;
+    const tokens = new Set(name.split(/[\s（）()]+/).filter(Boolean));
+    return /^airpods\b/.test(name) && q.split(/[\s（）()]+/).filter(Boolean).every((word) => tokens.has(word));
+  }
   // Pixel・Galaxy・Xperia・AQUOS も取り込み時にメーカーの表記（lib/pixelCatalog.ts・galaxyCatalog.ts・xperiaCatalog.ts・aquosCatalog.ts）にそろえている。考え方は iPad と同じ
   // （トークン判定だと「Pixel 9」が「Pixel 9a」「Pixel 9 Pro」に、「Galaxy S24」が「Galaxy S24 Ultra」に、「Xperia 1 V」が「Xperia 1 VI」に、「AQUOS sense7」が「AQUOS sense7 plus」にも当たる。
   // 正式名での検索は完全一致なので、これらは当たらない）
@@ -180,6 +193,7 @@ export const SEARCH_DEVICES = [
   { key: "galaxy-watch", label: "Galaxy Watch", prefix: "Samsung Galaxy Watch" },
   { key: "pixel-watch", label: "Pixel Watch", prefix: "Google Pixel Watch" },
   { key: "surface", label: "Surface", prefix: "Surface " },
+  { key: "airpods", label: "AirPods", prefix: "AirPods" },
 ] as const;
 
 export const findSearchDevice = (key: string | null | undefined) => SEARCH_DEVICES.find((d) => d.key === key);

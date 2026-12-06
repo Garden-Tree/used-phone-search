@@ -4,6 +4,7 @@ import prisma from "@/lib/prisma";
 import { medianPrice, modelWhere } from "@/lib/modelInventory";
 import { fitFontSize, notoSansJp } from "@/lib/ogFont";
 import { storageLabel } from "@/lib/format";
+import { isAirpods } from "@/lib/airpodsCatalog";
 import { findShop } from "@/lib/shops";
 import { rethrowDuringBuild } from "@/lib/buildGuard";
 import { SITE } from "@/lib/brandColors";
@@ -49,9 +50,9 @@ async function storageMarket(model: string): Promise<Market> {
   ]);
   const count = byStorage.reduce((s, r) => s + r._count._all, 0);
   const updated = byStorage.reduce<Date | null>((d, r) => (r._max.updatedAt && (!d || r._max.updatedAt > d) ? r._max.updatedAt : d), null);
-  // 在庫の多い容量から最大3つ → 容量の小さい順に並べる（容量が読めない 0 は除く）
+  // 在庫の多い容量から最大3つ → 容量の小さい順に並べる（容量が読めない 0 は除く。AirPods は storage=0 統一なので含める）
   const top = byStorage
-    .filter((r) => r.storage > 0 && r._min.price !== null)
+    .filter((r) => (r.storage > 0 || isAirpods(model)) && r._min.price !== null)
     .sort((a, b) => b._count._all - a._count._all || a.storage - b.storage)
     .slice(0, MAX_ROWS)
     .sort((a, b) => a.storage - b.storage);
@@ -80,7 +81,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
 
   // 画像では括弧を外して1行に収める（"iPhone SE (第3世代)" → "iPhone SE 第3世代"）
   const displayName = model.replace(/\s*\((.+)\)/, " $1");
-  const labels = rows.map((r) => ({ ...r, label: storageLabel(r.storage, model) }));
+  const labels = rows.map((r) => ({ ...r, label: isAirpods(model) ? "最安値" : storageLabel(r.storage, model) }));
   const R = ROW[rows.length] ?? ROW[MAX_ROWS];
 
   const fonts = await notoSansJp([OG_HEADER_TEXT, displayName, "中古の最安値在庫なし円〜0123456789,", ...labels.map((r) => r.label)].join(""));

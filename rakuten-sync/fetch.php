@@ -83,6 +83,13 @@ const ANDROID_SHOP_CODES = ['geo-mobile', 'janpara', 'akiba-u-shop', 'pc-good'];
 // 取得時間はゲオで約 +4 分（1.1 秒間隔×約 210）。1500 で足りる見込みなので上限は上げない。実際の要求数は fetch.log の「fetched … with N requests」で確かめる
 const WATCH_KEYWORDS = ['Apple Watch'];
 const WATCH_SHOP_CODES = ['geo-mobile', 'janpara', 'akiba-u-shop', 'pc-good', 'kamaya-awards', 'garakei'];
+// Apple AirPods（Pro / 無印 第2〜5世代 / Max）は 2026-12-03〜（add-airpods）。じゃんぱら・ソフマップ・イオシスの3店だけ（ゲオモバイルは 2026-12-03 の店内検索で 0 件）。
+// 読み取りは lib/rakutenAirpods.ts（片耳のみ・充電ケース単品・欠品あり・保護ケース等の付属品・海外版・第1世代は受け口で落とす）。
+// 要求数の見込み（2026-12-03 の楽天の店内検索「AirPods」全件・1ページ30件）:
+//   じゃんぱら 1,631件＝約 55 要求、イオシス 93件＝約 4 要求、ソフマップ 5件＝約 1 要求 → 3店計 約 60 要求（+約 66 秒）。
+// いずれも 3,000 件未満で価格帯分割は発生せず、1ショップあたりの上限 MAX_REQUESTS=1500 に十分な余裕がある
+const AIRPODS_KEYWORDS = ['AirPods'];
+const AIRPODS_SHOP_CODES = ['janpara', 'akiba-u-shop', 'pc-good'];
 // 中古ノートパソコン（Windows）は 2026-10-27〜、ソフマップ・じゃんぱら・イオシスの3店だけ（読み取りは lib/rakutenPc.ts。表は PcInventory）。
 // スマホのファイルとは別の <shopCode>-pc.json.gz に置く（スマホの取得・洗い替えに影響させない。PC の取得が失敗しても、スマホのファイルは置いたあと）。
 // MacBook・Chromebook・iPad は NGKeyword で外す。PC 専門店の楽天店は SKU 選択式で取り込めないので引かない（ideas/2026-10-27.md）。
@@ -283,6 +290,7 @@ function syncShop(array $config, string $shopCode, bool $dryRun): bool
     if (in_array($shopCode, SURFACE_SHOP_CODES, true)) $keywords = array_merge($keywords, SURFACE_KEYWORDS);
     if (in_array($shopCode, ANDROID_SHOP_CODES, true)) $keywords = array_merge($keywords, ANDROID_KEYWORDS);
     if (in_array($shopCode, WATCH_SHOP_CODES, true)) $keywords = array_merge($keywords, WATCH_KEYWORDS);
+    if (in_array($shopCode, AIRPODS_SHOP_CODES, true)) $keywords = array_merge($keywords, AIRPODS_KEYWORDS);
     foreach ($keywords as $keyword) {
         collectRange($config, $shopCode, $keyword, 1, 999999, $items);
     }

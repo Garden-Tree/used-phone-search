@@ -19,6 +19,7 @@
     "test:watch": "tsx scripts/test-watch.ts",
     "test:galaxy-pixel-watch": "tsx scripts/test-galaxy-pixel-watch.ts",
     "test:surface": "tsx scripts/test-surface.ts",
+    "test:airpods": "tsx scripts/test-airpods.ts",
     "x:images": "tsx scripts/make-x-images.tsx",
     "x:market": "tsx scripts/make-x-market-images.tsx",
     "report:monthly": "tsx scripts/make-monthly-report.ts"
