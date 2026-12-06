@@ -56,13 +56,12 @@
 ## 外部条件待ち
 
 - **審査中**: A8（JUNKWORLD）／VC 3件
-- **マージ待ち**: `galaxy-tab`・`add-surface`・`add-airpods`。承認後マージ
-- **Galaxy Tab**: ブランチ galaxy-tab（9機種・未反映）。12/3 以降に判断
+- **push 待ち**: `galaxy-tab`・`add-surface`・`add-airpods` は 12/6 に main へマージ済み（未 push・承認後。反映後に在庫の取り込みと /surface・/airpods・/galaxy-tab の表示を確認）
 
 ## 次の優先タスク
 
 ```
-1. 競合の薄い機種群（Surface・AirPods・Pixel Tablet）
+1. 競合の薄い機種群（Surface・AirPods・Galaxy Tab の反映後の確認・Pixel Tablet）
 2. 12/6 まとめ・12/7 iPad（Dm5DO_wCWpA）公開後: 固定コメント・videos.ts・A/B・ゲオ短の関連動画
 ```
 
