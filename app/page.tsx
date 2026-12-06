@@ -11,6 +11,7 @@ import { WATCH_MODELS } from "@/lib/watchCatalog";
 import { OPPO_MODELS } from "@/lib/oppoCatalog";
 import { XIAOMI_MODELS } from "@/lib/xiaomiCatalog";
 import { GALAXY_WATCH_MODELS } from "@/lib/galaxyWatchCatalog";
+import { GALAXY_TAB_MODELS } from "@/lib/galaxyTabCatalog";
 import { PIXEL_WATCH_MODELS } from "@/lib/pixelWatchCatalog";
 import { SURFACE_MODELS } from "@/lib/surfaceCatalog";
 import { AIRPODS_MODELS } from "@/lib/airpodsCatalog";
@@ -106,6 +107,7 @@ const DEVICE_HUBS: { label: string; path: string; models: string[] }[] = [
   { label: "Pixel Watch", path: "/pixel-watch", models: PIXEL_WATCH_MODELS },
   { label: "Surface", path: "/surface", models: SURFACE_MODELS },
   { label: "AirPods", path: "/airpods", models: AIRPODS_MODELS },
+  { label: "Galaxy Tab", path: "/galaxy-tab", models: GALAXY_TAB_MODELS },
 ];
 
 // シリーズのタイルの色（docs/design.md ではなく 10/16 の決定版の見本どおり）
@@ -124,13 +126,14 @@ const HUB_COLORS: Record<string, string> = {
   "Pixel Watch": "bg-[#15803D]",
   Surface: "bg-[#0369A1]",
   AirPods: "bg-[#475569]",
+  "Galaxy Tab": "bg-[#5B21B6]",
 };
 // タイルの並び（見本: 件数の多い順ではなく固定）
 const HUB_ORDER = ["iPhone", "iPad", "Apple Watch", "Pixel", "Galaxy", "Mac", "Xperia", "AQUOS"];
 // OPPO・Xiaomi（2026-11-12〜）は上の8つ（1行で固定）の後ろに、同じ形のタイルで2段目に足す
 // Galaxy Watch・Pixel Watch（2026-11-13〜）も2段目に（スマホで4つ＝ちょうど1行）
-// Surface（2026-12-02〜）・AirPods（2026-12-03〜）も2段目の末尾に
-const HUB_ORDER_MORE = ["OPPO", "Xiaomi", "Galaxy Watch", "Pixel Watch", "Surface", "AirPods"];
+// Surface（2026-12-02〜）・AirPods（2026-12-03〜）・Galaxy Tab（2026-12-02〜）も2段目の末尾に
+const HUB_ORDER_MORE = ["OPPO", "Xiaomi", "Galaxy Watch", "Pixel Watch", "Surface", "AirPods", "Galaxy Tab"];
 
 // 末尾に名前を出す主な店（在庫がある店だけ）
 const MAIN_SHOP_LABELS = ["イオシス", "じゃんぱら", "ソフマップ", "ゲオモバイル", "にこスマ", "ダイワンテレコム"];

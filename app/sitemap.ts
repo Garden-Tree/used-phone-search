@@ -3,6 +3,7 @@ import { ALL_DEVICE_PAGE_MODELS, modelPagePath } from "@/lib/catalog";
 import { WEAR_HUB } from "@/app/components/WearIndexView";
 import { SURFACE_MODELS } from "@/lib/surfaceCatalog";
 import { AIRPODS_MODELS } from "@/lib/airpodsCatalog";
+import { GALAXY_TAB_MODELS } from "@/lib/galaxyTabCatalog";
 import { COMPARE_PAIRS, comparePath } from "@/lib/compare";
 import { PICKS, pickPath } from "@/lib/picks";
 import { BUDGETS, GALAXY_BUDGETS, IPAD_BUDGETS, PIXEL_BUDGETS, SUMAHO_BUDGETS, budgetPath, sumahoBudgetPath } from "@/lib/budgets";
@@ -101,6 +102,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...(SURFACE_MODELS.some((m) => (stockCounts.get(m) ?? 0) > 0) ? [{ url: `${SITE_URL}/surface`, lastModified, changeFrequency: "daily" as const, priority: 0.8 }] : []),
     // AirPods の一覧（2026-12-03〜）。在庫が1件もないあいだ（取り込み前）は noindex なので入れない
     ...(AIRPODS_MODELS.some((m) => (stockCounts.get(m) ?? 0) > 0) ? [{ url: `${SITE_URL}/airpods`, lastModified, changeFrequency: "daily" as const, priority: 0.8 }] : []),
+    // Galaxy Tab の一覧（2026-12-02〜）。在庫が1件もないあいだは noindex なので入れない
+    ...(GALAXY_TAB_MODELS.some((m) => (stockCounts.get(m) ?? 0) > 0) ? [{ url: `${SITE_URL}/galaxy-tab`, lastModified, changeFrequency: "daily" as const, priority: 0.8 }] : []),
     // 中古パソコン（2026-10-27〜）。在庫が少ないあいだ（取り込み前）は noindex なので入れない
     ...(await (async () => {
       const pc = await getPcItems();

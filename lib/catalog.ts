@@ -11,6 +11,7 @@ import { GALAXY_WATCH_CATALOG, GALAXY_WATCH_MODELS, isGalaxyWatch } from "@/lib/
 import { PIXEL_WATCH_CATALOG, PIXEL_WATCH_MODELS, isPixelWatch } from "@/lib/pixelWatchCatalog";
 import { SURFACE_CATALOG, SURFACE_MODELS, isSurface } from "@/lib/surfaceCatalog";
 import { AIRPODS_CATALOG, AIRPODS_MODELS, isAirpods } from "@/lib/airpodsCatalog";
+import { GALAXY_TAB_CATALOG, GALAXY_TAB_MODELS, isGalaxyTab } from "@/lib/galaxyTabCatalog";
 
 // iOS 27（2026年9月配信）対応モデルのカタログ（トップページ・sitemap で共有）。
 // iOS 27 は iOS 26 と同じく iPhone 11 以降・SE 第2/第3世代が対象。
@@ -84,7 +85,7 @@ export const ALL_CATALOG_MODELS = IPHONE_CATALOG.flatMap((s) => s.models);
 export const ALL_PAGE_MODELS = [...ALL_CATALOG_MODELS, ...LEGACY_SERIES.flatMap((s) => s.models)];
 
 /** モデル別ページを持つ全機種（iPhone・iPad・Pixel・Galaxy・MacBook・Xperia・AQUOS・Apple Watch）。価格推移の記録・sitemap・slug の解決に使う。MacBook・Xperia・AQUOS・Apple Watch は末尾（2026-10-15〜。既存機種の並びは変えない）。OPPO・Xiaomi はさらにその後ろ（2026-11-12〜）。Galaxy Watch・Pixel Watch は末尾（2026-11-13〜）。Mac デスクトップ（Mac mini・iMac・Mac Studio。/mac/<slug>）はさらにその後ろ（2026-11-15〜）。Surface（Pro / Laptop / Laptop Go / Go。/surface/<slug>）は末尾（2026-12-02〜） */
-export const ALL_DEVICE_PAGE_MODELS = [...ALL_PAGE_MODELS, ...IPAD_MODELS, ...PIXEL_MODELS, ...GALAXY_MODELS, ...MAC_MODELS, ...XPERIA_MODELS, ...AQUOS_MODELS, ...WATCH_MODELS, ...OPPO_MODELS, ...XIAOMI_MODELS, ...GALAXY_WATCH_MODELS, ...PIXEL_WATCH_MODELS, ...MAC_DESKTOP_MODELS, ...SURFACE_MODELS, ...AIRPODS_MODELS];
+export const ALL_DEVICE_PAGE_MODELS = [...ALL_PAGE_MODELS, ...IPAD_MODELS, ...PIXEL_MODELS, ...GALAXY_MODELS, ...MAC_MODELS, ...XPERIA_MODELS, ...AQUOS_MODELS, ...WATCH_MODELS, ...OPPO_MODELS, ...XIAOMI_MODELS, ...GALAXY_WATCH_MODELS, ...PIXEL_WATCH_MODELS, ...MAC_DESKTOP_MODELS, ...SURFACE_MODELS, ...AIRPODS_MODELS, ...GALAXY_TAB_MODELS];
 
 const ORDINAL: Record<string, string> = { "1": "1st", "2": "2nd", "3": "3rd" };
 
@@ -105,14 +106,15 @@ export function slugToModel(slug: string): string | undefined {
 
 export const isIpad = (model: string) => /^iPad/.test(model);
 
-export type Device = "iphone" | "ipad" | "pixel" | "galaxy" | "mac" | "xperia" | "aquos" | "watch" | "oppo" | "xiaomi" | "galaxy-watch" | "pixel-watch" | "surface" | "airpods";
+export type Device = "iphone" | "ipad" | "pixel" | "galaxy" | "mac" | "xperia" | "aquos" | "watch" | "oppo" | "xiaomi" | "galaxy-watch" | "pixel-watch" | "surface" | "airpods" | "galaxy-tab";
 
 /**
- * 機種の種類（URL の先頭の /iphone・/ipad・/pixel・/galaxy・/mac・/xperia・/aquos・/watch・/oppo・/xiaomi・/galaxy-watch・/pixel-watch・/surface・/airpods と同じ）。
+ * 機種の種類（URL の先頭の /iphone・/ipad・/pixel・/galaxy・/mac・/xperia・/aquos・/watch・/oppo・/xiaomi・/galaxy-watch・/pixel-watch・/surface・/airpods・/galaxy-tab と同じ）。
+ * Galaxy Tab（2026-12-02〜）も機種名が "Samsung Galaxy Tab…" で、スマホと混ざらない。
  * Galaxy Watch・Pixel Watch（2026-11-13〜）は機種名が "Samsung Galaxy Watch…"・"Google Pixel Watch…" で、"Galaxy"・"Pixel" では始まらない（スマホと混ざらない）
  */
 export const deviceOf = (model: string): Device =>
-  isGalaxyWatch(model) ? "galaxy-watch" : isPixelWatch(model) ? "pixel-watch" : isAirpods(model) ? "airpods" : isIpad(model) ? "ipad" : isPixel(model) ? "pixel" : isGalaxy(model) ? "galaxy" : isMac(model) ? "mac" : isSurface(model) ? "surface" : isXperia(model) ? "xperia" : isAquos(model) ? "aquos" : isWatch(model) ? "watch" : isOppo(model) ? "oppo" : isXiaomi(model) ? "xiaomi" : "iphone";
+  isGalaxyWatch(model) ? "galaxy-watch" : isGalaxyTab(model) ? "galaxy-tab" : isPixelWatch(model) ? "pixel-watch" : isAirpods(model) ? "airpods" : isIpad(model) ? "ipad" : isPixel(model) ? "pixel" : isGalaxy(model) ? "galaxy" : isMac(model) ? "mac" : isSurface(model) ? "surface" : isXperia(model) ? "xperia" : isAquos(model) ? "aquos" : isWatch(model) ? "watch" : isOppo(model) ? "oppo" : isXiaomi(model) ? "xiaomi" : "iphone";
 
 /** 機種の種類ごとの一覧ページ（パンくず）とメーカー（構造化データ） */
 export const DEVICE_HUB: Record<Device, { path: string; name: string; brand: string }> = {
@@ -130,6 +132,7 @@ export const DEVICE_HUB: Record<Device, { path: string; name: string; brand: str
   "pixel-watch": { path: "/pixel-watch", name: "中古Pixel Watch", brand: "Google" },
   surface: { path: "/surface", name: "中古Surface", brand: "Microsoft" },
   airpods: { path: "/airpods", name: "中古AirPods", brand: "Apple" },
+  "galaxy-tab": { path: "/galaxy-tab", name: "中古Galaxy Tab", brand: "Samsung" },
 };
 
 export function modelPagePath(model: string): string {
@@ -138,7 +141,7 @@ export function modelPagePath(model: string): string {
 
 /** 同じシリーズの他モデル */
 export function siblingModels(model: string): string[] {
-  const group = [...IPHONE_CATALOG, ...LEGACY_SERIES, ...IPAD_CATALOG, ...PIXEL_CATALOG, ...GALAXY_CATALOG, ...MAC_CATALOG, ...XPERIA_CATALOG, ...AQUOS_CATALOG, ...WATCH_CATALOG, ...OPPO_CATALOG, ...XIAOMI_CATALOG, ...GALAXY_WATCH_CATALOG, ...PIXEL_WATCH_CATALOG, ...MAC_DESKTOP_CATALOG, ...SURFACE_CATALOG, ...AIRPODS_CATALOG].find((s) => s.models.includes(model));
+  const group = [...IPHONE_CATALOG, ...LEGACY_SERIES, ...IPAD_CATALOG, ...PIXEL_CATALOG, ...GALAXY_CATALOG, ...MAC_CATALOG, ...XPERIA_CATALOG, ...AQUOS_CATALOG, ...WATCH_CATALOG, ...OPPO_CATALOG, ...XIAOMI_CATALOG, ...GALAXY_WATCH_CATALOG, ...PIXEL_WATCH_CATALOG, ...MAC_DESKTOP_CATALOG, ...SURFACE_CATALOG, ...AIRPODS_CATALOG, ...GALAXY_TAB_CATALOG].find((s) => s.models.includes(model));
   return group ? group.models.filter((m) => m !== model) : [];
 }
 

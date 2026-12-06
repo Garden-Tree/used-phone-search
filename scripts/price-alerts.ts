@@ -95,6 +95,7 @@ const HASHTAG: Record<Device, string> = {
   "pixel-watch": "#PixelWatch",
   surface: "#中古Surface",
   airpods: "#中古AirPods",
+  "galaxy-tab": "#GalaxyTab",
 };
 
 // ── 型 ───────────────────────────────────────────────────

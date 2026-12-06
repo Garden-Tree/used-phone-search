@@ -232,6 +232,11 @@ const CORPUS: [string, string, string | null, string | null, number | null][] = 
  ["worldmobile","《減額品》未使用｜ 128GB ｜SIMフリー｜iPhone 16｜MYDQ3J/A｜本体",null,null,null],
  ["worldmobile","【中古】iPhone 13 128GB 256GB 512GB ミッドナイト スターライト (PRODUCT)RED ピンク グリーン ブルー iPhone13 本体",null,null,null],
  ["worldmobile","【中古】Google Pixel 8 128GB 256GB 256GB ローズ ミント ヘーゼル docomo au SoftBank SIMフリー GZPF0",null,null,null],
+ // Galaxy Tab（2026-12-02〜。詳しい表は scripts/test-galaxy-tab.ts）
+ ["geo-mobile","【中古】【安心保証】 Galaxy Tab S9 FE SM-X510[128GB/6GB] Wi-Fiモデル グレー","B",null,null],
+ ["janpara","【中古】SAMSUNG 国内版 【Wi-Fi】 Galaxy Tab S11 グレー SM-X730NZAIXJP 【Dimensity 9400+/12GB/512GB】【秋葉4号】保証期間1ヶ月【ランクA】",null,null,null],
+ ["akiba-u-shop","【中古】SAMSUNG(サムスン) Galaxy Tab S11 Ultra 256GB グレー SM-X930NZAAXJP Wi-Fi 【344-ud】","A",null,null],
+ ["pc-good","Samsung Galaxy Tab S9 FE Wi-Fi SM-X510 グレー【RAM6GB/ROM128GB 国内版】 SAMSUNG 当社3ヶ月間保証 中古 イオシス","A",null,null],
 ];
 const FIXTURE = "scripts/fixtures/rakuten-normalize.expected.json";
 let failures = 0;

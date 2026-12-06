@@ -1,6 +1,6 @@
 import prisma from "@/lib/prisma";
 import { MAC_DESKTOP_PREFIXES, isMacDesktop } from "@/lib/macCatalog";
-import { AIRPODS_SHOPS, AQUOS_SHOPS, GALAXY_WATCH_SHOPS, MAC_DESKTOP_SHOPS, MAC_SHOPS, OPPO_SHOPS, PIXEL_WATCH_SHOPS, SHOPS, SURFACE_SHOPS, WATCH_SHOPS, XIAOMI_SHOPS, XPERIA_SHOPS, findShop, shopsFor, type Shop } from "@/lib/shops";
+import { AIRPODS_SHOPS, AQUOS_SHOPS, GALAXY_TAB_SHOPS, GALAXY_WATCH_SHOPS, MAC_DESKTOP_SHOPS, MAC_SHOPS, OPPO_SHOPS, PIXEL_WATCH_SHOPS, SHOPS, SURFACE_SHOPS, WATCH_SHOPS, XIAOMI_SHOPS, XPERIA_SHOPS, findShop, shopsFor, type Shop } from "@/lib/shops";
 
 /**
  * いま在庫が1件以上見える（isSoldOut=false）店だけの一覧。ページに出す「○店」の数はこれで数える。
@@ -148,6 +148,12 @@ export async function activePixelWatchShops(): Promise<Shop[]> {
   return PIXEL_WATCH_SHOPS.filter((s) => names.has(s.name));
 }
 
+/** Galaxy Tab の在庫がいまある店（GALAXY_TAB_SHOPS のうち。2026-12-02〜。機種名は "Samsung Galaxy Tab" で始まる） */
+export async function activeGalaxyTabShops(): Promise<Shop[]> {
+  const names = await activePrefixShopNames("Samsung Galaxy Tab", GALAXY_TAB_SHOPS);
+  return GALAXY_TAB_SHOPS.filter((s) => names.has(s.name));
+}
+
 /** Mac デスクトップ（Mac mini・iMac・Mac Studio）の在庫がいまある店（MAC_DESKTOP_SHOPS のうち。2026-11-15〜） */
 export async function activeMacDesktopShops(): Promise<Shop[]> {
   const names = await activePrefixShopNames(MAC_DESKTOP_PREFIXES, MAC_DESKTOP_SHOPS);
@@ -179,6 +185,7 @@ export const activeShopsFor = (model: string) =>
   : /^Samsung Galaxy Watch/.test(model) ? activeGalaxyWatchShops()
   : /^Google Pixel Watch/.test(model) ? activePixelWatchShops()
   : /^AirPods(?:\s|$)/.test(model) ? activeAirpodsShops()
+  : /^Samsung Galaxy Tab/.test(model) ? activeGalaxyTabShops()
   : activeShops(shopsFor(model));
 
 export async function isShopActive(name: string): Promise<boolean> {

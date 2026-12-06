@@ -32,6 +32,7 @@ import { WATCH_INFO, WATCHOS27_IPHONE, isWatchOS27 } from "@/lib/watchCatalog";
 import { GALAXY_WATCH_INFO, GALAXY_WATCH_SOURCE } from "@/lib/galaxyWatchCatalog";
 import { PIXEL_WATCH_INFO, PIXEL_WATCH_SOURCE } from "@/lib/pixelWatchCatalog";
 import { AIRPODS_COMPARE_URL, AIRPODS_IDENTIFY_URL, AIRPODS_INFO } from "@/lib/airpodsCatalog";
+import { GALAXY_TAB_INFO, galaxyTabSupportUrl } from "@/lib/galaxyTabCatalog";
 import { SPEC_ROWS, specOf, specSourceName, specUrl } from "@/lib/iphoneSpecs";
 import { IPADOS27_MODELS } from "@/lib/ipadSpecs";
 import { PIXEL_INFO, jaMonth, updateUntil, updateYearsLeft } from "@/lib/pixelCatalog";
@@ -276,8 +277,8 @@ export default async function ModelPage({ params }: Props) {
   // Apple AirPods（2026-12-03〜）: storage=0 統一（容量なし）、結論はバッテリーの条件なし（Mac/Watch と同じ）、予算別・検品・買取・回線の枠は出さない
   const airpods = device === "airpods";
   const noBatteryFilter = mac || surface || watch || airpods;
-  // Xperia・AQUOS・Apple Watch（2026-10-15〜）・OPPO・Xiaomi（2026-11-12〜）・Surface（2026-12-02〜）・AirPods（2026-12-03〜）も予算別ページはまだない
-  const budgetDevice: BudgetDevice | null = device === "mac" || surface || airpods || device === "xperia" || device === "aquos" || watch || device === "oppo" || device === "xiaomi" ? null : device;
+  // Xperia・AQUOS・Apple Watch（2026-10-15〜）・OPPO・Xiaomi（2026-11-12〜）・Surface（2026-12-02〜）・AirPods（2026-12-03〜）・Galaxy Tab（2026-12-02〜）も予算別ページはまだない
+  const budgetDevice: BudgetDevice | null = device === "mac" || surface || airpods || device === "xperia" || device === "aquos" || watch || device === "oppo" || device === "xiaomi" || device === "galaxy-tab" ? null : device;
   const emptyMatrix: StorageRankMatrix = { storages: [], ranks: [], cells: new Map() };
   const [stats, historyRaw, batteryRows, storageRows, matrix, macMatrix, budget, goodDevice, statTiles, yearDevice] = await Promise.all([
     getModelStats(model),
@@ -322,6 +323,8 @@ export default async function ModelPage({ params }: Props) {
   const galaxyWatchInfo = GALAXY_WATCH_INFO[model];
   const pixelWatchInfo = PIXEL_WATCH_INFO[model];
   const airpodsInfo = AIRPODS_INFO[model];
+  // Galaxy Tab の基本情報（Samsung 日本の公式で確かめた値だけ。lib/galaxyTabCatalog.ts。2026-12-02〜）
+  const galaxyTabInfo = GALAXY_TAB_INFO[model];
   const hub = DEVICE_HUB[device];
   const listPath = hub.path;
   // Mac デスクトップ（2026-11-15〜）は /mac の中の「Mac デスクトップ」の欄へ（パンくずの名前だけ変える。MacBook のページは今までどおり）
@@ -1083,6 +1086,39 @@ export default async function ModelPage({ params }: Props) {
                       <a href={AIRPODS_IDENTIFY_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-brand-600">サポート（AirPods のモデルを調べる）</a>
                       ・<a href={airpodsInfo.specUrl ?? AIRPODS_COMPARE_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-brand-600">{airpodsInfo.specUrl ? "技術仕様" : "AirPods を比較する"}</a>
                       。このページは左右＋充電ケースが揃った本体セットのみ集計しています。
+                    </p>
+                  </Accordion>
+                )}
+                {/* Galaxy Tab の基本情報（確かめた項目だけ。発売年月・チップは公式で確かめられないので出さない。lib/galaxyTabCatalog.ts） */}
+                {galaxyTabInfo && (galaxyTabInfo.inch || galaxyTabInfo.panel || galaxyTabInfo.sPen) && (
+                  <Accordion title={`${model}の基本情報`} hint={galaxyTabInfo.inch ? `${galaxyTabInfo.inch.toFixed(1)}インチ` : undefined}>
+                    <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
+                      {galaxyTabInfo.inch && (
+                        <>
+                          <dt className="text-ink-mute font-bold">画面サイズ</dt>
+                          <dd>{galaxyTabInfo.inch.toFixed(1)}インチ</dd>
+                        </>
+                      )}
+                      {galaxyTabInfo.panel && (
+                        <>
+                          <dt className="text-ink-mute font-bold">画面の種類</dt>
+                          <dd>{galaxyTabInfo.panel}</dd>
+                        </>
+                      )}
+                      {galaxyTabInfo.sPen && (
+                        <>
+                          <dt className="text-ink-mute font-bold">Sペン</dt>
+                          <dd>付属（新品の場合。中古は付属品を商品ページで確認）</dd>
+                        </>
+                      )}
+                      <dt className="text-ink-mute font-bold">通信</dt>
+                      <dd>Wi-Fi モデル</dd>
+                    </dl>
+                    <p className="mt-3 text-[11px] text-ink-mute leading-relaxed">
+                      出典: Samsung{" "}
+                      <a href={galaxyTabSupportUrl(model)!} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-brand-600">サポート（{galaxyTabInfo.code}）</a>
+                      {galaxyTabInfo.productUrl && <>・<a href={galaxyTabInfo.productUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-brand-600">製品ページ</a></>}
+                      。日本で売られている Wi-Fi モデルの情報です。
                     </p>
                   </Accordion>
                 )}

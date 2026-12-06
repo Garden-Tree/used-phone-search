@@ -57,6 +57,7 @@
 
 - **審査中**: A8（JUNKWORLD）／VC 3件
 - **マージ待ち**: `galaxy-tab`・`add-surface`・`add-airpods`。承認後マージ
+- **Galaxy Tab**: ブランチ galaxy-tab（9機種・未反映）。12/3 以降に判断
 
 ## 次の優先タスク
 

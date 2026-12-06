@@ -8,6 +8,7 @@ import { OPPO_MODELS } from "@/lib/oppoCatalog";
 import { XIAOMI_MODELS } from "@/lib/xiaomiCatalog";
 import { WATCH_MODELS } from "@/lib/watchCatalog";
 import { GALAXY_WATCH_MODELS } from "@/lib/galaxyWatchCatalog";
+import { GALAXY_TAB_MODELS } from "@/lib/galaxyTabCatalog";
 import { PIXEL_WATCH_MODELS } from "@/lib/pixelWatchCatalog";
 import { SURFACE_MODELS } from "@/lib/surfaceCatalog";
 import { AIRPODS_MODELS } from "@/lib/airpodsCatalog";
@@ -120,7 +121,8 @@ export function matchesModel(query: string, modelName: string): boolean {
   // Galaxy Watch・Pixel Watch（2026-11-13〜）は機種名が "Samsung Galaxy Watch…"・"Google Pixel Watch…"（lib/galaxyWatchCatalog.ts・pixelWatchCatalog.ts）。
   // Apple Watch と同じく、正式名なら完全一致（「Watch Ultra」が「Watch Ultra2」「Watch Ultra (2025)」に、「Google Pixel Watch」が「Google Pixel Watch 3」に当たらない）、
   // 正式名でない検索は語ごとにまるごと比べる。下の汎用の経路（先頭の語だけで比べる）に落ちると世代が混ざるので、ここで決める
-  for (const [prefix, models] of [["samsung galaxy watch", GALAXY_WATCH_MODELS], ["google pixel watch", PIXEL_WATCH_MODELS]] as const) {
+  // Galaxy Tab（2026-12-02〜。"Samsung Galaxy Tab…"）も同じ（「Tab S9」が「Tab S9 FE」に、「Tab S10」が「Tab S10+」に当たらない）
+  for (const [prefix, models] of [["samsung galaxy watch", GALAXY_WATCH_MODELS], ["google pixel watch", PIXEL_WATCH_MODELS], ["samsung galaxy tab", GALAXY_TAB_MODELS]] as const) {
     const q = query.trim().toLowerCase();
     const name = modelName.trim().toLowerCase();
     const isQuery = q.startsWith(prefix);
@@ -194,6 +196,8 @@ export const SEARCH_DEVICES = [
   { key: "pixel-watch", label: "Pixel Watch", prefix: "Google Pixel Watch" },
   { key: "surface", label: "Surface", prefix: "Surface " },
   { key: "airpods", label: "AirPods", prefix: "AirPods" },
+  // Galaxy Tab（2026-12-02〜）。機種名の頭は "Samsung Galaxy Tab"（スマホの "Galaxy" の絞り込みに入らない）
+  { key: "galaxy-tab", label: "Galaxy Tab", prefix: "Samsung Galaxy Tab" },
 ] as const;
 
 export const findSearchDevice = (key: string | null | undefined) => SEARCH_DEVICES.find((d) => d.key === key);
