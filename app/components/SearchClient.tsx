@@ -217,14 +217,19 @@ export default function SearchClient({ activeShopNames }: { activeShopNames?: st
   const updateParams = useUpdateParams();
   const [sheetOpen, setSheetOpen] = useState(false);
 
-  // 適用中の条件（チップ）。それぞれ URL のパラメータと対応していて、× でそのパラメータを外す
-  const chips: { label: string; clear: Record<string, null> }[] = [];
-  if (hasShop) chips.push({ label: shopQuery!, clear: { shop: null } });
-  if (warrantyOnly) chips.push({ label: '保証1年', clear: { warranty: null } });
-  const storage = toInt(params.get('storage'));
   // Apple Watch は storage がケースのサイズ（mm）
   // Galaxy Watch・Pixel Watch（2026-11-13〜）も同じ（機種名の頭は "Samsung Galaxy Watch"・"Google Pixel Watch"）
   const watchView = device.key === 'watch' || device.key === 'galaxy-watch' || device.key === 'pixel-watch' || models.some((q) => WATCH_QUERY.test(q));
+  const macView = device.key === 'mac' || models.some((q) => MAC_QUERY_RE.test(q));
+  const surfaceView = device.key === 'surface' || models.some((q) => SURFACE_QUERY_RE.test(q));
+  const airpodsView = device.key === 'airpods' || models.some((q) => AIRPODS_QUERY_RE.test(q));
+  const showBatteryToggle = !(macView || surfaceView || watchView || airpodsView);
+
+  // 適用中の条件（チップ）。それぞれ URL のパラメータと対応していて、× でそのパラメータを外す
+  // 「保証1年だけ」「バッテリー85%以上だけ」の 1 タップボタンが画面上にある条件はボタン自体が選択中を示すので、重複チップを出さない
+  const chips: { label: string; clear: Record<string, null> }[] = [];
+  if (hasShop) chips.push({ label: shopQuery!, clear: { shop: null } });
+  const storage = toInt(params.get('storage'));
   if (storage !== undefined) chips.push({ label: watchView ? `${storage}mm` : storage >= 1024 ? `${storage / 1024}TB` : `${storage}GB`, clear: { storage: null } });
   const carrierParam = params.get('carrier');
   if (carrierParam) chips.push({ label: carrierParam, clear: { carrier: null } });
@@ -234,7 +239,7 @@ export default function SearchClient({ activeShopNames }: { activeShopNames?: st
   const minRank = params.get('minRank');
   if (minRank && ranksAtLeast(minRank)) chips.push({ label: `ランク${minRank}以上`, clear: { minRank: null } });
   const mb = toInt(params.get('minBattery'));
-  if (mb !== undefined) chips.push({ label: `バッテリー${mb}%以上`, clear: { minBattery: null } });
+  if (mb !== undefined && !(mb === 85 && showBatteryToggle)) chips.push({ label: `バッテリー${mb}%以上`, clear: { minBattery: null } });
   const lo = toInt(params.get('minPrice'));
   const hi = toInt(params.get('maxPrice'));
   if (lo !== undefined || hi !== undefined) {
@@ -260,10 +265,7 @@ export default function SearchClient({ activeShopNames }: { activeShopNames?: st
   // 一覧の上に添える「ランクB以上・バッテリー85%以上でいちばん安い1台」（10/25〜。機種ページの「安い在庫」の1台と同じ条件・同じ文言）。
   // 読み込んだ配列から選ぶだけ（通信は増やさない）。並びは価格のままで、この行は条件つきの1台だと分かる見出しを付ける。
   // 条件がすでに適用されているとき（バッテリー85%以上・ランクB以上／ランクS・A・Bの完全一致）と、いちばん安い在庫がもう条件に当たるとき（同じ行が2回出る）は出さない
-  const macView = device.key === 'mac' || models.some((q) => MAC_QUERY_RE.test(q));
-  const surfaceView = device.key === 'surface' || models.some((q) => SURFACE_QUERY_RE.test(q));
-  const airpodsView = device.key === 'airpods' || models.some((q) => AIRPODS_QUERY_RE.test(q));
-  const goodWithBattery = !(macView || surfaceView || watchView || airpodsView);
+  const goodWithBattery = showBatteryToggle;
   const rankParam = params.get('rank');
   const goodAlreadyApplied =
     (goodWithBattery && mb !== undefined && mb >= 85) ||
@@ -314,9 +316,12 @@ export default function SearchClient({ activeShopNames }: { activeShopNames?: st
   return (
     <>
       <section className="bg-white border-b border-line">
-        <div className="max-w-[1360px] mx-auto px-4 pt-3.5 pb-3 flex flex-col gap-2">
-          <h1 className="text-xl font-bold">{heading}</h1>
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <div className="max-w-[1360px] mx-auto px-4 pt-3 pb-2.5 flex flex-col gap-1.5">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h1 className="text-xl font-bold leading-tight">{heading}</h1>
+            <AdDisclosure compact />
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
             <p className="text-[13px] text-ink-sub">
               {all ? (
                 <>
@@ -328,11 +333,12 @@ export default function SearchClient({ activeShopNames }: { activeShopNames?: st
               {pageModel && (
                 <> ・ <Link href={modelPagePath(pageModel)} className="text-brand-600 hover:text-brand-800">相場まとめ ›</Link></>
               )}
+              <> ・ <span className="text-[11px] text-ink-mute whitespace-nowrap">更新 {BUILD_TIME}</span></>
             </p>
             {/* バッテリー85%以上だけ・保証1年だけに1回で切り替える（10/23〜・12/6〜。スマホでは1行で横スクロール） */}
-            {(!(macView || surfaceView || watchView || airpodsView) || hasYearWarrantyStock || warrantyOnly) && (
+            {(showBatteryToggle || hasYearWarrantyStock || warrantyOnly) && (
               <div className="flex items-center gap-2 overflow-x-auto pb-0.5 max-w-full">
-                {!(macView || surfaceView || watchView || airpodsView) && (
+                {showBatteryToggle && (
                   <button type="button" aria-pressed={mb === 85}
                     onClick={() => updateParams({ minBattery: mb === 85 ? null : '85' })}
                     className={`shrink-0 whitespace-nowrap h-9 px-3.5 rounded-full border text-[13px] font-bold flex items-center gap-1 ${
@@ -389,9 +395,6 @@ export default function SearchClient({ activeShopNames }: { activeShopNames?: st
               <button type="button" onClick={clearAll} className="h-8 px-2.5 text-xs text-ink-mute hover:text-ink">すべて解除</button>
             </div>
           )}
-
-          <AdDisclosure compact />
-          <p className="text-[11px] text-ink-mute">更新 {BUILD_TIME}</p>
         </div>
       </section>
 
