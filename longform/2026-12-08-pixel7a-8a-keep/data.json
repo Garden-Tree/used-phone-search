@@ -1,0 +1,425 @@
+{
+  "date": "2026-12-08",
+  "shops": 15,
+  "source": "script.md（data-query.log・集計 2026-12-06・15売り場・Pixel 5,019件）。公開の前日に取り直す",
+  "thumbnail": {
+    "lines": [
+      "Pixel 7a・8a",
+      "まだ使う？"
+    ],
+    "badge": [
+      {
+        "text": "年単価"
+      },
+      {
+        "text": "2.4倍差",
+        "red": true
+      }
+    ],
+    "footer": "電池交換1.5万円かPixel 8・9aか【2026年12月】"
+  },
+  "bgm": [
+    {
+      "from": 1,
+      "file": "longform/assets/sound/nandeshou.mp3",
+      "vol": 0.094,
+      "credit": "BGM: なんでしょう？ by KK（OpenTracks https://opentracks.com/bgm/detail/710）"
+    },
+    {
+      "from": 2,
+      "file": "longform/assets/sound/pastel-house.mp3",
+      "vol": 0.038,
+      "credit": "BGM: パステルハウス by かずち（OpenTracks）"
+    },
+    {
+      "from": 5,
+      "file": "longform/assets/sound/nichiyou-no-gogo.mp3",
+      "vol": 0.091,
+      "credit": "BGM: 日曜の午後 by KK（OpenTracks）"
+    },
+    {
+      "from": 8,
+      "file": "longform/assets/sound/pastel-house.mp3",
+      "vol": 0.038,
+      "credit": "BGM: パステルハウス by かずち（OpenTracks）"
+    },
+    {
+      "from": 10,
+      "file": "longform/assets/sound/morning-loop.mp3",
+      "vol": 0.046,
+      "credit": "BGM: Morning by しゃろう（OpenTracks）"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "中古Pixel 7aが3万円台！…えっ、アプデ7年じゃないの？",
+      "scene": {
+        "type": "problems",
+        "heading": "Pixel 7a 検討中の落とし穴",
+        "who": "Pixel 7a 検討中",
+        "img": "longform/assets/irasutoya/old-smartphone.png",
+        "items": [
+          {
+            "text": "中古で3万円台を見つけた",
+            "cue": "Pixel 7aが安くなってた"
+          },
+          {
+            "text": "7年アプデで長く使えるはず？",
+            "cue": "7年アプデで無敵"
+          },
+          {
+            "text": "実は7aは5年保証であと1年半",
+            "cue": "7年じゃなくて5年だよ"
+          }
+        ],
+        "fx": [
+          {
+            "cue": "つむぎ！ちょっと相談が",
+            "off": -0.3,
+            "se": "dodon",
+            "zoom": {
+              "x": 0.06,
+              "y": 0.88,
+              "s": 2.4
+            },
+            "cut": true,
+            "shake": 0.6,
+            "overlay": "longform/assets/fx/burst-zunda.png"
+          },
+          {
+            "cue": "7aも7年じゃないのだ",
+            "after": true,
+            "off": 0.05,
+            "se": "sad"
+          }
+        ]
+      }
+    },
+    {
+      "title": "答え：電池交換か、Pixel 8a・Pixel 8・9aか",
+      "scene": {
+        "type": "flow",
+        "heading": "Pixel 7a・8a、どうする？",
+        "q": "いまの状況は？",
+        "keepAll": true,
+        "branches": [
+          {
+            "label": "今の7aを続投",
+            "answer": "電池交換",
+            "sub": "約1.5万円"
+          },
+          {
+            "label": "長く安く使う",
+            "answer": "中古 Pixel 8a",
+            "sub": "約5.2万円"
+          },
+          {
+            "label": "コスパ重視",
+            "answer": "中古 Pixel 8",
+            "sub": "約4.9万円",
+            "pick": true
+          },
+          {
+            "label": "性能も欲しい",
+            "answer": "中古 Pixel 9a",
+            "sub": "約6.4万円"
+          }
+        ]
+      }
+    },
+    {
+      "title": "7aと8aの決定的な差：アップデート保証5年 vs 7年",
+      "scene": {
+        "type": "years",
+        "heading": "Google公式のアップデート保証",
+        "start": 2022,
+        "end": 2035,
+        "today": 2026.9,
+        "todayLabel": "2026年12月",
+        "divider": {
+          "after": 1,
+          "label": "区切り"
+        },
+        "rows": [
+          {
+            "label": "Pixel 6a",
+            "from": 2022.5,
+            "to": 2027.5,
+            "after": "あと約7か月"
+          },
+          {
+            "label": "Pixel 7a",
+            "from": 2023.4,
+            "to": 2028.4,
+            "after": "あと約1.4年",
+            "pick": true
+          },
+          {
+            "label": "Pixel 8",
+            "from": 2023.8,
+            "to": 2030.8,
+            "after": "あと約3.8年"
+          },
+          {
+            "label": "Pixel 8a",
+            "from": 2024.4,
+            "to": 2031.4,
+            "after": "あと約4.4年"
+          },
+          {
+            "label": "Pixel 9a",
+            "from": 2025.3,
+            "to": 2032.3,
+            "after": "あと約5.3年"
+          }
+        ]
+      }
+    },
+    {
+      "title": "1年あたりの値段で比べると、7aは8aの約2.4倍",
+      "scene": {
+        "type": "bars",
+        "heading": "1年あたりの実質コスト",
+        "unit": "円",
+        "rows": [
+          {
+            "label": "Pixel 6a",
+            "median": 51086,
+            "sub": "約3.0万円",
+            "say": "約5.1万円"
+          },
+          {
+            "label": "Pixel 7a",
+            "median": 27670,
+            "sub": "約3.9万円",
+            "say": "約2.8万円"
+          },
+          {
+            "label": "Pixel 8a",
+            "median": 11769,
+            "sub": "約5.2万円",
+            "say": "約1.2万円",
+            "pick": true
+          }
+        ]
+      }
+    },
+    {
+      "title": "今の7aを電池交換約1.5万円で使い続けるのはアリ？",
+      "scene": {
+        "type": "versus",
+        "heading": "7aを電池交換 vs 8aに買い替え",
+        "left": {
+          "title": "正規 電池交換",
+          "value": "15,180円",
+          "sub": "あと約1.5年",
+          "cue": "バッテリー交換は税込み"
+        },
+        "right": {
+          "title": "中古 Pixel 8a",
+          "value": "51,980円",
+          "sub": "2031年5月まで",
+          "cue": "5万円以上出して買い替える"
+        },
+        "win": {
+          "side": "left",
+          "label": "出費3分の1以下",
+          "cue": "出費は3分の1以下"
+        }
+      }
+    },
+    {
+      "title": "逆転現象：なぜPixel 8の方が8aより安いのか？",
+      "scene": {
+        "type": "versus",
+        "heading": "Pixel 8 と Pixel 8a の比較",
+        "left": {
+          "title": "中古 Pixel 8",
+          "value": "49,280円",
+          "sub": "6.2型・2030/10",
+          "cue": "Pixel 8が約4.9万円"
+        },
+        "right": {
+          "title": "中古 Pixel 8a",
+          "value": "51,980円",
+          "sub": "6.1型・2031/5",
+          "cue": "8aが約5.2万円"
+        },
+        "win": {
+          "side": "left",
+          "label": "約3,000円安い",
+          "cue": "約3,000円もPixel 8の方が安い"
+        }
+      }
+    },
+    {
+      "title": "性能も欲しいならPixel 9a。10aと中身が同じ？",
+      "scene": {
+        "type": "versus",
+        "heading": "Pixel 9a vs Pixel 10a",
+        "left": {
+          "title": "中古 Pixel 9a",
+          "value": "63,800円",
+          "sub": "1年あたり 約1.2万円",
+          "details": [
+            "Tensor G4・6.3型",
+            "保証 2032年4月まで"
+          ],
+          "cue": "中古で約6.4万円"
+        },
+        "right": {
+          "title": "中古 Pixel 10a",
+          "value": "76,780円",
+          "sub": "新品 約9.3万円",
+          "details": [
+            "同じ Tensor G4・6.3型",
+            "保証 2033年3月まで"
+          ],
+          "cue": "Pixel 10aは中古で約7.7万円"
+        },
+        "win": {
+          "side": "left",
+          "label": "約1.3万円安い",
+          "cue": "9aの方が頭1つ抜けている"
+        }
+      }
+    },
+    {
+      "title": "Pixel 8a・8・9aをまとめて比べると？",
+      "scene": {
+        "type": "table",
+        "heading": "Pixel 8a・8・9a の違い",
+        "columns": [
+          "項目",
+          "8a",
+          "8",
+          "9a"
+        ],
+        "emphasis": [
+          2
+        ],
+        "rows": [
+          {
+            "cells": [
+              "中古相場",
+              "約5.2万円",
+              "約4.9万円",
+              "約6.4万円"
+            ],
+            "cue": "8aは約5.2万円"
+          },
+          {
+            "cells": [
+              "更新期限",
+              "2031/5",
+              "2030/10",
+              "2032/4"
+            ],
+            "cue": "7か月短いだけで"
+          },
+          {
+            "cells": [
+              "画面",
+              "6.1型",
+              "6.2型",
+              "6.3型"
+            ],
+            "cue": "画面が6.3インチ"
+          },
+          {
+            "cells": [
+              "チップ",
+              "G3",
+              "G3",
+              "G4"
+            ],
+            "cue": "チップもTensor G4",
+            "emphasis": [
+              3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "失敗しない中古Pixelの選び方",
+      "scene": {
+        "type": "checklist",
+        "heading": "中古Pixelを買う前の確認",
+        "items": [
+          {
+            "text": "国内版か確認（FeliCa・おサイフ対応）",
+            "sub": "海外版はおサイフ非対応の場合あり",
+            "cue": "1つ目は日本版かどうか"
+          },
+          {
+            "text": "ネットワーク利用制限（○か△を確認）",
+            "sub": "赤ロム対策で × は避ける",
+            "cue": "2つ目は赤ロム対策"
+          },
+          {
+            "text": "状態ランクを見る（良品A/B以上が約8割）",
+            "sub": "7a・8aとも在庫の多くが良品",
+            "cue": "3つ目は状態ランク"
+          }
+        ]
+      }
+    },
+    {
+      "title": "まとめ：Pixel 7a・8a、ずんだもんの結論",
+      "scene": {
+        "type": "flow",
+        "heading": "Pixel 7a・8a、どう決める？",
+        "q": "いまの状況は？",
+        "keepAll": true,
+        "branches": [
+          {
+            "label": "今の7aを続投",
+            "answer": "電池交換",
+            "sub": "約1.5万円"
+          },
+          {
+            "label": "長く安く使う",
+            "answer": "中古 Pixel 8a",
+            "sub": "約5.2万円"
+          },
+          {
+            "label": "コスパ重視",
+            "answer": "中古 Pixel 8",
+            "sub": "約4.9万円",
+            "pick": true
+          },
+          {
+            "label": "性能も欲しい",
+            "answer": "中古 Pixel 9a",
+            "sub": "約6.4万円"
+          }
+        ],
+        "stamp": {
+          "text": "これに／決めた",
+          "cue": "無印Pixel 8」にハンコ",
+          "x": 0.66,
+          "y": 0.49,
+          "size": 120
+        }
+      }
+    },
+    {
+      "title": "次におすすめの動画",
+      "scene": {
+        "type": "endScreen",
+        "heading": "次はこちらの動画がおすすめ",
+        "videos": [
+          {
+            "id": "Zs1ZtFqdnuQ",
+            "title": "安いPixelほど損？中古6a・7a・8a、1年あたりで4倍の差【2026年11月】"
+          },
+          {
+            "id": "_ees-4OS8j4",
+            "title": "【全まとめ】中古スマホ、あと何年使える？OS寿命の調べ方"
+          }
+        ]
+      }
+    }
+  ]
+}

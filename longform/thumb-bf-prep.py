@@ -77,6 +77,9 @@ SETS = {
     "ipad9keep": dict(dir=HERE / "assets" / "commons", src="ipad9-cabanatuan-captainmorly.jpg", cut="ipad9-cabanatuan-cut.png",
                       cutline="ipad9-cabanatuan-cutline.png", edges=(), layers="ipad9keep-layers", shrink=6, bright=(1.1, 1.05), sat=1.05,
                       glow=(150, 190, 255, 0.5, 45), place={"i9k-big": (360, -6, 905, 70)}),
+    "pixel7a8akeep": dict(dir=HERE / "assets" / "commons", src="pixel8-rose-rear.jpg", cut="pixel8-rose-cut.png",
+                         cutline="pixel8-rose-cut.png", edges=(), layers="pixel7a8akeep-layers", bright=(1.04, 1.03), sat=1.08,
+                         glow=(255, 190, 175, 0.45, 45), place={"pxk-big": (315, -8, 865, 25)}),
     # bfacc（12/4 追加）: 横動画 2026-12-04-bf-accessories。MagSafe＋USB-Cケーブル（James Tamim / CC BY-SA 4.0）を赤背景から切り抜き
     "bfacc": dict(dir=HERE / "assets" / "commons", src="magsafe-usbc-jamestamim.jpg", cut="magsafe-usbc-cut.png",
                   cutline="magsafe-usbc-cutline.png", edges=(), layers="bfacc-layers", bright=(1.05, 1.08), sat=0.85,

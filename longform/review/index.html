@@ -98,7 +98,8 @@ kbd{background:#374151;border-radius:3px;padding:0 5px;font:12px ui-monospace,Co
   <tr><td><kbd>L</kbd></td><td>この行をくり返す（オン／オフ）</td></tr>
   <tr><td><kbd>P</kbd></td><td>この行の声だけ</td></tr>
   <tr><td><kbd>M</kbd></td><td>メモ欄へ（<kbd>Esc</kbd> で戻る）</td></tr>
-  <tr><td><kbd>[</kbd> <kbd>]</kbd></td><td>速さを下げる／上げる</td></tr>
+  <tr><td><kbd>[</kbd> <kbd>]</kbd></td><td>速さを 0.1× 下げる／上げる</td></tr>
+  <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>10秒 戻す／送る</td></tr>
 </table></div>
 <main>
   <section id="left">
@@ -120,7 +121,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 const fmt = (t) => { t = Math.max(0, t); const m = Math.floor(t / 60), s = Math.floor(t % 60); return m + ":" + String(s).padStart(2, "0"); };
 const COLORS = ["#7dd3fc", "#fde68a", "#86efac", "#fca5a5", "#c4b5fd", "#fdba74", "#a5f3fc", "#f9a8d4"];
 const WHO_COLORS = ["#86efac", "#f9a8d4", "#7dd3fc", "#fde68a"];
-const SPEEDS = [1, 1.25, 1.5, 2];
+const SPEEDS = [1, 1.25, 1.5, 2, 3];
 const store = { get(k, d) { try { const v = localStorage.getItem("review:" + k); return v === null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem("review:" + k, JSON.stringify(v)); } catch {} } };
 const v = $("#v"), au = $("#a");
 let D, Q = "", review, lines = [], filter = store.get("filter", "all"), cur = -1, logNums = new Set(), saveTimer = null, userScroll = 0, loop = false, whoColor = {};
@@ -175,7 +176,13 @@ async function init() {
   const r = D.review && typeof D.review === "object" ? D.review : {};
   review = { video: "video.mp4", lines: {}, readingFixes: [], screenNotes: {}, ...r };
   review.lines = review.lines || {}; review.readingFixes = review.readingFixes || []; review.screenNotes = review.screenNotes || {};
-  for (const c of D.timeline.chapters) c.lines.forEach((l, i) => { l.ch = c.index; l.i = i + 1; l.chTitle = c.title; lines.push(l); });
+  for (const c of D.timeline.chapters) c.lines.forEach((l, i) => { l.ch = c.index; l.i = i + 1; l.chTitle = c.title; l.rules = []; lines.push(l); });
+  for (const is of D.lintIssues || []) {
+    if (is.ch && is.line) {
+      const target = lines.find((x) => x.ch === is.ch && x.i === is.line);
+      if (target) target.rules.push(is);
+    }
+  }
   lines.sort((a, b) => a.start - b.start);
   [...new Set(lines.map((l) => l.who))].forEach((w, k) => { whoColor[w] = WHO_COLORS[k % WHO_COLORS.length]; });
   for (const m of (D.log || "").replace(/(\d),(?=\d{3})/g, "$1").matchAll(/\d{4,}/g)) logNums.add(m[0]);
@@ -190,35 +197,46 @@ async function init() {
 function paintProgress() {
   const N = lines.length, ok = lines.filter((l) => st(l) === "ok").length, ng = lines.filter((l) => st(l) === "ng").length;
   const left = lines.filter((l) => warn(l) && !st(l)).length;
+  const cs = D.checkSummary;
+  const lufsTxt = cs && cs.lufs != null ? `<span class="hint">${cs.lufs} LUFS / ${cs.tp} dBTP</span>` : "";
+  const ruleCnt = (D.lintIssues || []).length;
   $("#prog").innerHTML = `<span id="bar"><i style="width:${ok / N * 100}%;background:var(--ok)"></i><i style="width:${ng / N * 100}%;background:var(--red)"></i></span>` +
     `<span>見た ${ok + ng}/${N}</span>` + (ng ? `<span style="color:var(--red)">NG ${ng}</span>` : "") +
-    `<span class="${left ? "n" : "hint"}">要確認の残り ${left}</span><span class="hint">動画 ${fmt(D.total)}</span>`;
-  const counts = { all: N, warn: lines.filter(warn).length, ng, todo: N - ok - ng, memo: lines.filter((l) => rv(l).memo).length };
+    `<span class="${left ? "n" : "hint"}">要確認の残り ${left}</span>` +
+    (ruleCnt ? `<span class="n">ルール警告 ${ruleCnt}</span>` : "") +
+    `<span class="hint">動画 ${fmt(D.total)}</span>${lufsTxt}`;
+  const counts = { all: N, warn: lines.filter(warn).length, rule: lines.filter((l) => (l.rules || []).length).length, ng, todo: N - ok - ng, memo: lines.filter((l) => rv(l).memo).length };
   document.querySelectorAll("#filters button[data-f]").forEach((b) => { b.querySelector("span").textContent = counts[b.dataset.f]; });
 }
 
 function buildCtl() {
-  const sp = v.playbackRate;
-  $("#ctl").innerHTML = `<button data-c="prev" title="前の行 (J)">◀ 前</button><button data-c="replay" title="この行をもう一度 (R)">↻ この行</button><button data-c="next" title="次の行 (K)">次 ▶</button>` +
+  const sp = Math.round(v.playbackRate * 100) / 100;
+  $("#ctl").innerHTML = `<button data-c="prev" title="前の行 (J)">◀ 前</button><button data-c="back10" title="10秒戻す (←)">⟲ 10s</button><button data-c="replay" title="この行をもう一度 (R)">↻ この行</button><button data-c="fwd10" title="10秒送る (→)">10s ⟳</button><button data-c="next" title="次の行 (K)">次 ▶</button>` +
     `<button data-c="loop" class="${loop ? "act" : ""}" title="この行をくり返す (L)">くり返し</button><span class="sep"></span>` +
-    SPEEDS.map((s) => `<button data-c="speed" data-s="${s}" class="${s === sp ? "act" : ""}">${s}×</button>`).join("") +
+    SPEEDS.map((s) => `<button data-c="speed" data-s="${s}" class="${Math.abs(s - sp) < 0.01 ? "act" : ""}">${s}×</button>`).join("") +
+    `<button data-c="sdown" title="0.1×下げる ([)">−0.1</button><span class="hint" style="min-width:34px;text-align:center">${sp.toFixed(1)}×</span><button data-c="sup" title="0.1×上げる (])">+0.1</button>` +
     `<span class="sep"></span><button data-c="nextwarn" title="次のまだ見ていない要確認 (N)">次の要確認 ⇥</button>`;
   $("#ctl").onclick = (e) => {
     const b = e.target.closest("button[data-c]"); if (!b) return;
     const c = b.dataset.c;
     if (c === "prev") go(cur - 1); else if (c === "next") go(cur + 1); else if (c === "replay") replay();
-    else if (c === "loop") { loop = !loop; buildCtl(); } else if (c === "speed") setSpeed(+b.dataset.s); else if (c === "nextwarn") nextWarn();
+    else if (c === "back10") seek(v.currentTime - 10); else if (c === "fwd10") seek(v.currentTime + 10);
+    else if (c === "loop") { loop = !loop; buildCtl(); }
+    else if (c === "speed") setSpeed(+b.dataset.s);
+    else if (c === "sdown") setSpeed(v.playbackRate - 0.1);
+    else if (c === "sup") setSpeed(v.playbackRate + 0.1);
+    else if (c === "nextwarn") nextWarn();
   };
 }
-function setSpeed(s) { v.playbackRate = s; store.set("speed", s); buildCtl(); }
+function setSpeed(s) { const n = Math.max(0.5, Math.min(4, Math.round(s * 10) / 10)); v.playbackRate = n; store.set("speed", n); buildCtl(); }
 
 function buildFilters() {
   const f = $("#filters");
-  f.innerHTML = [["all", "全部"], ["warn", "要確認"], ["todo", "未確認"], ["ng", "NG"], ["memo", "メモあり"]].map(([k, n]) => `<button data-f="${k}" class="${k === filter ? "act" : ""}">${n} <span></span></button>`).join("") +
+  f.innerHTML = [["all", "全部"], ["warn", "要確認"], ["rule", "ルール警告"], ["todo", "未確認"], ["ng", "NG"], ["memo", "メモあり"]].map(([k, n]) => `<button data-f="${k}" class="${k === filter ? "act" : ""}">${n} <span></span></button>`).join("") +
     '<span class="hint">赤字＝台詞にあって聞こえに無い・黄字＝聞こえだけにある</span>';
   f.onclick = (e) => { const b = e.target.closest("button[data-f]"); if (!b) return; filter = b.dataset.f; store.set("filter", filter); buildFilters(); buildList(); paintProgress(); };
 }
-const pass = (l) => filter === "all" || (filter === "warn" && warn(l)) || (filter === "ng" && st(l) === "ng") || (filter === "todo" && !st(l)) || (filter === "memo" && !!rv(l).memo);
+const pass = (l) => filter === "all" || (filter === "warn" && warn(l)) || (filter === "rule" && (l.rules || []).length) || (filter === "ng" && st(l) === "ng") || (filter === "todo" && !st(l)) || (filter === "memo" && !!rv(l).memo);
 
 function buildStrip() {
   const s = $("#strip"), T = D.total;
@@ -246,6 +264,7 @@ function rowHtml(l, n) {
    <span class="txt">${d && (isCur || warn(l)) ? d.a : esc(l.text)}</span>${sc}
    <span class="btns"><button data-a="play" title="この行の声だけ (P)">▶</button><button data-a="ok" class="${st(l) === "ok" ? "on-ok" : ""}" title="OK (1)">✓</button><button data-a="ng" class="${st(l) === "ng" ? "on-ng" : ""}" title="NG (2)">✗</button></span></div>`;
   if (c && (isCur || (warn(l) && st(l) !== "ok"))) h += `<div class="f">聞こえ: <b>${d.b}</b></div>`;
+  if ((l.rules || []).length) h += `<div class="f"><span class="n">ルール: ${l.rules.map((x) => esc(x.message)).join(" / ")}</span></div>`;
   if (isCur || pagesBad(l)) {
     const pages = (l.pages || []).map((p) => `<span class="pg${pageBad(p) ? " y" : ""}" title="${[...p.text].length}字 ${(p.end - p.start).toFixed(2)}秒（1秒に${([...p.text].length / Math.max(0.1, p.end - p.start)).toFixed(1)}字）">${esc(p.text)}</span>`).join("");
     if (isCur || pages) h += `<div class="f">字幕${pagesBad(l) ? '<span class="n">（1秒に12字超＝速くて読みにくい）</span>' : ""}: ${pages || "-"}</div>`;
@@ -451,7 +470,9 @@ document.addEventListener("keydown", (e) => {
   else if (k === "l") { loop = !loop; buildCtl(); }
   else if (k === "p") playLine(cur);
   else if (k === "m") { e.preventDefault(); focusMemo(); }
-  else if (k === "[" || k === "]") { const i = SPEEDS.indexOf(v.playbackRate); setSpeed(SPEEDS[Math.max(0, Math.min(SPEEDS.length - 1, (i < 0 ? 0 : i) + (k === "]" ? 1 : -1)))]); }
+  else if (k === "arrowleft") { e.preventDefault(); seek(v.currentTime - 10); }
+  else if (k === "arrowright") { e.preventDefault(); seek(v.currentTime + 10); }
+  else if (k === "[" || k === "]") setSpeed(v.playbackRate + (k === "]" ? 0.1 : -0.1));
   else if (k === "?" || k === "/") $("#keys").classList.toggle("show");
 });
 

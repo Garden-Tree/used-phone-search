@@ -535,8 +535,8 @@ function Bars({ s, t, reveal }: { s: BarsScene; t: number; reveal: Record<string
   // 上限を広げた配置（scale > 1）でも、ラベル＋補足1行・値＋在庫が行の高さに入る大きさまで（legacy では 44・52・56 のまま）
   const fitRow = (px: number, lh: number) => (CARD.scale > 1 ? Math.max(MIN_FONT, Math.min(px, Math.floor((rowH - MIN_FONT * LH) / lh))) : px);
   const F = dense
-    ? { label: fitRow(cap(44), LH), sub: MIN_FONT, value: fitRow(cap(44), 1.1), small: MIN_FONT }
-    : { label: fitRow(cap(52), LH), sub: MIN_FONT, value: fitRow(cap(56), 1.1), small: MIN_FONT };
+    ? { label: fitRow(cap(44), LH), sub: MIN_FONT + 4, value: fitRow(cap(44), 1.1), small: MIN_FONT + 4 }
+    : { label: fitRow(cap(52), LH), sub: fitRow(cap(42), LH), value: fitRow(cap(56), 1.1), small: MIN_FONT + 4 };
   const DOT = 30;
   const MIN_H = MIN_FONT + 4;
   return (
@@ -726,11 +726,11 @@ function Checklist({ s, t, reveal }: { s: ChecklistScene; t: number; reveal: Rec
               const j = (sc as { pulse?: Record<string, number> }).pulse?.[`chk:${i}`];
               const pop = checked && j !== undefined ? 1 + 0.3 * (1 - Math.min(1, j / 8)) : 1;
               // ✓ は緑（赤の ✓ は日本では「まちがい」に見える。11/27 ユーザー）。✓ の前の番号は灰色
-              return <div style={{ display: "flex", width: NUM, height: NUM, borderRadius: 999, background: checked ? SITE.safe : sc.checks !== false && Object.keys(reveal).some((k) => k.startsWith("chk:")) ? C.sub : SITE.safe, color: C.white, fontSize: Math.round(NUM * (checked ? 0.66 : 0.58)), lineHeight: 1, fontWeight: 900, alignItems: "center", justifyContent: "center", flexShrink: 0, paddingBottom: checked ? 0 : Math.round(NUM * 0.1), paddingLeft: checked ? 0 : Math.round(NUM * 0.06), transform: `scale(${pop})` }}>{checked ? "✓" : String(i + 1)}</div>;
+              return <div style={{ display: "flex", width: NUM, height: NUM, borderRadius: 999, background: checked ? SITE.safe : sc.checks !== false && Object.keys(reveal).some((k) => k.startsWith("chk:")) ? C.sub : SITE.safe, color: C.white, fontSize: Math.round(NUM * (checked ? 0.66 : 0.58)), lineHeight: 1, fontWeight: 900, alignItems: "center", justifyContent: "center", flexShrink: 0, paddingBottom: checked ? 0 : Math.round(NUM * 0.08), transform: `scale(${pop})` }}>{checked ? "✓" : String(i + 1)}</div>;
             })()}
             <div style={{ ...col, width: textW, marginLeft: 32 }}>
               <div style={{ display: "flex", fontSize: fit(it.text, textW, Math.min(cap(56), Math.floor(rowH * 0.5)), MIN_FONT, "リストの行"), fontWeight: 900, color: C.ink, lineHeight: 1.2 }}>{it.text}</div>
-              {it.sub ? <div style={{ display: "flex", marginTop: 2, fontSize: fit(it.sub, textW, Math.max(MIN_FONT + 4, Math.min(cap(38), Math.floor(rowH * 0.28))), MIN_FONT, "リストの補足"), fontWeight: 500, color: C.sub, lineHeight: 1.2 }}>{it.sub}</div> : null}
+              {it.sub ? <div style={{ display: "flex", marginTop: 4, fontSize: fit(it.sub, textW, Math.max(MIN_FONT + 6, Math.min(cap(44), Math.floor(rowH * 0.34))), MIN_FONT + 4, "リストの補足"), fontWeight: 500, color: C.sub, lineHeight: 1.2 }}>{it.sub}</div> : null}
             </div>
           </div>
         );
@@ -1042,10 +1042,17 @@ function Versus({ s, t, reveal }: { s: VersusScene; t: number; reveal: Record<st
     const won = winOn && s.win!.side === side;
     const lost = winOn && s.win!.side !== side;
     return (
-      <div style={{ ...col, position: "relative", width: cardW, height: areaH - 20, alignItems: "center", justifyContent: "center", paddingTop: c.crosses?.length ? 40 : 0, background: won ? "#FFF5F5" : C.rowAlt, border: `4px solid ${won ? C.red : C.line}`, boxShadow: won ? `0 0 0 6px ${C.red}` : "none", borderRadius: 28, opacity: p * (lost ? 0.55 : 1), ...bump(s, `item:${i}`) }}>
-        <div style={{ display: "flex", fontSize: fit(c.title, cardW - 60, cap(56), MIN_FONT, "2択の題"), fontWeight: 900, color: C.ink }}>{c.title}</div>
-        <div style={{ display: "flex", marginTop: 18, fontSize: fit(c.value, cardW - 60, cap(110), MIN_FONT, "2択の値"), fontWeight: 900, color: won ? C.red : C.ink, lineHeight: 1 }}>{c.value}</div>
-        {c.sub ? <div style={{ display: "flex", marginTop: 18, fontSize: fit(c.sub, cardW - 60, Math.max(MIN_FONT + 4, cap(36)), MIN_FONT, "2択の補足"), fontWeight: 500, color: C.sub }}>{c.sub}</div> : null}
+      <div style={{ ...col, position: "relative", width: cardW, height: areaH - 36, alignItems: "center", justifyContent: "center", paddingTop: c.crosses?.length ? 40 : 56, background: won ? "#FFF5F5" : C.rowAlt, border: `4px solid ${won ? C.red : C.line}`, boxShadow: won ? `0 0 0 6px ${C.red}` : "none", borderRadius: 28, opacity: p * (lost ? 0.55 : 1), ...bump(s, `item:${i}`) }}>
+        <div style={{ display: "flex", fontSize: fit(c.title, cardW - 60, cap(52), MIN_FONT, "2択の題"), fontWeight: 900, color: C.ink }}>{c.title}</div>
+        <div style={{ display: "flex", marginTop: 10, fontSize: fit(c.value, cardW - 60, cap(c.details?.length ? 92 : 110), MIN_FONT, "2択の値"), fontWeight: 900, color: won ? C.red : C.ink, lineHeight: 1 }}>{c.value}</div>
+        {c.sub ? <div style={{ display: "flex", marginTop: 10, fontSize: fit(c.sub, cardW - 60, cap(42), MIN_FONT + 4, "2択の補足"), fontWeight: 700, color: C.sub }}>{c.sub}</div> : null}
+        {c.details?.length ? (
+          <div style={{ ...col, marginTop: 12, gap: 6, alignItems: "center" }}>
+            {c.details.map((d, k) => (
+              <div key={k} style={{ display: "flex", fontSize: fit(d, cardW - 50, cap(40), MIN_FONT + 4, "2択の詳細"), fontWeight: 700, color: C.ink }}>{d}</div>
+            ))}
+          </div>
+        ) : null}
         {c.crosses?.length ? (
           <div style={{ ...row, marginTop: 14, gap: 24 }}>
             {c.crosses.map((x, k) => {
@@ -1067,7 +1074,7 @@ function Versus({ s, t, reveal }: { s: VersusScene; t: number; reveal: Record<st
             })}
           </div>
         ) : null}
-        {won ? <div style={{ display: "flex", position: "absolute", top: -34, padding: "6px 42px", borderRadius: 999, background: C.red, color: C.white, fontSize: cap(44), fontWeight: 900, transform: `scale(${winPop})` }}>{s.win!.label}</div> : null}
+        {won ? <div style={{ display: "flex", position: "absolute", top: -36, padding: "4px 38px", borderRadius: 999, background: C.red, color: C.white, fontSize: cap(42), fontWeight: 900, transform: `scale(${winPop})` }}>{s.win!.label}</div> : null}
       </div>
     );
   };
@@ -1462,6 +1469,7 @@ function Costs({ s, t, reveal }: { s: CostsScene; t: number; reveal: Record<stri
 
 /** 年表（11/27〜・タコの年表の型）: 機種ごとの横の帯（from 年 → to 年）。sweep の cue で「今日」の縦線が左から右へ進み、各行に「◯年目」の札 */
 export const YEARS_SEC = 2.0;
+export const YEARS_EXT_SEC = 0.7;
 function Years({ s, t, reveal }: { s: YearsScene; t: number; reveal: Record<string, number> }) {
   const areaH = bodyH(s.heading, s.note);
   const raw = (s as { revealRaw?: Record<string, number> }).revealRaw ?? reveal;
@@ -1470,6 +1478,7 @@ function Years({ s, t, reveal }: { s: YearsScene; t: number; reveal: Record<stri
   const rowH = Math.min(cap(110), Math.floor((areaH - axisH - 20) / s.rows.length));
   const xOf = (y: number) => LABEL + (W0 * (y - s.start)) / (s.end - s.start);
   const sw = raw.sweep !== undefined ? Math.max(0, Math.min(1, (t - raw.sweep) / YEARS_SEC)) : 0;
+  const ext = raw.sweep !== undefined ? Math.max(0, Math.min(1, (t - (raw.sweep + YEARS_SEC)) / 0.7)) : 0;
   const nowY = s.start + (s.today - s.start) * easeOut(sw);
   const years: number[] = [];
   for (let y = Math.ceil(s.start); y <= s.end; y++) years.push(y);
@@ -1487,13 +1496,19 @@ function Years({ s, t, reveal }: { s: YearsScene; t: number; reveal: Record<stri
           const p = shown(reveal, `item:${i}`, t);
           const y0 = 10 + i * rowH;
           const x0 = xOf(r.from), x1 = xOf(Math.min(r.to ?? s.today, nowY > r.from ? Math.max(r.from, nowY) : r.from));
+          const xEnd = r.to && r.to > s.today ? xOf(Math.min(s.end, r.to)) : x1;
+          const xExt = x1 + (xEnd - x1) * easeOut(ext);
           const age = Math.max(0, Math.floor(nowY - r.from) + 1);
+          const badge = r.after ? `${age}年目・${r.after}` : `${age}年目`;
           return (
             <div key={i} style={{ display: "flex", position: "absolute", left: 0, top: y0, width: INNER_W, height: rowH, opacity: p > 0 ? 1 : 0.15 }}>
               <div style={{ display: "flex", position: "absolute", left: 0, top: 0, width: LABEL - 20, height: rowH, alignItems: "center", fontSize: fit(r.label, LABEL - 30, cap(44), MIN_FONT, "年表の名前"), fontWeight: 900, color: r.pick ? C.red : C.ink, whiteSpace: "nowrap" }}>{r.label}</div>
+              {r.to && r.to > s.today && ext > 0 ? (
+                <div style={{ display: "flex", position: "absolute", left: Math.round(x1), top: Math.round(rowH * 0.25), width: Math.max(4, Math.round(xExt - x1)), height: Math.round(rowH * 0.5), borderRadius: "0 10px 10px 0", background: r.pick ? "#FCA5A5" : "#BFDBFE" }} />
+              ) : null}
               <div style={{ display: "flex", position: "absolute", left: Math.round(x0), top: Math.round(rowH * 0.25), width: Math.max(8, Math.round(x1 - x0)), height: Math.round(rowH * 0.5), borderRadius: 10, background: r.pick ? C.red : C.barFill }} />
               {sw > 0 && nowY > r.from ? (
-                <div style={{ display: "flex", position: "absolute", left: Math.round(x1) + 14, top: Math.round(rowH * 0.2), height: Math.round(rowH * 0.6), alignItems: "center", padding: "0 14px", borderRadius: 10, background: C.white, border: `3px solid ${r.pick ? C.red : C.bar}`, fontSize: MIN_FONT, fontWeight: 900, color: r.pick ? C.red : C.ink, whiteSpace: "nowrap" }}>{`${age}年目`}</div>
+                <div style={{ display: "flex", position: "absolute", left: Math.round(sw >= 1 ? xExt : x1) + 14, top: Math.round(rowH * 0.2), height: Math.round(rowH * 0.6), alignItems: "center", padding: "0 14px", borderRadius: 10, background: C.white, border: `3px solid ${r.pick ? C.red : C.bar}`, fontSize: MIN_FONT, fontWeight: 900, color: r.pick ? C.red : C.ink, whiteSpace: "nowrap" }}>{ext >= 0.4 ? badge : `${age}年目`}</div>
               ) : null}
             </div>
           );

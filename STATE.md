@@ -29,7 +29,7 @@
 - **YouTube**: 予約は2日後まで。横動画はつむぎ＋ずんだもん
 - **X**: 12/2〜 下書きのみAI・投稿返信は手動。仮ラベル中は1日1本・URLなし・返信3件
 - **公開**: 切り抜き毎日（12/5〜）・横動画 週3〜4。切り抜きは3択か発見の数字。セールはショート
-- **横動画**: 「まだ使う？」継続、「今買い？」終了。月1回 BEST5。冒頭30秒茶番、BGM場面切替。12/7〜 逆転条件を後回し・上2桁・章番号なし
+- **横動画**: 「まだ使う？」継続、「今買い？」終了。月1回 BEST5。冒頭30秒茶番、BGM場面切替。12/7〜 逆転条件後回し・上2桁・章番号なし・登録後A/B一言・末尾風物詩(1/3)
 - **掲載機種**（Watch・Galaxy 表は広げない）: iPhone・iPad・Pixel・Galaxy・Mac（据え置き）・Xperia・AQUOS・OPPO・Xiaomi・Watch 3社・Surface・AirPods・Galaxy Tab
 - **中古 PC**: `/pc`。PC WRAP・Qualit・PC next・Be-Stock は A8、他は楽天
 
@@ -61,7 +61,7 @@
 
 ```
 1. Surface・AirPods・Galaxy Tab の在庫反映確認（Pixel Tablet 調査済み・後回し）
-2. 12/7 iPad（Dm5DO_wCWpA）公開後: 固定コメント・videos.ts・A/B 確認
+2. 12/7 iPad9（Dm5DO_wCWpA）・12/8 Pixel（PnzihMV3q94）公開後: 固定コメント・videos.ts・A/B確認
 ```
 
 ## 有効期限

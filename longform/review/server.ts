@@ -7,6 +7,7 @@ import { createReadStream, existsSync, readdirSync, readFileSync, statSync, writ
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { lintTimeline, parseCheckLog, type LintTimeline } from "../lint";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, "..", "..");
@@ -131,6 +132,10 @@ function buildData(DIR: string) {
   const review = readJson<unknown>(join(DIR, "review.json"));
   let log = "";
   try { log = readFileSync(join(DIR, "data-query.log"), "utf8"); } catch {}
+  let checkLog = "";
+  try { checkLog = readFileSync(join(DIR, "check.log"), "utf8"); } catch {}
+  const checkSummary = parseCheckLog(checkLog);
+  const lintIssues = lintTimeline(timeline as unknown as LintTimeline);
   const meta: Record<string, CacheMeta | null> = {};
   for (const c of timeline.chapters) {
     for (const l of c.lines) {
@@ -141,7 +146,7 @@ function buildData(DIR: string) {
       (l as Record<string, unknown>).check = t ? { heard: t.heard, score: t.score, kana: t.kana } : null;
     }
   }
-  return { dir: rel(DIR), dirs: listDirs(), hasVideo: existsSync(join(DIR, "video.mp4")), hasTranscribe: !!tc, timeline, review, log };
+  return { dir: rel(DIR), dirs: listDirs(), hasVideo: existsSync(join(DIR, "video.mp4")), hasTranscribe: !!tc, timeline, review, log, checkSummary, lintIssues };
 }
 
 async function preview(DIR: string, body: { text?: string; who?: string; speaker?: number; fixes?: { from: string; to: string }[]; speed?: number }) {

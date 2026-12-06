@@ -186,7 +186,7 @@ export type YearsScene = {
   end: number;
   today: number;
   todayLabel?: string;
-  rows: { label: string; from: number; to?: number; cue?: string; pick?: boolean }[];
+  rows: { label: string; from: number; to?: number; after?: string; cue?: string; pick?: boolean }[];
   sweep?: string;
   /** 行 after と次の行のあいだの点線（11/27〜）。label は右端の札・cue で出る（無ければ最初から） */
   divider?: { after: number; label?: string; cue?: string };
@@ -197,8 +197,8 @@ export type YearsScene = {
 export type VersusScene = {
   type: "versus";
   heading: string;
-  left: { title: string; value: string; sub?: string; cue?: string; /** ない機能: 言葉の上に赤い ✕（cue で出る・11/27〜） */ crosses?: { text: string; cue?: string }[] };
-  right: { title: string; value: string; sub?: string; cue?: string; crosses?: { text: string; cue?: string }[] };
+  left: { title: string; value: string; sub?: string; details?: string[]; cue?: string; /** ない機能: 言葉の上に赤い ✕（cue で出る・11/27〜） */ crosses?: { text: string; cue?: string }[] };
+  right: { title: string; value: string; sub?: string; details?: string[]; cue?: string; crosses?: { text: string; cue?: string }[] };
   win?: { side: "left" | "right"; label: string; cue?: string };
   note?: string;
 };
