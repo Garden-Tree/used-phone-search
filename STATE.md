@@ -61,7 +61,7 @@
 
 ```
 1. 競合の薄い機種群（Surface・AirPods・Galaxy Tab の反映後の確認・Pixel Tablet）
-2. 12/6 まとめ・12/7 iPad（Dm5DO_wCWpA）公開後: 固定コメント・videos.ts・A/B・ゲオ短の関連動画
+2. 12/6 まとめ・12/7 iPad（Dm5DO_wCWpA）公開後: 固定コメント・videos.ts・A/B・ゲオ短と clip-summary3（ihz-jTi31tM）の関連動画
 ```
 
 ## 有効期限

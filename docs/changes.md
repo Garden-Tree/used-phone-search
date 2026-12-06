@@ -496,4 +496,4 @@
 - 12/2 Galaxy Tab を足す案をブランチ galaxy-tab に（/galaxy-tab と9機種・ゲオ・じゃんぱら・ソフマップ・イオシス・エムティーエム・fetch.php は変えない）。main へは入れていない（検索まわりの変更は 12/3 以降に判断。ideas/2026-12-02-galaxy-tab.md）
 - 2026-12-06 add-surface・add-airpods・galaxy-tab を main にマージ（PickPair 判定後・ユーザー承認）。tsc・全 test:*・build 通過。push は未（承認後）。Neon の店名コードは後でやる
 - 2026-12-06 Gemini への引き継ぎを ideas/2026-12-06-handoff.md に記録。main を push（b3bea7a）
-- 2026-12-06 Neon 対策として neon-shop-code（lib/urlShorten.ts に楽天10店コード・test:url-shorten）をマージし、scraper.yaml で JST 2〜5時台（2:40 定期）のビルド・配置をスキップ（取り込み・監視のみ実行）。STATE.md を 5KB 未満へ整理、clip-summary3 を新 --hook/--outro で再書き出し
+- 2026-12-06 Neon 対策として neon-shop-code（lib/urlShorten.ts に楽天10店コード・test:url-shorten）をマージし、scraper.yaml で JST 2〜5時台（2:40 定期）のビルド・配置をスキップ（取り込み・監視のみ実行）。STATE.md を 5KB 未満へ整理（4,872B）、clip-summary3 を新 --hook/--outro で再書き出しし 12/8 18:00 に予約（ihz-jTi31tM・関連動画 _ees-4OS8j4 は 12/6 12:00 公開後に設定）。Dm5DO_wCWpA の言語を日本語に設定・終了画面（SHyQRQ8wAic）確認、本番 /surface・/airpods・/galaxy-tab の表示確認完了
