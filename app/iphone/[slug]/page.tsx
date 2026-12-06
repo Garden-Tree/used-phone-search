@@ -401,11 +401,25 @@ export default async function ModelPage({ params }: Props) {
   // ページ冒頭の1文（日付は更新時刻と同じ stats.lastUpdated の日付。なければ今日（JST））
   const summaryDate = (stats.lastUpdated ?? new Date()).toLocaleString("ja-JP", { timeZone: "Asia/Tokyo", year: "numeric", month: "numeric", day: "numeric" });
   const minStorageRow = [...stats.byStorage].filter((r) => r.count > 0).sort((a, b) => a.minPrice - b.minPrice)[0];
+  const topShops = [...new Set(
+    [...stats.byShop]
+      .sort((a, b) => b.count - a.count)
+      .map((r) => findShop(r.key)?.label ?? r.key.replace(/（.*）$/, "")),
+  )].slice(0, 3);
+  const summaryNote = isIphone
+    ? (ALL_CATALOG_MODELS.includes(model) ? "iOS 27 に対応。" : "iOS 27 には非対応。")
+    : isIpad(model)
+      ? (IPADOS27_MODELS.has(model) ? "iPadOS 27 に対応。" : "iPadOS 27 には非対応。")
+      : appleWatch
+        ? (isWatchOS27(model) ? "watchOS 27 に対応。" : "watchOS 27 には非対応。")
+        : mac
+          ? "macOS 27 に対応。"
+          : undefined;
   const summary = hasStock && stats.minPrice !== null
     ? buildSummary({
         model, dateText: summaryDate, minPrice: stats.minPrice, minStorage: minStorageRow && stats.byStorage.length > 1 ? storageLabel(minStorageRow.key, model) : null,
         medianPrice: stats.medianPrice, medianStorage: stats.medianStorage, shopCount: stats.shopCount, count: stats.count, newVsUsed: newRows, newSourceName: newSource?.name, storageRows,
-        note: isIpad(model) ? (IPADOS27_MODELS.has(model) ? "iPadOS 27 に対応。" : "iPadOS 27 には非対応。") : undefined,
+        goodMin, noBatteryFilter, topShops, note: summaryNote,
       })
     : null;
 
@@ -595,6 +609,10 @@ export default async function ModelPage({ params }: Props) {
       <StatTiles tiles={statTiles} compact={pc} />
       {pc && (pickRows ? <PickSummary rows={pickRows} embedded compact /> : safeLine(true))}
       {pc ? <a href="#list" className="h-10 rounded-xl bg-brand-600 hover:bg-brand-800 text-white flex items-center justify-center gap-1.5 text-sm font-bold">在庫を見る<ArrowDown className="w-[18px] h-[18px]" aria-hidden="true" /></a> : listButton}
+      <Link href={goodMin !== null ? (noBatteryFilter ? searchHref(model, { minRank: "B" }) : searchHref(model, { minRank: "B", minBattery: "85" })) : searchHref(model)} rel="nofollow"
+        className="text-xs font-medium text-brand-600 hover:text-brand-800 text-center py-0.5">
+        条件で絞り込んで探す（{stats.count.toLocaleString()}件）›
+      </Link>
     </div>
   );
 
@@ -804,6 +822,7 @@ export default async function ModelPage({ params }: Props) {
                       ? { label: "ランクB以上", href: searchHref(model, { minRank: "B" }) }
                       : { label: "バッテリー85%以上", href: searchHref(model, { minBattery: "85" }) },
                     { label: "ランクA以上", href: searchHref(model, { minRank: "A" }) },
+                    ...(yearDevice ? [{ label: "保証1年", href: searchHref(model, { warranty: "1" }) }] : []),
                   ].map((c) => (
                     <Link key={c.label} href={c.href} rel="nofollow"
                       className={`shrink-0 h-9 px-3.5 rounded-full border text-[13px] flex items-center ${
@@ -822,9 +841,24 @@ export default async function ModelPage({ params }: Props) {
                     baseline={stats.minPrice} />
                   {(goodDevice || yearDevice) && <p className="px-3.5 pt-3 pb-1 text-[12px] font-bold text-ink-sub">条件なしでいちばん安い</p>}
                   <CheapestRows devices={cheapest5.filter((d) => d.id !== goodDevice?.id && d.id !== yearDevice?.id)} />
-                  <Link href={searchHref(model)} rel="nofollow" className={`flex items-center justify-center h-12 text-sm font-bold ${LINK}`}>
-                    {stats.count.toLocaleString()}件すべて見る ›
-                  </Link>
+                  {goodMin !== null ? (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-line-soft">
+                      <Link
+                        href={noBatteryFilter ? searchHref(model, { minRank: "B" }) : searchHref(model, { minRank: "B", minBattery: "85" })}
+                        rel="nofollow"
+                        className="flex items-center justify-center h-12 px-3 text-sm font-bold text-safe hover:bg-ground"
+                      >
+                        {noBatteryFilter ? "ランクB以上で探す ›" : "ランクB以上・電池85%以上で探す ›"}
+                      </Link>
+                      <Link href={searchHref(model)} rel="nofollow" className={`flex items-center justify-center h-12 px-3 text-sm font-bold hover:bg-ground ${LINK}`}>
+                        {stats.count.toLocaleString()}件すべて見る ›
+                      </Link>
+                    </div>
+                  ) : (
+                    <Link href={searchHref(model)} rel="nofollow" className={`flex items-center justify-center h-12 text-sm font-bold hover:bg-ground ${LINK}`}>
+                      {stats.count.toLocaleString()}件すべて見る ›
+                    </Link>
+                  )}
                 </DeviceList>
                 {missingChargerCount > 0 && <ChargerNote model={model} count={missingChargerCount} />}
               </section>

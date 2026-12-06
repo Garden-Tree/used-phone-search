@@ -127,6 +127,7 @@ export default function SearchClient({ activeShopNames }: { activeShopNames?: st
   const modelQuery = params.get('model') ?? undefined;
   const shopQuery = params.get('shop') ?? undefined;
   const hasShop = !!shopQuery && shopQuery !== 'all';
+  const warrantyOnly = params.get('warranty') === '1';
   const currentSort = params.get('sort') || 'price_asc';
   const models = useMemo(() => splitModelQuery(modelQuery), [modelQuery]);
   // 機種もショップも種類も指定がない一覧は iPhone。DB 版はショップだけ指定すると全種類だったが、
@@ -184,6 +185,7 @@ export default function SearchClient({ activeShopNames }: { activeShopNames?: st
     const filtered = all.filter((d) =>
       (models.length === 0 || models.some((q) => matchesModel(q, d.modelName))) &&
       (!hasShop || d.shopName === shopQuery || findShop(d.shopName)?.alias === shopQuery) &&
+      (!warrantyOnly || YEAR_WARRANTY_SHOPS.some((s) => s.name === d.shopName)) &&
       (minPrice === undefined || d.price >= minPrice) &&
       (maxPrice === undefined || d.price <= maxPrice) &&
       (storage === undefined || d.storage === storage) &&
@@ -202,7 +204,7 @@ export default function SearchClient({ activeShopNames }: { activeShopNames?: st
       battery_asc: (a, b) => (a.batteryHealth ?? 0) - (b.batteryHealth ?? 0) || byPrice(a, b),
     };
     return filtered.sort(cmp[currentSort] ?? byPrice);
-  }, [all, params, models, hasShop, shopQuery, currentSort]);
+  }, [all, params, models, hasShop, shopQuery, warrantyOnly, currentSort]);
 
   const heading = modelQuery
     ? `${modelQuery} の中古在庫`
@@ -218,6 +220,7 @@ export default function SearchClient({ activeShopNames }: { activeShopNames?: st
   // 適用中の条件（チップ）。それぞれ URL のパラメータと対応していて、× でそのパラメータを外す
   const chips: { label: string; clear: Record<string, null> }[] = [];
   if (hasShop) chips.push({ label: shopQuery!, clear: { shop: null } });
+  if (warrantyOnly) chips.push({ label: '保証1年', clear: { warranty: null } });
   const storage = toInt(params.get('storage'));
   // Apple Watch は storage がケースのサイズ（mm）
   // Galaxy Watch・Pixel Watch（2026-11-13〜）も同じ（機種名の頭は "Samsung Galaxy Watch"・"Google Pixel Watch"）
@@ -239,7 +242,19 @@ export default function SearchClient({ activeShopNames }: { activeShopNames?: st
       : lo !== undefined ? `${lo.toLocaleString()}円〜` : `〜${hi!.toLocaleString()}円`;
     chips.push({ label, clear: { minPrice: null, maxPrice: null } });
   }
-  const clearAll = () => updateParams({ shop: null, storage: null, memory: null, carrier: null, rank: null, minRank: null, minBattery: null, minPrice: null, maxPrice: null });
+  const clearAll = () => updateParams({ shop: null, warranty: null, storage: null, memory: null, carrier: null, rank: null, minRank: null, minBattery: null, minPrice: null, maxPrice: null });
+  const hasYearWarrantyStock = useMemo(
+    () =>
+      all
+        ? all.some(
+            (d) =>
+              (models.length === 0 || models.some((q) => matchesModel(q, d.modelName))) &&
+              YEAR_WARRANTY_SHOPS.some((s) => s.name === d.shopName),
+          )
+        : false,
+    [all, models],
+  );
+  const isYearWarrantyShop = hasShop && YEAR_WARRANTY_SHOPS.some((s) => s.name === shopQuery || s.label === shopQuery);
   const minShown = devices.length ? devices.reduce((m, d) => Math.min(m, d.price), Infinity) : null;
 
   // 一覧の上に添える「ランクB以上・バッテリー85%以上でいちばん安い1台」（10/25〜。機種ページの「安い在庫」の1台と同じ条件・同じ文言）。
@@ -267,13 +282,13 @@ export default function SearchClient({ activeShopNames }: { activeShopNames?: st
   // 機種を選んでいないとき（種類の全機種）も、絞り込んだ結果の中から選ぶ。いちばん安い在庫と同じ行になるときは出さない。
   // 11/8〜 上の1台と同じ商品なら、同じ行に見出しを2つ並べる（PickPair。それまでは出さなかった）
   const yearPick = useMemo(() => {
-    if (minShown === null) return null;
+    if (warrantyOnly || isYearWarrantyShop || minShown === null) return null;
     let best: Device | null = null;
     for (const d of devices) {
       if (YEAR_WARRANTY_SHOPS.some((s) => s.name === d.shopName) && isGoodDevice(d, goodWithBattery) && (best === null || d.price < best.price)) best = d;
     }
     return best && best.price > minShown ? best : null;
-  }, [devices, goodWithBattery, minShown]);
+  }, [devices, goodWithBattery, isYearWarrantyShop, minShown, warrantyOnly]);
   // 充電器が付かない時計（札「充電ケーブルなし」）の件数と、充電器の検索語に使う名前（結果が1機種ならその機種、混ざっていれば種類）
   const [missingCount, chargerModel] = useMemo((): [number, string | null] => {
     const missing = devices.filter((d) => missingCharger(d));
@@ -314,15 +329,28 @@ export default function SearchClient({ activeShopNames }: { activeShopNames?: st
                 <> ・ <Link href={modelPagePath(pageModel)} className="text-brand-600 hover:text-brand-800">相場まとめ ›</Link></>
               )}
             </p>
-            {/* バッテリー85%以上だけに1回で切り替える（10/23〜。最初は全件・安い順のまま。MacBook・Surface・Apple Watch はバッテリーを書かない店が多いので出さない） */}
-            {!(macView || surfaceView || watchView) && (
-              <button type="button" aria-pressed={mb === 85}
-                onClick={() => updateParams({ minBattery: mb === 85 ? null : '85' })}
-                className={`h-9 px-3.5 rounded-full border text-[13px] font-bold flex items-center gap-1 ${
-                  mb === 85 ? 'bg-safe border-safe text-white' : 'bg-white border-[#A7F3D0] text-safe hover:border-safe'
-                }`}>
-                {mb === 85 ? '✓ ' : ''}バッテリー85%以上だけ
-              </button>
+            {/* バッテリー85%以上だけ・保証1年だけに1回で切り替える（10/23〜・12/6〜。スマホでは1行で横スクロール） */}
+            {(!(macView || surfaceView || watchView || airpodsView) || hasYearWarrantyStock || warrantyOnly) && (
+              <div className="flex items-center gap-2 overflow-x-auto pb-0.5 max-w-full">
+                {!(macView || surfaceView || watchView || airpodsView) && (
+                  <button type="button" aria-pressed={mb === 85}
+                    onClick={() => updateParams({ minBattery: mb === 85 ? null : '85' })}
+                    className={`shrink-0 whitespace-nowrap h-9 px-3.5 rounded-full border text-[13px] font-bold flex items-center gap-1 ${
+                      mb === 85 ? 'bg-safe border-safe text-white' : 'bg-white border-[#A7F3D0] text-safe hover:border-safe'
+                    }`}>
+                    {mb === 85 ? '✓ ' : ''}バッテリー85%以上だけ
+                  </button>
+                )}
+                {(hasYearWarrantyStock || warrantyOnly) && (
+                  <button type="button" aria-pressed={warrantyOnly}
+                    onClick={() => updateParams({ warranty: warrantyOnly ? null : '1' })}
+                    className={`shrink-0 whitespace-nowrap h-9 px-3.5 rounded-full border text-[13px] font-bold flex items-center gap-1 ${
+                      warrantyOnly ? 'bg-brand-800 border-brand-800 text-white' : 'bg-white border-brand-200 text-brand-800 hover:border-brand-600'
+                    }`}>
+                    {warrantyOnly ? '✓ ' : ''}保証1年だけ
+                  </button>
+                )}
+              </div>
             )}
             {/* PC では並び替えをここに置く（スマホは画面下の固定バー） */}
             <div className="hidden md:flex items-center gap-2">
@@ -333,13 +361,13 @@ export default function SearchClient({ activeShopNames }: { activeShopNames?: st
 
           {/* 種類の切り替え（機種を指定していないとき）。店の指定は引き継ぐ */}
           {!modelQuery && (
-            <nav aria-label="種類" className="flex flex-wrap gap-2">
+            <nav aria-label="種類" className="flex flex-nowrap overflow-x-auto md:flex-wrap gap-2 pb-0.5">
               {SEARCH_DEVICES.map((d) => {
                 const qs = new URLSearchParams({ device: d.key, ...(hasShop ? { shop: shopQuery! } : {}) });
                 return (
                   <Link key={d.key} href={`/search?${qs.toString()}`} rel="nofollow"
                     aria-current={device.key === d.key ? 'page' : undefined}
-                    className={`h-9 px-3.5 inline-flex items-center rounded-full text-[13px] font-medium border transition-colors ${
+                    className={`shrink-0 whitespace-nowrap h-9 px-3.5 inline-flex items-center rounded-full text-[13px] font-medium border transition-colors ${
                       device.key === d.key ? 'bg-brand-800 text-white border-brand-800' : 'bg-white border-gray-300 text-gray-700 hover:border-brand-600 hover:text-brand-600'
                     }`}>
                     {d.label}
