@@ -173,3 +173,10 @@
 - Analytics API（読み取り専用）: `.secrets/yt-oauth-client.json`・`.secrets/yt-token.json`（Git 管理外）。トークン切れ時は `npx tsx scripts/yt-auth.ts` を実行（認可操作はユーザーが行う）。
 - 指標の取得: `npx tsx scripts/yt-metrics.ts [--days 30] [--out .claude/tmp/yt.tsv]`。データは2〜3日遅延する。**インプレッション数と CTR は API で取得できない**ため YouTube Studio で確認する。
 - 動画のアップロードには API を使わない（未審査アプリのため非公開に固定される）。
+
+## 有効期限
+
+| 期限 | 対象 |
+| --- | --- |
+| 2027/09/26 | 楽天ウェブサービスのアプリ |
+| 2027/10/05 | GitHub トークン `used-phone-search dispatch` |

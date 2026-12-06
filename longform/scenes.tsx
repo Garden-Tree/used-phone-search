@@ -452,7 +452,11 @@ function axisMax(values: number[]): number {
 
 const INNER_W = CARD.w - CARD.pad * 2;
 
+/** d2: 見出しはカードの外の左上（暗い帯の上）に出し、カードの中は本文だけにする（12/6〜・ユーザー「メインを広く使いたい」）。凡例（right）だけはカードの右上に残す */
+const HEAD_IN_BAR = L.notes === false;
+const LEGEND_H = Math.ceil(MIN_FONT * 1.45) + 12;
 function Heading({ text, rightW = 0, right }: { text: string; rightW?: number; right?: ReactNode }) {
+  if (HEAD_IN_BAR) return right ? <div style={{ ...row, justifyContent: "flex-end", width: INNER_W, height: LEGEND_H - 12, marginBottom: 12 }}>{right}</div> : null;
   return (
     <div style={{ ...row, justifyContent: "space-between", width: INNER_W, marginTop: HEAD_UP, marginBottom: HEAD_GAP }}>
       <div style={{ display: "flex", fontSize: fit(text, INNER_W - rightW, cap(48), MIN_FONT, "見出し"), fontWeight: 900, color: C.ink }}>{text}</div>
@@ -473,7 +477,7 @@ const noteH = (text?: string) => {
 /** 見出しを上に寄せる量と、下の間（d2 は上に 20px 寄せて間を 12px に。そのぶん写真・棒が大きくなる。11/23） */
 const HEAD_UP = L.notes === false ? -20 : 0;
 const HEAD_GAP = L.notes === false ? 12 : 28;
-const headingH = (text: string, rightW = 0) => Math.ceil(Math.max(MIN_FONT, Math.min(cap(48), Math.floor((INNER_W - rightW) / textEm(text)))) * 1.45) + HEAD_GAP + HEAD_UP;
+const headingH = (text: string, rightW = 0) => HEAD_IN_BAR ? (rightW > 0 ? LEGEND_H : 0) : Math.ceil(Math.max(MIN_FONT, Math.min(cap(48), Math.floor((INNER_W - rightW) / textEm(text)))) * 1.45) + HEAD_GAP + HEAD_UP;
 /**
  * 見出しと脚注を除いた、表・棒に使える高さ（px）。脚注が長いと行が低くなる（10/29: 行の高さを決め打ちにしていて、3行の脚注がカードの外にはみ出た）
  */
@@ -555,7 +559,7 @@ function Bars({ s, t, reveal }: { s: BarsScene; t: number; reveal: Record<string
             <div style={{ ...col, width: LABEL }}>
               <div style={{ ...row }}>
                 <div style={{ display: "flex", fontSize: labelFont, fontWeight: 900, color: C.ink, lineHeight: LH, whiteSpace: "nowrap" }}>{r.label}</div>
-                {r.pick ? <div style={{ display: "flex", flexShrink: 0, marginLeft: 12, padding: "0 12px", borderRadius: 8, background: C.red, color: C.white, fontSize: MIN_FONT, fontWeight: 900 }}>{r.pickLabel ?? "おすすめ"}</div> : null}
+                {r.pick ? <div style={{ display: "flex", flexShrink: 0, marginLeft: 12, padding: "0 18px", borderRadius: 8, background: C.red, color: C.white, fontSize: MIN_FONT, fontWeight: 900 }}>{r.pickLabel ?? "おすすめ"}</div> : null}
               </div>
               {subs.map((line, k) => (
                 <div key={k} style={{ display: "flex", fontSize: F.sub, fontWeight: 500, color: C.sub, lineHeight: LH, whiteSpace: "nowrap" }}>{line}</div>
@@ -1063,7 +1067,7 @@ function Versus({ s, t, reveal }: { s: VersusScene; t: number; reveal: Record<st
             })}
           </div>
         ) : null}
-        {won ? <div style={{ display: "flex", position: "absolute", top: -34, padding: "6px 26px", borderRadius: 999, background: C.red, color: C.white, fontSize: cap(44), fontWeight: 900, transform: `scale(${winPop})` }}>{s.win!.label}</div> : null}
+        {won ? <div style={{ display: "flex", position: "absolute", top: -34, padding: "6px 42px", borderRadius: 999, background: C.red, color: C.white, fontSize: cap(44), fontWeight: 900, transform: `scale(${winPop})` }}>{s.win!.label}</div> : null}
       </div>
     );
   };
@@ -1171,7 +1175,7 @@ function Overlays({ ch, t }: { ch: TimelineChapter; t: number }) {
         if (stp.style === "ribbon") {
           const fs = Math.min(64, Math.round(size / 3.6));
           return (
-            <div style={{ display: "flex", position: "absolute", left, top, alignItems: "center", padding: `${Math.round(fs * 0.35)}px ${Math.round(fs * 0.8)}px`, borderRadius: 999, background: C.red, color: C.white, fontSize: fs, fontWeight: 900, boxShadow: "0 10px 22px rgba(160,20,20,0.35)", transform: `rotate(-4deg) scale(${stampScale})`, whiteSpace: "nowrap" }}>
+            <div style={{ display: "flex", position: "absolute", left, top, alignItems: "center", padding: `${Math.round(fs * 0.35)}px ${Math.round(fs * 1.1)}px`, borderRadius: 999, background: C.red, color: C.white, fontSize: fs, fontWeight: 900, boxShadow: "0 10px 22px rgba(160,20,20,0.35)", transform: `rotate(-4deg) scale(${stampScale})`, whiteSpace: "nowrap" }}>
               <div style={{ display: "flex", marginRight: Math.round(fs * 0.3) }}>★</div>
               {lines.join("")}
             </div>
@@ -1290,6 +1294,9 @@ function Flow({ s, t, reveal }: { s: FlowScene; t: number; reveal: Record<string
   const qW = Math.round(INNER_W * 0.5), qH = 120;
   const GAP = 40;
   const bW = Math.floor((INNER_W - GAP * (n - 1)) / n), bH = Math.round(areaH * 0.42);
+  // 答えと補足の文字の大きさは全部のカードでそろえる（いちばん長い答えに合わせる・12/6 ユーザー）
+  const ansFs = Math.min(...s.branches.map((b) => fit(b.answer, bW - 40, cap(64), MIN_FONT, "分かれ道の答え")));
+  const subFs = Math.min(...s.branches.map((b) => (b.sub ? fit(b.sub, bW - 40, Math.max(MIN_FONT + 4, cap(36)), MIN_FONT, "分かれ道の補足") : 999)));
   const bY = areaH - bH - 10;
   const qX = Math.round((INNER_W - qW) / 2);
   return (
@@ -1315,10 +1322,10 @@ function Flow({ s, t, reveal }: { s: FlowScene; t: number; reveal: Record<string
             <div key={i} style={{ display: "flex", position: "absolute", left: 0, top: 0, width: INNER_W, height: areaH, opacity: p * (s.branches.some((_, j) => j > i && shown(reveal, `item:${j}`, t) > 0) && !s.keepAll ? 0.35 : 1) }}>
               {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
               <img src={`data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`} width={wS} height={hS} style={{ position: "absolute", left: Math.round(minX), top: y1, width: wS, height: hS }} />
-              <div style={{ display: "flex", position: "absolute", left: Math.round((x1 + x2) / 2 - 110), top: Math.round((y1 + y2) / 2 - 30), width: 220, height: 60, borderRadius: 999, background: C.white, border: `4px solid ${C.red}`, color: C.red, alignItems: "center", justifyContent: "center", fontSize: MIN_FONT, fontWeight: 900 }}>{b.label}</div>
+              <div style={{ display: "flex", position: "absolute", left: Math.round(x1 + (x2 - x1) * 0.8 - pillW(b.label) / 2), top: Math.round(y1 + (y2 - y1) * 0.8 - 44), width: pillW(b.label), height: 72, borderRadius: 999, background: C.white, border: `4px solid ${C.red}`, color: C.red, alignItems: "center", justifyContent: "center", fontSize: PILL_FONT, fontWeight: 900 }}>{b.label}</div>
               <div style={{ ...col, position: "absolute", left: bx, top: bY, width: bW, height: bH, borderRadius: 24, border: `6px solid ${b.pick ? C.red : C.line}`, background: b.pick ? "#FFF5F5" : C.rowAlt, alignItems: "center", justifyContent: "center", ...bump(s, `item:${i}`) }}>
-                <div style={{ display: "flex", fontSize: fit(b.answer, bW - 40, cap(64), MIN_FONT, "分かれ道の答え"), fontWeight: 900, color: b.pick ? C.red : C.ink }}>{b.answer}</div>
-                {b.sub ? <div style={{ display: "flex", marginTop: 10, fontSize: fit(b.sub, bW - 40, Math.max(MIN_FONT + 4, cap(36)), MIN_FONT, "分かれ道の補足"), fontWeight: 500, color: C.sub }}>{b.sub}</div> : null}
+                <div style={{ display: "flex", fontSize: ansFs, fontWeight: 900, color: b.pick ? C.red : C.ink }}>{b.answer}</div>
+                {b.sub ? <div style={{ display: "flex", marginTop: 10, fontSize: subFs, fontWeight: 500, color: C.sub }}>{b.sub}</div> : null}
               </div>
             </div>
           );
@@ -1346,7 +1353,7 @@ function Problems({ s, t, reveal }: { s: ProblemsScene; t: number; reveal: Recor
         <div style={{ ...col, width: leftW, height: areaH, alignItems: "center", justifyContent: "center" }}>
           {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
           {img ? <img src={img.src} width={iw} height={ih} style={{ width: iw, height: ih }} /> : null}
-          {(() => { const fs = fit(s.who, leftW - 20, cap(40), MIN_FONT, "困りごとの名札"); const sh = optShift(s.who, fs); return <div style={{ display: "flex", marginTop: 10, padding: `8px ${22 + Math.max(0, -sh)}px 8px ${22 + Math.max(0, sh) * 2}px`, borderRadius: 999, background: C.bar, color: C.white, fontSize: fs, fontWeight: 900, whiteSpace: "nowrap" }}>{s.who}</div>; })()}
+          {(() => { const fs = fit(s.who, leftW - 20, cap(40), MIN_FONT, "困りごとの名札"); const sh = optShift(s.who, fs); return <div style={{ display: "flex", marginTop: 10, padding: `8px ${34 + Math.max(0, -sh)}px 8px ${34 + Math.max(0, sh) * 2}px`, borderRadius: 999, background: C.bar, color: C.white, fontSize: fs, fontWeight: 900, whiteSpace: "nowrap" }}>{s.who}</div>; })()}
         </div>
         <div style={{ ...col, width: textW, marginLeft: 40, height: areaH, justifyContent: "center" }}>
           {s.items.map((it, i) => {
@@ -1495,7 +1502,7 @@ function Years({ s, t, reveal }: { s: YearsScene; t: number; reveal: Record<stri
           const yd = 10 + (s.divider.after + 1) * rowH;
           return (
             <div style={{ display: "flex", position: "absolute", left: 0, top: yd - 3, width: INNER_W, height: 0, borderTop: `6px dashed ${C.red}` }}>
-              {s.divider.label ? <div style={{ display: "flex", position: "absolute", left: 0, top: -Math.round(MIN_FONT * 0.75) - 3, padding: "2px 16px", borderRadius: 999, background: C.red, color: C.white, fontSize: MIN_FONT, fontWeight: 900, whiteSpace: "nowrap" }}>{s.divider.label}</div> : null}
+              {s.divider.label ? <div style={{ display: "flex", position: "absolute", left: 0, top: -Math.round(MIN_FONT * 0.75) - 3, padding: "2px 30px", borderRadius: 999, background: C.red, color: C.white, fontSize: MIN_FONT, fontWeight: 900, whiteSpace: "nowrap" }}>{s.divider.label}</div> : null}
             </div>
           );
         })() : null}
@@ -1503,7 +1510,7 @@ function Years({ s, t, reveal }: { s: YearsScene; t: number; reveal: Record<stri
           <div style={{ display: "flex", position: "absolute", left: Math.round(xOf(nowY)) - 4, top: 0, width: 8, height: areaH - axisH, background: "#F4B400", boxShadow: "0 0 18px rgba(244,180,0,0.8)" }} />
         ) : null}
         {sw > 0 ? (
-          <div style={{ display: "flex", position: "absolute", left: Math.round(xOf(nowY)) - 70, top: -6, width: 140, justifyContent: "center", padding: "2px 0", borderRadius: 999, background: "#F4B400", color: C.ink, fontSize: MIN_FOOT, fontWeight: 900 }}>{sw >= 1 ? s.todayLabel ?? "今日" : String(Math.floor(nowY))}</div>
+          <div style={{ display: "flex", position: "absolute", left: Math.round(xOf(nowY)) - Math.round((MIN_FOOT * textEm(s.todayLabel ?? "") + 48) / 2), top: -6, width: Math.round(MIN_FOOT * textEm(s.todayLabel ?? "") + 48), justifyContent: "center", padding: "2px 0", borderRadius: 999, background: "#F4B400", color: C.ink, fontSize: MIN_FOOT, fontWeight: 900 }}>{sw >= 1 ? s.todayLabel ?? "今日" : String(Math.floor(nowY))}</div>
         ) : null}
       </div>
       <Note text={s.note} />
@@ -1697,6 +1704,9 @@ const splitTag = (it: LineupScene["items"][number]) => {
   const m = it.title.split("：");
   return m.length > 1 ? { tag: m[0], name: m.slice(1).join("：") } : { tag: "", name: it.title };
 };
+/** カプセル（丸い札）の幅: 文字の幅＋左右に 36px ずつ（最小 220・12/6 ユーザー「左右にもう少し余裕」） */
+const PILL_FONT = 44; // 分かれ道の札の文字（12/6 ユーザー「もう少し大きく」・34→44）
+const pillW = (text: string) => Math.max(220, Math.round(PILL_FONT * textEm(text) + 72));
 /** 案A（tab）: カードの頭に色の帯（予算）。中は 名前→大きい値→補足。選んだ1枚は赤い帯で少し大きく */
 /** 全角の「）」「？」などで終わる文字は右に余白があるぶん左に寄って見える。その分だけ右へずらす量（px・11/27） */
 const optShift = (text: string, fs: number) => (/[）」？！。、]$/.test(text) ? Math.round(fs * 0.22) : 0) - (/^[（「]/.test(text) ? Math.round(fs * 0.22) : 0);
@@ -1741,7 +1751,7 @@ function lineupStepCell(it: LineupScene["items"][number], w: number, h: number, 
   const imgW = img ? Math.round((img.w * imgH) / img.h) : 0;
   return (
     <div style={{ ...col, width: w, height: h, alignItems: "center", justifyContent: "flex-start", paddingTop: Math.round(cap(24) * scale), background: it.pick ? "#FFF3F1" : C.rowAlt, borderTop: `${Math.round(10 * Math.min(scale, 1.4))}px solid ${it.pick ? C.red : C.barFill}`, borderRadius: "20px 20px 0 0" }}>
-      {tag ? <div style={{ display: "flex", padding: "4px 22px", borderRadius: 999, background: it.pick ? C.red : C.barFill, color: C.white, fontSize: Math.round(cap(40) * Math.min(scale, 1.4)), fontWeight: 900 }}>{tag}</div> : null}
+      {tag ? <div style={{ display: "flex", padding: "4px 34px", borderRadius: 999, background: it.pick ? C.red : C.barFill, color: C.white, fontSize: Math.round(cap(40) * Math.min(scale, 1.4)), fontWeight: 900 }}>{tag}</div> : null}
       {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
       {img ? <img src={img.src} width={imgW} height={imgH} style={{ width: imgW, height: imgH, borderRadius: 12, marginTop: 8 }} /> : null}
       <div style={{ display: "flex", marginTop: 8, fontSize: fit(name, w - 30, Math.round(cap(42) * scale), MIN_FONT, "並べる題"), fontWeight: 900, color: C.ink, whiteSpace: "nowrap" }}>{name}</div>
@@ -1777,13 +1787,14 @@ function LineupStyled({ s, t, reveal }: { s: LineupScene; t: number; reveal: Rec
   const shownIdx = s.items.map((_, i) => i).filter((i) => shown(reveal, `item:${i}`, t) > 0);
   const latest = shownIdx[shownIdx.length - 1];
   const raw = (s as { revealRaw?: Record<string, number> }).revealRaw ?? reveal;
-  const big = latest !== undefined && t - (raw[`item:${latest}`] ?? -99) < LINEUP_BIG ? latest : undefined;
+  // rows（縦に並べる行）は大きく出さず、その場で1行ずつ出す（真ん中に出す大きいカードが行の文字を隠すため・12/6 ユーザー）
+  const big = style !== "rows" && latest !== undefined && t - (raw[`item:${latest}`] ?? -99) < LINEUP_BIG ? latest : undefined;
   const bk = big !== undefined ? (s as { pulse?: Record<string, number> }).pulse?.[`item:${big}`] : undefined;
   const bigPop = bk === undefined ? 1 : 0.7 + 0.3 * easeOut(Math.min(1, bk / 8));
   // 大きく出したあと、自分の場所へ SLIDE 秒でスライド（11/27 ユーザー）。終わり＝LINEUP_BIG 秒か次の1枚が出たときの早い方
   const SLIDE = LINEUP_SLIDE;
   const bigEnd = (i: number) => { const st = raw[`item:${i}`]; if (st === undefined) return undefined; const nx = raw[`item:${i + 1}`]; return Math.min(st + LINEUP_BIG, nx ?? Infinity); };
-  const sliding = shownIdx.filter((i) => { const e = bigEnd(i); return i !== big && e !== undefined && t >= e && t < e + SLIDE; });
+  const sliding = style === "rows" ? [] : shownIdx.filter((i) => { const e = bigEnd(i); return i !== big && e !== undefined && t >= e && t < e + SLIDE; });
   // スライド中は後ろの薄いカードを少しずつ消す（動くカードの縁から二重に見えないように・11/27）
   const op = (i: number) => (sliding.includes(i) ? 0.12 * Math.max(0, 1 - (t - bigEnd(i)!) / (SLIDE * 0.5)) : shown(reveal, `item:${i}`, t) > 0 && i !== big ? 1 : 0.12);
   const TAB_H = 0.72;
@@ -1902,15 +1913,6 @@ function SceneBody({ ch, t }: { ch: TimelineChapter; t: number }) {
 
 // ───────── いつも出ている枠 ─────────
 
-function ChapterBar({ ch, count }: { ch: TimelineChapter; count: number }) {
-  const num = String(ch.index); // ゼロ埋めしない（「9/9」。10/23 ユーザー指示）
-  return (
-    <div style={{ ...row, position: "absolute", left: L.headerX ?? HEADER.x, top: HEADER.y, height: HEADER.h, background: C.bar, borderRadius: 14, paddingRight: 32 }}>
-      <div style={{ ...row, height: HEADER.h, padding: "0 22px", background: C.red, borderRadius: "14px 0 0 14px", color: C.white, fontSize: 36, fontWeight: 900 }}>{`${num}/${count}`}</div>
-      <div style={{ display: "flex", marginLeft: 24, fontSize: fit(ch.title, 1200, 40, MIN_FONT, "章の帯"), fontWeight: 900, color: C.white }}>{ch.title}</div>
-    </div>
-  );
-}
 
 /** 立ち絵（longform/assets/chara/。video.tsx の loadCharaArt が読む）。src は data URI、w・h は元の画像の大きさ */
 export type ArtImage = { src: string; w: number; h: number };
@@ -2176,7 +2178,10 @@ export function frameAt(tl: Timeline, t: number, opts: FrameOpts = {}): ReactEle
   const base0 = opts.layer === "base";
   return (
     <div style={{ display: "flex", position: "relative", width: W, height: H, background: C.bg, fontFamily: "Noto Sans JP" }}>
-      <ChapterBar ch={ch} count={tl.chapters.length} />
+      {/* 左上: カードの見出し（12/6〜。章の帯の代わり。bigNumber・終了画面は自分の中に大きな見出しを持つので出さない） */}
+      {HEAD_IN_BAR && ch.scene.type !== "bigNumber" && ch.scene.type !== "endScreen" && ch.scene.heading ? (
+        <div style={{ display: "flex", position: "absolute", left: CARD.x + 8, top: HEADER.y - 4, height: HEADER.h, alignItems: "center", fontSize: fit(ch.scene.heading, W - CARD.x * 2 - 420, cap(52), MIN_FONT, "見出し"), fontWeight: 900, color: C.white }}>{ch.scene.heading}</div>
+      ) : null}
       <div style={{ display: "flex", position: "absolute", right: (L.headerX ?? 40) + 8, top: HEADER.y + 16, fontSize: MIN_FONT, fontWeight: 900, color: C.url }}>used.gadelog.com</div>
       <div style={{ ...col, position: "absolute", left: CARD.x, top: CARD.y, width: CARD.w, height: CARD.h, padding: CARD.pad, background: C.white, borderRadius: 24, ...(opts.camera ? { overflow: "hidden" } : {}), ...(() => { const f = slideFrame(ch, t); return f === undefined ? {} : { transform: `translateX(${Math.round(SLIDE_PX * (1 - easeOut(f / SLIDE_F)))}px)`, opacity: 0.35 + 0.65 * easeOut(f / SLIDE_F) }; })() }}>
         {opts.camera ? (

@@ -763,6 +763,12 @@ function Thumbnail({ art, thumb }: { art: CharaArt; thumb: ThumbnailData }) {
   // 2行目は つむぎ に重ならない幅（約900px）に収める
   const titleSize = Math.min(128, Math.floor(900 / Math.max(1, [...(thumb.lines[1] ?? "")].length)));
   const row = { display: "flex", flexDirection: "row", alignItems: "flex-end" } as const;
+  // 白い札が横幅（1280−左右64）からはみ出さないよう、赤い数字だけ縮める（英数字は0.6文字分で見積もる）
+  const units = (s: string) => [...s].reduce((a, c) => a + (/[\x20-\x7e]/.test(c) ? 0.6 : 1), 0);
+  const plainSize = thumb.badge.some((x) => x.text === "→") ? 112 : 96;
+  const plainW = thumb.badge.filter((b) => !b.red).reduce((a, b) => a + (b.text === "→" ? 96 + 36 : units(b.text) * plainSize + 12), 0);
+  const redUnits = thumb.badge.filter((b) => b.red).reduce((a, b) => a + units(b.text), 0);
+  const redSize = redUnits ? Math.min(140, Math.floor((1280 - 128 - 80 - plainW) / redUnits)) : 140;
   return (
     <div style={{ display: "flex", flexDirection: "column", position: "relative", width: 1280, height: 720, background: SITE.brand900, fontFamily: "Noto Sans JP", padding: "56px 64px" }}>
       {tsumugi ? (
@@ -774,11 +780,11 @@ function Thumbnail({ art, thumb }: { art: CharaArt; thumb: ThumbnailData }) {
       <div style={{ ...row, marginTop: 44, padding: "18px 40px 24px", background: ON_DARK.white, borderRadius: 28, alignSelf: "flex-start" }}>
         {thumb.badge.map((b, i) =>
           b.red ? (
-            <div key={i} style={{ display: "flex", fontSize: 140, fontWeight: 900, color: SITE.price, lineHeight: 1 }}>{b.text}</div>
+            <div key={i} style={{ display: "flex", fontSize: redSize, fontWeight: 900, color: SITE.price, lineHeight: 1 }}>{b.text}</div>
           ) : b.text === "→" ? (
             <div key={i} style={{ display: "flex", fontSize: 96, fontWeight: 900, color: SITE.ink, margin: "0 18px 14px", lineHeight: 1 }}>→</div>
           ) : (
-            <div key={i} style={{ display: "flex", fontSize: thumb.badge.some((x) => x.text === "→") ? 112 : 96, fontWeight: 900, color: SITE.ink, lineHeight: 1, margin: "0 6px 8px" }}>{b.text}</div>
+            <div key={i} style={{ display: "flex", fontSize: plainSize, fontWeight: 900, color: SITE.ink, lineHeight: 1, margin: "0 6px 8px" }}>{b.text}</div>
           ),
         )}
       </div>
