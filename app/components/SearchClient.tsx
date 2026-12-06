@@ -459,7 +459,7 @@ export default function SearchClient({ activeShopNames }: { activeShopNames?: st
         <SortSelect
           currentSort={currentSort}
           idSuffix="sp"
-          className="h-12 rounded-xl border border-gray-300 bg-white text-ink text-[15px] font-bold px-3 text-center cursor-pointer"
+          className="h-12 w-full rounded-xl border border-gray-300 bg-white text-ink text-[15px] font-bold px-3.5 inline-flex items-center justify-center gap-1.5 focus-within:outline-2 focus-within:outline-brand-600"
         />
       </div>
 
