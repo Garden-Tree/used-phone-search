@@ -113,7 +113,7 @@
 | 2026-11-24 | stockipad | 春日部つむぎ | 実写 | 中古でいちばん多いiPadはiPad（第9世代）！在庫2,534件ランキング |  |  |  |  |
 | 2026-11-25 | stockup | ずんだもん | AI | 先週から在庫がいちばん増えた中古iPhoneはAir！+53件ランキング |  |  |  |  |
 
-## 横動画（48本・台本だけの回を含む）
+## 横動画（50本・台本だけの回を含む）
 
 | 日付 | フォルダ | タイトル | 要約 | 視聴 | ID |
 |---|---|---|---|---|---|
@@ -164,4 +164,6 @@
 | 2026-12-05 | iphone-guide | （youtube.txt なし・台本／構成案のみ） | | | |
 | 2026-12-05 | iphone13mini-12mini-keep | iPhone 13 mini・12 mini、まだ使う？12 miniは電池交換が売値超え｜小さいまま続けるか、15・17eか【2026年12月】 | iPhone 13 mini の店ごとの在庫と最安値: https://used.gadelog.com/iphone/iphone-13-mini?utm_source=yout |  |  |
 | 2026-12-05 | se2-keep | iPhone SE（第2世代）、まだ使う？電池交換は売値の約1.7倍｜あと1.4万円でSE3、小さいままなら13 mini【2026年12月】 | iPhone SE（第2世代）の買取価格: https://used.gadelog.com/iphone/iphone-se-2nd-gen/kaitori?utm_source |  |  |
+| 2026-12-06 | geo-xmas-sale | ゲオのクリスマスセール、iPhone 15が7万6,780円は本当に安い？相場より1.5万円安い【12/12から】 | 大手中古ショップ18店・約7万件の在庫の相場から、いま買うならどの中古iPhoneがいいかを予算別に選びました。 |  |  |
 | 2026-12-06 | how-long-summary | iPhone 13・SE 3・12・11、あと何年使える？全19機種の答え｜電池交換か買い替えか一発判定【2026年12月】 | 全機種の中古相場一覧: https://used.gadelog.com/iphone?utm_source=youtube&utm_medium=social&utm_campa |  |  |
+| 2026-12-07 | ipad9-keep | iPad（第9世代）、まだ使う？電池修理1.6万円の答え｜新品A16が7.48万円・Air第5世代も7.1万円【2026年12月】 | 条件で探す（電池85%以上・保証1年）: https://used.gadelog.com/search?utm_source=youtube&utm_medium=social& |  |  |

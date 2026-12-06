@@ -222,7 +222,7 @@ export default async function HowLongPage() {
           </p>
         </section>
 
-        <VideoEmbed video={VIDEOS.howOld} heading={VIDEOS.howOld.heading} />
+        <VideoEmbed video={VIDEOS.howLongSummary} heading={VIDEOS.howLongSummary.heading} />
 
         <section className="flex flex-col gap-3">
           <h2 className="text-lg md:text-xl font-bold">よくある質問</h2>

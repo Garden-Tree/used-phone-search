@@ -61,7 +61,7 @@
 
 ```
 1. Surface・AirPods・Galaxy Tab の在庫反映確認（Pixel Tablet 調査済み・後回し）
-2. 12/6 まとめ・12/7 iPad（Dm5DO_wCWpA）公開後: 固定コメント・videos.ts・A/B・ゲオ短と clip-summary3（ihz-jTi31tM）の関連動画
+2. 12/7 iPad（Dm5DO_wCWpA）公開後: 固定コメント・videos.ts・A/B 確認
 ```
 
 ## 有効期限

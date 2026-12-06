@@ -501,3 +501,4 @@
 - 2026-12-06 /search に「保証1年だけ」1タップ切替（warranty=1）とスマホ1行横スクロール追加、機種ページ要約カード・在庫下部に条件絞り込み済み /search 導線追加、modelFaq.ts buildSummary に良状態最安・上位店・OS対応を追加（app/components/SearchClient.tsx・app/iphone/[slug]/page.tsx・lib/modelFaq.ts）。Pixel Tablet 調査完了（ideas/2026-12-06-pixel-tablet.md、実在庫15〜30台規模・ホルダー混在のため Surface/AirPods/Galaxy Tab 反映確認後に判断）
 - 2026-12-06 /search ヘッダーを整理（PR表記を見出し行右端・更新日を件数行へ統合、1タップボタンと重複する「保証1年」「バッテリー85%以上」チップを非表示化）
 - 2026-12-06 SortSelect を Flexbox 表示枠＋透明ネイティブ <select> 重ね方式へ変更し、Windows Chrome 等での文字上寄り・二重矢印を解消（app/components/SortSelect.tsx・SearchClient.tsx）
+- 2026-12-06 12/6「あと何年」まとめ（_ees-4OS8j4）公開後: 固定コメント投稿（Ugw3TfTyDCA6Ob-gSQx4AaABAg）・A/B 実行中確認・lib/videos.ts 登録＆/iphone/how-long 埋め込み・docs/videos.md 再生成・ゲオ短（rDHs5DVtMvA）と clip-summary3（ihz-jTi31tM）へ関連動画設定。コミュニティアンケート1本目投稿（UgkxuFTbTRzX_O7HTPjHYGN3-VAXouTVJt84）。GSC で Galaxy Watch 13件・Pixel Watch 5件の計18件検査→すべて登録済みでスキップ
