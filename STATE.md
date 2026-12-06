@@ -10,7 +10,7 @@
 | `rakuten-sync/config.php`（dispatch トークン） | 秘密情報 |
 | 在庫の全件取得（`findMany`） | Neon 転送量対策。集計は DB 側で実施 |
 | ID・IP・メール | 公開禁止（`docs/private.local.md` のみ） |
-| サーバー cron（2:40/8:40/14:40/20:40・10:00） | データ取り込みと監視 |
+| サーバー cron（2:40/8:40/14:40/20:40・10:00） | データ取り込みと監視（2:40 回は書き出し省略） |
 
 ## 決定事項
 
@@ -23,14 +23,14 @@
 - **公式値**: スペック・保証・発売日・修理料金・Pencil・新品価格は公式確認値のみ（毎月1日見直し）
 - **楽天ショップ**: 9店（`lib/shops.ts`）。同じ会社の別売り場は公式側に統合（イオシス⇔楽天、エムモバ⇔エムコム）
 - **Yahoo! 7店・Amazon**: VC（2025875、もしも否認）。Amazon は 11/22 復活
-- **収益枠**: 回線（機種は `ModelSimCalc`、他は `SimTile`・`/sim`）、買取（機種別 `/kaitori`、resale/battery から 11/5〜）、「直す？買い替える？」（`RepairOrReplace.tsx`）
+- **収益枠**: 回線（機種 `ModelSimCalc`、他 `SimTile`・`/sim`）、買取（`/kaitori`）、直す？買い替える？（`RepairOrReplace.tsx`）
 - **買取価格**: ネットオフ・にこスマ・モバステ 週1回（`/iphone/kaitori`）
-- **特集**: 相場レポート `/iphone/report/<月>`（毎月1日）、`/how-long`、選び方 `/<種類>/guide`（6種）、`/resale-value`、電池 `/iphone/battery`
+- **特集**: 相場 `/iphone/report/<月>`（1日）、`/how-long`、選び方 `/<種>/guide`（6種）、`/resale-value`、電池 `/iphone/battery`
 - **YouTube**: 予約は2日後まで。横動画はつむぎ＋ずんだもん
-- **X**: 12/2〜 AI が下書き、投稿・返信は手動（検知回避なし）。仮ラベル中は投稿1日1本・URL なし・返信3件
-- **公開**: 切り抜きショート毎日（12/5〜）・横動画 週3〜4。切り抜きは3択か発見の数字。セールはショート
-- **横動画**: 「まだ使う？」継続、「今買い？」終了。月1回 BEST5。冒頭30秒は茶番、BGM は場面切替。12/7〜 逆転の条件を1つ後回し・声の金額は上2桁・章番号なし
-- **掲載機種**（Watch・Galaxy 表は広げない）: iPhone・iPad・Pixel・Galaxy・Mac（据え置き 11/15〜）・Xperia・AQUOS・OPPO・Xiaomi・Apple／Galaxy／Pixel Watch（storage＝mm、ケーブル欠品はバッジ）
+- **X**: 12/2〜 下書きのみAI・投稿返信は手動。仮ラベル中は1日1本・URLなし・返信3件
+- **公開**: 切り抜き毎日（12/5〜）・横動画 週3〜4。切り抜きは3択か発見の数字。セールはショート
+- **横動画**: 「まだ使う？」継続、「今買い？」終了。月1回 BEST5。冒頭30秒茶番、BGM場面切替。12/7〜 逆転条件を後回し・上2桁・章番号なし
+- **掲載機種**（Watch・Galaxy 表は広げない）: iPhone・iPad・Pixel・Galaxy・Mac（据え置き）・Xperia・AQUOS・OPPO・Xiaomi・Watch 3社・Surface・AirPods・Galaxy Tab
 - **中古 PC**: `/pc`。PC WRAP・Qualit・PC next・Be-Stock は A8、他は楽天
 
 ## 確認台帳（計測・判定）
@@ -47,7 +47,7 @@
 | 12/20 | 横動画 週3〜4（12/6〜）| 1本あたりの表示・CTR が毎日公開時より上がったか |
 | 12/12 | ショート毎日 | 関連からの視聴・登録 |
 | 12/17 | 15 Pro 容量別 title（12/3 反映） | CTR・ChatGPT 流入を対照 iPad M4 と |
-| 12/7〜 | Neon（月約8GB 見込み） | 店名コード→夜間停止を承認後 |
+| 12/13 | Neon（12/6 店名コード＋夜間停止） | 月5GB未満に収まるか（超えれば #5） |
 | **毎月1日** | 出典確認・相場レポート | 変化なしでもログ |
 | **毎週月** | AI 検索クエリ | 2週未回答→作成 |
 | 12/9 | Clarity（12/2 修正後） | 16・iPad 第9世代・`/search` |
@@ -56,7 +56,6 @@
 ## 外部条件待ち
 
 - **審査中**: A8（JUNKWORLD）／VC 3件
-- **push 待ち**: `galaxy-tab`・`add-surface`・`add-airpods` は 12/6 に main へマージ済み（未 push・承認後。反映後に在庫の取り込みと /surface・/airpods・/galaxy-tab の表示を確認）
 
 ## 次の優先タスク
 

@@ -474,6 +474,7 @@
 - 12/5 夕 GSC 登録リクエスト10件（OPPO Find X3 Pro・Xiaomi 9件）・登録済みで飛ばした23件。Xiaomi は検査済み、次は Galaxy Watch・Pixel Watch の個別ページ（ideas/gsc-queue.md）
 - 12/5 ショートを毎日出す（ユーザー「毎日ショート出したい」）。切り抜きを横動画のある日も毎日1本。12/12 に横動画の関連動画からの視聴と登録で見る。12・13 Pro の切り抜き clip-pro13up（34秒・+4.2万円で120Hzと電池+5時間）を今すぐ公開（BKDCxvyOVYU・19:45・関連動画 bu9teN9Q5uU）
 - 12/5 12/6 の切り抜き clip-mini12sell（29秒・12 miniは売っても電池交換代に届かない）を 12/6 18:00 に予約（V1tNbjdYWuI・関連動画 3_C520X12gs）
+<<<<<<< HEAD
 - 12/5 夜 SE2 の切り抜き clip-se2sell（Gemini 側で書き出し・37秒）を 12/7 18:00 に予約（YRd9TTUilL0・関連動画 Mn2FL3O2lac）
 - 12/5 夜 Neon 対策の店名コードを neon-shop-code ブランチに用意（7c6a6f8・未マージ）。削減は1ビルド約0.68MB と小さく、5GB 未満には #7 夜の回を飛ばす か #5 が必要
 - 12/5 夜 iPad 第9世代の回のサムネ A/B（thumb-I1「電池1.6万円」・I2「1.6万円は最後」・写真 Captainmorlypogi1959 CC BY-SA 4.0）。15:41 の書き出しは公開まで済み、監視で Qualit 0件・Be-Stock 403 のため失敗表示
@@ -495,3 +496,4 @@
 - 12/2 Galaxy Tab を足す案をブランチ galaxy-tab に（/galaxy-tab と9機種・ゲオ・じゃんぱら・ソフマップ・イオシス・エムティーエム・fetch.php は変えない）。main へは入れていない（検索まわりの変更は 12/3 以降に判断。ideas/2026-12-02-galaxy-tab.md）
 - 2026-12-06 add-surface・add-airpods・galaxy-tab を main にマージ（PickPair 判定後・ユーザー承認）。tsc・全 test:*・build 通過。push は未（承認後）。Neon の店名コードは後でやる
 - 2026-12-06 Gemini への引き継ぎを ideas/2026-12-06-handoff.md に記録。main を push（b3bea7a）
+- 2026-12-06 Neon 対策として neon-shop-code（lib/urlShorten.ts に楽天10店コード・test:url-shorten）をマージし、scraper.yaml で JST 2〜5時台（2:40 定期）のビルド・配置をスキップ（取り込み・監視のみ実行）。STATE.md を 5KB 未満へ整理、clip-summary3 を新 --hook/--outro で再書き出し

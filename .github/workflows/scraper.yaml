@@ -5,7 +5,7 @@ name: Phone Inventory Scraper
 
 on:
   schedule:
-    - cron: '0 */6 * * *'
+    - cron: '0 0,6,12 * * *'
   
   # 手動実行時にブラウザで数値を入力できる「フォーム」を作成
   workflow_dispatch:
@@ -65,19 +65,36 @@ jobs:
     timeout-minutes: 5
     outputs:
       run: ${{ steps.check.outputs.run }}
+      build: ${{ steps.check.outputs.build }}
     steps:
       - id: check
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "${{ github.event_name }}" != "schedule" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-          since=$(date -u -d "5 hours ago" +%Y-%m-%dT%H:%M:%SZ)
-          n=$(gh run list --repo "${{ github.repository }}" --workflow scraper.yaml --event workflow_dispatch --limit 20 --json createdAt,conclusion \
-            -q "[.[] | select(.createdAt >= \"$since\" and .conclusion != \"cancelled\")] | length")
-          if [ "${n:-0}" -gt 0 ]; then
-            echo "直近5時間に workflow_dispatch が ${n} 回あるので、定期実行は飛ばす"; echo "run=false" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            run=true
           else
-            echo "直近5時間に workflow_dispatch がないので実行する"; echo "run=true" >> "$GITHUB_OUTPUT"
+            since=$(date -u -d "5 hours ago" +%Y-%m-%dT%H:%M:%SZ)
+            n=$(gh run list --repo "${{ github.repository }}" --workflow scraper.yaml --event workflow_dispatch --limit 20 --json createdAt,conclusion \
+              -q "[.[] | select(.createdAt >= \"$since\" and .conclusion != \"cancelled\")] | length")
+            if [ "${n:-0}" -gt 0 ]; then
+              echo "直近5時間に workflow_dispatch が ${n} 回あるので、定期実行は飛ばす"; run=false
+            else
+              echo "直近5時間に workflow_dispatch がないので実行する"; run=true
+            fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          if [ "$run" != "true" ]; then
+            echo "build=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          hour=$(date -u +%H)
+          # JST 2〜5時台（UTC 17〜20時台）の自動実行（2:40 cron）は Neon 転送量対策で取り込み・監視のみ行い、書き出し・配置を飛ばす（site_only=true は除く）
+          if [ "${{ inputs.site_only }}" != "true" ] && [ "$hour" -ge 17 ] && [ "$hour" -le 20 ]; then
+            echo "夜間（UTC ${hour}時台＝JST 2〜5時台）は Neon 転送量対策で書き出し・配置を飛ばし、取り込みと監視のみ実行"
+            echo "build=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "build=true" >> "$GITHUB_OUTPUT"
           fi
 
   run-scraper:
@@ -304,10 +321,10 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: npx tsx scripts/check-health.ts
 
-      # サイトの書き出し（out/）。DB を読むのはここだけ（実行時は読まない）
+      # サイトの書き出し（out/）。DB を読むのはここだけ（実行時は読まない）。夜間停止（build=false）の回は飛ばす
       - name: サイトを書き出す
         id: build
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && needs.gate.outputs.build == 'true' }}
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           NEXT_PUBLIC_SITE_URL: https://used.gadelog.com
