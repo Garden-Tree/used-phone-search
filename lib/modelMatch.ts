@@ -9,6 +9,7 @@ import { XIAOMI_MODELS } from "@/lib/xiaomiCatalog";
 import { WATCH_MODELS } from "@/lib/watchCatalog";
 import { GALAXY_WATCH_MODELS } from "@/lib/galaxyWatchCatalog";
 import { PIXEL_WATCH_MODELS } from "@/lib/pixelWatchCatalog";
+import { SURFACE_MODELS } from "@/lib/surfaceCatalog";
 
 /**
  * 機種名の照合（DB に依存しない部分）。サーバー（lib/deviceSearch.ts）と、
@@ -87,6 +88,21 @@ export function matchesModel(query: string, modelName: string): boolean {
     const family = (s: string) => s.split(/\s+/).slice(0, s.startsWith("imac") ? 1 : 2).join(" ");
     return family(q) === family(name) && q.split(/\s+/).every((word) => name.split(/\s+/).includes(word));
   }
+  // Microsoft Surface（2026-12-02〜）も取り込み時に lib/surfaceCatalog.ts の正式名にそろえている。
+  // 正式名での検索は完全一致（「Surface Pro 7」が「Surface Pro 7+」に、「Surface Laptop Go」が「Surface Laptop Go 2」に当たらない）。
+  // 大まかな検索（「Surface Pro」「Surface Laptop」「Surface Go」）は語ごとにまるごと比べる
+  const surfaceQuery = /^\s*surface\b/i.test(query);
+  if (surfaceQuery || /^surface /i.test(modelName)) {
+    if (!surfaceQuery) return false;
+    const q = query.trim().toLowerCase();
+    const name = modelName.trim().toLowerCase();
+    if (SURFACE_MODELS.some((m) => m.toLowerCase() === q)) return q === name;
+    if (!name.startsWith("surface ")) return false;
+    // "Surface Go" で "Surface Laptop Go" に当てないよう、先頭2語（シリーズ名）まで意識してトークン一致させる
+    if (q === "surface go") return /^surface go(?:\s|$)/.test(name);
+    const tokens = new Set(name.split(/[\s（）()]+/).filter(Boolean));
+    return q.split(/\s+/).every((word) => tokens.has(word));
+  }
   // Apple Watch も取り込み時に lib/watchCatalog.ts の正式名（「Apple Watch Series 10」「Apple Watch SE（第2世代）」）にそろえている（2026-10-15〜）。
   // 汎用の経路だと先頭の語が同じ "apple" になり、世代が混ざる。正式名なら完全一致にする
   // （Series 1 と Series 10・11・12、Ultra と Ultra 2、SE（第1世代）と SE 3 を取り違えない）。正式名でない検索（「Apple Watch」）は、語がすべて含まれる機種に当てる
@@ -163,6 +179,7 @@ export const SEARCH_DEVICES = [
   // Galaxy Watch・Pixel Watch（2026-11-13〜）。機種名の頭は "Samsung "・"Google "（スマホの "Galaxy"・"Pixel" の絞り込みに入らない）
   { key: "galaxy-watch", label: "Galaxy Watch", prefix: "Samsung Galaxy Watch" },
   { key: "pixel-watch", label: "Pixel Watch", prefix: "Google Pixel Watch" },
+  { key: "surface", label: "Surface", prefix: "Surface " },
 ] as const;
 
 export const findSearchDevice = (key: string | null | undefined) => SEARCH_DEVICES.find((d) => d.key === key);

@@ -31,9 +31,12 @@ export function modelDescription(model: string, stats: { minPrice: number | null
   // MacBook（2026-10-15〜）は容量の代わりにメモリ・SSD で比べる
   // Mac デスクトップ（Mac mini・iMac・Mac Studio。2026-11-15〜）も同じ
   const mac = /^(?:MacBook|Mac mini|iMac|Mac Studio)/.test(model);
+  // Surface（2026-12-02〜）もメモリ・ストレージ・状態ランクで比べる
+  const surface = /^Surface /.test(model);
   // Apple Watch（2026-10-15〜）は容量の代わりにケースのサイズ（mm）・通信方式（GPS／GPS+Cellular）で比べる
   const watch = isSmartwatch(model);
   if (stats.minPrice === null && watch) return `${model}の中古在庫を大手中古ショップから一括比較。ケースのサイズ・通信方式・状態ランク別の最安値をまとめています。`;
+  if (stats.minPrice === null && surface) return `${model}の中古在庫を大手中古ショップから一括比較。メモリ・ストレージ・状態ランク別の最安値をまとめています。`;
   if (stats.minPrice === null) return mac ? `${model}の中古在庫を大手中古ショップから一括比較。メモリ・SSD・状態ランク別の最安値をまとめています。` : `${model}の中古在庫を大手中古ショップから一括比較。容量・状態ランク別の最安値をまとめています。`;
   const top = topStockLabels(stats.byShop).join("・");
   // 相場は在庫がいちばん多い容量の中央値なので容量を添える（容量をまぜた値が高く出るのを防ぐ。10/16〜）
@@ -42,6 +45,7 @@ export function modelDescription(model: string, stats: { minPrice: number | null
   const caps = (stats.byStorage ?? []).filter((r) => r.count > 0).sort((a, b) => Number(a.key) - Number(b.key)).slice(0, 3);
   const head = caps.length >= 2 ? caps.map((r) => `${storageLabel(r.key, model)} ${yen(r.minPrice)}〜`).join("・") : `最安${yen(stats.minPrice)}`;
   if (watch) return `${model}の中古は${head}・${med}。${top}など${stats.shopCount}店の${stats.count.toLocaleString()}件をケースのサイズ・通信方式・状態ランクで比較（毎日更新）。`;
+  if (surface) return `${model}の中古は最安${yen(stats.minPrice)}・${med}。${top}など${stats.shopCount}店の${stats.count.toLocaleString()}件をメモリ・ストレージ・状態ランクで比較（毎日更新）。`;
   if (mac) return `${model}の中古は最安${yen(stats.minPrice)}・${med}。${top}など${stats.shopCount}店の${stats.count.toLocaleString()}件をメモリ・SSD・状態ランクで比較（毎日更新）。`;
   return `${model}の中古は${head}・${med}。${top}など${stats.shopCount}店の${stats.count.toLocaleString()}件を容量・状態ランク・バッテリーで比較（毎日更新）。`;
 }
@@ -53,6 +57,8 @@ export function buildFaq(p: {
   isIphone: boolean;
   /** MacBook（2026-10-15〜）。ランクB以上の最安値（バッテリーの条件なし）・保証の言い回し・買うときの注意を Mac 用にする */
   isMac?: boolean;
+  /** Surface（2026-12-02〜）。ランクB以上の最安値（バッテリーの条件なし）・保証の言い回し・買うときの注意を Surface 用にする */
+  isSurface?: boolean;
   /** Apple Watch（2026-10-15〜）。ランクB以上の最安値（バッテリーの条件なし）・保証の言い回し・買うときの注意を Watch 用にする */
   isWatch?: boolean;
   minPrice: number;
@@ -83,13 +89,13 @@ export function buildFaq(p: {
   const a1 = [
     `${model}の中古の最安値は${yen(p.minPrice)}${p.cheapestNote ? `（${p.cheapestNote}）` : ""}です。`,
     p.medianPrice !== null ? `相場（在庫がいちばん多い${p.medianStorage ? storageLabel(p.medianStorage, model) : "容量"}の中央値）は${yen(p.medianPrice)}です。` : "",
-    p.goodMin !== null ? `${p.isMac || p.isWatch ? "ランクB以上" : "ランクB以上・バッテリー85%以上"}に絞ると${yen(p.goodMin)}〜です。` : "",
+    p.goodMin !== null ? `${p.isMac || p.isSurface || p.isWatch ? "ランクB以上" : "ランクB以上・バッテリー85%以上"}に絞ると${yen(p.goodMin)}〜です。` : "",
     `現在${p.shopCount}店に${p.count.toLocaleString()}件の在庫があります${p.updatedText ? `（${p.updatedText}時点）` : ""}。`,
   ].join("");
 
   const cheap3 = foldShops(p.byShop).sort((a, b) => a.minPrice - b.minPrice).slice(0, 3);
   const a2 = `${model}の最安値が低い店は、${cheap3
-    .map((s) => `${s.label}（${yen(s.minPrice)}${s.shop ? (p.isMac || p.isWatch ? `・${s.shop.warrantyShort}` : `・${s.shop.warrantyShort}・${s.shop.redRomShort}`) : ""}）`)
+    .map((s) => `${s.label}（${yen(s.minPrice)}${s.shop ? (p.isMac || p.isSurface || p.isWatch ? `・${s.shop.warrantyShort}` : `・${s.shop.warrantyShort}・${s.shop.redRomShort}`) : ""}）`)
     .join("、")}の順です。価格と在庫は毎日変わるので、買う前に各店の最新の価格をご確認ください。`;
 
   const battery = "多くの店でバッテリー最大容量は値段に反映されていないので、同じ値段なら最大容量が高い個体を選ぶと得をします。";
@@ -97,11 +103,13 @@ export function buildFaq(p: {
   const red = "ネットワーク利用制限「△」は基本気にしなくてよく、大手の中古店はたいてい赤ロム保証を付けています（フリマにはこの保証がありません）。";
   // MacBook: メモリ・SSD は購入後に増やせない。保証は店・商品ごとに違う
   const macNote = "メモリと SSD は購入後に増やせないので、使い方に合う組み合わせを先に決めてから値段を比べるのがおすすめです。状態ランクは外装の傷の目安で、基準は店ごとに違います。保証は店・商品ごとに違うので、買う前に商品ページで確認してください。";
+  // Surface: メモリは購入後に増やせない。Pro / Go はキーボード（タイプカバー）や電源アダプタの付属有無で実質価格が変わる
+  const surfaceNote = `${/^Surface (?:Pro|Go)/.test(model) ? "Surface Pro・Go はキーボード（タイプカバー）が別売りの在庫が多いため、付属の有無と電源アダプタの有無を商品ページで確認してください。" : "電源アダプタや付属品の有無、CPU の違いを商品ページで確認してください。"}メモリは購入後に増やせないので、用途に合う容量を先に決めてから値段を比べるのがおすすめです。保証は店・商品ごとに違います。`;
   // Apple Watch: 通信方式（GPS／GPS+Cellular）とケースのサイズは買ってから変えられない。対応 iPhone は機種ごとに違う
   // Galaxy Watch・Pixel Watch（2026-11-13〜）は通信方式の呼び方が違う（Bluetooth／LTE、Wi-Fi／LTE）
   const [carriers, cellular] = /^Samsung Galaxy Watch/.test(model) ? ["Bluetooth／LTE", "LTE モデル"] : /^Google Pixel Watch/.test(model) ? ["Wi-Fi／LTE", "LTE モデル"] : ["GPS／GPS+Cellular", "GPS+Cellular"];
   const watchNote = `通信方式（${carriers}）とケースのサイズは買ってから変えられないので、先に決めてから値段を比べるのがおすすめです。${cellular} が単体で通信するには、携帯会社の回線契約が別に必要です。` + "状態ランクは外装の傷の目安で、基準は店ごとに違います。保証は店・商品ごとに違うので、買う前に商品ページで確認してください。";
-  const a4 = p.isWatch ? watchNote : p.isMac ? macNote : p.isIphone ? `${battery}${rank}${red}` : `${battery}${rank}`;
+  const a4 = p.isWatch ? watchNote : p.isSurface ? surfaceNote : p.isMac ? macNote : p.isIphone ? `${battery}${rank}${red}` : `${battery}${rank}`;
 
   const faqs: Faq[] = [
     { q: `${model}の中古はいくらで買えますか？`, a: a1 },
