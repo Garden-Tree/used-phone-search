@@ -2,6 +2,7 @@ import { Prisma } from "@prisma/client";
 import prisma, { retryRead } from "@/lib/prisma";
 import { getModelNameCounts } from "@/lib/modelNames";
 import { expandUrl, loadRakutenTail, shortUrlColumns } from "@/lib/urlShorten";
+import { readCachedBucketDevices } from "@/lib/buildCache";
 import { ALL_DEVICE_PAGE_MODELS, deviceOf, modelToSlug, type Device } from "@/lib/catalog";
 import { matchesModel } from "@/lib/modelMatch";
 
@@ -85,9 +86,37 @@ function buckets(): Promise<Map<string, string[]>> {
   return bucketsPromise;
 }
 
+function toInventoryFile(
+  model: string | null,
+  items: {
+    modelName: string; storage: number; color: string; conditionRank: string; batteryHealth: number | null;
+    networkStatus: string | null; simUnlocked: boolean; carrier: string | null; shopName: string; price: number;
+    url: string; altPrice?: number | null; altUrl?: string | null; memoryGB?: number | null;
+  }[],
+): InventoryFile {
+  const shops = [...new Set(items.map((i) => i.shopName))];
+  return {
+    model,
+    shops,
+    rows: items.map((i): InventoryRow => {
+      const mem = i.memoryGB ?? null;
+      const row: InventoryRow = [
+        i.modelName, i.storage, i.color, i.conditionRank, i.batteryHealth, i.networkStatus,
+        i.simUnlocked ? 1 : 0, i.carrier, shops.indexOf(i.shopName), i.price, i.url,
+      ];
+      if (mem !== null) row.push(i.altPrice && i.altUrl ? i.altPrice : null, i.altPrice && i.altUrl ? i.altUrl : null, mem);
+      else if (i.altPrice && i.altUrl) row.push(i.altPrice, i.altUrl);
+      return row;
+    }),
+  };
+}
+
 export async function inventoryFile(key: string): Promise<InventoryFile> {
-  const names = (await buckets()).get(key) ?? [];
   const model = key.startsWith(OTHER_PREFIX) ? null : ALL_DEVICE_PAGE_MODELS.find((m) => modelToSlug(m) === key) ?? null;
+  const cached = readCachedBucketDevices(key);
+  if (cached !== null) return cached.length === 0 ? { model, shops: [], rows: [] } : toInventoryFile(model, cached);
+
+  const names = (await buckets()).get(key) ?? [];
   if (names.length === 0) return { model, shops: [], rows: [] };
 
   // url は SQL で長い共通の頭・末尾を取って読み、ここで元に戻す（lib/urlShorten.ts。書き出す JSON と url は変わらない）。
@@ -102,20 +131,7 @@ export async function inventoryFile(key: string): Promise<InventoryFile> {
       WHERE "modelName" IN (${Prisma.join(names)}) AND NOT "isSoldOut"
       ORDER BY price ASC, id ASC`,
   ).then((rows) => rows.map(({ pc, u, ...rest }) => ({ ...rest, url: expandUrl(pc, u) })));
-  const shops = [...new Set(items.map((i) => i.shopName))];
-  return {
-    model,
-    shops,
-    rows: items.map((i): InventoryRow => {
-      const row: InventoryRow = [
-        i.modelName, i.storage, i.color, i.conditionRank, i.batteryHealth, i.networkStatus,
-        i.simUnlocked ? 1 : 0, i.carrier, shops.indexOf(i.shopName), i.price, i.url,
-      ];
-      if (i.memoryGB !== null) row.push(i.altPrice && i.altUrl ? i.altPrice : null, i.altPrice && i.altUrl ? i.altUrl : null, i.memoryGB);
-      else if (i.altPrice && i.altUrl) row.push(i.altPrice, i.altUrl);
-      return row;
-    }),
-  };
+  return toInventoryFile(model, items);
 }
 
 export async function inventoryIndex(): Promise<InventoryIndex> {

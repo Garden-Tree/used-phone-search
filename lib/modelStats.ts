@@ -4,6 +4,17 @@ import prisma from "@/lib/prisma";
 import { groupMinPrice, medianPrice, modelWhere, primaryMedian, type PriceGroup } from "@/lib/modelInventory";
 import { minBatteryWhere } from "@/lib/deviceSearch";
 import { findShop } from "@/lib/shops";
+import { readCachedModelDevices } from "@/lib/buildCache";
+import {
+  BATTERY_THRESHOLDS,
+  computeBatteryRows,
+  computeMedianAt,
+  computeMemorySsdRankMatrix,
+  computeModelStats,
+  computeStorageMedians,
+  computeStorageRankMatrix,
+  macCellKey,
+} from "@/lib/modelAgg";
 
 export type PriceRow = PriceGroup;
 
@@ -56,6 +67,8 @@ function uniqueDevices(devices: Device[]): Device[] {
  * generateMetadata とページ本体で同じ集計を使うため cache で重複クエリを防ぐ
  */
 export const getModelStats = cache(async (model: string): Promise<ModelStats> => {
+  const cached = readCachedModelDevices(model);
+  if (cached) return computeModelStats(cached.devices, cached.lastUpdated);
   const where = await modelWhere(model);
   const [agg, byStorage, byRank, byShop, cheapest] = await Promise.all([
     prisma.deviceInventory.aggregate({
@@ -106,6 +119,8 @@ export const getModelStats = cache(async (model: string): Promise<ModelStats> =>
  * 件数（count）と中央値の1行だけを取る（在庫の行は取らない）
  */
 export const getMedianAt = cache(async (model: string, storage: number): Promise<{ count: number; median: number | null }> => {
+  const cached = readCachedModelDevices(model);
+  if (cached) return computeMedianAt(cached.devices, storage);
   const where = { AND: [await modelWhere(model), { storage }] };
   const count = await prisma.deviceInventory.count({ where });
   return { count, median: await medianPrice(where, count) };
@@ -119,6 +134,8 @@ export type StorageMedianRow ={ storage: number; minPrice: number; medianPrice: 
  * 相場の容量（medianStorage）の中央値は getModelStats で取ったものを使い、問い合わせを1回減らす
  */
 export const getStorageMedians = cache(async (model: string): Promise<StorageMedianRow[]> => {
+  const cached = readCachedModelDevices(model);
+  if (cached) return computeStorageMedians(cached.devices);
   const stats = await getModelStats(model);
   if (stats.byStorage.length === 0) return [];
   const where = await modelWhere(model);
@@ -132,13 +149,15 @@ export const getStorageMedians = cache(async (model: string): Promise<StorageMed
 });
 
 /** 機種ページの「バッテリー別の最安値」の区切り（検索の絞り込みのボタンと同じ） */
-export const BATTERY_THRESHOLDS = [80, 85, 90, 95];
+export { BATTERY_THRESHOLDS };
 
 /**
  * バッテリー最大容量が 80/85/90/95% 以上の在庫の最安値と件数（key は "90" など）。在庫のない区切りは除く。
  * 機種ページだけで使うので getModelStats（比較・目的別ページ・OG 画像でも使う）とは分けている
  */
 export const getBatteryRows = cache(async (model: string): Promise<PriceRow[]> => {
+  const cached = readCachedModelDevices(model);
+  if (cached) return computeBatteryRows(cached.devices);
   const where = await modelWhere(model);
   const rows = await Promise.all(
     BATTERY_THRESHOLDS.map(async (min) => {
@@ -166,6 +185,8 @@ export type StorageRankMatrix = {
  * 容量 × 状態ランクの最安値（機種ページの表）。DB で (容量, ランク) ごとに集計するので、返る行は組み合わせの数だけ
  */
 export const getStorageRankMatrix = cache(async (model: string): Promise<StorageRankMatrix> => {
+  const cached = readCachedModelDevices(model);
+  if (cached) return computeStorageRankMatrix(cached.devices);
   const where = await modelWhere(model);
   const rows = await prisma.deviceInventory.groupBy({
     by: ["storage", "conditionRank"],
@@ -201,13 +222,15 @@ export type MemorySsdRankMatrix = {
   cells: Map<string, PriceRow>;
 };
 
-export const macCellKey = (memoryGB: number | null, storage: number, rank: string) => `${memoryGB ?? ""}:${storage}:${rank}`;
+export { macCellKey };
 
 /**
  * MacBook の機種ページの表（メモリ × SSD × 状態ランクの最安値。2026-10-15〜）。storage は SSD の容量。
  * DB で (メモリ, SSD, ランク) ごとに集計するので、返る行は組み合わせの数だけ
  */
 export const getMemorySsdRankMatrix = cache(async (model: string): Promise<MemorySsdRankMatrix> => {
+  const cached = readCachedModelDevices(model);
+  if (cached) return computeMemorySsdRankMatrix(cached.devices);
   const where = await modelWhere(model);
   const rows = await prisma.deviceInventory.groupBy({
     by: ["memoryGB", "storage", "conditionRank"],

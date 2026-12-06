@@ -321,18 +321,20 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: npx tsx scripts/check-health.ts
 
-      # サイトの書き出し（out/）。DB を読むのはここだけ（実行時は読まない）。夜間停止（build=false）の回は飛ばす
+      # サイトの書き出し（out/）。ビルド前に1回だけ .next-cache/ へ一括書き出しし、ワーカーからの Neon 読込を最小化する（夜間 stop 時は飛ばす）
       - name: サイトを書き出す
         id: build
         if: ${{ !cancelled() && needs.gate.outputs.build == 'true' }}
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          BUILD_CACHE_DIR: .next-cache
           NEXT_PUBLIC_SITE_URL: https://used.gadelog.com
           NEXT_PUBLIC_GA_ID: G-YV3ZR0N6B1 # used 専用の GA4（公開される値）
           # ValueCommerce のサイトID・プロモーションID（Yahoo!ショッピングのリンク用。リンクの URL に出る公開の値。未登録なら商品ページへ直接リンク）
           NEXT_PUBLIC_VC_SID: ${{ secrets.VC_SID }}
           NEXT_PUBLIC_VC_PID: ${{ secrets.VC_PID }}
         run: |
+          npx tsx scripts/export-build-cache.ts
           npx next build
           test -f out/index.html && test -f out/data/inventory/index.json
 

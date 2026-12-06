@@ -1,5 +1,5 @@
-import prisma from "@/lib/prisma";
-import { retryRead } from "@/lib/prisma";
+import prisma, { retryRead } from "@/lib/prisma";
+import { readCachedModelCounts } from "@/lib/buildCache";
 
 /**
  * modelName ごとの件数の表（約350行）を、プロセスごとに1回だけ DB から読む。
@@ -18,6 +18,8 @@ const TTL_MS = 5 * 60 * 1000;
 let cached: { promise: Promise<ModelNameCount[]>; expiresAt: number } | null = null;
 
 export function getModelNameCounts(): Promise<ModelNameCount[]> {
+  const cachedCounts = readCachedModelCounts();
+  if (cachedCounts) return Promise.resolve(cachedCounts);
   if (cached && cached.expiresAt > Date.now()) return cached.promise;
   const promise = retryRead("groupBy", () =>
     prisma.$queryRaw<ModelNameCount[]>`

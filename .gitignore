@@ -111,3 +111,6 @@ longform/**/*.mp4
 
 # 公開しない運用メモ（サーバーID・許可IP・連絡先など）
 /docs/private.local.md
+
+# ビルド用ローカルキャッシュ（scripts/export-build-cache.ts）
+/.next-cache/

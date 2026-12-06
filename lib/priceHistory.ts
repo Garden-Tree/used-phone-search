@@ -4,6 +4,7 @@ import { AMAZON_RENEWED_SHOP } from "@/lib/amazonRenewed";
 import { ALL_DEVICE_PAGE_MODELS, modelToSlug } from "@/lib/catalog";
 import { groupMinPrice, medianPrice, modelWhere } from "@/lib/modelInventory";
 import { rethrowDuringBuild } from "@/lib/buildGuard";
+import { readCachedPriceHistory } from "@/lib/buildCache";
 
 /** 全容量をまとめた集計を表す storage の値 */
 export const ALL_STORAGE = 0;
@@ -68,6 +69,8 @@ export type PriceHistory = Record<number, PricePoint[]>;
  * テーブル未作成・DBエラー時は空を返し、ページ本体の表示は止めない
  */
 export async function getPriceHistory(modelSlug: string, days = 180): Promise<PriceHistory> {
+  const cached = readCachedPriceHistory(modelSlug, days);
+  if (cached !== null) return cached;
   const since = jstToday();
   since.setUTCDate(since.getUTCDate() - days);
   try {

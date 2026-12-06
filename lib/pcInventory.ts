@@ -1,4 +1,5 @@
 import prisma from "@/lib/prisma";
+import { readCachedPcItems } from "@/lib/buildCache";
 
 // 中古パソコン（Windows のノート・デスクトップ。2026-10-27〜）。取り込みは scraper/qualit_scraper.py・pcwrap_scraper.py。
 // 表は数百件なので、ページのビルドで在庫のある行を必要な列だけ読む（スマホの DeviceInventory とは別。Neon の転送は1回 数十KB）
@@ -39,6 +40,8 @@ export const PC_MIN_INDEX_ITEMS = 20;
 
 /** 在庫のある中古パソコン。表がまだない（取り込み前）・DB に届かないときは空（ページは「準備中」で noindex） */
 export function getPcItems(): Promise<PcItem[]> {
+  const cached = readCachedPcItems();
+  if (cached) return Promise.resolve(cached);
   // 書き出しは /pc・予算別3ページ・サイトマップが同じ表を何度も読む（1回 約2MB）ので、プロセスごとに1回だけ DB に聞く。
   // 呼び出し側は配列を並べ替えない（filter・map のみ）。DB に届かなかった回（空）は覚えず、次の呼び出しでやり直す
   if (!pcItemsPromise) {
@@ -70,6 +73,8 @@ async function readPcItems(): Promise<PcItem[] | null> {
 
 /** 在庫のある件数（トップの入口用。DB 側で数えて1行だけ返す）。読めなければ 0 */
 export async function countPcItems(): Promise<number> {
+  const cached = readCachedPcItems();
+  if (cached) return cached.length;
   try {
     return await prisma.pcInventory.count({ where: { isSoldOut: false } });
   } catch {

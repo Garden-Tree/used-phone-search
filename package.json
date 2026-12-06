@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:cache": "tsx scripts/export-build-cache.ts",
+    "test:build-cache": "tsx scripts/test-build-cache-parity.ts",
     "start": "next start",
     "lint": "eslint",
     "postinstall": "prisma generate",
