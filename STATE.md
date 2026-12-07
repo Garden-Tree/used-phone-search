@@ -60,8 +60,7 @@
 ## 次の優先タスク
 
 ```
-1. Surface・AirPods・Galaxy Tab の在庫反映確認（Pixel Tablet 調査済み・後回し）
-2. 12/7 iPad9（Dm5DO_wCWpA）・12/8 Pixel（PnzihMV3q94）公開後: 固定コメント・videos.ts・A/B確認
+1. 12/8 Pixel（PnzihMV3q94）公開後: 固定コメント・videos.ts・A/B確認
 ```
 
 ## 有効期限

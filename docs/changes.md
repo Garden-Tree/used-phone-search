@@ -505,3 +505,4 @@
 - 2026-12-06 シンレンタルサーバーの ~/rakuten-sync/fetch.php を最新版（27,878B・Surface/AirPods 対応）へ上書き（11/22 版 26KB→12/6 17:54 版 28KB、config.php 未変更）
 - 2026-12-06 競合5チャンネル（cakachannel・DataStickFigure・shakaibubucho・ThomasGadgemaga・upunushi-ossan）の字幕分析から横動画ルールを追加: 途中登録CTA直後にずんだもんのA/B一言（本音ツッコミ/肩透かしボケ）を被せる、動画末尾に風物詩コーナー（1: 物欲オチ / 3: 中古スマホ一句）を置く。Pixel 7a・8a「まだ使う？」データ集計（5,019件）と台本（longform/2026-12-08-pixel7a-8a-keep/script.md）を作成
 - 2026-12-06 長尺チェックツール（longform/lint.ts・video.tsx check/plan・longform/review/ 3x/0.1x/±10s・LUFS表示・ルール警告フィルタ）を強化。Pixel 7a・8a「まだ使う？」（PnzihMV3q94・8:02）を書き出し・サムネA/B（Pixel 8 背面 IXTA9839 CC BY-SA 4.0、PX1 年単価2.4倍差 / PX2 電池1.5万円）・終了画面設定のうえ 12/8 12:00 に公開予約完了
+- 2026-12-07 iPad 第9世代（Dm5DO_wCWpA）公開後対応: 固定コメント投稿（Ugzc0Ex1vtQGMlGBFHV4AaABAg）・lib/videos.ts（ipad9Keep）登録・docs/videos.md 再生成。Surface（676件）・AirPods（1,405件）・Samsung Galaxy Tab（36件）の DB 在庫反映を確認済み（STATE.md から完了分を整理）

@@ -64,6 +64,8 @@ export const VIDEOS = {
   monthly202612: { id: "8aCta8Mm1mg", title: "中古iPhoneおすすめBEST5【2026年12月】5万・7万・9万・11万・15万円の正解と、新品より高い3台", minutes: 9, asOf: "2026-11-30", heading: "予算別のBEST5を動画で見る" },
   // 12/6 12:00 公開（あと何年まとめ・全19機種。/iphone/how-long に）
   howLongSummary: { id: "_ees-4OS8j4", title: "iPhone 13・SE 3・12・11、あと何年使える？全19機種の答え｜電池交換か買い替えか一発判定【2026年12月】", minutes: 9, asOf: "2026-12-03", heading: "全19機種があと何年使えるかを動画で見る" },
+  // 12/7 12:00 公開（iPad 第9世代 まだ使う？電池修理 1.6万円か、新品 A16・中古 Air 5・mini 6 か。/ipad/ipad-9th-gen に）
+  ipad9Keep: { id: "Dm5DO_wCWpA", title: "iPad（第9世代）、まだ使う？電池修理1.6万円の答え｜新品A16が7.48万円・Air第5世代も7.1万円【2026年12月】", minutes: 8, asOf: "2026-12-05", heading: "iPad（第9世代）をまだ使うか・替えるかを動画で見る" },
 } satisfies Record<string, Video>;
 
 /**
@@ -95,6 +97,7 @@ export function videoForModel(model: string): Video | null {
   // ProとAirの回で比べた Air（新品の M5・中古の M2）
   if (/^MacBook Air 13インチ (M2|M5)$/.test(model)) return VIDEOS.mbpVsAir;
   if (model === "MacBook Air M1") return VIDEOS.m1Air;
+  if (model === "iPad (第9世代)") return VIDEOS.ipad9Keep;
   if (/^iPhone (1[12]( mini| Pro( Max)?)?|X[SR]?( Max)?|SE \(第[23]世代\))$/.test(model)) return VIDEOS.howOld;
   // Pixel を1年あたりで比べた回（6・6 Pro・6a・7・7 Pro・7a・8・8 Pro・8a・9・9a・10・10a）
   if (/^Pixel ([6-9]( Pro)?|[6-9]a|10a?)$/.test(model)) return VIDEOS.pixelPerYear;
