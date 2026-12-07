@@ -80,12 +80,32 @@ const Outlined = ({ text, size, color }: { text: string; size: number; color: st
   const all = total + (hv?.dur ?? 0) + (ov?.dur ?? 0);
   if (all > 59) throw new Error(`ショートは60秒未満に（いま ${all.toFixed(1)} 秒）`);
 
-  // 動画の枠の上に重ねる大きな文字（問い・続きは関連動画で）。半透明の黒の帯の上に黄色
-  const card = async (text: string, file: string, color: string) => {
+  // 動画の枠の上に重ねる大きな文字（問い・続きは関連動画で）。hook は2段自動分割＋カットイン帯
+  const wrapTwoLines = (s: string) => {
+    if (s.includes("\n")) return s;
+    const chars = [...s];
+    if (chars.length <= 10) return s;
+    const mid = Math.floor(chars.length / 2);
+    let best = mid, bestDist = 999;
+    chars.forEach((ch, idx) => {
+      if ((ch === "、" || ch === "？" || ch === "！" || ch === "。") && idx >= 4 && idx < chars.length - 3) {
+        const d = Math.abs(idx + 1 - mid);
+        if (d < bestDist) { bestDist = d; best = idx + 1; }
+      }
+    });
+    return chars.slice(0, best).join("") + "\n" + chars.slice(best).join("");
+  };
+  const card = async (text: string, file: string, color: string, cutin = false) => {
     const lines = text.split("\n");
     const em = Math.max(...lines.map((l) => [...l].reduce((a, ch) => a + (/[\x20-\x7e]/.test(ch) ? 0.6 : 1), 0)));
-    const size = Math.min(104, Math.floor((W - 100) / em));
-    const n = (
+    const size = Math.min(cutin ? 132 : 104, Math.floor((W - 88) / em));
+    const n = cutin ? (
+      <div style={{ display: "flex", width: W, height: VIDEO_H, alignItems: "center", justifyContent: "center", fontFamily: "Noto Sans JP" }}>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", width: W, padding: "26px 24px", gap: 12, background: "rgba(10,16,32,0.92)", borderTop: "8px solid #FFE100", borderBottom: "8px solid #E11D1D" }}>
+          {lines.map((l, k) => <Outlined key={k} text={l} size={size} color={k === lines.length - 1 ? color : "#FFFFFF"} />)}
+        </div>
+      </div>
+    ) : (
       <div style={{ display: "flex", width: W, height: VIDEO_H, alignItems: "center", justifyContent: "center", background: "rgba(0,0,0,0.62)", fontFamily: "Noto Sans JP" }}>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
           {lines.map((l, k) => <Outlined key={k} text={l} size={size} color={k === lines.length - 1 ? color : "#FFFFFF"} />)}
@@ -95,8 +115,8 @@ const Outlined = ({ text, size, color }: { text: string; size: number; color: st
     writeFileSync(file, Buffer.from(await new ImageResponse(n, { width: W, height: VIDEO_H, fonts: await notoSansJp(text) }).arrayBuffer()));
   };
   const hookPng = join(dir, `clip-${name}-hook.png`), outroPng = join(dir, `clip-${name}-outro.png`);
-  if (hook) await card(hook.replace(/\\n/g, "\n"), hookPng, "#FFE100");
-  if (outro) await card("続きは\n関連動画で ▶", outroPng, "#FFE100");
+  if (hook) await card(wrapTwoLines(hook.replace(/\\n/g, "\n")), hookPng, "#FFE100", true);
+  if (outro) await card("続きは\n関連動画で ▶", outroPng, "#FFE100", false);
 
   // 12/5 以前の横動画は左上にページ番号（赤い札）がある → 区間の先頭の1画素で見分けて、帯の色で塗る
   const px = (x: number, y: number, t: number) => {
@@ -137,7 +157,7 @@ const Outlined = ({ text, size, color }: { text: string; size: number; color: st
   const cat = order.join("") + `concat=n=${order.length}:v=1:a=1[vc][ac]`;
   let chain = `[vc]scale=${W}:${VIDEO_H},setsar=1[v];[0:v][v]overlay=0:${VIDEO_Y}:shortest=1[b0]`;
   let last = "b0";
-  if (hv) { inputs.push("-loop", "1", "-i", hookPng); chain += `;[${last}][${k}:v]overlay=0:${VIDEO_Y}:enable='lt(t,${hv.dur.toFixed(3)})'[b1]`; last = "b1"; k++; }
+  if (hv) { inputs.push("-loop", "1", "-i", hookPng); chain += `;[${last}][${k}:v]overlay=x='if(lt(t,0.22),-${W}*(1-t/0.22)*(1-t/0.22),0)':y=${VIDEO_Y}:enable='lt(t,${hv.dur.toFixed(3)})'[b1]`; last = "b1"; k++; }
   if (ov) { inputs.push("-loop", "1", "-i", outroPng); chain += `;[${last}][${k}:v]overlay=0:${VIDEO_Y}:enable='gte(t,${(all - ov.dur).toFixed(3)})'[b2]`; last = "b2"; k++; }
   chain += `;[${last}]fps=30,format=yuv420p,trim=0:${all.toFixed(3)}[o]`;
   const r = spawnSync("ffmpeg", ["-y", "-loglevel", "error", ...inputs,

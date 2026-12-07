@@ -18,6 +18,8 @@ SETS = {
     "16buy": ("2026-11-20-iphone16", "16buy-layers", {"I1": "16b-big", "I2": "16b-big"}),
     "14keep": ("2026-11-28-iphone14-keep", "14keep-layers", {"A1": "14k-big", "A2": "14k-big"}),
     "xrkeep": ("2026-12-02-xrxs-keep", "xrkeep-layers", {"X1": "xrk-big", "X2": "xrk-big"}),
+    "xrkeep2": ("2026-12-02-xrxs-keep", "xrkeep-layers", {"X3": "xrk-big", "X4": "xrk-big"}),
+    "pro1213keep2": ("2026-12-04-iphone12pro-13pro-keep", "pro1213keep-layers", {"P3": "p13k-big", "P4": "p13k-big"}),
     "se2keep": ("2026-12-05-se2-keep", "se2keep-layers", {"T1": "se2k-big", "T2": "se2k-big"}),
     "pro1213keep": ("2026-12-04-iphone12pro-13pro-keep", "pro1213keep-layers", {"P1": "p13k-big", "P2": "p13k-big"}),
     "mini1213keep": ("2026-12-05-iphone13mini-12mini-keep", "mini1213keep-layers", {"M1": "m13k-big", "M2": "m13k-big"}),
@@ -36,7 +38,7 @@ LAYERS = SETS[SET][1]
 NAMES = list(SETS[SET][2])
 LAYER = SETS[SET][2]
 # 一覧に並べる案（16e は 11/19 にユーザーが「iPhone 16e」を入れる案を求めたので R2 と比べる）
-CONTACT = {"13buy": ["I1", "I2"], "12buy": ["I1", "I2"], "16buy": ["I1", "I2"], "15": ["F1", "F2", "F3"], "13keep": ["K1", "K2", "K3"], "bf": ["R1", "R2", "R3"], "16e": ["R2", "R4", "R5"], "bfa": ["B1", "B2"], "14keep": ["A1", "A2"], "xrkeep": ["X1", "X2"], "se2keep": ["T1", "T2"], "pro1213keep": ["P1", "P2"], "mini1213keep": ["M1", "M2"], "howlong": ["H1", "H2"], "ipad9keep": ["I1", "I2"], "pixel7a8akeep": ["PX1", "PX2"], "bfacc": ["BF1", "BF2"], "dec": ["D3", "D4"]}[SET]
+CONTACT = {"13buy": ["I1", "I2"], "12buy": ["I1", "I2"], "16buy": ["I1", "I2"], "15": ["F1", "F2", "F3"], "13keep": ["K1", "K2", "K3"], "bf": ["R1", "R2", "R3"], "16e": ["R2", "R4", "R5"], "bfa": ["B1", "B2"], "14keep": ["A1", "A2"], "xrkeep": ["X1", "X2"], "xrkeep2": ["X3", "X4"], "pro1213keep2": ["P3", "P4"], "se2keep": ["T1", "T2"], "pro1213keep": ["P1", "P2"], "mini1213keep": ["M1", "M2"], "howlong": ["H1", "H2"], "ipad9keep": ["I1", "I2"], "pixel7a8akeep": ["PX1", "PX2"], "bfacc": ["BF1", "BF2"], "dec": ["D3", "D4"]}[SET]
 
 
 def contact():

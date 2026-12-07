@@ -27,8 +27,8 @@ const EDGE = 60;
 const SET = process.argv.find((a) => a.startsWith("--set="))?.slice(6) ?? "bf";
 const ARGV = process.argv.slice(2).filter((a) => !a.startsWith("--set="));
 const CHECK = ARGV[0] === "--check";
-const DIR = SET === "pixel7a8akeep" ? "2026-12-08-pixel7a-8a-keep" : SET === "ipad9keep" ? "2026-12-07-ipad9-keep" : SET === "howlong" ? "2026-12-06-how-long-summary" : SET === "13buy" ? "2026-11-14-iphone13" : SET === "12buy" ? "2026-11-21-iphone12" : SET === "16buy" ? "2026-11-20-iphone16" : SET === "14keep" ? "2026-11-28-iphone14-keep" : SET === "xrkeep" ? "2026-12-02-xrxs-keep" : SET === "se2keep" ? "2026-12-05-se2-keep" : SET === "pro1213keep" ? "2026-12-04-iphone12pro-13pro-keep" : SET === "mini1213keep" ? "2026-12-05-iphone13mini-12mini-keep" : SET === "bfacc" ? "2026-12-04-bf-accessories" : SET === "bfa" ? "2026-11-28-bf-amazon-iphone" : SET === "dec" ? "2026-12-01-monthly" : SET === "12keep" ? "2026-11-28-iphone12-keep" : SET === "se3keep" || SET === "se3keepB" ? "2026-12-01-iphonese3-keep" : SET === "16e" ? "2026-12-03-iphone16e-review" : SET === "13keep" ? "2026-11-22-iphone13-keep" : SET === "15" ? "2026-11-24-iphone15" : "2026-11-26-blackfriday";
-const LAYERS = SET === "pixel7a8akeep" ? "pixel7a8akeep-layers" : SET === "ipad9keep" ? "ipad9keep-layers" : SET === "howlong" ? "howlong-layers" : SET === "13buy" ? "13buy-layers" : SET === "12buy" ? "12buy-layers" : SET === "16buy" ? "16buy-layers" : SET === "14keep" ? "14keep-layers" : SET === "xrkeep" ? "xrkeep-layers" : SET === "se2keep" ? "se2keep-layers" : SET === "pro1213keep" ? "pro1213keep-layers" : SET === "mini1213keep" ? "mini1213keep-layers" : SET === "bfacc" ? "bfacc-layers" : SET === "bfa" ? "bfa-layers" : SET === "dec" ? "dec-layers" : SET === "12keep" ? "12keep-layers" : SET === "se3keepB" ? "se3keepB-layers" : SET === "se3keep" ? "se3keep-layers" : SET === "16e" ? "16e-layers" : SET === "13keep" ? "13keep-layers" : SET === "15" ? "15-layers" : "bf-layers";
+const DIR = SET === "xrkeep2" ? "2026-12-02-xrxs-keep" : SET === "pro1213keep2" ? "2026-12-04-iphone12pro-13pro-keep" : SET === "pixel7a8akeep" ? "2026-12-08-pixel7a-8a-keep" : SET === "ipad9keep" ? "2026-12-07-ipad9-keep" : SET === "howlong" ? "2026-12-06-how-long-summary" : SET === "13buy" ? "2026-11-14-iphone13" : SET === "12buy" ? "2026-11-21-iphone12" : SET === "16buy" ? "2026-11-20-iphone16" : SET === "14keep" ? "2026-11-28-iphone14-keep" : SET === "xrkeep" ? "2026-12-02-xrxs-keep" : SET === "se2keep" ? "2026-12-05-se2-keep" : SET === "pro1213keep" ? "2026-12-04-iphone12pro-13pro-keep" : SET === "mini1213keep" ? "2026-12-05-iphone13mini-12mini-keep" : SET === "bfacc" ? "2026-12-04-bf-accessories" : SET === "bfa" ? "2026-11-28-bf-amazon-iphone" : SET === "dec" ? "2026-12-01-monthly" : SET === "12keep" ? "2026-11-28-iphone12-keep" : SET === "se3keep" || SET === "se3keepB" ? "2026-12-01-iphonese3-keep" : SET === "16e" ? "2026-12-03-iphone16e-review" : SET === "13keep" ? "2026-11-22-iphone13-keep" : SET === "15" ? "2026-11-24-iphone15" : "2026-11-26-blackfriday";
+const LAYERS = SET === "xrkeep2" ? "xrkeep-layers" : SET === "pro1213keep2" ? "pro1213keep-layers" : SET === "pixel7a8akeep" ? "pixel7a8akeep-layers" : SET === "ipad9keep" ? "ipad9keep-layers" : SET === "howlong" ? "howlong-layers" : SET === "13buy" ? "13buy-layers" : SET === "12buy" ? "12buy-layers" : SET === "16buy" ? "16buy-layers" : SET === "14keep" ? "14keep-layers" : SET === "xrkeep" ? "xrkeep-layers" : SET === "se2keep" ? "se2keep-layers" : SET === "pro1213keep" ? "pro1213keep-layers" : SET === "mini1213keep" ? "mini1213keep-layers" : SET === "bfacc" ? "bfacc-layers" : SET === "bfa" ? "bfa-layers" : SET === "dec" ? "dec-layers" : SET === "12keep" ? "12keep-layers" : SET === "se3keepB" ? "se3keepB-layers" : SET === "se3keep" ? "se3keep-layers" : SET === "16e" ? "16e-layers" : SET === "13keep" ? "13keep-layers" : SET === "15" ? "15-layers" : "bf-layers";
 const OUTC = (c: string) => (CHECK && c === BLACK ? "#808080" : c);
 
 function Layer({ name }: { name: string }) {
@@ -53,8 +53,8 @@ const T = ({ x, y, children }: { x: number; y: number; children: ReactNode }) =>
 const Plain = ({ text, size, color, spacing = -3 }: { text: string; size: number; color: string; spacing?: number }) => (
   <div style={{ display: "flex", fontSize: size, fontWeight: 900, color, letterSpacing: spacing, lineHeight: 1, whiteSpace: "nowrap" }}>{text}</div>
 );
-const Tag = ({ x, y, text, size, color, pad = 18, spacing = -3 }: { x: number; y: number; text: string; size: number; color: string; pad?: number; spacing?: number }) => (
-  <div style={{ position: "absolute", left: x, top: y, display: "flex", alignItems: "center", height: Math.round(size * 1.28), padding: `0 ${pad}px`, background: WHITE, ...(CHECK ? {} : { boxShadow: "5px 5px 0 rgba(0,0,0,0.6)" }) }}>
+const Tag = ({ x, y, text, size, color, bg = WHITE, pad = 18, spacing = -3 }: { x: number; y: number; text: string; size: number; color: string; bg?: string; pad?: number; spacing?: number }) => (
+  <div style={{ position: "absolute", left: x, top: y, display: "flex", alignItems: "center", height: Math.round(size * 1.28), padding: `0 ${pad}px`, background: bg, ...(CHECK ? {} : { boxShadow: "5px 5px 0 rgba(0,0,0,0.6)" }) }}>
     <Plain text={text} size={size} color={color} spacing={spacing} />
   </div>
 );
@@ -257,6 +257,22 @@ const x = (tag: string) => (
   </Frame>
 );
 const x1 = x("電池1.6万円"), x2 = x("iOS 27 非対応");
+const x3 = (
+  <Frame>
+    <Layer name="xrk-big" />
+    <T x={EDGE + 6} y={60}><Outlined text="iPhone XR・XS" size={112} color={WHITE} w={6} spacing={-4} /></T>
+    <T x={EDGE + 9} y={204}><Outlined text="iOS 27 終了" size={162} color={YELLOW} w={9} spacing={-8} /></T>
+    <Tag x={EDGE} y={448} text="電池交換は損" size={108} color={WHITE} bg={RED} pad={18} spacing={-5} />
+  </Frame>
+);
+const x4 = (
+  <Frame>
+    <Layer name="xrk-big" />
+    <T x={EDGE + 6} y={60}><Outlined text="iPhone XR・XS" size={112} color={WHITE} w={6} spacing={-4} /></T>
+    <T x={EDGE + 9} y={204}><Outlined text="もう寿命？" size={172} color={YELLOW} w={9} spacing={-8} /></T>
+    <Tag x={EDGE} y={448} text="iOS 27 非対応" size={106} color={WHITE} bg={RED} pad={18} spacing={-5} />
+  </Frame>
+);
 
 // ---- se2keep（2026-12-05-se2-keep・12/2）: SE3・XR と同じ形。iPhone SE 第2世代（赤）の背面。A/B は札だけ変える
 //   数字は script.md のもの: 電池交換 12,000円（Apple）・売値 約7,000円（にこスマ 64GB 良品）＝約1.7倍
@@ -282,6 +298,22 @@ const pp = (tag: string) => (
   </Frame>
 );
 const p1 = pp("電池1.6万円"), p2 = pp("売値は1.6倍差");
+const p3 = (
+  <Frame>
+    <Layer name="p13k-big" />
+    <T x={EDGE + 6} y={56}><Outlined text="12 Pro・13 Pro" size={110} color={WHITE} w={6} spacing={-5} /></T>
+    <T x={EDGE + 8} y={208}><Outlined text="まだ戦える？" size={150} color={YELLOW} w={9} spacing={-8} /></T>
+    <Tag x={EDGE} y={462} text="13✓・12×" size={124} color={WHITE} bg={RED} pad={22} spacing={-4} />
+  </Frame>
+);
+const p4 = (
+  <Frame>
+    <Layer name="p13k-big" />
+    <T x={EDGE + 6} y={56}><Outlined text="12 Pro・13 Pro" size={110} color={WHITE} w={6} spacing={-5} /></T>
+    <T x={EDGE + 8} y={208}><Outlined text="明暗くっきり" size={150} color={YELLOW} w={9} spacing={-8} /></T>
+    <Tag x={EDGE} y={462} text="差は120Hzと5h" size={108} color={RED} pad={18} spacing={-6} />
+  </Frame>
+);
 
 // ---- mini1213keep（2026-12-05-iphone13mini-12mini-keep・12/4）: pro1213keep と同じ大文字型。iPhone 13 mini（グリーン）背面。A/B は札だけ変える
 //   数字は script.md のもの: 電池交換 15,600円（Apple・12 mini・13 mini 共通）・12 mini 売値 15,000円（にこスマ 64GB 良品）で交換代が売値超え
@@ -394,7 +426,7 @@ const px1 = px("年単価2.4倍差", 112), px2 = px("電池1.5万円", 124);
 
 (async () => {
   const fonts = await notoSansJp(readFileSync(__filename, "utf8"));
-  const plans: [string, ReactNode][] = SET === "pixel7a8akeep" ? [["PX1", px1], ["PX2", px2]] : SET === "ipad9keep" ? [["I1", i91], ["I2", i92]] : SET === "howlong" ? [["H1", h1], ["H2", h2]] : SET === "13buy" ? [["I1", i13a], ["I2", i13b]] : SET === "12buy" ? [["I1", i12a], ["I2", i12b]] : SET === "16buy" ? [["I1", i16a], ["I2", i16b]] : SET === "14keep" ? [["A1", a1], ["A2", a2]] : SET === "xrkeep" ? [["X1", x1], ["X2", x2]] : SET === "se2keep" ? [["T1", t1], ["T2", t2]] : SET === "pro1213keep" ? [["P1", p1], ["P2", p2]] : SET === "mini1213keep" ? [["M1", m1], ["M2", m2]] : SET === "bfacc" ? [["BF1", bf1], ["BF2", bf2]] : SET === "bfa" ? [["B1", b1], ["B2", b2]] : SET === "dec" ? [["D1", d1], ["D2", d2], ["D3", d3], ["D4", d4]] : SET === "12keep" ? [["N1", n1], ["N2", n2]] : SET === "se3keepB" ? [["S2", s2]] : SET === "se3keep" ? [["S1", s1]] : SET === "15" ? [["F1", f1], ["F2", f2], ["F3", f3]] : SET === "13keep" ? [["K1", k1], ["K2", k2], ["K3", k3]] : SET === "16e" ? [["R1", e1], ["R2", e2], ["R3", e3], ["R4", e4], ["R5", e5]] : [["R1", r1], ["R2", r2], ["R3", r3]];
+  const plans: [string, ReactNode][] = SET === "xrkeep2" ? [["X3", x3], ["X4", x4]] : SET === "pro1213keep2" ? [["P3", p3], ["P4", p4]] : SET === "pixel7a8akeep" ? [["PX1", px1], ["PX2", px2]] : SET === "ipad9keep" ? [["I1", i91], ["I2", i92]] : SET === "howlong" ? [["H1", h1], ["H2", h2]] : SET === "13buy" ? [["I1", i13a], ["I2", i13b]] : SET === "12buy" ? [["I1", i12a], ["I2", i12b]] : SET === "16buy" ? [["I1", i16a], ["I2", i16b]] : SET === "14keep" ? [["A1", a1], ["A2", a2]] : SET === "xrkeep" ? [["X1", x1], ["X2", x2]] : SET === "se2keep" ? [["T1", t1], ["T2", t2]] : SET === "pro1213keep" ? [["P1", p1], ["P2", p2]] : SET === "mini1213keep" ? [["M1", m1], ["M2", m2]] : SET === "bfacc" ? [["BF1", bf1], ["BF2", bf2]] : SET === "bfa" ? [["B1", b1], ["B2", b2]] : SET === "dec" ? [["D1", d1], ["D2", d2], ["D3", d3], ["D4", d4]] : SET === "12keep" ? [["N1", n1], ["N2", n2]] : SET === "se3keepB" ? [["S2", s2]] : SET === "se3keep" ? [["S1", s1]] : SET === "15" ? [["F1", f1], ["F2", f2], ["F3", f3]] : SET === "13keep" ? [["K1", k1], ["K2", k2], ["K3", k3]] : SET === "16e" ? [["R1", e1], ["R2", e2], ["R3", e3], ["R4", e4], ["R5", e5]] : [["R1", r1], ["R2", r2], ["R3", r3]];
   const checkDir = CHECK ? ARGV[1] : "";
   if (CHECK) mkdirSync(checkDir, { recursive: true });
   for (const [name, node] of plans) {
