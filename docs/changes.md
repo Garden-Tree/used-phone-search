@@ -474,7 +474,6 @@
 - 12/5 夕 GSC 登録リクエスト10件（OPPO Find X3 Pro・Xiaomi 9件）・登録済みで飛ばした23件。Xiaomi は検査済み、次は Galaxy Watch・Pixel Watch の個別ページ（ideas/gsc-queue.md）
 - 12/5 ショートを毎日出す（ユーザー「毎日ショート出したい」）。切り抜きを横動画のある日も毎日1本。12/12 に横動画の関連動画からの視聴と登録で見る。12・13 Pro の切り抜き clip-pro13up（34秒・+4.2万円で120Hzと電池+5時間）を今すぐ公開（BKDCxvyOVYU・19:45・関連動画 bu9teN9Q5uU）
 - 12/5 12/6 の切り抜き clip-mini12sell（29秒・12 miniは売っても電池交換代に届かない）を 12/6 18:00 に予約（V1tNbjdYWuI・関連動画 3_C520X12gs）
-<<<<<<< HEAD
 - 12/5 夜 SE2 の切り抜き clip-se2sell（Gemini 側で書き出し・37秒）を 12/7 18:00 に予約（YRd9TTUilL0・関連動画 Mn2FL3O2lac）
 - 12/5 夜 Neon 対策の店名コードを neon-shop-code ブランチに用意（7c6a6f8・未マージ）。削減は1ビルド約0.68MB と小さく、5GB 未満には #7 夜の回を飛ばす か #5 が必要
 - 12/5 夜 iPad 第9世代の回のサムネ A/B（thumb-I1「電池1.6万円」・I2「1.6万円は最後」・写真 Captainmorlypogi1959 CC BY-SA 4.0）。15:41 の書き出しは公開まで済み、監視で Qualit 0件・Be-Stock 403 のため失敗表示
