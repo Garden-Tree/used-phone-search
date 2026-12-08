@@ -27,12 +27,12 @@ export const XPERIA_INFO: Record<string, AndroidInfo> = {
   "Xperia 10 VII": {
     released: "2025-10",
     codes: { docomo: ["SO-52F"], au: ["SOG16"], softbank: ["A502SO"], simfree: ["XQ-FE44"] },
-    osPolicy: "最大4回・最低6年", securityUntil: null,
+    osPolicy: "最大4回・最長6年", securityUntil: null,
   },
   "Xperia 1 VII": {
     released: "2025-06",
     codes: { docomo: ["SO-51F"], au: ["SOG15"], softbank: ["A501SO"], simfree: ["XQ-FS44"] },
-    osPolicy: "最大4回・最低6年", securityUntil: null,
+    osPolicy: "最大4回・最長6年", securityUntil: null,
   },
   "Xperia 10 VI": {
     released: "2024-07",

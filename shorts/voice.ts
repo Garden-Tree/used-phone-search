@@ -770,6 +770,10 @@ export function speakable(text: string): string {
     [/Xperia\s*(1|5|10|Ace)\s+(VIII|VII|VI|IV|V|III|II)\b/g, (_m: string, no: string, gen: string) => `エクスペリア${XPERIA_NO[no]}マーク${ROMAN[gen]}`],
     [/AQUOS\s+sense(\d+)(s?)(\s+plus)?/g, (_m: string, d: string, s2: string, plus?: string) => `アクオスセンス${EN_NUM[d] ?? d}${s2 ? "エス" : ""}${plus ? "プラス" : ""}`],
     [/AQUOS\s+wish(\d*)/g, (_m: string, d: string) => `アクオスウィッシュ${d ? EN_NUM[d] ?? d : ""}`],
+    // Android あと何年（12/8 文字起こし）: 前に Xperia が無い「10 V」を「ボルト」、OPPO を1字ずつ、AQUOS の無い sense9 だけ「キュウ」と読んだ
+    [/(?<![A-Za-z0-9.])(1|5|10)\s+(VIII|VII|VI|IV|V|III|II)(?![A-Za-z])/g, (_m: string, no: string, gen: string) => `${XPERIA_NO[no]}マーク${ROMAN[gen]}`],
+    [/OPPO\s*A5\s+/g, "オッポエーファイブ、"], [/OPPO/g, "オッポ"],
+    [/(?<![A-Za-z])sense(\d+)/g, (_m: string, d: string) => `センス${EN_NUM[d] ?? d}`], [/(?<![A-Za-z])wish(\d)/g, (_m: string, d: string) => `ウィッシュ${EN_NUM[d] ?? d}`],
     [/AQUOS\s+R(\d+)(\s+pro)?/g, (_m: string, d: string, pro?: string) => `アクオスアール${EN_NUM[d] ?? d}${pro ? "プロ" : ""}`],
     // Galaxy S26+ の「+」
     [/\b(S\d+)\+/g, "$1プラス"],

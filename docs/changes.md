@@ -507,3 +507,12 @@
 - 2026-12-07 iPad 第9世代（Dm5DO_wCWpA）公開後対応: 固定コメント投稿（Ugzc0Ex1vtQGMlGBFHV4AaABAg）・lib/videos.ts（ipad9Keep）登録・docs/videos.md 再生成。Surface（676件）・AirPods（1,405件）・Samsung Galaxy Tab（36件）の DB 在庫反映を確認済み（STATE.md から完了分を整理）
 - 2026-12-07 横動画サムネ刷新案を `longform/thumb-bf-finding.tsx` に追加（XR・XS: `thumb-X3.png`/`thumb-X4.png`、12 Pro・13 Pro: `thumb-P3.png`/`thumb-P4.png`）し、YouTube Studio で2本とも3案 A/B テスト（`8wRcYh7III8`・`bu9teN9Q5uU`）へ差し替え開始。`longform/clip-short.tsx` の `--hook` を2段大文字（最大132px）＋横帯カットイン（0.22秒スライドイン）へ改修し、`clip-ipad10wait.mp4` を再書き出し・12/7 18:00 公開予約（`uCldwIGMij8`・関連動画 `Dm5DO_wCWpA`）
 - 2026-12-08 Antigravity 作業後の状況確認と最新指標を ideas/2026-12-08.md に記録（予約2本・本番3ページ・指標）
+- 2026-12-08 Pixel 7a・8a の切り抜き（longform/2026-12-08-pixel7a-8a-keep/clip-pixel7a.mp4・33.6秒）を書き出し（未アップロード・12/9 18:00 予定）。次の横動画の案5件を ideas/2026-12-08-video-ideas.md に記録（未決定）。X のラベル確認は Windows の Chrome 未接続のため未実施
+- 2026-12-08 Pixel 7a の切り抜き（Syl_Dm2RTio・0:34）を 12/9 18:00 に公開予約（AI 利用「いいえ」・タグなし・科学と技術。関連動画 PnzihMV3q94 は公開前で未設定）。X 確認（読み取りのみ）: 12/6 の返信2件は自分の返信タブには出るが、相手の投稿の返信欄では折りたたみを開いても表示されない
+- 2026-12-08 SE2 動画の @スズキ-w9f さんのコメントに返信を投稿（ユーザー承認の文面）
+- 2026-12-08 Pixel 7a・8a（PnzihMV3q94）公開後対応: 固定コメントを投稿・固定（utm_campaign=pin_20261208）、切り抜き Syl_Dm2RTio の関連動画に設定（12/9 18:00 の予約は変更なし）、サムネ A/B は実行中（2案）、終了画面は設定済みを確認
+- 2026-12-08 PnzihMV3q94 を lib/videos.ts（pixel7a8aKeep・/pixel/pixel-7a と pixel-8a）に登録し docs/videos.md を再生成（未 push）。次の横動画は「Android あと何年」に決定、集計・更新期限の公式確認・構成案まで（longform/2026-12-10-android-how-long）
+- 2026-12-08 Xperia 1 VII・10 VII の更新期間の表示を「最低6年」→「最長6年」に修正（Sony の 25-0513 と 10 VII 製品ページで確認・lib/xperiaCatalog.ts・未 push）
+- 2026-12-08 横動画「Android あと何年」の台本第1稿（longform/2026-12-10-android-how-long/script.md・127行・目安8分台）を作成
+- 2026-12-08 SE2 の回（Mn2FL3O2lac）のコメント3件に返信を投稿（ユーザー承認済み）。「Android あと何年」は data.json・音声・静止画まで作成、読み上げに Xperia の番号・OPPO・sense の読みを追加（shorts/voice.ts）
+- 2026-12-08 「Android あと何年」を書き出し（8:16・-14.09 LUFS・ルール検査0件）、サムネ A/B（AN1 終了品980台／AN2 年単価4倍差）を作成。未アップロード

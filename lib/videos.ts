@@ -66,6 +66,8 @@ export const VIDEOS = {
   howLongSummary: { id: "_ees-4OS8j4", title: "iPhone 13・SE 3・12・11、あと何年使える？全19機種の答え｜電池交換か買い替えか一発判定【2026年12月】", minutes: 9, asOf: "2026-12-03", heading: "全19機種があと何年使えるかを動画で見る" },
   // 12/7 12:00 公開（iPad 第9世代 まだ使う？電池修理 1.6万円か、新品 A16・中古 Air 5・mini 6 か。/ipad/ipad-9th-gen に）
   ipad9Keep: { id: "Dm5DO_wCWpA", title: "iPad（第9世代）、まだ使う？電池修理1.6万円の答え｜新品A16が7.48万円・Air第5世代も7.1万円【2026年12月】", minutes: 8, asOf: "2026-12-05", heading: "iPad（第9世代）をまだ使うか・替えるかを動画で見る" },
+  // 12/8 12:00 公開（Pixel 7a・8a まだ使う？電池交換か Pixel 8a・8・9a か。/pixel/pixel-7a・pixel-8a に）
+  pixel7a8aKeep: { id: "PnzihMV3q94", title: "Pixel 7a・8a、まだ使う？保証5年と7年で1年あたり2.4倍差｜電池交換1.5万円かPixel 8・9aか【2026年12月】", minutes: 8, asOf: "2026-12-06", heading: "Pixel 7a・8a をまだ使うか・替えるかを動画で見る" },
 } satisfies Record<string, Video>;
 
 /**
@@ -99,6 +101,7 @@ export function videoForModel(model: string): Video | null {
   if (model === "MacBook Air M1") return VIDEOS.m1Air;
   if (model === "iPad (第9世代)") return VIDEOS.ipad9Keep;
   if (/^iPhone (1[12]( mini| Pro( Max)?)?|X[SR]?( Max)?|SE \(第[23]世代\))$/.test(model)) return VIDEOS.howOld;
+  if (model === "Pixel 7a" || model === "Pixel 8a") return VIDEOS.pixel7a8aKeep;
   // Pixel を1年あたりで比べた回（6・6 Pro・6a・7・7 Pro・7a・8・8 Pro・8a・9・9a・10・10a）
   if (/^Pixel ([6-9]( Pro)?|[6-9]a|10a?)$/.test(model)) return VIDEOS.pixelPerYear;
   return null;

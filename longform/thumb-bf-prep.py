@@ -129,6 +129,14 @@ SETS = {
                  cutline="iphone13-tora-flat-cutline.png", edges=(), layers="howlong-layers", bright=(1.25, 1.1), sat=1.1,
                  glow=(200, 215, 255, 0.45, 40), place={"hl-13": (250, -8, 1048, 132)}),
     "howlong": dict(layers="howlong-layers", stack={"hl-stack": [("hlxr", "hl-xr"), ("hl16", "hl-16"), ("hl13", "hl-13")]}),
+    # android（12/8）: Android あと何年。Galaxy Z Fold6 の画面（Miyako Fujimiya / CC BY 4.0・四隅を直線で切り抜き）と Pixel 8 背面（IXTA9839 / CC BY-SA 4.0）
+    "andzf": dict(dir=HERE / "assets" / "commons", src="galaxy-zfold6-open.jpg", cut="galaxy-zfold6-cut.png",
+                  cutline="galaxy-zfold6-cutline.png", edges=(), layers="android-layers", bright=(1.0, 1.02), sat=1.05,
+                  glow=(150, 190, 255, 0.4, 40), place={"and-zf": (350, 0, 872, 24)}),
+    "andp8": dict(dir=HERE / "assets" / "commons", src="pixel8-rose-rear.jpg", cut="pixel8-rose-cut.png",
+                  cutline="pixel8-rose-cut.png", edges=(), layers="android-layers", bright=(1.04, 1.03), sat=1.08,
+                  glow=(255, 190, 175, 0.45, 40), place={"and-p8": (215, -8, 988, 205)}),
+    "android": dict(layers="android-layers", stack={"and-stack": [("andzf", "and-zf"), ("andp8", "and-p8")]}),
 }
 SET = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--set=")), "bf")
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--set=")]

@@ -1,0 +1,229 @@
+{
+  "date": "2026-12-08",
+  "shops": 18,
+  "source": "script.md（data-query.log・集計 2026-12-08・18店）。更新期限は research-updates.md。公開の前日に取り直す",
+  "thumbnail": {
+    "lines": ["Android", "あと何年？"],
+    "badge": [{ "text": "更新終了" }, { "text": "約980台", "red": true }],
+    "footer": "Pixel・Galaxy・Xperia・AQUOS【2026年12月】"
+  },
+  "bgm": [
+    { "from": 1, "file": "longform/assets/sound/nandeshou.mp3", "vol": 0.094, "credit": "BGM: なんでしょう？ by KK（OpenTracks https://opentracks.com/bgm/detail/710）" },
+    { "from": 2, "file": "longform/assets/sound/pastel-house.mp3", "vol": 0.038, "credit": "BGM: パステルハウス by かずち（OpenTracks）" },
+    { "from": 10, "file": "longform/assets/sound/nichiyou-no-gogo.mp3", "vol": 0.091, "credit": "BGM: 日曜の午後 by KK（OpenTracks）" },
+    { "from": 12, "file": "longform/assets/sound/morning-loop.mp3", "vol": 0.046, "credit": "BGM: Morning by しゃろう（OpenTracks）" }
+  ],
+  "chapters": [
+    {
+      "title": "掘り出し物のXperia、実は更新が終わっていた",
+      "scene": {
+        "type": "problems",
+        "heading": "その掘り出し物、大丈夫？",
+        "who": "中古Xperia 検討中",
+        "img": "longform/assets/irasutoya/old-smartphone.png",
+        "items": [
+          { "text": "3万円台のXperia 10 V", "cue": "中古のXperia 10 V" },
+          { "text": "見た目はきれい", "cue": "その顔のとき" },
+          { "text": "実は今年6月で更新終了", "cue": "今年の6月で更新が終わってる" }
+        ],
+        "fx": [
+          { "cue": "すごい掘り出し物", "off": -0.3, "se": "dodon", "zoom": { "x": 0.06, "y": 0.88, "s": 2.4 }, "cut": true, "shake": 0.6, "overlay": "longform/assets/fx/burst-zunda.png" },
+          { "cue": "節穴だった", "after": true, "off": 0.05, "se": "sad" }
+        ]
+      }
+    },
+    {
+      "title": "先に答え：4つのグループ",
+      "scene": {
+        "type": "flow",
+        "heading": "あなたのAndroidはどれ？",
+        "q": "更新の期限は？",
+        "keepAll": true,
+        "branches": [
+          { "label": "もう終了", "answer": "年内に替える", "cue": "もう終わった機種なら" },
+          { "label": "2027年まで", "answer": "予算を用意", "cue": "2027年に切れるなら" },
+          { "label": "2028・29年", "answer": "電池交換", "cue": "2028年か2029年" },
+          { "label": "2030年以降", "answer": "そのまま", "cue": "2030年より先" }
+        ]
+      }
+    },
+    {
+      "title": "更新が切れると何が困る？",
+      "scene": {
+        "type": "photo",
+        "heading": "更新が切れるとどうなる？",
+        "src": "longform/assets/commons/pixel8a-front-hand.jpg",
+        "credit": "Miyako Fujimiya / CC BY 4.0（Wikimedia Commons）",
+        "points": [
+          { "text": "電話もLINEも使える", "cue": "電話もLINEも今まで通り" },
+          { "text": "弱点の修正が止まる", "cue": "止まるのは" },
+          { "text": "お金のアプリは注意", "cue": "お財布や銀行" },
+          { "text": "残りの年数も見る", "cue": "残りの年数もセット" }
+        ]
+      }
+    },
+    {
+      "title": "今のスマホの更新状況を確かめる方法",
+      "scene": {
+        "type": "screen",
+        "heading": "更新日の確かめ方 イメージ",
+        "title": "設定",
+        "rows": [
+          { "label": "Android バージョン" },
+          { "label": "セキュリティ", "value": "6月5日" },
+          { "label": "システム アップデート" }
+        ],
+        "points": [
+          { "row": 1, "text": "この日付を見る", "sub": "名前は機種で違う", "cue": "セキュリティアップデート" },
+          { "row": 2, "text": "まず更新を確認", "cue": "まず更新を確認" }
+        ]
+      }
+    },
+    {
+      "title": "Pixel：期限がいちばん分かりやすい",
+      "scene": {
+        "type": "years",
+        "heading": "Google公式のアップデート保証",
+        "start": 2021,
+        "end": 2035,
+        "today": 2026.9,
+        "todayLabel": "2026年12月",
+        "rows": [
+          { "label": "6・6 Pro", "from": 2021.8, "to": 2026.8, "after": "終了" },
+          { "label": "6a", "from": 2022.5, "to": 2027.5, "after": "2027/7" },
+          { "label": "7・7 Pro", "from": 2022.8, "to": 2027.8, "after": "2027/10" },
+          { "label": "7a", "from": 2023.4, "to": 2028.4, "after": "2028/5" },
+          { "label": "8", "from": 2023.8, "to": 2030.8, "after": "2030/10", "pick": true },
+          { "label": "8a", "from": 2024.4, "to": 2031.4, "after": "2031/5" },
+          { "label": "9a", "from": 2025.3, "to": 2032.3, "after": "2032/4" }
+        ]
+      }
+    },
+    {
+      "title": "Galaxy：上の機種は7年、Aシリーズは要注意",
+      "scene": {
+        "type": "table",
+        "heading": "Galaxyの更新期間",
+        "columns": ["機種", "期間", "区切り"],
+        "emphasis": [2],
+        "rows": [
+          { "cells": ["S24・S25・S26", "7年", "2031年〜"], "cue": "S24から後の上位機種" },
+          { "cells": ["Z Fold6・Flip6〜", "7年", "2031年〜"], "cue": "Z Fold6とFlip6" },
+          { "cells": ["S22・Z4", "5年", "2027年"], "cue": "S22とZ Fold4" },
+          { "cells": ["S23・Z5", "5年", "2028年"], "cue": "S23やFold5" },
+          { "cells": ["Aシリーズ", "案内なし", "不明"], "cue": "日本向けには年数の案内がない" }
+        ]
+      }
+    },
+    {
+      "title": "Xperia・AQUOS：終わった機種が今も売られている",
+      "scene": {
+        "type": "table",
+        "heading": "更新が終わった機種の中古在庫",
+        "columns": ["機種", "中古在庫"],
+        "emphasis": [1],
+        "rows": [
+          { "cells": ["Xperia 10 V", "205件"], "cue": "冒頭のXperia" },
+          { "cells": ["Xperia 5 IV", "109件"], "cue": "5 IVや1 IV" },
+          { "cells": ["AQUOS sense7", "94件"], "cue": "sense7とwish3も終了" },
+          { "cells": ["AQUOS wish3", "116件"], "cue": "sense7とwish3も終了" },
+          { "cells": ["Pixel 6系などを含め合計", "約980件"], "cue": "値札には期限" },
+          { "cells": ["wish2 ドコモ版", "2027/3まで"], "cue": "ドコモ版は2027年" },
+          { "cells": ["wish2 au・ワイモバ版", "終了"], "cue": "ドコモ版は2027年" }
+        ]
+      }
+    },
+    {
+      "title": "Xperia・AQUOSのこれから",
+      "scene": {
+        "type": "years",
+        "heading": "Xperia・AQUOSはいつまで？",
+        "start": 2023,
+        "end": 2035,
+        "today": 2026.9,
+        "todayLabel": "2026年12月",
+        "rows": [
+          { "label": "wish4", "from": 2024.5, "to": 2027.5, "after": "2027/6", "pick": true },
+          { "label": "10 VI", "from": 2024.5, "to": 2028.5, "after": "2028/6" },
+          { "label": "sense8", "from": 2023.9, "to": 2028.8, "after": "2028/10" },
+          { "label": "sense9", "from": 2024.9, "to": 2029.8, "after": "2029/10" },
+          { "label": "sense10", "from": 2025.9, "to": 2030.8, "after": "2030/10" },
+          { "label": "10 VII", "from": 2025.8, "to": 2031.6, "after": "2031/8" }
+        ]
+      }
+    },
+    {
+      "title": "OPPO・Xiaomi：分かることと分からないこと",
+      "scene": {
+        "type": "table",
+        "heading": "OPPO・Xiaomiの更新期間",
+        "columns": ["機種", "セキュリティ更新"],
+        "emphasis": [1],
+        "rows": [
+          { "cells": ["OPPOの公式一覧の機種", "初出荷から3年"], "cue": "公式の一覧に載る機種" },
+          { "cells": ["OPPO Find X8", "6年"], "cue": "Find X8" },
+          { "cells": ["Redmi Note 15", "6年"], "cue": "Redmi Note 15は6年" },
+          { "cells": ["その他の多くのXiaomi", "期限が不明"], "cue": "多くの機種は期限" }
+        ]
+      }
+    },
+    {
+      "title": "安い機種ほど、1年あたりは高い？",
+      "scene": {
+        "type": "table",
+        "heading": "1年あたりの値段 当チャンネル計算",
+        "columns": ["機種", "中古相場", "1年あたり"],
+        "emphasis": [2],
+        "rows": [
+          { "cells": ["Pixel 6a", "約3.0万円", "約5.1万円"], "cue": "Pixel 6aは約3万円" },
+          { "cells": ["Pixel 7a", "約3.9万円", "約2.8万円"], "cue": "年5万円超え" },
+          { "cells": ["Galaxy S24", "約7.5万円", "約1.7万円"], "cue": "Galaxy S24は約1.7万円" },
+          { "cells": ["AQUOS sense9", "約4.4万円", "約1.5万円"], "cue": "sense9は年に" },
+          { "cells": ["Pixel 8a", "約5.2万円", "約1.2万円"], "cue": "Pixel 8aは、1年あたり" }
+        ]
+      }
+    },
+    {
+      "title": "替えるなら予算でこの4台",
+      "scene": {
+        "type": "table",
+        "heading": "予算で選ぶ4台",
+        "columns": ["中古相場", "機種", "更新の期限"],
+        "emphasis": [1],
+        "rows": [
+          { "cells": ["約2.5万円", "OPPO A5 5G", "出荷から3年"], "cue": "とにかく安く" },
+          { "cells": ["約4.4万円", "AQUOS sense9", "2029/10"], "cue": "日本のメーカー" },
+          { "cells": ["約4.9万円", "Pixel 8", "2030/10"], "cue": "約5万円でPixel 8" },
+          { "cells": ["約7.5万円", "Galaxy S24", "7年"], "cue": "約7.5万円のGalaxy" }
+        ]
+      }
+    },
+    {
+      "title": "まとめ：ずんだもんの決断",
+      "scene": {
+        "type": "flow",
+        "heading": "あなたのAndroidはどれ？",
+        "q": "更新の期限は？",
+        "keepAll": true,
+        "branches": [
+          { "label": "もう終了", "answer": "年内に替える" },
+          { "label": "2027年まで", "answer": "予算を用意" },
+          { "label": "2028・29年", "answer": "電池交換" },
+          { "label": "2030年以降", "answer": "そのまま", "pick": true }
+        ],
+        "stamp": { "text": "Pixel 8／に決定", "cue": "ぼくは決めたのだ", "x": 0.915, "y": 0.8, "size": 140 }
+      }
+    },
+    {
+      "title": "次におすすめの動画",
+      "scene": {
+        "type": "endScreen",
+        "heading": "次はこちらの動画がおすすめ",
+        "videos": [
+          { "id": "PnzihMV3q94", "title": "Pixel 7a・8a、まだ使う？保証5年と7年で1年あたり2.4倍差" },
+          { "id": "_ees-4OS8j4", "title": "iPhone 13・SE 3・12・11、あと何年使える？" }
+        ]
+      }
+    }
+  ]
+}
