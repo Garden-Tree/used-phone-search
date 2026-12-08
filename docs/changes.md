@@ -516,3 +516,4 @@
 - 2026-12-08 横動画「Android あと何年」の台本第1稿（longform/2026-12-10-android-how-long/script.md・127行・目安8分台）を作成
 - 2026-12-08 SE2 の回（Mn2FL3O2lac）のコメント3件に返信を投稿（ユーザー承認済み）。「Android あと何年」は data.json・音声・静止画まで作成、読み上げに Xperia の番号・OPPO・sense の読みを追加（shorts/voice.ts）
 - 2026-12-08 「Android あと何年」を書き出し（8:16・-14.09 LUFS・ルール検査0件）、サムネ A/B（AN1 終了品980台／AN2 年単価4倍差）を作成。未アップロード
+- 2026-12-08 夜 上記の Pixel 7a・8a の動画登録と Xperia の表記修正を push（efbfd45）。本番反映は次の定期ビルド（12/9 朝）で、未確認
