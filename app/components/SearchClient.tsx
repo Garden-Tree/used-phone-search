@@ -9,6 +9,8 @@ import PickPair from '@/app/components/PickPair';
 import SortSelect from '@/app/components/SortSelect';
 import FilterPanel, { useUpdateParams } from '@/app/components/FilterPanel';
 import AdDisclosure from '@/app/components/AdDisclosure';
+import SearchSuggest, { type SuggestItem } from '@/app/components/SearchSuggest';
+import { SEARCH_INPUT_ID } from '@/app/components/HeaderSearchLink';
 import SimTile from '@/app/components/SimTile';
 import ChargerNote from '@/app/components/ChargerNote';
 import { missingCharger } from '@/lib/watchCatalog';
@@ -26,6 +28,9 @@ import { ranksAtLeast } from '@/lib/rankFilter';
  * 検索ページの中身（静的書き出し版）。ビルド時に書き出した機種ごとの在庫 JSON（lib/searchData.ts）を読み込み、
  * 絞り込み・並べ替え・続きの表示をすべてブラウザで行う。URL のパラメータは DB 版の検索ページと同じ
  */
+
+// 機種名の入力欄の候補（12/9〜。在庫数は持たない＝「相場を見る ›」。ヘッダーの虫眼鏡もここへ移動する）
+const SUGGEST_ITEMS: SuggestItem[] = ALL_DEVICE_PAGE_MODELS.map((m) => [m, modelPagePath(m), 0]);
 
 const PAGE_SIZE = 20;
 const DATA_DIR = '/data/inventory';
@@ -321,6 +326,7 @@ export default function SearchClient({ activeShopNames }: { activeShopNames?: st
             <h1 className="text-xl font-bold leading-tight">{heading}</h1>
             <AdDisclosure compact />
           </div>
+          <SearchSuggest items={SUGGEST_ITEMS} inputId={SEARCH_INPUT_ID} placeholder="機種名で探す（例: iPhone 15 Pro）" />
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
             <p className="text-[13px] text-ink-sub">
               {all ? (
@@ -416,9 +422,26 @@ export default function SearchClient({ activeShopNames }: { activeShopNames?: st
               <ResultsSkeleton />
             )
           ) : devices.length === 0 ? (
-            <div className="text-center py-16 bg-white rounded-xl border border-line">
-              <p className="text-ink-sub">在庫が見つかりませんでした。</p>
-              <p className="text-sm text-ink-mute mt-2">条件を変更して検索してみてください。</p>
+            <div className="text-center py-12 px-4 bg-white rounded-xl border border-line">
+              {modelQuery && total === 0 ? (
+                <>
+                  <p className="text-ink-sub">「{modelQuery}」は掲載していない機種です。</p>
+                  <p className="text-sm text-ink-mute mt-2">下の種類から探すか、上の入力欄で別の機種名を試してください。</p>
+                  <div className="flex flex-wrap justify-center gap-2 mt-4">
+                    {SEARCH_DEVICES.map((d) => (
+                      <Link key={d.key} href={`/search?device=${d.key}`} rel="nofollow"
+                        className="h-9 px-3.5 inline-flex items-center rounded-full text-[13px] font-medium border bg-white border-gray-300 text-gray-700 hover:border-brand-600 hover:text-brand-600">
+                        {d.label}
+                      </Link>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <>
+                  <p className="text-ink-sub">在庫が見つかりませんでした。</p>
+                  <p className="text-sm text-ink-mute mt-2">条件を変更して検索してみてください。</p>
+                </>
+              )}
             </div>
           ) : (
             <>
@@ -515,6 +538,7 @@ export function SearchFallback() {
       <section className="bg-white border-b border-line">
         <div className="max-w-[1360px] mx-auto px-4 pt-3.5 pb-3 flex flex-col gap-2">
           <div className={`h-7 w-56 max-w-full rounded ${bar}`} aria-hidden="true" />
+          <div className={`h-12 w-full rounded-xl ${bar}`} aria-hidden="true" />
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
             {/* 幅 375px 前後では、Web フォントに替わると下のボタンが次の行へ回る（本物も同じ）。
                 フォントの差し替えでずれないよう、狭い画面では最初から次の行に置く */}

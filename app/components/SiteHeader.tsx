@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Search } from "lucide-react";
+import HeaderSearchLink from "@/app/components/HeaderSearchLink";
 
 /**
  * ロゴ（案1・10/23〜。決まりは docs/design.md）。紺の帯なので反転版:
@@ -28,9 +28,7 @@ export default function SiteHeader({ label }: { label?: string }) {
             <span className="text-[10px] text-brand-200 tracking-[0.08em] leading-tight">by ガデログ</span>
           </span>
         </Link>
-        <Link href="/search" aria-label="在庫を検索" className="w-11 h-11 flex items-center justify-center text-white hover:text-brand-200">
-          <Search className="w-[22px] h-[22px]" aria-hidden="true" />
-        </Link>
+        <HeaderSearchLink />
       </div>
     </header>
   );
