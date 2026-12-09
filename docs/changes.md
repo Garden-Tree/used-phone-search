@@ -525,3 +525,4 @@
 - 2026-12-09 Android 回サムネ（AN1・AN2）の文字を大きく（Android 196px・あと何年？208px・札136px）。写真に被ってOKの方針を youtube-thumbnail スキルに追記
 - 12/9: Android あと何年の切り抜きショート（kzWavhMjfzk・18.6秒・安いほど損？区間 388.5-402.8・上部 thumb-AN1）を Studio に 12/10 18:00 予約（ユーザー指示で当初の12/9 21:00 から変更）。関連動画は長尺公開（12/10 12:00）後に I1Y3rtIoQys を設定
 - 12/9: /search に機種名の入力欄（SearchSuggest）を追加、ヘッダーの虫眼鏡は /search 上で入力欄へ移動（HeaderSearchLink）、掲載のない機種名は「掲載していない機種です」＋種類リンク。Clarity の /search デッドクリック1位（虫眼鏡）対策。型検査・lint のみ確認（dev サーバーは D: ジャンクションで 500 のため画面は未確認）。在庫カードの電池文字は全体が <a> で原因不明のため未対応
+- 12/9: /search 入力欄のプレースホルダーを「機種名（例: iPhone 15）」に短縮（スマホ幅で文字が切れたため）。ローカル確認は next dev --webpack なら動く（Turbopack は D: ジャンクションで 500）。表示確認は仮の在庫JSONを public/data/inventory に置いて行い、終わったら削除

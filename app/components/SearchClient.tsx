@@ -326,7 +326,7 @@ export default function SearchClient({ activeShopNames }: { activeShopNames?: st
             <h1 className="text-xl font-bold leading-tight">{heading}</h1>
             <AdDisclosure compact />
           </div>
-          <SearchSuggest items={SUGGEST_ITEMS} inputId={SEARCH_INPUT_ID} placeholder="機種名で探す（例: iPhone 15 Pro）" />
+          <SearchSuggest items={SUGGEST_ITEMS} inputId={SEARCH_INPUT_ID} placeholder="機種名（例: iPhone 15）" />
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
             <p className="text-[13px] text-ink-sub">
               {all ? (
