@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "shops": 18,
-  "source": "script.md（data-query.log・集計 2026-12-08・18店）。更新期限は research-updates.md。公開の前日に取り直す",
+  "source": "script.md（data-query.log・集計 2026-12-09・18店）。更新期限は research-updates.md。公開の前日に取り直す",
   "thumbnail": {
     "lines": ["Android", "あと何年？"],
-    "badge": [{ "text": "更新終了" }, { "text": "約980台", "red": true }],
+    "badge": [{ "text": "更新終了" }, { "text": "約1,000台", "red": true }],
     "footer": "Pixel・Galaxy・Xperia・AQUOS【2026年12月】"
   },
   "bgm": [
@@ -22,8 +22,8 @@
         "who": "中古Xperia 検討中",
         "img": "longform/assets/irasutoya/old-smartphone.png",
         "items": [
-          { "text": "3万円台のXperia 10 V", "cue": "中古のXperia 10 V" },
-          { "text": "見た目はきれい", "cue": "その顔のとき" },
+          { "text": "3万円台のXperia 10 V", "cue": "中古のXperia 10 V", "say": "中古のXperia" },
+          { "text": "見た目はきれい", "cue": "きれいで3万円台", "say": "きれいで" },
           { "text": "実は今年6月で更新終了", "cue": "今年の6月で更新が終わってる" }
         ],
         "fx": [
@@ -107,11 +107,11 @@
         "columns": ["機種", "期間", "区切り"],
         "emphasis": [2],
         "rows": [
-          { "cells": ["S24・S25・S26", "7年", "2031年〜"], "cue": "S24から後の上位機種" },
-          { "cells": ["Z Fold6・Flip6〜", "7年", "2031年〜"], "cue": "Z Fold6とFlip6" },
           { "cells": ["S22・Z4", "5年", "2027年"], "cue": "S22とZ Fold4" },
           { "cells": ["S23・Z5", "5年", "2028年"], "cue": "S23やFold5" },
-          { "cells": ["Aシリーズ", "案内なし", "不明"], "cue": "日本向けには年数の案内がない" }
+          { "cells": ["S24・S25・S26", "7年", "2031年〜"], "cue": "一気に延びて7年" },
+          { "cells": ["Z Fold6・Flip6〜", "7年", "2031年〜"], "cue": "Z Fold6とFlip6" },
+          { "cells": ["A25（日本版）", "案内なし", "不明"], "cue": "いつまでという案内" }
         ]
       }
     },
@@ -120,16 +120,16 @@
       "scene": {
         "type": "table",
         "heading": "更新が終わった機種の中古在庫",
-        "columns": ["機種", "中古在庫"],
+        "columns": ["機種", "在庫・期限"],
         "emphasis": [1],
         "rows": [
-          { "cells": ["Xperia 10 V", "205件"], "cue": "冒頭のXperia" },
-          { "cells": ["Xperia 5 IV", "109件"], "cue": "5 IVや1 IV" },
-          { "cells": ["AQUOS sense7", "94件"], "cue": "sense7とwish3も終了" },
-          { "cells": ["AQUOS wish3", "116件"], "cue": "sense7とwish3も終了" },
-          { "cells": ["Pixel 6系などを含め合計", "約980件"], "cue": "値札には期限" },
-          { "cells": ["wish2 ドコモ版", "2027/3まで"], "cue": "ドコモ版は2027年" },
-          { "cells": ["wish2 au・ワイモバ版", "終了"], "cue": "ドコモ版は2027年" }
+          {"cells": ["Xperia 10 V", "208台"], "cue": "10 Vは中古に200台"},
+          {"cells": ["Xperia 5 IV", "115台"], "cue": "5 IVも100台"},
+          {"cells": ["AQUOS sense7", "94台"], "cue": "sense7は約90台"},
+          {"cells": ["AQUOS wish3", "110台"], "cue": "wish3は約110台"},
+          {"cells": ["Pixel 6系などを含め合計", "約1,000台"], "cue": "合わせると約1,000台"},
+          {"cells": ["wish2 ドコモ版", "2027/3まで"], "cue": "ドコモ版は2027年"},
+          {"cells": ["wish2 au・ワイモバ版", "終了"], "cue": "auとワイモバイル版"}
         ]
       }
     },
@@ -143,12 +143,14 @@
         "today": 2026.9,
         "todayLabel": "2026年12月",
         "rows": [
-          { "label": "wish4", "from": 2024.5, "to": 2027.5, "after": "2027/6", "pick": true },
-          { "label": "10 VI", "from": 2024.5, "to": 2028.5, "after": "2028/6" },
-          { "label": "sense8", "from": 2023.9, "to": 2028.8, "after": "2028/10" },
-          { "label": "sense9", "from": 2024.9, "to": 2029.8, "after": "2029/10" },
-          { "label": "sense10", "from": 2025.9, "to": 2030.8, "after": "2030/10" },
-          { "label": "10 VII", "from": 2025.8, "to": 2031.6, "after": "2031/8" }
+          {"label": "1 V・5 V", "from": 2023.5, "after": "3年経過", "cue": "案内の3年がもう過ぎる"},
+          {"label": "wish4", "from": 2024.5, "to": 2027.5, "after": "2027/6", "pick": true, "cue": "AQUOS wish4"},
+          {"label": "10 VI", "from": 2024.5, "to": 2028.5, "after": "2028/6", "cue": "10 VIが2028年"},
+          {"label": "sense8", "from": 2023.9, "to": 2028.8, "after": "2028/10", "cue": "sense8が同じ年"},
+          {"label": "sense9", "from": 2024.9, "to": 2029.8, "after": "2029/10", "cue": "sense9は2029年"},
+          {"label": "sense10", "from": 2025.9, "to": 2030.8, "after": "2030/10", "cue": "sense10は2030年"},
+          {"label": "10 VII", "from": 2025.8, "to": 2031.6, "after": "2031/8", "cue": "10 VIIは2031年"},
+          {"label": "1 VII", "from": 2025.5, "to": 2031.5, "after": "最長6年", "cue": "1 VIIも最長6年"}
         ]
       }
     },
@@ -175,11 +177,11 @@
         "columns": ["機種", "中古相場", "1年あたり"],
         "emphasis": [2],
         "rows": [
-          { "cells": ["Pixel 6a", "約3.0万円", "約5.1万円"], "cue": "Pixel 6aは約3万円" },
-          { "cells": ["Pixel 7a", "約3.9万円", "約2.8万円"], "cue": "年5万円超え" },
-          { "cells": ["Galaxy S24", "約7.5万円", "約1.7万円"], "cue": "Galaxy S24は約1.7万円" },
-          { "cells": ["AQUOS sense9", "約4.4万円", "約1.5万円"], "cue": "sense9は年に" },
-          { "cells": ["Pixel 8a", "約5.2万円", "約1.2万円"], "cue": "Pixel 8aは、1年あたり" }
+          { "say": "Pixel 6a", "cells": ["Pixel 6a", "約3.0万円", "約5.1万円"] },
+          { "say": "Pixel 7a", "cells": ["Pixel 7a", "約3.6万円", "約2.5万円"] },
+          { "say": "S24", "cells": ["Galaxy S24", "約7.5万円", "約1.7万円"] },
+          { "say": "sense9", "cells": ["AQUOS sense9", "約4.4万円", "約1.5万円"] },
+          { "say": "Pixel 8a", "cells": ["Pixel 8a", "約5.1万円", "約1.2万円"] }
         ]
       }
     },

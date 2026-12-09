@@ -2191,6 +2191,8 @@ export function frameAt(tl: Timeline, t: number, opts: FrameOpts = {}): ReactEle
   const spkDy = speakerDy(anim.spk, opts.level ?? 0);
   // 土台（layer: "base"）では、話している人の立ち絵（立ち絵があるとき）と縁の線を描かない
   const base0 = opts.layer === "base";
+  // 章の頭に出ている項目が1つもない表は、半透明で寄せると灰色の板に見える（12/9 ユーザー）。不透明のまま寄せる
+  const blankStart = ch.scene.type === "table" && !Object.entries(ch.scene.reveal).some(([k, r]) => k.startsWith("item:") && r <= 0);
   return (
     <div style={{ display: "flex", position: "relative", width: W, height: H, background: C.bg, fontFamily: "Noto Sans JP" }}>
       {/* 左上: カードの見出し（12/6〜。章の帯の代わり。bigNumber・終了画面は自分の中に大きな見出しを持つので出さない） */}
@@ -2198,7 +2200,7 @@ export function frameAt(tl: Timeline, t: number, opts: FrameOpts = {}): ReactEle
         <div style={{ display: "flex", position: "absolute", left: CARD.x + 8, top: HEADER.y - 4, height: HEADER.h, alignItems: "center", fontSize: fit(ch.scene.heading, W - CARD.x * 2 - 420, cap(52), MIN_FONT, "見出し"), fontWeight: 900, color: C.white }}>{ch.scene.heading}</div>
       ) : null}
       <div style={{ display: "flex", position: "absolute", right: (L.headerX ?? 40) + 8, top: HEADER.y + 16, fontSize: MIN_FONT, fontWeight: 900, color: C.url }}>used.gadelog.com</div>
-      <div style={{ ...col, position: "absolute", left: CARD.x, top: CARD.y, width: CARD.w, height: CARD.h, padding: CARD.pad, background: C.white, borderRadius: 24, ...(opts.camera ? { overflow: "hidden" } : {}), ...(() => { const f = slideFrame(ch, t); return f === undefined ? {} : { transform: `translateX(${Math.round(SLIDE_PX * (1 - easeOut(f / SLIDE_F)))}px)`, opacity: 0.35 + 0.65 * easeOut(f / SLIDE_F) }; })() }}>
+      <div style={{ ...col, position: "absolute", left: CARD.x, top: CARD.y, width: CARD.w, height: CARD.h, padding: CARD.pad, background: C.white, borderRadius: 24, ...(opts.camera ? { overflow: "hidden" } : {}), ...(() => { const f = slideFrame(ch, t); return f === undefined ? {} : { transform: `translateX(${Math.round(SLIDE_PX * (1 - easeOut(f / SLIDE_F)))}px)`, opacity: blankStart ? 1 : 0.35 + 0.65 * easeOut(f / SLIDE_F) }; })() }}>
         {opts.camera ? (
           <div style={{ ...col, width: "100%", height: "100%", transform: `translate(${opts.camera.x}px, ${opts.camera.y}px) scale(${opts.camera.scale})`, transformOrigin: "center center" }}>
             <SceneBody ch={scene} t={local} />

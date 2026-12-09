@@ -145,7 +145,7 @@ function itemWords(scene: SceneData): Record<string, string | null> {
     case "bigNumber": scene.items.forEach((it, i) => (out[`item:${i}`] = keywordOf(it.label))); break;
     case "checklist": scene.items.forEach((it, i) => (out[`item:${i}`] = keywordOf(it.text.split(" → ").pop()))); break;
     case "bars": case "pairs": scene.rows.forEach((r, i) => (out[`item:${i}`] = (r as { say?: string }).say ?? keywordOf(r.label))); break;
-    case "table": scene.rows.forEach((r, i) => (out[`item:${i}`] = keywordOf(r.cells[0]))); break;
+    case "table": scene.rows.forEach((r, i) => (out[`item:${i}`] = (r as { say?: string }).say ?? keywordOf(r.cells[0]))); break;
     case "photo": (scene.points ?? []).forEach((it, i) => (out[`item:${i}`] = (it as { say?: string }).say ?? keywordOf(it.text))); break;
     case "gauges": scene.items.forEach((it, i) => (out[`item:${i}`] = keywordOf(it.label))); break;
     case "screen": (scene.points ?? []).forEach((it, i) => (out[`item:${i}`] = keywordOf(it.text))); break;
@@ -216,7 +216,8 @@ function resolveReveal(scene: SceneData, lines: TimelineLine[], chStart: number,
   if (scene.type === "lineup") scene.items.forEach((it, i) => { words[`item:${i}`] = it.cue ?? null; find(`item:${i}`, it.cue); });
   if (scene.type === "trend") { words.draw = scene.draw ?? null; find("draw", scene.draw); if (scene.callout) reveal.callout = round((reveal.draw ?? 0) + 2.4); } // 2.4 = scenes.tsx の TREND_SEC
   if (scene.type === "flow") scene.branches.forEach((b, i) => find(`item:${i}`, b.cue));
-  if (scene.type === "problems") scene.items.forEach((it, i) => find(`item:${i}`, it.cue));
+  // problems は say（台詞の中の言葉）があれば、その位置まで遅らせる＝同じ台詞に2項目あっても上から順に出る（12/9）
+  if (scene.type === "problems") scene.items.forEach((it, i) => { const sy = (it as { say?: string }).say; if (sy) words[`item:${i}`] = sy; find(`item:${i}`, it.cue); });
   if (scene.type === "years") { scene.rows.forEach((r, i) => find(`item:${i}`, r.cue)); words.sweep = scene.sweep ?? null; find("sweep", scene.sweep); if (scene.divider?.cue) find("divider", scene.divider.cue); }
   if (scene.type === "costs") { scene.items.forEach((it, i) => find(`item:${i}`, it.cue)); if (scene.diff) { words.diff = scene.diff.cue ?? null; find("diff", scene.diff.cue); } }
   if (scene.type === "checklist") scene.items.forEach((it, i) => { if (it.checkCue) { words[`check:${i}`] = null; find(`check:${i}`, it.checkCue); } });

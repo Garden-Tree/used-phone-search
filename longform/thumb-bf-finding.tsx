@@ -424,16 +424,16 @@ const px = (tag: string, size = 116) => (
 );
 const px1 = px("年単価2.4倍差", 112), px2 = px("電池1.5万円", 124);
 
-// ---- android（2026-12-10-android-how-long・12/8）: A/B は札だけ変える。980台＝data-query.log の更新終了の在庫、4倍＝1年あたり 6a 約5.1万円／8a 約1.2万円
+// ---- android（2026-12-10-android-how-long・12/8）: A/B は札だけ変える。1000台＝data-query.log（12/9）の更新終了の在庫 1,009件、4倍＝1年あたり 6a 約5.1万円／8a 約1.2万円
 const an = (tag: string) => (
   <Frame>
     <Layer name="and-stack" />
-    <T x={EDGE + 8} y={60}><Outlined text="Android" size={150} color={WHITE} w={7} spacing={-6} /></T>
-    <T x={EDGE + 6} y={236}><Outlined text="あと何年？" size={162} color={YELLOW} w={9} spacing={-10} /></T>
-    <Tag x={EDGE} y={465} text={tag} size={112} color={RED} pad={16} spacing={-6} />
+    <T x={EDGE + 12} y={50}><Outlined text="Android" size={196} color={WHITE} w={8} spacing={-8} /></T>
+    <T x={EDGE + 9} y={248}><Outlined text="あと何年？" size={208} color={YELLOW} w={10} spacing={-12} /></T>
+    <Tag x={EDGE + 3} y={480} text={tag} size={136} color={RED} pad={18} spacing={-7} />
   </Frame>
 );
-const an1 = an("終了品980台"), an2 = an("年単価4倍差");
+const an1 = an("終了品1000台"), an2 = an("年単価4倍差");
 
 (async () => {
   const fonts = await notoSansJp(readFileSync(__filename, "utf8"));
