@@ -234,6 +234,9 @@ iPhone SE（第3世代）の店ごとの在庫と値段（毎日更新）: https
 
 サムネイル画像：iPhone 15＝Ka Kit Pang / Public domain（https://commons.wikimedia.org/wiki/File:Apple_iPhone_15.jpeg）
 
+中古スマホにするなら回線も見直す
+楽天モバイル（Rakuten最強プラン 月1,078円〜・税込・12/2 公式で確認）【PR】: https://hb.afl.rakuten.co.jp/hsc/58858f0c.304dd67c.566a1a2e.942e4aef/?link_type=text&rafst=rmn&ut=eyJwYWdlIjoic2hvcCIsInR5cGUiOiJ0ZXh0IiwiY29sIjoxLCJjYXQiOjEsImJhbiI6Im5hbWUiLCJhbXAiOmZhbHNlfQ%3D%3D
+
 #中古iPhone #iPhone15 #iPhone13 #iPhoneSE
 ```
 
