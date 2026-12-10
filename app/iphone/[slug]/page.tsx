@@ -85,8 +85,11 @@ import { searchRel } from "@/lib/searchRel";
 
 // スクレイパーの後にビルドするので、在庫はその時点のもの
 
-/** Google の表示減の検証で 10/19 の版の構成に近づける機種（11/12〜・2週で判定） */
-const LEGACY_LAYOUT_MODELS = new Set(["iPad Pro 11インチ (第3世代)"]);
+/**
+ * Google の表示減の検証で 10/19 の版の構成に近づける機種（11/12〜12/10）。
+ * 12/10 判定で終了: iPad Pro 11 第3世代は表示 55→2（10/15-11/11 → 11/13-12/7）で、軽くしても戻らなかった（サイト全体は -42%）。いまは空
+ */
+const LEGACY_LAYOUT_MODELS = new Set<string>();
 
 /** 選び方ガイド（/<種類>/guide）がある種類と、その呼び名 */
 const GUIDE_KINDS: Partial<Record<string, string>> = { iphone: "iPhone", ipad: "iPad", mac: "Mac", watch: "Apple Watch", galaxy: "Galaxy", pixel: "Pixel" };

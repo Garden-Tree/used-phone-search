@@ -534,3 +534,4 @@
 - 12/10: direct 増加の内訳（アプリ内 Safari・リピーター）と AIO・SEO の確認状況を記録（ideas/2026-12-10.md「18:30」）。変更なし
 - 12/10: AI 検索の週次確認（12/7 分）を実施。ChatGPT 7/14・GSC 生成 AI 1,743表示・Bing 引用 -18%。ideas/2026-12-10.md「19:30」。変更なし・対応案のみ
 - 12/10 AI 検索の確認から2つ（本文は変えず、検索向けの情報だけ）: ①iPhone 同士の比較ページの meta description 末尾と構造化データ alternateName に「アイフォン15とアイフォン16の違い」型のカタカナ表記（GSC で「アイフォン16と15の違い」など約40位・計36表示）②/galaxy の description に「型落ちの旧モデルも含め」、/galaxy と /galaxy/guide の構造化データ alternateName に「型落ちGalaxy（ギャラクシー）」（「galaxy/ギャラクシー 型落ち おすすめ」約43位・計18表示）。判定は 12/24 に同じクエリの順位
+- 12/10 夜: GSC 登録10件（Surface・Galaxy Tab）、iPad Pro 11 第3世代の検証を終了して通常の構成へ（表示 55→2 で効果なし）、横動画「同じiPhoneでも店で1.5万円違う」の構成案・台本、STATE.md 短縮
