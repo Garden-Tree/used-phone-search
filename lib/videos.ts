@@ -68,6 +68,8 @@ export const VIDEOS = {
   ipad9Keep: { id: "Dm5DO_wCWpA", title: "iPad（第9世代）、まだ使う？電池修理1.6万円の答え｜新品A16が7.48万円・Air第5世代も7.1万円【2026年12月】", minutes: 8, asOf: "2026-12-05", heading: "iPad（第9世代）をまだ使うか・替えるかを動画で見る" },
   // 12/8 12:00 公開（Pixel 7a・8a まだ使う？電池交換か Pixel 8a・8・9a か。/pixel/pixel-7a・pixel-8a に）
   pixel7a8aKeep: { id: "PnzihMV3q94", title: "Pixel 7a・8a、まだ使う？保証5年と7年で1年あたり2.4倍差｜電池交換1.5万円かPixel 8・9aか【2026年12月】", minutes: 8, asOf: "2026-12-06", heading: "Pixel 7a・8a をまだ使うか・替えるかを動画で見る" },
+  // 12/10 12:00 公開（Android のアップデート期限。Pixel 以外の Android 機種ページと Pixel の動画がない機種に）
+  androidHowLong: { id: "I1Y3rtIoQys", title: "Android、あと何年使える？Pixel・Galaxy・Xperia・AQUOSの期限まとめ【2026年12月】", minutes: 8, asOf: "2026-12-09", heading: "Android のアップデートがあと何年続くかを動画で見る" },
 } satisfies Record<string, Video>;
 
 /**
@@ -104,5 +106,7 @@ export function videoForModel(model: string): Video | null {
   if (model === "Pixel 7a" || model === "Pixel 8a") return VIDEOS.pixel7a8aKeep;
   // Pixel を1年あたりで比べた回（6・6 Pro・6a・7・7 Pro・7a・8・8 Pro・8a・9・9a・10・10a）
   if (/^Pixel ([6-9]( Pro)?|[6-9]a|10a?)$/.test(model)) return VIDEOS.pixelPerYear;
+  // Android のアップデート期限の回（スマホのみ。Galaxy Tab・Watch は除く）
+  if (/^(Pixel (?!Watch)|Galaxy (?!Tab|Watch)|Xperia |AQUOS |OPPO |Xiaomi )/.test(model)) return VIDEOS.androidHowLong;
   return null;
 }

@@ -62,7 +62,7 @@
 ## 次の優先タスク
 
 ```
-1. 横動画「Android あと何年」（I1Y3rtIoQys）: 12/10 12:00 公開予約済み（切り抜き kzWavhMjfzk は 12/10 18:00・関連動画は公開後に設定） → 公開後に固定コメント・`lib/videos.ts` 登録・`video-index.ts`
+1. 12/12: Android あと何年（I1Y3rtIoQys・12/10 公開）の48時間再生を iPhone 回と比べ、非 iPhone の横動画を続けるか判断
 ```
 
 ## 有効期限

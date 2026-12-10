@@ -529,3 +529,4 @@
 - 12/9: 収益確認（A8・楽天・VC・Amazon）と Android 横動画の完成版音声の文字起こし照合。結果は ideas/2026-12-09.md「17:40」。変更なし
 - 12/10: 現在のデータ取得（GA4・YouTube）。台帳「iPad 流入」を判定して外す。ideas/2026-12-10.md
 - 12/10: 最新の数字（楽天・A8・Amazon・YouTube Studio）を取得し分析。VC はログアウトのため 12/9 値。ideas/2026-12-10.md「17:00」
+- 12/10: Android あと何年（I1Y3rtIoQys）公開後処理。固定コメント（pin_20261210・トップへ）、切り抜き kzWavhMjfzk の関連動画を設定、lib/videos.ts に androidHowLong を登録（Pixel の動画がない機種・Galaxy・Xperia・AQUOS・OPPO・Xiaomi の機種ページ 135件。Tab・Watch は除く）、docs/videos.md 再生成
