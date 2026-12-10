@@ -532,3 +532,4 @@
 - 12/10: Android あと何年（I1Y3rtIoQys）公開後処理。固定コメント（pin_20261210・トップへ）、切り抜き kzWavhMjfzk の関連動画を設定、lib/videos.ts に androidHowLong を登録（Pixel の動画がない機種・Galaxy・Xperia・AQUOS・OPPO・Xiaomi の機種ページ 135件。Tab・Watch は除く）、docs/videos.md 再生成
 - 12/10: 12月の収益ペースの理由を11月と1日あたりで比較（ideas/2026-12-10.md「18:00」）。変更なし
 - 12/10: direct 増加の内訳（アプリ内 Safari・リピーター）と AIO・SEO の確認状況を記録（ideas/2026-12-10.md「18:30」）。変更なし
+- 12/10: AI 検索の週次確認（12/7 分）を実施。ChatGPT 7/14・GSC 生成 AI 1,743表示・Bing 引用 -18%。ideas/2026-12-10.md「19:30」。変更なし・対応案のみ
