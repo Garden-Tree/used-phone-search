@@ -232,6 +232,8 @@ iPhone SE（第3世代）の店ごとの在庫と値段（毎日更新）: https
 
 （チャプターは書き出し後の実測）
 
+サムネイル画像：iPhone 15＝Ka Kit Pang / Public domain（https://commons.wikimedia.org/wiki/File:Apple_iPhone_15.jpeg）
+
 #中古iPhone #iPhone15 #iPhone13 #iPhoneSE
 ```
 
