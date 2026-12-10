@@ -87,6 +87,21 @@ function mergeRows(ra: PriceRow[], rb: PriceRow[], order: (k: string) => number)
   }));
 }
 
+/**
+ * iPhone のカタカナ表記（「iPhone 17 Pro Max」→「アイフォン17プロマックス」）。本文には出さず、meta description と構造化データだけに使う
+ * （12/10: GSC で「アイフォン16と15の違い」「アイフォン 17 プロ 違い」などが約40位。本文にカタカナを入れると読みにくいため）
+ */
+function iphoneKana(model: string): string | null {
+  const m = model.match(/^iPhone (.+)$/);
+  if (!m) return null;
+  return "アイフォン" + m[1].replace(/ Pro Max$/, "プロマックス").replace(/ Pro$/, "プロ").replace(/ Plus$/, "プラス").replace(/ mini$/, "ミニ").replace(/ Air$/, "エア").replace(/\s+/g, "");
+}
+/** 2機種とも iPhone のときだけ「アイフォン15とアイフォン16の違い」 */
+function kanaPairLabel(a: string, b: string): string | null {
+  const ka = iphoneKana(a), kb = iphoneKana(b);
+  return ka && kb ? `${ka}と${kb}の違い` : null;
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const pair = slugToPair(slug);
@@ -100,7 +115,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     sa.minPrice !== null ? `${a}は${yen(sa.minPrice)}` : null,
     sb.minPrice !== null ? `${b}は${yen(sb.minPrice)}` : null,
   ].filter(Boolean).join("、");
-  const description = `${specDiffBrief(a, b)}${a}と${b}の中古相場を大手中古ショップ${(await activeShopsFor(a)).length}社の在庫から比較。${prices ? `最安値は${prices}から。` : ""}容量別・状態ランク別の最安値と差額をまとめています。`;
+  const description = `${specDiffBrief(a, b)}${a}と${b}の中古相場を大手中古ショップ${(await activeShopsFor(a)).length}社の在庫から比較。${prices ? `最安値は${prices}から。` : ""}容量別・状態ランク別の最安値と差額をまとめています。${kanaPairLabel(a, b) ? `（${kanaPairLabel(a, b)}）` : ""}`;
   const path = comparePath(a, b);
 
   return {
@@ -396,6 +411,7 @@ export default async function ComparePage({ params }: Props) {
       "@context": "https://schema.org",
       "@type": "WebPage",
       name: `${a} と ${b} の比較（中古の相場）`,
+      ...(kanaPairLabel(a, b) ? { alternateName: kanaPairLabel(a, b) } : {}),
       url: `${SITE_URL}${path}`,
       description: webPageDesc,
       ...(updated ? { dateModified: updated.toISOString() } : {}),

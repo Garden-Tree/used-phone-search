@@ -147,7 +147,8 @@ const monthText = (d: Date) => d.toLocaleDateString("ja-JP", { timeZone: "Asia/T
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = `中古Galaxyの選び方 完全ガイド｜S・A・Z Fold・Z Flipの違い・キャリア版とSIMフリー・届いたら見る5つ【${monthText(new Date())}】`;
-  const description = "中古Galaxyをどれにするか、どこで買うかを、在庫の相場で決めるガイド。S・A・Z Fold・Z Flip の違い、世代ごとの相場、キャリア版と SIM フリーの差、状態ランク、容量、店の保証、予算別のおすすめ、届いたら見る5つ（毎日更新）。";
+  // 「型落ち」は本文に入れず description・構造化データだけに（12/10: GSC で「galaxy 型落ち おすすめ」が約43位）
+  const description = "型落ちも含めて中古Galaxyをどれにするか、どこで買うかを、在庫の相場で決めるガイド。S・A・Z Fold・Z Flip の違い、世代ごとの相場、キャリア版と SIM フリーの差、状態ランク、容量、店の保証、予算別のおすすめ、届いたら見る5つ（毎日更新）。";
   return { title, description, alternates: { canonical: PATH }, openGraph: { ...OG_BASE, title: `${title} | ${SITE_NAME}`, description, url: PATH, images: ["/galaxy/opengraph-image"] } };
 }
 
@@ -211,7 +212,7 @@ export default async function GalaxyGuidePage() {
         { "@type": "ListItem", position: 3, name: "中古Galaxyの選び方", item: `${SITE_URL}${PATH}` },
       ],
     },
-    { "@context": "https://schema.org", "@type": "WebPage", name: "中古Galaxyの選び方 完全ガイド", url: `${SITE_URL}${PATH}`, description: lead, ...(d.updated ? { dateModified: d.updated.toISOString() } : {}) },
+    { "@context": "https://schema.org", "@type": "WebPage", name: "中古Galaxyの選び方 完全ガイド", alternateName: "型落ちGalaxy（ギャラクシー）のおすすめと選び方", url: `${SITE_URL}${PATH}`, description: lead, ...(d.updated ? { dateModified: d.updated.toISOString() } : {}) },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
   ];
 

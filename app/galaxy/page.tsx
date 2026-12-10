@@ -25,7 +25,8 @@ export const dynamic = "force-static"; // 静的書き出し: ビルド時に1�
 const TITLE = "中古Galaxyの相場・最安値を機種別に比較【毎日更新】";
 // 店の数・店名は、いま在庫がある店だけ（lib/activeShops.ts）
 const describe = (shops: Shop[]) =>
-  `中古Galaxy（Galaxy S・Z Fold・Z Flip・A シリーズ）の相場（中央値）・最安値・在庫数を機種別に比較。${shopLabels(shops.slice(0, 3))}など${shops.length}店の在庫から毎日更新。`;
+  // 「型落ち」は本文に入れず description だけに（12/10: GSC で「galaxy 型落ち おすすめ」「ギャラクシー 型落ち おすすめ」が約43位）
+  `中古Galaxy（Galaxy S・Z Fold・Z Flip・A シリーズ）の相場（中央値）・最安値・在庫数を機種別に比較。型落ちの旧モデルも含め、${shopLabels(shops.slice(0, 3))}など${shops.length}店の在庫から毎日更新。`;
 
 export async function generateMetadata(): Promise<Metadata> {
   // タイトルの頭に、いちばん安い値段と機種（10/28〜・lib/hubSummary.ts の hubTitle）
@@ -67,7 +68,7 @@ export default async function GalaxyIndexPage() {
       { "@type": "ListItem", position: 1, name: SITE_NAME, item: SITE_URL },
       { "@type": "ListItem", position: 2, name: "中古Galaxyの相場一覧", item: `${SITE_URL}/galaxy` },
     ],
-  }, ...hubWebPage("中古Galaxyの相場一覧", "/galaxy", summary)];
+  }, ...hubWebPage("中古Galaxyの相場一覧", "/galaxy", summary).map((w) => ({ ...w, alternateName: "型落ちGalaxy（ギャラクシー）の中古相場とおすすめ" }))];
 
   return (
     <div className="min-h-screen text-ink">
