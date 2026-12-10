@@ -1636,7 +1636,20 @@ function CostsRows({ s, t, reveal }: { s: CostsScene; t: number; reveal: Record<
           return (
             <div key={i} style={{ display: "flex", position: "absolute", left: 0, top: y0, width: INNER_W, height: rowH, opacity: p > 0 ? 1 : 0.15, background: it.pick ? "#ECF8F3" : "transparent", borderRadius: 18 }}>
               <div style={{ display: "flex", position: "absolute", left: 24, top: 0, height: rowH, width: LABEL - 30, alignItems: "center", fontSize: fit(it.label, LABEL - 40, cap(48), MIN_FONT, "総額の名前"), fontWeight: 900, color: C.ink }}>{it.label}</div>
-              <div style={{ display: "flex", position: "absolute", left: LABEL, top: Math.round((rowH - bh) / 2), width: Math.round(wn), height: bh, background: color, borderRadius: minus > 0 ? "10px 0 0 10px" : 10 }} />
+              {minus === 0 && it.parts.length >= 2 ? (
+                // 足し算（本体＋電池交換など）は部品ごとに色を分けて横に積む（12/11〜）
+                (() => {
+                  let acc = 0;
+                  return it.parts.map((q, k) => {
+                    const w0 = (barMax * acc * g) / max, w1 = (barMax * q.value * g) / max;
+                    acc += q.value;
+                    const last = k === it.parts.length - 1;
+                    return <div key={k} style={{ display: "flex", position: "absolute", left: LABEL + Math.round(w0), top: Math.round((rowH - bh) / 2), width: Math.max(4, Math.round(w1)), height: bh, background: q.color ?? (k === 0 ? C.barFill : color), borderRadius: k === 0 ? (last ? 10 : "10px 0 0 10px") : last ? "0 10px 10px 0" : 0, borderLeft: k > 0 ? "3px solid #fff" : "none" }} />;
+                  });
+                })()
+              ) : (
+                <div style={{ display: "flex", position: "absolute", left: LABEL, top: Math.round((rowH - bh) / 2), width: Math.round(wn), height: bh, background: it.parts.length === 1 && it.parts[0].color ? it.parts[0].color : color, borderRadius: minus > 0 ? "10px 0 0 10px" : 10 }} />
+              )}
               {minus > 0 ? (
                 <div style={{ display: "flex", position: "absolute", left: LABEL + Math.round(wn), top: Math.round((rowH - bh) / 2), width: Math.max(4, Math.round(wm)), height: bh, border: `4px dashed ${color}`, borderLeft: "none", borderRadius: "0 10px 10px 0", overflow: "hidden" }}>
                   {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
@@ -1646,6 +1659,7 @@ function CostsRows({ s, t, reveal }: { s: CostsScene; t: number; reveal: Record<
               <div style={{ ...col, position: "absolute", left: LABEL + Math.round(wn + wm) + 24, top: 0, height: rowH, justifyContent: "center" }}>
                 <div style={{ display: "flex", fontSize: cap(56), fontWeight: 900, color: it.pick ? SITE.safe : C.ink, whiteSpace: "nowrap", lineHeight: 1.05 }}>{p > 0 ? `${yen(net * g)}${s.unit}` : ""}</div>
                 {minus > 0 && p > 0 ? <div style={{ display: "flex", marginTop: 16, fontSize: MIN_FONT, fontWeight: 700, color: C.sub, whiteSpace: "nowrap" }}>{`${yen(gross)} − 売る ${yen(minus)}`}</div> : null}
+                {minus === 0 && it.parts.length >= 2 && p > 0 ? <div style={{ display: "flex", marginTop: 16, fontSize: MIN_FONT, fontWeight: 700, color: C.sub, whiteSpace: "nowrap" }}>{it.parts.map((q, k) => `${k ? `＋ ${q.label} ` : ""}${yen(q.value)}`).join(" ")}</div> : null}
               </div>
             </div>
           );

@@ -140,14 +140,15 @@
       "title": "安い店で買って、逆に高くつく場合",
       "scene": {
         "type": "costs",
-        "heading": "iPhone 13 電池交換代を足すと",
+        "heading": "電池交換代を足すと",
         "unit": "円",
+        "style": "rows",
         "items": [
-          { "label": "ゲオ", "parts": [{ "label": "本体", "value": 52580 }, { "label": "電池交換", "value": 15600, "color": "#C0392B" }], "cue": "ゲオの約5.3万円に足す" },
-          { "label": "ソフマップ", "parts": [{ "label": "本体", "value": 66972 }], "cue": "ソフマップの約6.7万円より" }
-        ],
-        "style": "stack",
-        "legend": [{ "label": "本体", "color": "#3E3BB8" }, { "label": "電池交換 Apple", "color": "#C0392B" }]
+          { "label": "13 ゲオ", "parts": [{ "label": "本体", "value": 52580 }, { "label": "電池交換", "value": 15600, "color": "#C0392B" }], "cue": "ゲオの約5.3万円に足す" },
+          { "label": "13 ソフマップ", "parts": [{ "label": "本体", "value": 66972, "color": "#4338CA" }], "cue": "ソフマップの約6.7万円より" },
+          { "label": "SE3 電池交換", "parts": [{ "label": "電池交換", "value": 12000, "color": "#C0392B" }], "cue": "SE3は約1.2万円" },
+          { "label": "15 電池交換", "parts": [{ "label": "電池交換", "value": 17200, "color": "#C0392B" }], "cue": "iPhone 15は約1.7万円" }
+        ]
       }
     },
     {
@@ -206,7 +207,7 @@
           { "label": "保証", "answer": "1年の店" },
           { "label": "値段", "answer": "交換代も見込む" }
         ],
-        "stamp": { "text": "電池の数字／で選ぶ", "cue": "電池の数字が書いてあるお店で選ぶ", "x": 0.03, "y": 0.2, "size": 210 }
+        "stamp": { "text": "電池の数字／で選ぶ", "cue": "電池の数字が書いてあるお店で選ぶ", "x": 0.03, "y": 0.42, "size": 190 }
       }
     },
     {
