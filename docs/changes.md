@@ -528,3 +528,4 @@
 - 12/9: /search 入力欄のプレースホルダーを「機種名（例: iPhone 15）」に短縮（スマホ幅で文字が切れたため）。ローカル確認は next dev --webpack なら動く（Turbopack は D: ジャンクションで 500）。表示確認は仮の在庫JSONを public/data/inventory に置いて行い、終わったら削除
 - 12/9: 収益確認（A8・楽天・VC・Amazon）と Android 横動画の完成版音声の文字起こし照合。結果は ideas/2026-12-09.md「17:40」。変更なし
 - 12/10: 現在のデータ取得（GA4・YouTube）。台帳「iPad 流入」を判定して外す。ideas/2026-12-10.md
+- 12/10: 最新の数字（楽天・A8・Amazon・YouTube Studio）を取得し分析。VC はログアウトのため 12/9 値。ideas/2026-12-10.md「17:00」
