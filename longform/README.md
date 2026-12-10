@@ -117,6 +117,7 @@ npx tsx longform/clip-short.tsx <dir> <開始-終了,…> "<題1>" "<題2>" <名
 #   12/6〜 必ず --hook "<問い>"（ずんだもん・先頭）と --outro "<一言>"（つむぎ・最後）をつける。区間は答えを言い切る手前で止め、疑問を1つ残す。ページ番号は自動で塗る
 ```
 
+- **12/8〜 `longform/`・`shorts/` は D: へのジャンクション**。そのままだとモジュールと JSX の設定が見つからないので、Git Bash で `NODE_PATH=$(pwd -W)/node_modules npx tsx --tsconfig .claude/tsconfig.longform.json longform/<スクリプト> <dir>` のように実行する（`.claude/tsconfig.longform.json` は D: 側も include に入れた tsconfig）。DB を読む `data-query.ts` は `scripts/` にコピーして実行し、終わったら消す。
 - 実行順は **`voice-draft.ts` → `timeline.ts` → `video.tsx`**。キャッシュが古い（`stale`）音声や見積もり状態の行があると `video.tsx` は停止する。個別工程のみ実行する場合は `frames` / `encode` / `audio` / `mux` / `meta` を指定する。
 - Git 管理外: `timeline.json`、`frames/`、`video.mp4`、`stills/check-*.png`、`longform/assets/`。コミット対象: `stills/`（立ち絵除く規約に注意・`.gitignore` 参照）、`chapters.txt`、`youtube.txt`。
 - 書き出し最適化: 背景・立ち絵・字幕バーのレイヤーに分け、PNG は並列生成（`LONGFORM_JOBS`）しつつ同一フレームと同一音声はキャッシュを再利用する。ffmpeg concat には `option framerate 30` を指定し、**15fps にはしない**。GPU エンコードは逆に遅いため CPU を使う。確認用に共有する動画は 720p にする（30MB 超だとスマホで受信できないため）。

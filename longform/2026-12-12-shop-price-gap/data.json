@@ -1,0 +1,224 @@
+{
+  "date": "2026-12-10",
+  "shops": 18,
+  "source": "script.md（data-query.log・集計 2026-12-10 18:28・18店）。電池交換は Apple（2026-12-02 確認）。公開の前日に取り直す",
+  "thumbnail": {
+    "lines": ["同じiPhone", "店で違う"],
+    "badge": [{ "text": "最大" }, { "text": "1.5万円", "red": true }],
+    "footer": "iPhone 15・13・SE3を18店で比較【2026年12月】"
+  },
+  "bgm": [
+    { "from": 1, "file": "longform/assets/sound/nandeshou.mp3", "vol": 0.094, "credit": "BGM: なんでしょう？ by KK（OpenTracks https://opentracks.com/bgm/detail/710）" },
+    { "from": 2, "file": "longform/assets/sound/pastel-house.mp3", "vol": 0.038, "credit": "BGM: パステルハウス by かずち（OpenTracks）" },
+    { "from": 4, "file": "longform/assets/sound/nichiyou-no-gogo.mp3", "vol": 0.091, "credit": "BGM: 日曜の午後 by KK（OpenTracks）" },
+    { "from": 8, "file": "longform/assets/sound/pastel-house.mp3", "vol": 0.038, "credit": "BGM: パステルハウス by かずち（OpenTracks）" },
+    { "from": 10, "file": "longform/assets/sound/nichiyou-no-gogo.mp3", "vol": 0.091, "credit": "BGM: 日曜の午後 by KK（OpenTracks）" },
+    { "from": 13, "file": "longform/assets/sound/morning-loop.mp3", "vol": 0.046, "credit": "BGM: Morning by しゃろう（OpenTracks）" }
+  ],
+  "chapters": [
+    {
+      "title": "同じiPhone 15なのに、店で値段が違う",
+      "scene": {
+        "type": "problems",
+        "heading": "同じiPhone 15なのに？",
+        "who": "中古iPhone 15 検討中",
+        "img": "longform/assets/irasutoya/two-phones.png",
+        "items": [
+          { "text": "お店A 約9.8万円", "cue": "あるお店は約9.8万円" },
+          { "text": "お店B 約8.3万円", "cue": "別のお店は約8.3万円" },
+          { "text": "どっちを買う？", "cue": "損するところだった" }
+        ],
+        "fx": [
+          { "cue": "大変なのだ", "off": -0.3, "se": "dodon", "zoom": { "x": 0.06, "y": 0.88, "s": 2.4 }, "cut": true, "shake": 0.6, "overlay": "longform/assets/fx/burst-zunda.png" },
+          { "cue": "安い方がいいに決まってる", "after": true, "off": 0.05, "se": "sad" }
+        ]
+      }
+    },
+    {
+      "title": "先に答え：何を重視するかで店が変わる",
+      "scene": {
+        "type": "flow",
+        "heading": "どの店で買う？",
+        "q": "何を重視する？",
+        "keepAll": true,
+        "branches": [
+          { "label": "電池", "answer": "数字がある店", "cue": "電池の状態を重視" },
+          { "label": "保証", "answer": "1年の店", "cue": "保証を重視" },
+          { "label": "値段", "answer": "交換代も見込む", "cue": "それなら安い店" }
+        ]
+      }
+    },
+    {
+      "title": "どうやって比べた？",
+      "scene": {
+        "type": "checklist",
+        "heading": "18店の比べ方",
+        "items": [
+          { "text": "同じ機種・同じ容量", "cue": "機種と容量をそろえた" },
+          { "text": "同じランク", "sub": "ランクは各店の表記", "cue": "ランクもそろえた" },
+          { "text": "店ごとの真ん中の値段", "sub": "5台以上ある店だけ", "cue": "真ん中の値段を出した" }
+        ]
+      }
+    },
+    {
+      "title": "iPhone 15：店で1.5万円の差",
+      "scene": {
+        "type": "bars",
+        "heading": "iPhone 15 128GB ランクA 店ごとの真ん中の値段",
+        "unit": "円",
+        "rows": [
+          { "label": "モバステ", "median": 82980, "pick": true, "pickLabel": "最も低い" },
+          { "label": "じゃんぱら", "median": 87980, "cue": "真ん中には" },
+          { "label": "にこスマ", "median": 91700, "cue": "真ん中には" },
+          { "label": "ニューズドテック", "median": 93700, "cue": "真ん中には" },
+          { "label": "イオシス", "median": 94800, "cue": "真ん中には" },
+          { "label": "ゲオ", "median": 97944, "cue": "ソフマップとゲオ" },
+          { "label": "ソフマップ", "median": 98080, "cue": "ソフマップとゲオ" }
+        ]
+      }
+    },
+    {
+      "title": "高い店ほど安心、とは限らない",
+      "scene": {
+        "type": "table",
+        "heading": "iPhone 15 128GB ランクA 値段の中身",
+        "columns": ["店", "真ん中", "電池85%以上", "保証"],
+        "emphasis": [2],
+        "rows": [
+          { "cells": ["モバステ", "82,980円", "13台中13台", "初期不良100日"], "cue": "モバステは13台" },
+          { "cells": ["にこスマ", "91,700円", "602台中588台", "1年"], "cue": "にこスマは約9.2万円" },
+          { "cells": ["ゲオ", "97,944円", "数字なし", "30日返品"], "cue": "ゲオは電池の数字" },
+          { "cells": ["ソフマップ", "98,080円", "254台中162台", "初期不良30日"], "cue": "高いお店ほど安心" }
+        ]
+      }
+    },
+    {
+      "title": "ランクBだと順番が入れ替わる",
+      "scene": {
+        "type": "bars",
+        "heading": "iPhone 15 128GB ランクB 店ごとの真ん中の値段",
+        "unit": "円",
+        "rows": [
+          { "label": "モバステ", "median": 78980, "cue": "モバステが約7.9万円" },
+          { "label": "じゃんぱら", "median": 82980, "cue": "モバステが約7.9万円" },
+          { "label": "イオシス", "median": 83800, "cue": "モバステが約7.9万円" },
+          { "label": "ソフマップ", "median": 88599, "cue": "モバステが約7.9万円", "pick": true, "pickLabel": "入れ替わり" },
+          { "label": "にこスマ", "median": 90600, "cue": "モバステが約7.9万円", "pick": true, "pickLabel": "入れ替わり" },
+          { "label": "ゲオ", "median": 93046, "cue": "モバステが約7.9万円" }
+        ]
+      }
+    },
+    {
+      "title": "iPhone 13：今度はゲオが一番安い",
+      "scene": {
+        "type": "bars",
+        "heading": "iPhone 13 128GB ランクA 店ごとの真ん中の値段",
+        "unit": "円",
+        "rows": [
+          { "label": "ゲオ", "median": 52580, "pick": true, "pickLabel": "最も低い", "cue": "今度はゲオ" },
+          { "label": "じゃんぱら", "median": 56980, "cue": "今度はゲオ" },
+          { "label": "イオシス", "median": 60800, "cue": "今度はゲオ" },
+          { "label": "ソフマップ", "median": 66972, "cue": "いちばん高いソフマップ" }
+        ]
+      }
+    },
+    {
+      "title": "電池の書き方は3種類",
+      "scene": {
+        "type": "table",
+        "heading": "店ごとの電池の書き方",
+        "columns": ["書き方", "お店"],
+        "emphasis": [0],
+        "rows": [
+          { "cells": ["数字で出す", "じゃんぱら・ソフマップ・にこスマ・モバステ"], "cue": "数字で出すお店" },
+          { "cells": ["80%以上とだけ", "イオシス・キタムラ・リユスマ"], "cue": "80%以上とだけ書く" },
+          { "cells": ["書いていない", "ゲオ・Joshin"], "cue": "書いていないお店" }
+        ]
+      }
+    },
+    {
+      "title": "安い店で買って、逆に高くつく場合",
+      "scene": {
+        "type": "costs",
+        "heading": "iPhone 13 電池交換代を足すと",
+        "unit": "円",
+        "items": [
+          { "label": "ゲオ", "parts": [{ "label": "本体", "value": 52580 }, { "label": "電池交換", "value": 15600, "color": "#C0392B" }], "cue": "ゲオの約5.3万円に足す" },
+          { "label": "ソフマップ", "parts": [{ "label": "本体", "value": 66972 }], "cue": "ソフマップの約6.7万円より" }
+        ],
+        "style": "stack",
+        "legend": [{ "label": "本体", "color": "#3E3BB8" }, { "label": "電池交換 Apple", "color": "#C0392B" }]
+      }
+    },
+    {
+      "title": "SE3：差は値段の半分近く",
+      "scene": {
+        "type": "bars",
+        "heading": "iPhone SE 第3世代 64GB ランクB 店ごとの真ん中の値段",
+        "unit": "円",
+        "rows": [
+          { "label": "モバステ", "median": 20980, "pick": true, "pickLabel": "最も低い" },
+          { "label": "ソフマップ", "median": 26728, "cue": "いちばん低いのはモバステ" },
+          { "label": "イオシス", "median": 28800, "cue": "いちばん低いのはモバステ" },
+          { "label": "リユスマ", "median": 29800, "cue": "いちばん低いのはモバステ" },
+          { "label": "にこスマ", "median": 30000, "cue": "いちばん低いのはモバステ" },
+          { "label": "ゲオ", "median": 31141, "cue": "いちばん低いのはモバステ" },
+          { "label": "じゃんぱら", "median": 31980, "cue": "いちばん低いのはモバステ" },
+          { "label": "ニューズドテック", "median": 32450, "cue": "いちばん高いのはニューズドテック" }
+        ]
+      }
+    },
+    {
+      "title": "同じ店の中でも1万円違う",
+      "scene": {
+        "type": "bars",
+        "heading": "iPhone 13 128GB ランクB 同じ店の中の差",
+        "unit": "円",
+        "rows": [
+          { "label": "じゃんぱら", "sub": "一番安い台", "median": 43980, "cue": "じゃんぱらの13のランクB" },
+          { "label": "じゃんぱら", "sub": "真ん中", "median": 53980, "cue": "真ん中が約5.4万円" },
+          { "label": "イオシス", "sub": "一番安い台", "median": 41800, "cue": "イオシスも" },
+          { "label": "イオシス", "sub": "真ん中", "median": 50800, "cue": "イオシスも" }
+        ]
+      }
+    },
+    {
+      "title": "店を選ぶときの3つの見方",
+      "scene": {
+        "type": "checklist",
+        "heading": "店を選ぶときの見方",
+        "items": [
+          { "text": "電池の数字があるか", "sub": "なければ交換代を足す", "cue": "電池の数字が書いてあるか" },
+          { "text": "保証は何日か", "sub": "30日・100日・1年", "cue": "保証は何日か" },
+          { "text": "ランクの基準", "sub": "店ごとに違う", "cue": "ランクの付け方は、お店ごとに違うこと" }
+        ]
+      }
+    },
+    {
+      "title": "まとめ：ずんだもんの決断",
+      "scene": {
+        "type": "flow",
+        "heading": "どの店で買う？",
+        "q": "何を重視する？",
+        "keepAll": true,
+        "branches": [
+          { "label": "電池", "answer": "数字がある店", "pick": true },
+          { "label": "保証", "answer": "1年の店" },
+          { "label": "値段", "answer": "交換代も見込む" }
+        ],
+        "stamp": { "text": "電池の数字／で選ぶ", "cue": "電池の数字が書いてあるお店で選ぶ", "x": 0.2, "y": 0.62, "size": 210 }
+      }
+    },
+    {
+      "title": "次におすすめの動画",
+      "scene": {
+        "type": "endScreen",
+        "heading": "次はこちらの動画がおすすめ",
+        "videos": [
+          { "id": "P78xAKBa274", "title": "中古iPhone、店選びの正解は？16店の保証・電池表記・赤ロムを比較" },
+          { "id": "_ees-4OS8j4", "title": "iPhone 13・SE 3・12・11、あと何年使える？" }
+        ]
+      }
+    }
+  ]
+}
