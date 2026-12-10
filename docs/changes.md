@@ -530,3 +530,4 @@
 - 12/10: 現在のデータ取得（GA4・YouTube）。台帳「iPad 流入」を判定して外す。ideas/2026-12-10.md
 - 12/10: 最新の数字（楽天・A8・Amazon・YouTube Studio）を取得し分析。VC はログアウトのため 12/9 値。ideas/2026-12-10.md「17:00」
 - 12/10: Android あと何年（I1Y3rtIoQys）公開後処理。固定コメント（pin_20261210・トップへ）、切り抜き kzWavhMjfzk の関連動画を設定、lib/videos.ts に androidHowLong を登録（Pixel の動画がない機種・Galaxy・Xperia・AQUOS・OPPO・Xiaomi の機種ページ 135件。Tab・Watch は除く）、docs/videos.md 再生成
+- 12/10: 12月の収益ペースの理由を11月と1日あたりで比較（ideas/2026-12-10.md「18:00」）。変更なし
