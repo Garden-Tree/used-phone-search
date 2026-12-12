@@ -55,12 +55,12 @@ const Frame = ({ bg, children }: { bg: string; children: ReactNode }) => (
   <div style={{ width: W, height: H, display: "flex", position: "relative", background: CHECK ? "#000000" : bg, fontFamily: "Noto Sans JP", overflow: "hidden" }}>{children}</div>
 );
 
-// Y1: 今の型。中古iPhone（白 116）／年末に買う？（黄 150）／札 初売り待つ？（赤 120）
+// Y1: 今の型。中古iPhone（白 150）／年末に買う？（黄 172・リンゴマークを隠さない）／札 初売り待つ？（赤 140）
 const y1 = (
   <Frame bg={DARK}>
     <Layer name="13k-big" />
     <T x={EDGE + 6} y={58}><Outlined text="中古iPhone" size={150} color={WHITE} w={7} spacing={-4} /></T>
-    <T x={EDGE + 10} y={222}><Outlined text="年末に買う？" size={196} color={YELLOW} w={10} spacing={-12} /></T>
+    <T x={EDGE + 10} y={232}><Outlined text="年末に買う？" size={172} color={YELLOW} w={10} spacing={-12} /></T>
     <Tag x={EDGE} y={470} text="初売り待つ？" size={140} color={RED} pad={18} spacing={-7} />
   </Frame>
 );
@@ -70,22 +70,22 @@ const y2 = (
   <Frame bg={YELLOW}>
     <Layer name="zun-phone2" />
     <T x={EDGE + 6} y={58}><Outlined text="中古iPhone" size={150} color={BLACK} w={8} spacing={-4} edge={WHITE} /></T>
-    <T x={EDGE + 10} y={222}><Outlined text="年末に買う？" size={196} color={RED} w={12} spacing={-12} edge={WHITE} /></T>
+    <T x={EDGE + 10} y={232}><Outlined text="年末に買う？" size={172} color={RED} w={12} spacing={-12} edge={WHITE} /></T>
     <Tag x={EDGE} y={470} text="初売り待つ？" size={140} color={YELLOW} bg={BLACK} pad={18} spacing={-7} />
   </Frame>
 );
 
-// Y3: 濃い赤の地に値段の帯（縦2段）＋右に iPhone 13。中古iPhone 13（白 128）／白の帯 年末 5万円／黄の帯 初売り ？円
+// Y3: 濃い赤の地に値段の帯（縦2段）＋右に iPhone 13。中古iPhone（白 140）／白の帯 年末 5万円／黄の帯 初売り ？円
 const Bar = ({ y, bg, label, value }: { y: number; bg: string; label: string; value: string }) => (
-  <div style={{ position: "absolute", left: EDGE, top: y, width: 930, height: 206, display: "flex", alignItems: "center", paddingLeft: 30, background: CHECK ? "#000000" : bg, borderRadius: 24, ...(CHECK ? {} : { boxShadow: "6px 6px 0 rgba(0,0,0,0.45)" }) }}>
-    <div style={{ display: "flex", width: 380 }}><Plain text={label} size={124} color={CHECK ? "#FFFFFF" : BLACK} spacing={-6} /></div>
-    <Plain text={value} size={172} color={RED} spacing={-10} />
+  <div style={{ position: "absolute", left: EDGE, top: y, width: 870, height: 206, display: "flex", alignItems: "center", paddingLeft: 30, paddingRight: 34, background: CHECK ? "#000000" : bg, borderRadius: 24, ...(CHECK ? {} : { boxShadow: "6px 6px 0 rgba(0,0,0,0.45)" }) }}>
+    <div style={{ display: "flex", width: 340 }}><Plain text={label} size={124} color={CHECK ? "#FFFFFF" : BLACK} spacing={-6} /></div>
+    <div style={{ display: "flex", flexGrow: 1, justifyContent: "flex-end" }}><Plain text={value} size={172} color={RED} spacing={-10} /></div>
   </div>
 );
 const y3 = (
   <Frame bg="radial-gradient(circle at 85% 50%, #9A1820 0%, #5A0A10 55%, #2A0408 100%)">
     <Layer name="card-phone" />
-    <T x={EDGE + 4} y={58}><Plain text="中古iPhone 13" size={128} color={WHITE} spacing={-4} /></T>
+    <T x={EDGE + 4} y={58}><Plain text="中古iPhone" size={140} color={WHITE} spacing={-4} /></T>
     <Bar y={214} bg={WHITE} label="年末" value="5万円" />
     <Bar y={446} bg={YELLOW} label="初売り" value="？円" />
   </Frame>
