@@ -59,9 +59,9 @@ const Frame = ({ bg, children }: { bg: string; children: ReactNode }) => (
 const y1 = (
   <Frame bg={DARK}>
     <Layer name="13k-big" />
-    <T x={EDGE + 6} y={60}><Outlined text="中古iPhone" size={116} color={WHITE} w={6} spacing={-3} /></T>
-    <T x={EDGE + 8} y={214}><Outlined text="年末に買う？" size={150} color={YELLOW} w={9} spacing={-8} /></T>
-    <Tag x={EDGE} y={448} text="初売り待つ？" size={120} color={RED} pad={18} spacing={-6} />
+    <T x={EDGE + 6} y={58}><Outlined text="中古iPhone" size={150} color={WHITE} w={7} spacing={-4} /></T>
+    <T x={EDGE + 10} y={222}><Outlined text="年末に買う？" size={196} color={YELLOW} w={10} spacing={-12} /></T>
+    <Tag x={EDGE} y={470} text="初売り待つ？" size={140} color={RED} pad={18} spacing={-7} />
   </Frame>
 );
 
@@ -69,25 +69,25 @@ const y1 = (
 const y2 = (
   <Frame bg={YELLOW}>
     <Layer name="zun" />
-    <T x={EDGE + 6} y={56}><Outlined text="年末に" size={140} color={BLACK} w={7} spacing={-6} edge={WHITE} /></T>
-    <T x={EDGE + 12} y={206}><Outlined text="買う？" size={230} color={RED} w={11} spacing={-12} edge={WHITE} /></T>
-    <Tag x={EDGE} y={488} text="初売り待つ？" size={104} color={YELLOW} bg={BLACK} pad={20} spacing={-5} />
+    <T x={EDGE + 8} y={54}><Outlined text="年末に" size={176} color={BLACK} w={7} spacing={-6} edge={WHITE} /></T>
+    <T x={EDGE + 12} y={240}><Outlined text="買う？" size={250} color={RED} w={12} spacing={-14} edge={WHITE} /></T>
+    <Tag x={EDGE} y={508} text="初売り待つ？" size={128} color={YELLOW} bg={BLACK} pad={20} spacing={-6} />
   </Frame>
 );
 
 // Y3: 白地に2択カード。中古iPhone 13（黒 112）／左 紺カード 年末 5.08万／右 赤カード 初売り ？
 const Card = ({ x, bg, label, value, vsize, vcolor }: { x: number; bg: string; label: string; value: string; vsize: number; vcolor: string }) => (
-  <div style={{ position: "absolute", left: x, top: 200, width: 540, height: 400, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-start", paddingTop: 34, background: CHECK ? "#000000" : bg, borderRadius: 28 }}>
-    <Plain text={label} size={110} color={WHITE} spacing={-4} />
-    <div style={{ display: "flex", marginTop: 30 }}><Plain text={value} size={vsize} color={vcolor} spacing={-6} /></div>
+  <div style={{ position: "absolute", left: x, top: 214, width: 560, height: 446, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-start", paddingTop: 26, background: CHECK ? "#000000" : bg, borderRadius: 28 }}>
+    <Plain text={label} size={140} color={WHITE} spacing={-6} />
+    <div style={{ display: "flex", marginTop: 22 }}><Plain text={value} size={vsize} color={vcolor} spacing={-10} /></div>
   </div>
 );
 const y3 = (
   <Frame bg="#F4F4F0">
     <Layer name="blank" />
-    <T x={EDGE + 4} y={60}><Plain text="中古iPhone 13" size={112} color={CHECK ? "#FFFFFF" : BLACK} spacing={-4} /></T>
-    <Card x={EDGE} bg={NAVY} label="年末" value="5.08万" vsize={172} vcolor={YELLOW} />
-    <Card x={EDGE + 540 + 40} bg={RED} label="初売り" value="？" vsize={190} vcolor={WHITE} />
+    <T x={EDGE + 4} y={50}><Plain text="中古iPhone 13" size={148} color={CHECK ? "#FFFFFF" : BLACK} spacing={-4} /></T>
+    <Card x={EDGE} bg={NAVY} label="年末" value="5.08万" vsize={184} vcolor={YELLOW} />
+    <Card x={EDGE + 560 + 40} bg={RED} label="初売り" value="？" vsize={210} vcolor={WHITE} />
   </Frame>
 );
 
