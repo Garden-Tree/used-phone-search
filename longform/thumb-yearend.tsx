@@ -1,0 +1,105 @@
+/**
+ * 横動画 2026-12-14-yearend-buy-wait のサムネ（12/12）。A/B を「文字だけ」でなく「テイスト」で変える最初の回（ideas/2026-12-12-thumb-ab.md）
+ *   伝えること（3案共通）: 年末に買う？ 初売りまで待つ？
+ *   Y1: 今の型（暗い紺・白／黄の大文字・赤札・右に iPhone 13）
+ *   Y2: 明るい黄の地＋ずんだもん（驚き顔）を大きく
+ *   Y3: 白地に2択カード（年末 5.08万円／初売り ？）
+ *   層: python で assets/yearend-layers/（13k-big＝13keep と同じ写真・zun＝立ち絵の上半分・blank）
+ *   npx tsx --tsconfig .claude/tsconfig.longform.json longform/thumb-yearend.tsx [--check <dir>]
+ *   python -I longform/thumb-bf-check.py --set=yearend [<dir>]
+ * 数字: 5.08万円＝data-query.log（12/11）の iPhone 13 128GB の相場（中央値 50,800円・10/15 から ±0）。12/13 に取り直す
+ * 写真: iPhone 13 for Tora — Tatsuo Yamashita / CC BY 2.0 / Wikimedia Commons。ずんだもん立ち絵：坂本アヒル様
+ */
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import type { ReactNode } from "react";
+import { ImageResponse } from "next/og";
+import { notoSansJp } from "@/lib/ogFont";
+
+const W = 1280, H = 720, EDGE = 60;
+const RED = "#E11D1D", YELLOW = "#FFE100", BLACK = "#0B0B0F", WHITE = "#FFFFFF", NAVY = "#14213D";
+const ARGV = process.argv.slice(2);
+const CHECK = ARGV[0] === "--check";
+const DIR = "2026-12-14-yearend-buy-wait";
+const OUTC = (c: string) => (CHECK && (c === BLACK || c === WHITE) ? "#808080" : c);
+const DARK = "radial-gradient(circle at 74% 100%, #3A4260 0%, #161B2C 42%, #06070B 100%)";
+
+function Layer({ name }: { name: string }) {
+  if (CHECK) return null;
+  const buf = readFileSync(join(__dirname, "assets", "yearend-layers", `${name}.png`));
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={`data:image/png;base64,${buf.toString("base64")}`} width={W} height={H} alt="" style={{ position: "absolute", left: 0, top: 0 }} />;
+}
+function Outlined({ text, size, color, w, spacing = -4, edge = BLACK }: { text: string; size: number; color: string; w: number; spacing?: number; edge?: string }) {
+  const base = { display: "flex", fontSize: size, fontWeight: 900, letterSpacing: spacing, lineHeight: 1, whiteSpace: "nowrap" } as const;
+  return (
+    <div style={{ display: "flex", position: "relative" }}>
+      {Array.from({ length: 16 }, (_, i) => {
+        const a = (i / 16) * Math.PI * 2;
+        return <div key={i} style={{ ...base, position: "absolute", left: Math.round(Math.cos(a) * w), top: Math.round(Math.sin(a) * w), color: OUTC(edge) }}>{text}</div>;
+      })}
+      <div style={{ ...base, position: "relative", color }}>{text}</div>
+    </div>
+  );
+}
+const T = ({ x, y, children }: { x: number; y: number; children: ReactNode }) => <div style={{ position: "absolute", left: x, top: y, display: "flex" }}>{children}</div>;
+const Plain = ({ text, size, color, spacing = -3 }: { text: string; size: number; color: string; spacing?: number }) => (
+  <div style={{ display: "flex", fontSize: size, fontWeight: 900, color, letterSpacing: spacing, lineHeight: 1, whiteSpace: "nowrap" }}>{text}</div>
+);
+const Tag = ({ x, y, text, size, color, bg = WHITE, pad = 18, spacing = -3 }: { x: number; y: number; text: string; size: number; color: string; bg?: string; pad?: number; spacing?: number }) => (
+  <div style={{ position: "absolute", left: x, top: y, display: "flex", alignItems: "center", height: Math.round(size * 1.28), padding: `0 ${pad}px`, background: CHECK ? "#000000" : bg, ...(CHECK ? {} : { boxShadow: "5px 5px 0 rgba(0,0,0,0.6)" }) }}>
+    <Plain text={text} size={size} color={color} spacing={spacing} />
+  </div>
+);
+const Frame = ({ bg, children }: { bg: string; children: ReactNode }) => (
+  <div style={{ width: W, height: H, display: "flex", position: "relative", background: CHECK ? "#000000" : bg, fontFamily: "Noto Sans JP", overflow: "hidden" }}>{children}</div>
+);
+
+// Y1: 今の型。中古iPhone（白 116）／年末に買う？（黄 150）／札 初売り待つ？（赤 120）
+const y1 = (
+  <Frame bg={DARK}>
+    <Layer name="13k-big" />
+    <T x={EDGE + 6} y={60}><Outlined text="中古iPhone" size={116} color={WHITE} w={6} spacing={-3} /></T>
+    <T x={EDGE + 8} y={214}><Outlined text="年末に買う？" size={150} color={YELLOW} w={9} spacing={-8} /></T>
+    <Tag x={EDGE} y={448} text="初売り待つ？" size={120} color={RED} pad={18} spacing={-6} />
+  </Frame>
+);
+
+// Y2: 黄の地＋ずんだもん（驚き顔・右）。年末に（黒 140）／買う？（赤・白ふち 230）／黒札に黄 初売り待つ？（104）
+const y2 = (
+  <Frame bg={YELLOW}>
+    <Layer name="zun" />
+    <T x={EDGE + 6} y={56}><Outlined text="年末に" size={140} color={BLACK} w={7} spacing={-6} edge={WHITE} /></T>
+    <T x={EDGE + 12} y={206}><Outlined text="買う？" size={230} color={RED} w={11} spacing={-12} edge={WHITE} /></T>
+    <Tag x={EDGE} y={488} text="初売り待つ？" size={104} color={YELLOW} bg={BLACK} pad={20} spacing={-5} />
+  </Frame>
+);
+
+// Y3: 白地に2択カード。中古iPhone 13（黒 112）／左 紺カード 年末 5.08万／右 赤カード 初売り ？
+const Card = ({ x, bg, label, value, vsize, vcolor }: { x: number; bg: string; label: string; value: string; vsize: number; vcolor: string }) => (
+  <div style={{ position: "absolute", left: x, top: 200, width: 540, height: 400, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-start", paddingTop: 34, background: CHECK ? "#000000" : bg, borderRadius: 28 }}>
+    <Plain text={label} size={110} color={WHITE} spacing={-4} />
+    <div style={{ display: "flex", marginTop: 30 }}><Plain text={value} size={vsize} color={vcolor} spacing={-6} /></div>
+  </div>
+);
+const y3 = (
+  <Frame bg="#F4F4F0">
+    <Layer name="blank" />
+    <T x={EDGE + 4} y={60}><Plain text="中古iPhone 13" size={112} color={CHECK ? "#FFFFFF" : BLACK} spacing={-4} /></T>
+    <Card x={EDGE} bg={NAVY} label="年末" value="5.08万" vsize={172} vcolor={YELLOW} />
+    <Card x={EDGE + 540 + 40} bg={RED} label="初売り" value="？" vsize={190} vcolor={WHITE} />
+  </Frame>
+);
+
+(async () => {
+  const fonts = await notoSansJp(readFileSync(__filename, "utf8"));
+  const plans: [string, ReactNode][] = [["Y1", y1], ["Y2", y2], ["Y3", y3]];
+  const checkDir = CHECK ? ARGV[1] : "";
+  if (CHECK) mkdirSync(checkDir, { recursive: true });
+  for (const [name, node] of plans) {
+    const res = new ImageResponse(<>{node}</>, { width: W, height: H, fonts });
+    const out = CHECK ? join(checkDir, `${name}.png`) : join(__dirname, DIR, `thumb-${name}.png`);
+    writeFileSync(out, Buffer.from(await res.arrayBuffer()));
+    console.log(out);
+  }
+})();
