@@ -340,8 +340,8 @@ export default async function WhereToBuyPage() {
           </div>
         </section>
 
-        {/* 同じテーマの横動画（10/24 公開） */}
-        <VideoEmbed video={VIDEOS.whereToBuy} />
+        {/* 同じテーマの横動画（12/11 公開。店ごとの値段の差と、その正体＝電池・保証） */}
+        <VideoEmbed video={VIDEOS.shopPriceGap} heading={VIDEOS.shopPriceGap.heading} />
 
         {/* 回線のタイル（PR）。本文の終わり・出典の前 */}
         {n > 0 && <SimTile className="md:max-w-2xl" />}

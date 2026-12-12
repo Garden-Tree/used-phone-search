@@ -550,3 +550,4 @@
 - 12/12: サムネ A/B の振り返り（17本・札の文字だけの差は勝者2本）と競合264本のテイスト分析（ideas/2026-12-12-thumb-ab.md）。今買い？3本・BF Air は表示不足／勝者なしで現状維持。Android 回の48時間は 2,186。tmTZVZR7_8U は 12/11 12:00 公開済みと判明（記録を訂正）
 - 12/12: 年末回のサムネをテイスト違いの3案で作成（Y1 紺・Y2 黄＋ずんだもん・Y3 2択カード、longform/thumb-yearend.tsx）
 - 12/12: 年末回サムネ3案（Y1・Y2・Y3）をユーザーが承認。以後サムネ A/B はテイスト違い3案（STATE 決定事項）
+- 12/12: 店で1.5万円違う（tmTZVZR7_8U）公開後処理。固定コメント（pin_20261211・/iphone/where-to-buy へ）、切り抜き fvnOQK6U_9A・zn4oh-eCaDY の関連動画を設定、lib/videos.ts に shopPriceGap を登録し /iphone/where-to-buy の動画を 10/24 の回から差し替え、docs/videos.md 再生成

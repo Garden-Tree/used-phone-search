@@ -70,6 +70,8 @@ export const VIDEOS = {
   pixel7a8aKeep: { id: "PnzihMV3q94", title: "Pixel 7a・8a、まだ使う？保証5年と7年で1年あたり2.4倍差｜電池交換1.5万円かPixel 8・9aか【2026年12月】", minutes: 8, asOf: "2026-12-06", heading: "Pixel 7a・8a をまだ使うか・替えるかを動画で見る" },
   // 12/10 12:00 公開（Android のアップデート期限。Pixel 以外の Android 機種ページと Pixel の動画がない機種に）
   androidHowLong: { id: "I1Y3rtIoQys", title: "Android、あと何年使える？Pixel・Galaxy・Xperia・AQUOSの期限まとめ【2026年12月】", minutes: 8, asOf: "2026-12-09", heading: "Android のアップデートがあと何年続くかを動画で見る" },
+  // 12/11 12:00 公開（同じ iPhone の店ごとの値段の差と、その正体＝電池・保証。/iphone/where-to-buy の 10/24 の回と入れ替え）
+  shopPriceGap: { id: "tmTZVZR7_8U", title: "同じiPhoneでも店で1.5万円違う｜15・13・SE3を18店で比べた、差の正体は電池と保証【2026年12月】", minutes: 8, asOf: "2026-12-11", heading: "同じ iPhone が店でいくら違うかを動画で見る" },
 } satisfies Record<string, Video>;
 
 /**

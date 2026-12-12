@@ -113,7 +113,7 @@
 | 2026-11-24 | stockipad | 春日部つむぎ | 実写 | 中古でいちばん多いiPadはiPad（第9世代）！在庫2,534件ランキング |  |  |  |  |
 | 2026-11-25 | stockup | ずんだもん | AI | 先週から在庫がいちばん増えた中古iPhoneはAir！+53件ランキング |  |  |  |  |
 
-## 横動画（53本・台本だけの回を含む）
+## 横動画（54本・台本だけの回を含む）
 
 | 日付 | フォルダ | タイトル | 要約 | 視聴 | ID |
 |---|---|---|---|---|---|
@@ -170,3 +170,4 @@
 | 2026-12-08 | pixel7a-8a-keep | Pixel 7a・8a、まだ使う？保証5年と7年で1年あたり2.4倍差｜電池交換1.5万円かPixel 8・9aか【2026年12月】 | Pixel 7a・8a の中古相場・在庫・選び方（毎日更新）: https://used.gadelog.com/pixel?utm_source=youtube&utm_medi |  |  |
 | 2026-12-10 | android-how-long | Android、あと何年使える？Pixel・Galaxy・Xperia・AQUOSの期限まとめ【2026年12月】 | Pixel の中古相場・在庫（毎日更新）: https://used.gadelog.com/pixel?utm_source=youtube&utm_medium=social& |  |  |
 | 2026-12-12 | shop-price-gap | 同じiPhoneでも店で1.5万円違う｜15・13・SE3を18店で比べた、差の正体は電池と保証【2026年12月】 | iPhone 15 の店ごとの在庫と値段（毎日更新）: https://used.gadelog.com/iphone/iphone-15?utm_source=youtube&u |  |  |
+| 2026-12-14 | yearend-buy-wait | 中古iPhone、年末に買う？初売りまで待つ？｜13は2か月で1円も下がらず、17 Pro Maxは1万4,500円安【2026年12月】 | 大手中古ショップ18店・約7万件の在庫の相場から、いま買うならどの中古iPhoneがいいかを予算別に選びました。 |  |  |
