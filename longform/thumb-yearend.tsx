@@ -3,7 +3,7 @@
  *   伝えること（3案共通）: 年末に買う？ 初売りまで待つ？
  *   Y1: 今の型（暗い紺・白／黄の大文字・赤札・右に iPhone 13）
  *   Y2: 明るい黄の地＋ずんだもん（驚き顔）を大きく
- *   Y3: 白地に2択カード（年末 5.08万円／初売り ？）
+ *   Y3: 白地に2択の帯（年末 5.08万／初売り ？）＋右に iPhone 13
  *   層: python で assets/yearend-layers/（13k-big＝13keep と同じ写真・zun＝立ち絵の上半分・blank）
  *   npx tsx --tsconfig .claude/tsconfig.longform.json longform/thumb-yearend.tsx [--check <dir>]
  *   python -I longform/thumb-bf-check.py --set=yearend [<dir>]
@@ -68,26 +68,26 @@ const y1 = (
 // Y2: 黄の地＋ずんだもん（驚き顔・右）。年末に（黒 140）／買う？（赤・白ふち 230）／黒札に黄 初売り待つ？（104）
 const y2 = (
   <Frame bg={YELLOW}>
-    <Layer name="zun" />
+    <Layer name="zun-phone" />
     <T x={EDGE + 8} y={54}><Outlined text="年末に" size={176} color={BLACK} w={7} spacing={-6} edge={WHITE} /></T>
     <T x={EDGE + 12} y={240}><Outlined text="買う？" size={250} color={RED} w={12} spacing={-14} edge={WHITE} /></T>
     <Tag x={EDGE} y={508} text="初売り待つ？" size={128} color={YELLOW} bg={BLACK} pad={20} spacing={-6} />
   </Frame>
 );
 
-// Y3: 白地に2択カード。中古iPhone 13（黒 112）／左 紺カード 年末 5.08万／右 赤カード 初売り ？
-const Card = ({ x, bg, label, value, vsize, vcolor }: { x: number; bg: string; label: string; value: string; vsize: number; vcolor: string }) => (
-  <div style={{ position: "absolute", left: x, top: 214, width: 560, height: 446, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-start", paddingTop: 26, background: CHECK ? "#000000" : bg, borderRadius: 28 }}>
-    <Plain text={label} size={140} color={WHITE} spacing={-6} />
-    <div style={{ display: "flex", marginTop: 22 }}><Plain text={value} size={vsize} color={vcolor} spacing={-10} /></div>
+// Y3: 白地に2択の帯（縦2段）＋右に iPhone 13。中古iPhone 13（黒 128）／紺の帯 年末 5.08万／赤の帯 初売り ？
+const Bar = ({ y, bg, label, value, vcolor }: { y: number; bg: string; label: string; value: string; vcolor: string }) => (
+  <div style={{ position: "absolute", left: EDGE, top: y, width: 930, height: 206, display: "flex", alignItems: "center", paddingLeft: 30, background: CHECK ? "#000000" : bg, borderRadius: 24 }}>
+    <div style={{ display: "flex", width: 380 }}><Plain text={label} size={124} color={WHITE} spacing={-6} /></div>
+    <Plain text={value} size={172} color={vcolor} spacing={-10} />
   </div>
 );
 const y3 = (
   <Frame bg="#F4F4F0">
-    <Layer name="blank" />
-    <T x={EDGE + 4} y={50}><Plain text="中古iPhone 13" size={148} color={CHECK ? "#FFFFFF" : BLACK} spacing={-4} /></T>
-    <Card x={EDGE} bg={NAVY} label="年末" value="5.08万" vsize={184} vcolor={YELLOW} />
-    <Card x={EDGE + 560 + 40} bg={RED} label="初売り" value="？" vsize={210} vcolor={WHITE} />
+    <Layer name="card-phone" />
+    <T x={EDGE + 4} y={58}><Plain text="中古iPhone 13" size={128} color={CHECK ? "#FFFFFF" : BLACK} spacing={-4} /></T>
+    <Bar y={214} bg={NAVY} label="年末" value="5.08万" vcolor={YELLOW} />
+    <Bar y={446} bg={RED} label="初売り" value="？" vcolor={WHITE} />
   </Frame>
 );
 
