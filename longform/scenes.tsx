@@ -642,12 +642,15 @@ function Bars({ s, t, reveal }: { s: BarsScene; t: number; reveal: Record<string
 }
 
 function Pairs({ s, t, reveal }: { s: PairsScene; t: number; reveal: Record<string, number> }) {
-  const LABEL = cap(170), DIFF = cap(250), VALUE = cap(250), GAP = 24;
+  // 12/12 ユーザー「1項目を縦に太く・金額を大きく」: 行は本文の高さいっぱいまで（上限 200）、棒と値はそれに合わせて大きく。ラベルは全行で同じ大きさ
+  const LABEL = cap(270), DIFF = cap(250), VALUE = cap(300), GAP = 24;
   const track = INNER_W - LABEL - DIFF - VALUE - GAP * 2;
   const max = axisMax(s.rows.flatMap((r) => [r.a, r.b]));
-  const rowH = Math.min(cap(130), Math.floor(cap(450) / s.rows.length));
-  const barH = Math.min(40, Math.floor((rowH - 24) / 2));
-  const valueFont = MIN_FONT;
+  const rowH = Math.min(cap(200), Math.floor((bodyH(s.heading, s.note, 400) - 10) / s.rows.length));
+  const barH = Math.min(cap(64), Math.floor((rowH - 28) / 2));
+  const valueFont = Math.max(MIN_FONT, Math.min(cap(50), barH + 2, ...s.rows.flatMap((r) => [r.a, r.b].map((v) => Math.floor((VALUE - 14) / textEm(money(v, s.unit)))))));
+  const labelFont = Math.min(...s.rows.map((r) => fit(r.label, LABEL - 10, cap(60), MIN_FONT, "2本の棒のラベル")));
+  const diffFont = Math.min(...s.rows.map((r) => fit(r.diffLabel ?? signed(r.b - r.a, s.unit), DIFF, cap(56), MIN_FONT, "差")));
   if (barH + 6 < valueFont) report(`2本の棒の行が低すぎる（棒 ${barH}px・値は ${valueFont}px。行を減らす）`);
   const colors = s.colors.map((k) => SITE[k]);
   const LEG = MIN_FONT;
@@ -670,16 +673,16 @@ function Pairs({ s, t, reveal }: { s: PairsScene; t: number; reveal: Record<stri
         const diff = r.diffLabel ?? signed(r.b - r.a, s.unit);
         return (
           <div key={i} style={{ ...row, width: INNER_W, height: rowH, opacity: p > 0 ? 1 : 0, borderTop: i ? `2px solid ${C.line}` : "none", ...bump(s, `item:${i}`) }}>
-            <div style={{ display: "flex", width: LABEL, fontSize: fit(r.label, LABEL - 10, cap(52), MIN_FONT, "2本の棒のラベル"), fontWeight: 900, color: C.ink, whiteSpace: "nowrap" }}>{r.label}</div>
+            <div style={{ display: "flex", width: LABEL, fontSize: labelFont, fontWeight: 900, color: C.ink, whiteSpace: "nowrap" }}>{r.label}</div>
             <div style={{ ...col, width: track + VALUE, marginLeft: GAP }}>
               {[r.a, r.b].map((v, k) => (
                 <div key={k} style={{ ...row, height: barH + 6 }}>
                   <div style={{ display: "flex", width: Math.max(4, Math.round((track * v * p) / max)), height: barH, background: colors[k], borderRadius: 6 }} />
-                  <div style={{ display: "flex", marginLeft: 14, fontSize: fit(money(v, s.unit), VALUE - 14, valueFont, MIN_FONT, "2本の棒の値"), fontWeight: 900, color: C.ink, opacity: p, whiteSpace: "nowrap" }}>{money(v, s.unit)}</div>
+                  <div style={{ display: "flex", marginLeft: 14, fontSize: valueFont, fontWeight: 900, color: C.ink, opacity: p, whiteSpace: "nowrap" }}>{money(v, s.unit)}</div>
                 </div>
               ))}
             </div>
-            <div style={{ display: "flex", width: DIFF, marginLeft: GAP, justifyContent: "flex-end", fontSize: fit(diff, DIFF, cap(46), MIN_FONT, "差"), fontWeight: 900, color: C.red, opacity: p, whiteSpace: "nowrap" }}>{diff}</div>
+            <div style={{ display: "flex", width: DIFF, marginLeft: GAP, justifyContent: "flex-end", fontSize: diffFont, fontWeight: 900, color: C.red, opacity: p, whiteSpace: "nowrap" }}>{diff}</div>
           </div>
         );
       })}
@@ -696,7 +699,7 @@ function Table({ s, t, reveal }: { s: TableScene; t: number; reveal: Record<stri
   // 左の余白は列ごとに同じだけ取り、残りを文字の長さで分ける（幅だけを比で分けると、短い列ほど余白に食われて字が小さくなる）
   const textW = INNER_W - PADX * 2 * s.columns.length;
   const widths = ems.map((e) => PADX * 2 + Math.floor((textW * e) / sum));
-  const rowH = Math.min(cap(104), Math.floor(bodyH(s.heading, s.note) / (s.rows.length + 1)));
+  const rowH = Math.min(s.large ? cap(190) : cap(104), Math.floor(bodyH(s.heading, s.note) / (s.rows.length + 1)));
   // 文字の大きさは表の中でそろえる（いちばん窮屈なセルに合わせる。セルごとに縮めると大小がまざって読みにくい）。MIN_FONT に届かないセルは fontProblems が知らせる
   // 列の幅は文字の長さに比例するので、どのセルもほぼ textW / sum の大きさになる。届かなければ表ごとに1回だけ知らせる（各列のいちばん長いセルを添える）
   const need = Math.min(...s.columns.flatMap((_, j) => s.rows.map((r) => Math.floor((widths[j] - PADX * 2) / Math.max(0.1, textEm(r.cells[j] || "　"))))));
@@ -704,7 +707,8 @@ function Table({ s, t, reveal }: { s: TableScene; t: number; reveal: Record<stri
     const longest = s.columns.map((_, j) => s.rows.map((r) => r.cells[j] ?? "").reduce((a, b) => (textEm(b) > textEm(a) ? b : a), ""));
     report(`表の文字が ${need}px になる（最小 ${MIN_FONT}px）。列のいちばん長い文字の合計 ${sum.toFixed(1)}em、${s.columns.length}列なら ${(textW / MIN_FONT).toFixed(1)}em まで。長い順: ${longest.map((c, j) => `「${c || s.columns[j]}」${ems[j].toFixed(1)}em`).join("・")}`);
   }
-  const cellFont = Math.max(MIN_FONT, Math.min(cap(44), need, Math.floor(rowH / 1.2)));
+  const cellFont = Math.max(MIN_FONT, Math.min(s.large ? cap(64) : cap(44), need, Math.floor(rowH / 1.2)));
+  const firstFont = s.large ? Math.max(cellFont, Math.min(cap(76), Math.floor((widths[0] - PADX * 2) / Math.max(...s.rows.map((r) => textEm(r.cells[0] || "　")))))) : cellFont;
   const headFont = Math.min(...s.columns.map((c, j) => fit(c || "　", widths[j] - PADX * 2, cap(36), MIN_FONT, "表の見出し行")));
   if (cellFont * 1.2 > rowH) report(`表の行が低すぎる（${s.rows.length}行・1行 ${rowH}px に ${cellFont}px の文字。行を減らす）`);
   return (
@@ -729,7 +733,7 @@ function Table({ s, t, reveal }: { s: TableScene; t: number; reveal: Record<stri
                 return <div key={j} style={{ display: "flex", width: widths[j], paddingLeft: PADX }}><Mark v={v.trim()} size={Math.round(cellFont * 1.15)} pop={pop} /></div>;
               }
               return (
-                <div key={j} style={{ display: "flex", width: widths[j], paddingLeft: PADX, fontSize: cellFont, fontWeight: em ? 900 : 500, color: em ? C.red : C.ink, whiteSpace: "nowrap" }}>{j > 0 ? countUp(v, (s as { grow?: Record<string, number> }).grow?.[`item:${i}`] ?? 1) : v}</div>
+                <div key={j} style={{ display: "flex", width: widths[j], paddingLeft: PADX, fontSize: j === 0 ? firstFont : cellFont, fontWeight: em || (s.large && j === 0) ? 900 : 500, color: em ? C.red : C.ink, whiteSpace: "nowrap" }}>{j > 0 ? countUp(v, (s as { grow?: Record<string, number> }).grow?.[`item:${i}`] ?? 1) : v}</div>
               );
             })}
           </div>
@@ -1334,6 +1338,16 @@ function Trend({ s, t, reveal }: { s: TrendScene; t: number; reveal: Record<stri
         {prog > 0 ? (
           <div style={{ display: "flex", position: "absolute", left: X0 + 4, top: Math.round(yAt(s.series[0].points[0][1]) - 64), padding: "4px 14px", borderRadius: 10, background: C.white, border: `3px solid ${C.line}`, fontSize: cap(34), fontWeight: 900, color: C.sub }}>{`${s.series[0].points[0][1].toLocaleString("ja-JP")}${s.unit}`}</div>
         ) : null}
+        {(s.pins ?? []).map((m, k) => {
+          const i = s.series[0].points.findIndex((pt) => pt[0] === m.at);
+          if (i < 0 || pe * (n - 1) < i) return null;
+          const v = s.series[0].points[i][1];
+          const fs = cap(44);
+          const w = Math.ceil(textEm(m.text) * fs) + 36;
+          return (
+            <div key={`m${k}`} style={{ display: "flex", position: "absolute", left: Math.round(xAt(i) - w / 2), top: Math.round(m.below ? yAt(v) + 26 : yAt(v) - fs * 1.4 - 30), padding: "4px 18px", borderRadius: 12, background: C.white, border: `4px solid ${C.red}`, fontSize: fs, fontWeight: 900, color: C.red, whiteSpace: "nowrap" }}>{m.text}</div>
+          );
+        })}
         {s.callout && prog >= 1 ? (
           <div style={{ display: "flex", position: "absolute", left: Math.round(W0 * 0.32), top: 10, padding: "10px 26px", borderRadius: 16, background: C.red, color: C.white, fontSize: cap(48), fontWeight: 900, transform: `scale(${(() => { const k = (s as { pulse?: Record<string, number> }).pulse?.callout; return k === undefined ? 1 : 0.6 + 0.4 * easeOut(Math.min(1, k / 8)); })()})` }}>{s.callout.text}</div>
         ) : null}

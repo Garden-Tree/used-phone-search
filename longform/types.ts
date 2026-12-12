@@ -50,6 +50,8 @@ export type TableScene = {
   emphasis?: number[];
   /** emphasis はその行だけ列を変える（[] でその行は赤くしない。新旧で同じ値の行など。10/27〜） */
   rows: { cells: string[]; cue?: string; emphasis?: number[] }[];
+  /** 行が少ない表を大きく出す（12/12〜）: 行を高く・文字を大きく、1列目は太字でさらに大きく */
+  large?: boolean;
   note?: string;
 };
 
@@ -143,6 +145,8 @@ export type TrendScene = {
   series: { label: string; points: [string, number][]; color?: string }[];
   draw?: string;
   callout?: { text: string };
+  /** 点に添える札（12/12〜。最安の点など）: at は日付ラベル、below で点の下に出す */
+  pins?: { at: string; text: string; below?: boolean }[];
   note?: string;
 };
 
