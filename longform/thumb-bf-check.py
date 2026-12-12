@@ -26,7 +26,7 @@ SETS = {
     "ipad9keep": ("2026-12-07-ipad9-keep", "ipad9keep-layers", {"I1": "i9k-big", "I2": "i9k-big"}),
     "pixel7a8akeep": ("2026-12-08-pixel7a-8a-keep", "pixel7a8akeep-layers", {"PX1": "pxk-big", "PX2": "pxk-big"}),
     "android": ("2026-12-10-android-how-long", "android-layers", {"AN1": "and-stack", "AN2": "and-stack"}),
-    "yearend": ("2026-12-14-yearend-buy-wait", "yearend-layers", {"Y1": "13k-big", "Y2": "zun-phone", "Y3": "card-phone"}),
+    "yearend": ("2026-12-14-yearend-buy-wait", "yearend-layers", {"Y1": "13k-big", "Y2": "zun-phone2", "Y3": "card-phone"}),
     "shopgap": ("2026-12-12-shop-price-gap", "15-layers", {"SG1": "15-big", "SG2": "15-big"}),
     "howlong": ("2026-12-06-how-long-summary", "howlong-layers", {"H1": "hl-stack", "H2": "hl-stack"}),
     "bfacc": ("2026-12-04-bf-accessories", "bfacc-layers", {"BF1": "magsafe", "BF2": "magsafe"}),

@@ -2,12 +2,12 @@
  * 横動画 2026-12-14-yearend-buy-wait のサムネ（12/12）。A/B を「文字だけ」でなく「テイスト」で変える最初の回（ideas/2026-12-12-thumb-ab.md）
  *   伝えること（3案共通）: 年末に買う？ 初売りまで待つ？
  *   Y1: 今の型（暗い紺・白／黄の大文字・赤札・右に iPhone 13）
- *   Y2: 明るい黄の地＋ずんだもん（驚き顔）を大きく
- *   Y3: 白地に2択の帯（年末 5.08万／初売り ？）＋右に iPhone 13
+ *   Y2: 明るい黄の地＋大きな iPhone 13＋ずんだもん（驚き顔）。文字は Y1 と同じ
+ *   Y3: 濃い赤の地に値段の帯（年末 5万円／初売り ？円）＋右に iPhone 13
  *   層: python で assets/yearend-layers/（13k-big＝13keep と同じ写真・zun＝立ち絵の上半分・blank）
  *   npx tsx --tsconfig .claude/tsconfig.longform.json longform/thumb-yearend.tsx [--check <dir>]
  *   python -I longform/thumb-bf-check.py --set=yearend [<dir>]
- * 数字: 5.08万円＝data-query.log（12/11）の iPhone 13 128GB の相場（中央値 50,800円・10/15 から ±0）。12/13 に取り直す
+ * 数字: 5万円（5.08万円）＝data-query.log（12/11）の iPhone 13 128GB の相場（中央値 50,800円・10/15 から ±0）。12/13 に取り直す
  * 写真: iPhone 13 for Tora — Tatsuo Yamashita / CC BY 2.0 / Wikimedia Commons。ずんだもん立ち絵：坂本アヒル様
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -65,29 +65,29 @@ const y1 = (
   </Frame>
 );
 
-// Y2: 黄の地＋ずんだもん（驚き顔・右）。年末に（黒 140）／買う？（赤・白ふち 230）／黒札に黄 初売り待つ？（104）
+// Y2: 黄の地＋大きな iPhone 13＋右下にずんだもん（驚き顔）。文字の配置・大きさは Y1 と同じ（黄の地なので 中古iPhone 黒・年末に買う？ 赤・どちらも白ふち／黒札に黄 初売り待つ？）
 const y2 = (
   <Frame bg={YELLOW}>
-    <Layer name="zun-phone" />
-    <T x={EDGE + 8} y={54}><Outlined text="年末に" size={176} color={BLACK} w={7} spacing={-6} edge={WHITE} /></T>
-    <T x={EDGE + 12} y={240}><Outlined text="買う？" size={250} color={RED} w={12} spacing={-14} edge={WHITE} /></T>
-    <Tag x={EDGE} y={508} text="初売り待つ？" size={128} color={YELLOW} bg={BLACK} pad={20} spacing={-6} />
+    <Layer name="zun-phone2" />
+    <T x={EDGE + 6} y={58}><Outlined text="中古iPhone" size={150} color={BLACK} w={8} spacing={-4} edge={WHITE} /></T>
+    <T x={EDGE + 10} y={222}><Outlined text="年末に買う？" size={196} color={RED} w={12} spacing={-12} edge={WHITE} /></T>
+    <Tag x={EDGE} y={470} text="初売り待つ？" size={140} color={YELLOW} bg={BLACK} pad={18} spacing={-7} />
   </Frame>
 );
 
-// Y3: 白地に2択の帯（縦2段）＋右に iPhone 13。中古iPhone 13（黒 128）／紺の帯 年末 5.08万／赤の帯 初売り ？
-const Bar = ({ y, bg, label, value, vcolor }: { y: number; bg: string; label: string; value: string; vcolor: string }) => (
-  <div style={{ position: "absolute", left: EDGE, top: y, width: 930, height: 206, display: "flex", alignItems: "center", paddingLeft: 30, background: CHECK ? "#000000" : bg, borderRadius: 24 }}>
-    <div style={{ display: "flex", width: 380 }}><Plain text={label} size={124} color={WHITE} spacing={-6} /></div>
-    <Plain text={value} size={172} color={vcolor} spacing={-10} />
+// Y3: 濃い赤の地に値段の帯（縦2段）＋右に iPhone 13。中古iPhone 13（白 128）／白の帯 年末 5万円／黄の帯 初売り ？円
+const Bar = ({ y, bg, label, value }: { y: number; bg: string; label: string; value: string }) => (
+  <div style={{ position: "absolute", left: EDGE, top: y, width: 930, height: 206, display: "flex", alignItems: "center", paddingLeft: 30, background: CHECK ? "#000000" : bg, borderRadius: 24, ...(CHECK ? {} : { boxShadow: "6px 6px 0 rgba(0,0,0,0.45)" }) }}>
+    <div style={{ display: "flex", width: 380 }}><Plain text={label} size={124} color={CHECK ? "#FFFFFF" : BLACK} spacing={-6} /></div>
+    <Plain text={value} size={172} color={RED} spacing={-10} />
   </div>
 );
 const y3 = (
-  <Frame bg="#F4F4F0">
+  <Frame bg="radial-gradient(circle at 85% 50%, #9A1820 0%, #5A0A10 55%, #2A0408 100%)">
     <Layer name="card-phone" />
-    <T x={EDGE + 4} y={58}><Plain text="中古iPhone 13" size={128} color={CHECK ? "#FFFFFF" : BLACK} spacing={-4} /></T>
-    <Bar y={214} bg={NAVY} label="年末" value="5.08万" vcolor={YELLOW} />
-    <Bar y={446} bg={RED} label="初売り" value="？" vcolor={WHITE} />
+    <T x={EDGE + 4} y={58}><Plain text="中古iPhone 13" size={128} color={WHITE} spacing={-4} /></T>
+    <Bar y={214} bg={WHITE} label="年末" value="5万円" />
+    <Bar y={446} bg={YELLOW} label="初売り" value="？円" />
   </Frame>
 );
 
