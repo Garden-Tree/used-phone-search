@@ -12,6 +12,8 @@ export type BigNumberScene = {
   type: "bigNumber";
   heading: string;
   items: { label?: string; value: string; unit?: string; cue?: string }[];
+  /** 前と今の値段を大きく並べる（12/12〜）。あるときは見出しを上の帯に出し、items（差）はその下に出す */
+  change?: { from: { label: string; value: string }; to: { label: string; value: string }; unit?: string };
   note?: string;
 };
 

@@ -501,6 +501,42 @@ function BigNumber({ s, t, reveal }: { s: BigNumberScene; t: number; reveal: Rec
   const unitFont = Math.min(cap(64), Math.floor(valueFont * 0.45));
   const labels = s.items.map((it) => it.label).filter((l): l is string => !!l);
   const labelFont = labels.length ? Math.min(...labels.map((l) => fit(l, colW - 40, cap(36), MIN_FONT, "数字のラベル"))) : 0;
+  // 前と今（12/12〜）: 見出しは上の帯、カードには 前 → 今 の値段を大きく、その下に差
+  if (s.change) {
+    const c = s.change, u = c.unit ?? "円";
+    const boxW = Math.floor((INNER_W - 160) / 2);
+    const pf = Math.min(...[c.from.value, c.to.value].map((v) => fit(v + u, boxW - 40, cap(120), MIN_FONT, "前と今の値段")));
+    const lf = cap(48);
+    const box = (b: { label: string; value: string }, strong: boolean) => (
+      <div style={{ ...col, width: boxW, alignItems: "center", padding: "18px 0", borderRadius: 20, background: strong ? "#EEF1FA" : "#F4F4F4" }}>
+        <div style={{ display: "flex", fontSize: lf, fontWeight: 700, color: C.sub }}>{b.label}</div>
+        <div style={{ ...row, alignItems: "flex-end", marginTop: 6 }}>
+          <div style={{ display: "flex", fontSize: pf, fontWeight: 900, color: strong ? C.ink : C.sub, lineHeight: 1.1, whiteSpace: "nowrap" }}>{b.value}</div>
+          <div style={{ display: "flex", fontSize: Math.round(pf * 0.45), fontWeight: 900, color: strong ? C.ink : C.sub, marginLeft: 6, marginBottom: Math.round(pf * 0.1) }}>{u}</div>
+        </div>
+      </div>
+    );
+    const it = s.items[0];
+    const p = it ? shown(reveal, "item:0", t) : 0;
+    const df = Math.min(cap(140), valueFont);
+    return (
+      <div style={{ ...col, width: INNER_W, height: "100%", alignItems: "center" }}>
+        {HEAD_IN_BAR ? null : <div style={{ display: "flex", marginTop: 24, fontSize: fit(s.heading, INNER_W, cap(72), MIN_FONT, "見出し"), fontWeight: 900, color: C.ink }}>{s.heading}</div>}
+        <div style={{ ...row, width: INNER_W, marginTop: 40, alignItems: "center", justifyContent: "space-between" }}>
+          {box(c.from, false)}
+          <div style={{ display: "flex", fontSize: cap(96), fontWeight: 900, color: C.sub }}>→</div>
+          {box(c.to, true)}
+        </div>
+        {it ? (
+          <div style={{ ...row, alignItems: "flex-end", marginTop: 36, opacity: p, ...bump(s, "item:0") }}>
+            <div style={{ display: "flex", fontSize: df, fontWeight: 900, color: C.red, lineHeight: 1.1, whiteSpace: "nowrap" }}>{it.value}</div>
+            {it.unit ? <div style={{ display: "flex", fontSize: Math.round(df * 0.45), fontWeight: 900, color: C.ink, marginLeft: 6, marginBottom: Math.round(df * 0.1) }}>{it.unit}</div> : null}
+          </div>
+        ) : null}
+        <Note text={s.note} />
+      </div>
+    );
+  }
   return (
     <div style={{ ...col, width: INNER_W, height: "100%", alignItems: "center" }}>
       <div style={{ display: "flex", marginTop: 24, fontSize: fit(s.heading, INNER_W, cap(72), MIN_FONT, "見出し"), fontWeight: 900, color: C.ink }}>{s.heading}</div>
@@ -1240,14 +1276,22 @@ function Trend({ s, t, reveal }: { s: TrendScene; t: number; reveal: Record<stri
   const all = s.series.flatMap((x) => x.points.map((p) => p[1]));
   const lo = Math.min(...all), hi = Math.max(...all);
   const pad = (hi - lo) * 0.25 || hi * 0.05;
-  const vmin = lo - pad, vmax = hi + pad;
-  const W0 = INNER_W - 260, H0 = areaH - 90, X0 = 20, Y0 = 20;
+  // 縦軸（12/12 ユーザー「縦軸も書いて」）: 1・2・5 の切りのいい目盛りに広げ、左に値を出す
+  const rough = (hi - lo + pad * 2) / 4;
+  const mag = 10 ** Math.floor(Math.log10(rough));
+  const step = [1, 2, 2.5, 5, 10].map((k) => k * mag).find((k) => k >= rough) ?? 10 * mag;
+  const vmin = Math.floor((lo - pad * 0.5) / step) * step, vmax = Math.ceil((hi + pad * 0.5) / step) * step;
+  const ticks: number[] = []; for (let v = vmin; v <= vmax + step / 2; v += step) ticks.push(v);
+  const tickLabel = (v: number) => (s.unit === "円" && v >= 10000 ? `${+(v / 10000).toFixed(2)}万円` : `${v.toLocaleString("ja-JP")}${s.unit}`);
+  const AXIS_FS = cap(36), DATE_FS = cap(40);
+  const AXIS_W = Math.max(...ticks.map((v) => Math.ceil(textEm(tickLabel(v)) * AXIS_FS))) + 24;
+  const W0 = INNER_W - 260 - AXIS_W, H0 = areaH - 90, X0 = 20, Y0 = 20;
   const n = s.series[0].points.length;
   const xAt = (i: number) => X0 + (W0 * i) / Math.max(1, n - 1);
   const yAt = (v: number) => Y0 + H0 * (1 - (v - vmin) / (vmax - vmin));
   const colors = [C.barFill, C.red, SITE.safe];
   let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W0 + 40}" height="${H0 + 40}" viewBox="0 0 ${W0 + 40} ${H0 + 40}">`;
-  for (let g = 0; g <= 4; g++) { const y = Y0 + (H0 * g) / 4; svg += `<line x1="${X0}" y1="${y}" x2="${X0 + W0}" y2="${y}" stroke="#E2E5EE" stroke-width="2"/>`; }
+  for (const v of ticks) { const y = yAt(v); svg += `<line x1="${X0}" y1="${y}" x2="${X0 + W0}" y2="${y}" stroke="#E2E5EE" stroke-width="2"/>`; }
   const heads: { x: number; y: number; v: number; c: string; label: string }[] = [];
   s.series.forEach((ser, k) => {
     const upto = pe * (n - 1);
@@ -1267,18 +1311,23 @@ function Trend({ s, t, reveal }: { s: TrendScene; t: number; reveal: Record<stri
   });
   svg += `</svg>`;
   const uri = `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
-  const first = s.series[0].points[0][0], last = s.series[0].points[n - 1][0];
   return (
     <div style={{ ...col, width: INNER_W, height: "100%" }}>
       <Heading text={s.heading} />
       <div style={{ display: "flex", position: "relative", width: INNER_W, height: areaH }}>
+        {ticks.map((v) => (
+          <div key={v} style={{ display: "flex", position: "absolute", left: 0, width: AXIS_W - 16, justifyContent: "flex-end", top: Math.round(yAt(v) - AXIS_FS * 0.62), fontSize: AXIS_FS, color: C.sub, fontWeight: 700, whiteSpace: "nowrap" }}>{tickLabel(v)}</div>
+        ))}
+        <div style={{ display: "flex", position: "absolute", left: AXIS_W, top: 0, width: INNER_W - AXIS_W, height: areaH }}>
         {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
         <img src={uri} width={W0 + 40} height={H0 + 40} style={{ position: "absolute", left: 0, top: 0, width: W0 + 40, height: H0 + 40 }} />
-        <div style={{ display: "flex", position: "absolute", left: X0, top: H0 + 44, fontSize: MIN_FOOT, color: C.sub, fontWeight: 700 }}>{first}</div>
-        <div style={{ display: "flex", position: "absolute", left: X0 + W0 - 80, top: H0 + 44, fontSize: MIN_FOOT, color: C.sub, fontWeight: 700 }}>{last}</div>
+        {/* 下の日付（12/12 ユーザー「大きく」）: 全部の点に出す */}
+        {s.series[0].points.map((pt, i) => (
+          <div key={i} style={{ display: "flex", position: "absolute", left: Math.round(xAt(i) - DATE_FS * 1.3), width: Math.round(DATE_FS * 2.6), justifyContent: i === 0 ? "flex-start" : i === n - 1 ? "flex-end" : "center", top: H0 + 34, fontSize: DATE_FS, color: C.sub, fontWeight: 700, whiteSpace: "nowrap" }}>{pt[0]}</div>
+        ))}
         {prog > 0 ? heads.map((h, k) => (
-          <div key={k} style={{ ...col, position: "absolute", left: Math.min(INNER_W - 300, h.x + 26), top: Math.round(h.y - 46), padding: "6px 16px", borderRadius: 12, background: h.c, color: C.white }}>
-            <div style={{ display: "flex", fontSize: MIN_FOOT, fontWeight: 700 }}>{h.label}</div>
+          <div key={k} style={{ ...col, position: "absolute", left: Math.min(INNER_W - AXIS_W - 320, h.x + 26), top: Math.round(h.y - 46), padding: "6px 16px", borderRadius: 12, background: h.c, color: C.white }}>
+            <div style={{ display: "flex", fontSize: cap(38), fontWeight: 700 }}>{h.label}</div>
             <div style={{ display: "flex", fontSize: cap(44), fontWeight: 900, lineHeight: 1.05 }}>{`${Math.round(h.v).toLocaleString("ja-JP")}${s.unit}`}</div>
           </div>
         )) : null}
@@ -1288,6 +1337,7 @@ function Trend({ s, t, reveal }: { s: TrendScene; t: number; reveal: Record<stri
         {s.callout && prog >= 1 ? (
           <div style={{ display: "flex", position: "absolute", left: Math.round(W0 * 0.32), top: 10, padding: "10px 26px", borderRadius: 16, background: C.red, color: C.white, fontSize: cap(48), fontWeight: 900, transform: `scale(${(() => { const k = (s as { pulse?: Record<string, number> }).pulse?.callout; return k === undefined ? 1 : 0.6 + 0.4 * easeOut(Math.min(1, k / 8)); })()})` }}>{s.callout.text}</div>
         ) : null}
+        </div>
       </div>
       <Note text={s.note} />
     </div>
@@ -2210,7 +2260,7 @@ export function frameAt(tl: Timeline, t: number, opts: FrameOpts = {}): ReactEle
   return (
     <div style={{ display: "flex", position: "relative", width: W, height: H, background: C.bg, fontFamily: "Noto Sans JP" }}>
       {/* 左上: カードの見出し（12/6〜。章の帯の代わり。bigNumber・終了画面は自分の中に大きな見出しを持つので出さない） */}
-      {HEAD_IN_BAR && ch.scene.type !== "bigNumber" && ch.scene.type !== "endScreen" && ch.scene.heading ? (
+      {HEAD_IN_BAR && (ch.scene.type !== "bigNumber" || ch.scene.change) && ch.scene.type !== "endScreen" && ch.scene.heading ? (
         <div style={{ display: "flex", position: "absolute", left: CARD.x + 8, top: HEADER.y - 4, height: HEADER.h, alignItems: "center", fontSize: fit(ch.scene.heading, W - CARD.x * 2 - 420, cap(52), MIN_FONT, "見出し"), fontWeight: 900, color: C.white }}>{ch.scene.heading}</div>
       ) : null}
       <div style={{ display: "flex", position: "absolute", right: (L.headerX ?? 40) + 8, top: HEADER.y + 16, fontSize: MIN_FONT, fontWeight: 900, color: C.url }}>used.gadelog.com</div>
