@@ -232,11 +232,11 @@
 
 ## 概要欄（下書き）
 ```
-iPhone 13 の店ごとの在庫と値段・ゲオの年末セール（12/31まで・4万480円）のリンク: https://used.gadelog.com/iphone/iphone-13?utm_source=youtube&utm_medium=social&utm_campaign=long_20261214_geo
+iPhone 13 の店ごとの在庫と値段・ゲオの年末セール（12/31まで・4万480円）のリンク: https://used.gadelog.com/iphone/iphone-13?utm_source=youtube&utm_medium=social&utm_campaign=long_20261213_geo
 
-iPhone 15 の店ごとの在庫と値段（毎日更新）: https://used.gadelog.com/iphone/iphone-15?utm_source=youtube&utm_medium=social&utm_campaign=long_20261214
-iPhone 17 の店ごとの在庫と値段（毎日更新）: https://used.gadelog.com/iphone/iphone-17?utm_source=youtube&utm_medium=social&utm_campaign=long_20261214
-全機種の中古相場（毎日更新）: https://used.gadelog.com/?utm_source=youtube&utm_medium=social&utm_campaign=long_20261214
+iPhone 15 の店ごとの在庫と値段（毎日更新）: https://used.gadelog.com/iphone/iphone-15?utm_source=youtube&utm_medium=social&utm_campaign=long_20261213
+iPhone 17 の店ごとの在庫と値段（毎日更新）: https://used.gadelog.com/iphone/iphone-17?utm_source=youtube&utm_medium=social&utm_campaign=long_20261213
+全機種の中古相場（毎日更新）: https://used.gadelog.com/?utm_source=youtube&utm_medium=social&utm_campaign=long_20261213
 
 年末に中古iPhoneを買うか、初売りまで待つか。大手中古ショップ18店の在庫から、機種ごとの相場（いちばん在庫が多い容量の真ん中の値段）を毎日記録し、2026/10/15〜12/13 の動きを比べました。これからの値段の予想ではありません。ゲオのセールは 2026/12/4 の発表（12/12〜12/31）、新品の値段は Apple の公式価格（税込）です。
 

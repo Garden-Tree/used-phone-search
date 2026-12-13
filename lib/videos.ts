@@ -72,6 +72,8 @@ export const VIDEOS = {
   androidHowLong: { id: "I1Y3rtIoQys", title: "Android、あと何年使える？Pixel・Galaxy・Xperia・AQUOSの期限まとめ【2026年12月】", minutes: 8, asOf: "2026-12-09", heading: "Android のアップデートがあと何年続くかを動画で見る" },
   // 12/11 12:00 公開（同じ iPhone の店ごとの値段の差と、その正体＝電池・保証。/iphone/where-to-buy の 10/24 の回と入れ替え）
   shopPriceGap: { id: "tmTZVZR7_8U", title: "同じiPhoneでも店で1.5万円違う｜15・13・SE3を18店で比べた、差の正体は電池と保証【2026年12月】", minutes: 8, asOf: "2026-12-11", heading: "同じ iPhone が店でいくら違うかを動画で見る" },
+  // 12/13 13:44 公開（年末に買うか初売りまで待つか。iPhone 13・15 のページに 1/7 まで出す＝ゲオの年末セールの枠と同じページ）
+  yearEnd: { id: "MCWq2NGaYKg", title: "中古iPhone、年末に買う？初売りまで待つ？｜13は2か月で1円も下がらず、17 Pro Maxは1万4,500円安【2026年12月】", minutes: 8, asOf: "2026-12-13", heading: "年末に買うか初売りまで待つかを動画で見る" },
 } satisfies Record<string, Video>;
 
 /**
@@ -81,6 +83,8 @@ export const VIDEOS = {
 export function videoForModel(model: string): Video | null {
   // 中古の相場が新品より高い機種（地雷の回）
   if (/^iPhone 18 Pro( Max)?$/.test(model)) return VIDEOS.jirai;
+  // 年末の回（12/13〜1/7）: 13・15 はゲオの年末セールの枠と合わせてこの回を出す
+  if ((model === "iPhone 13" || model === "iPhone 15") && new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10) <= "2027-01-07") return VIDEOS.yearEnd;
   // 機種そのものの回がある機種は、Proと無印の回より先に（1ページに1本）
   if (model === "iPhone 13") return VIDEOS.iphone13Now;
   if (model === "iPhone 16") return VIDEOS.iphone16Now;
