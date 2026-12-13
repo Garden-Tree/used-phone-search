@@ -1,3 +1,4 @@
+import GeoSaleNote, { hasGeoSale } from "@/app/components/GeoSaleNote";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -781,6 +782,12 @@ export default async function ModelPage({ params }: Props) {
             </div>
           ) : (
             <>
+              {/* ゲオの年末セール（12/12〜12/31・iPhone 13・15）の案内と A8 リンク（12/13〜。横動画の概要欄から送る） */}
+              {hasGeoSale(model) && (
+                <div className="min-[1360px]:col-span-2">
+                  <GeoSaleNote model={model} median={stats.medianStorage === 128 ? stats.medianPrice : null} />
+                </div>
+              )}
               {newRows.length > 0 && newSource && <NewVsUsedSection model={model} rows={newRows} source={newSource} checkedJa={newCheckedJa} />}
               {/* 容量別の相場（文字だけの節。検索・AI が数字を読めるように。10/25〜）。「今買うべき？」の枠は 10/27 によくある質問へ移した */}
               {storageRows.length >= 2 && (

@@ -232,9 +232,8 @@
 
 ## 概要欄（下書き）
 ```
-（ゲオオンラインストアの A8 リンク・ログイン後に差し込む）
+iPhone 13 の店ごとの在庫と値段・ゲオの年末セール（12/31まで・4万480円）のリンク: https://used.gadelog.com/iphone/iphone-13?utm_source=youtube&utm_medium=social&utm_campaign=long_20261214_geo
 
-iPhone 13 の店ごとの在庫と値段（毎日更新）: https://used.gadelog.com/iphone/iphone-13?utm_source=youtube&utm_medium=social&utm_campaign=long_20261214
 iPhone 15 の店ごとの在庫と値段（毎日更新）: https://used.gadelog.com/iphone/iphone-15?utm_source=youtube&utm_medium=social&utm_campaign=long_20261214
 iPhone 17 の店ごとの在庫と値段（毎日更新）: https://used.gadelog.com/iphone/iphone-17?utm_source=youtube&utm_medium=social&utm_campaign=long_20261214
 全機種の中古相場（毎日更新）: https://used.gadelog.com/?utm_source=youtube&utm_medium=social&utm_campaign=long_20261214
