@@ -24,27 +24,23 @@ export default function GeoSaleNote({ model, median }: { model: string; median?:
   if (!s) return null;
   const diff = median && median > s.price ? median - s.price : null;
   return (
-    <div data-placement="geo_sale" className="relative overflow-hidden rounded-xl border-2 border-[#DC2626] bg-white">
-      <p className="flex items-center justify-between bg-[#DC2626] px-3.5 py-1.5 text-[14px] font-bold text-white">
-        <span>ゲオの年末セール</span>
-        <span className="text-[12px]">12/31まで</span>
-      </p>
-      <div className="flex flex-col gap-2.5 px-3.5 py-3">
-        <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-          <span className="text-[13px] text-ink-sub">{model} {s.storage}</span>
-          <b className="text-[26px] leading-none text-[#DC2626]">{s.price.toLocaleString()}<span className="text-[15px]">円</span></b>
-          {diff ? <span className="rounded-full bg-[#FEE2E2] px-2 py-0.5 text-[12px] font-bold text-[#B91C1C]">相場より約{(Math.round(diff / 1000) / 10).toFixed(1)}万円安い</span> : null}
+    <div data-placement="geo_sale" className="relative flex flex-wrap items-center gap-x-4 gap-y-2.5 rounded-xl border border-line bg-white px-3.5 py-3">
+      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <p className="text-[12px] font-bold text-ink-sub">ゲオの年末セール・12/31まで</p>
+        <p className="flex flex-wrap items-baseline gap-x-2">
+          <span className="text-[13px] text-ink-sub">{s.storage}</span>
+          <b className="text-[20px] leading-tight text-ink">{s.price.toLocaleString()}円</b>
+          {diff ? <span className="text-[13px] font-bold text-[#C62828]">相場 −{diff.toLocaleString()}円</span> : null}
         </p>
-        <a href={`https://px.a8.net/svt/ejp?a8mat=${A8MAT}`} target="_blank" rel="sponsored noopener noreferrer"
-          data-shop-click="" data-shop="ゲオオンラインストア" data-model={model} data-link-type="a8"
-          className="flex h-12 items-center justify-center gap-2 rounded-lg bg-[#DC2626] text-[15px] font-bold text-white shadow-sm hover:bg-[#B91C1C] active:scale-[0.99]">
-          ゲオオンラインストアで見る <span aria-hidden>›</span>
-          <span className="rounded border border-white/70 px-1 text-[10px] leading-tight">PR</span>
-        </a>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`https://www15.a8.net/0.gif?a8mat=${A8MAT}`} width={1} height={1} alt="" className="absolute h-px w-px border-0" />
-        <p className="text-[11px] text-ink-mute">数量限定。ランク・電池は商品ページで確認を（出典: ゲオの発表 2026/12/4）</p>
       </div>
+      <a href={`https://px.a8.net/svt/ejp?a8mat=${A8MAT}`} target="_blank" rel="sponsored noopener noreferrer"
+        data-shop-click="" data-shop="ゲオオンラインストア" data-model={model} data-link-type="a8"
+        className="flex h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-brand-600 px-4 text-sm font-bold text-white hover:bg-brand-800 sm:w-auto">
+        ゲオで見る <span aria-hidden>›</span>
+        <span className="rounded border border-white/60 px-1 text-[10px] font-normal leading-tight">PR</span>
+      </a>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`https://www15.a8.net/0.gif?a8mat=${A8MAT}`} width={1} height={1} alt="" className="absolute h-px w-px border-0" />
     </div>
   );
 }
