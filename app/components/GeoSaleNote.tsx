@@ -26,7 +26,10 @@ export default function GeoSaleNote({ model, median }: { model: string; median?:
   return (
     <div data-placement="geo_sale" className="relative flex flex-wrap items-center gap-x-4 gap-y-2.5 rounded-xl border border-line bg-white px-3.5 py-3">
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <p className="text-[12px] font-bold text-ink-sub">ゲオの年末セール・12/31まで</p>
+        <p className="flex items-center gap-1.5 text-[12px] font-bold text-ink-sub">
+          ゲオの年末セール・12/31まで
+          <span className="rounded border border-line px-1 text-[10px] font-normal leading-tight text-ink-mute">PR</span>
+        </p>
         <p className="flex flex-wrap items-baseline gap-x-2">
           <span className="text-[13px] text-ink-sub">{s.storage}</span>
           <b className="text-[20px] leading-tight text-ink">{s.price.toLocaleString()}円</b>
@@ -37,7 +40,6 @@ export default function GeoSaleNote({ model, median }: { model: string; median?:
         data-shop-click="" data-shop="ゲオオンラインストア" data-model={model} data-link-type="a8"
         className="flex h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-brand-600 px-4 text-sm font-bold text-white hover:bg-brand-800 sm:w-auto">
         ゲオで見る <span aria-hidden>›</span>
-        <span className="rounded border border-white/60 px-1 text-[10px] font-normal leading-tight">PR</span>
       </a>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={`https://www15.a8.net/0.gif?a8mat=${A8MAT}`} width={1} height={1} alt="" className="absolute h-px w-px border-0" />
