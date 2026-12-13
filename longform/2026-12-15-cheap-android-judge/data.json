@@ -1,0 +1,206 @@
+{
+  "date": "2026-12-13",
+  "shops": 18,
+  "source": "script.md（data-query.log・集計 2026-12-13・18店）。更新期限は research-updates.md。公開の前日に取り直す",
+  "thumbnail": {
+    "lines": ["安いAndroid", "買っていい4台"],
+    "badge": [{ "text": "2万〜6万円" }, { "text": "やめとけ4台", "red": true }],
+    "footer": "Pixel・AQUOS・Xperiaを1年あたりで判定【2026年12月】"
+  },
+  "bgm": [
+    { "from": 1, "file": "longform/assets/sound/nandeshou.mp3", "vol": 0.094, "credit": "BGM: なんでしょう？ by KK（OpenTracks https://opentracks.com/bgm/detail/710）" },
+    { "from": 2, "file": "longform/assets/sound/pastel-house.mp3", "vol": 0.038, "credit": "BGM: パステルハウス by かずち（OpenTracks）" },
+    { "from": 6, "file": "longform/assets/sound/nichiyou-no-gogo.mp3", "vol": 0.091, "credit": "BGM: 日曜の午後 by KK（OpenTracks）" },
+    { "from": 11, "file": "longform/assets/sound/morning-loop.mp3", "vol": 0.046, "credit": "BGM: Morning by しゃろう（OpenTracks）" }
+  ],
+  "chapters": [
+    {
+      "title": "値札3万円のAndroid、1年あたり5万円の罠",
+      "scene": {
+        "type": "problems",
+        "heading": "その3万円の中古、本当に安い？",
+        "who": "安いAndroid 検討中",
+        "img": "longform/assets/irasutoya/old-smartphone.png",
+        "items": [
+          { "text": "3万円のキレイな中古を発見", "cue": "3万円のAndroidを見つけた" },
+          { "text": "値札だけ見ると安そう", "cue": "キレイだし" },
+          { "text": "期限が近いと年単価が激高", "cue": "更新の期限が近いと" }
+        ],
+        "fx": [
+          { "cue": "3万円のAndroid", "off": -0.3, "se": "dodon", "zoom": { "x": 0.06, "y": 0.88, "s": 2.4 }, "cut": true, "shake": 0.6, "overlay": "longform/assets/fx/burst-zunda.png" },
+          { "cue": "安物買いの銭失い", "after": true, "off": 0.05, "se": "sad" }
+        ]
+      }
+    },
+    {
+      "title": "全体マップ：買っていい4台・やめとけ4台",
+      "scene": {
+        "type": "table",
+        "heading": "2万〜6万円台の中古Android 8台判定",
+        "columns": ["判定", "機種", "中古相場"],
+        "emphasis": [0],
+        "rows": [
+          { "cells": ["○", "AQUOS sense9", "43,780円"], "cue": "買っていい4台は" },
+          { "cells": ["○", "Pixel 8", "49,280円"], "cue": "買っていい4台は" },
+          { "cells": ["○", "Pixel 8a", "49,980円"], "cue": "買っていい4台は" },
+          { "cells": ["○", "Pixel 9a", "65,980円"], "cue": "買っていい4台は" },
+          { "cells": ["×", "Xperia 10 V", "32,780円"], "cue": "Xperia 10 V" },
+          { "cells": ["×", "AQUOS wish4", "26,980円"], "cue": "Xperia 10 V" },
+          { "cells": ["×", "Pixel 6a", "30,580円"], "cue": "Xperia 10 V" },
+          { "cells": ["×", "Pixel 7a", "35,900円"], "cue": "Xperia 10 V" }
+        ]
+      }
+    },
+    {
+      "title": "やめとけ4台：値札は安いのに1年あたりが高い罠",
+      "scene": {
+        "type": "bars",
+        "heading": "やめとけ4台の1年あたり",
+        "unit": "万円",
+        "rows": [
+          { "label": "AQUOS wish4", "sub": "2.7万円・2027/6", "median": 5.4, "say": "wish4", "cue": "wish4は公式" },
+          { "label": "Pixel 6a", "sub": "3.1万円・2027/7", "median": 5.2, "say": "Pixel 6a", "cue": "Pixel 6aはGoogle" },
+          { "label": "Pixel 7a", "sub": "3.6万円・2028/5", "median": 2.5, "say": "Pixel 7a", "cue": "Pixel 7aは在庫" },
+          { "label": "Pixel 8a", "sub": "5.0万円・2031/5", "median": 1.1, "pick": true, "pickLabel": "比較用", "say": "8aの4倍", "cue": "8aの4倍" }
+        ]
+      }
+    },
+    {
+      "title": "買っていい①：AQUOS sense9",
+      "scene": {
+        "type": "table",
+        "heading": "買っていい1台目 AQUOS sense9",
+        "columns": ["項目", "ポイント"],
+        "emphasis": [1],
+        "rows": [
+          { "cells": ["中古相場", "43,780円"], "cue": "相場は約4.4万円" },
+          { "cells": ["更新予定", "2029/10（年 約1.5万円）"], "cue": "2029年10月まで" },
+          { "cells": ["強み①", "おサイフ・防水"], "cue": "おサイフケータイ" },
+          { "cells": ["強み②", "SDカード対応"], "cue": "SDカードが入る" },
+          { "cells": ["強み③", "軽量・片手サイズ"], "cue": "軽くて持ちやすい" },
+          { "cells": ["注意点", "在庫 約100件"], "cue": "在庫は100件ほど" }
+        ]
+      }
+    },
+    {
+      "title": "買っていい②：Pixel 8a",
+      "scene": {
+        "type": "photo",
+        "heading": "買っていい2台目 Pixel 8a",
+        "src": "longform/assets/commons/pixel8a-front-hand.jpg",
+        "credit": "Miyako Fujimiya / CC BY 4.0（Wikimedia Commons）",
+        "points": [
+          { "text": "49,980円・2031/5まで", "cue": "Pixel 8aは相場" },
+          { "text": "年 約1.1万円で最小", "cue": "約1.1万円で" },
+          { "text": "6.1型・消しゴム・指紋＋顔", "cue": "6.1インチ" },
+          { "text": "× 画面のフチが太め", "cue": "画面のフチが少し太め" }
+        ]
+      }
+    },
+    {
+      "title": "買っていい③：逆転の Pixel 8",
+      "scene": {
+        "type": "photo",
+        "heading": "買っていい3台目 逆転の Pixel 8",
+        "src": "longform/2026-12-15-cheap-android-judge/pixel8-vs-8a-bezel.png",
+        "credit": "左: Miyako Fujimiya (CC BY 4.0) / 右: IXTA9839 (CC BY-SA 4.0)",
+        "images": [
+          { "src": "longform/2026-12-15-cheap-android-judge/pixel8-vs-8a-bezel.png", "credit": "左: Miyako Fujimiya (CC BY 4.0) / 右: IXTA9839 (CC BY-SA 4.0)", "cue": "無印Pixel 8だよ" },
+          { "src": "longform/assets/commons/pixel8-rose-rear.jpg", "credit": "IXTA9839 / CC BY-SA 4.0（Wikimedia Commons）", "cue": "背面もガラス仕上げ" }
+        ],
+        "points": [
+          { "text": "49,280円（8aより安い）", "cue": "無印Pixel 8だよ" },
+          { "text": "フチが細い", "cue": "画面のフチが細くて" },
+          { "text": "ガラス背面・マクロ", "cue": "背面もガラス仕上げ" },
+          { "text": "2030/10・年 約1.3万円", "cue": "2030年10月まで" }
+        ]
+      }
+    },
+    {
+      "title": "買っていい④：長く使える Pixel 9a",
+      "scene": {
+        "type": "years",
+        "heading": "買っていい4台目 Pixel 9a の保証期間",
+        "start": 2023,
+        "end": 2036,
+        "today": 2026.9,
+        "todayLabel": "2026年12月",
+        "rows": [
+          { "label": "Pixel 8", "from": 2023.8, "to": 2030.8, "after": "2030/10・G3", "cue": "9aは相場" },
+          { "label": "Pixel 8a", "from": 2024.4, "to": 2031.4, "after": "2031/5・G3", "cue": "9aは相場" },
+          { "label": "Pixel 9a", "from": 2025.3, "to": 2032.3, "after": "2032/4・G4", "pick": true, "cue": "新しいTensor G4" }
+        ]
+      }
+    },
+    {
+      "title": "在庫1位の Galaxy A25 と型落ち S23 はどう見る？",
+      "scene": {
+        "type": "bars",
+        "heading": "Galaxy 2万〜7万円台の相場",
+        "unit": "万円",
+        "rows": [
+          { "label": "A25 5G", "sub": "64GB・期限なし", "median": 2.4, "say": "A25", "cue": "Galaxy A25は" },
+          { "label": "Galaxy S22", "sub": "2027年目安", "median": 3.8, "say": "S22", "cue": "S22は約3.8万円" },
+          { "label": "Galaxy S23", "sub": "256GB・2028年", "median": 5.8, "say": "S23", "cue": "S23は約5.8万円" },
+          { "label": "Galaxy S24", "sub": "256GB・7年方針", "median": 7.5, "say": "S24", "cue": "7年方針のS24" }
+        ]
+      }
+    },
+    {
+      "title": "今のスマホを持っているなら、買い替え不要のライン",
+      "scene": {
+        "type": "table",
+        "heading": "今持っている機種の買い替えライン",
+        "columns": ["続投", "対象機種", "目安"],
+        "emphasis": [2],
+        "rows": [
+          { "cells": ["○", "Pixel 7a以降", "2028年〜"], "cue": "Pixelは7a以降" },
+          { "cells": ["○", "AQUOS sense8以降・10 VI以降", "2028年〜"], "cue": "AQUOSはsense8以降" },
+          { "cells": ["○", "Galaxy S23・S24", "2028年〜"], "cue": "GalaxyもS23" },
+          { "cells": ["△", "Pixel 6a・wish4・Galaxy S22", "2027年終了"], "cue": "2026年や2027年" },
+          { "cells": ["×", "Xperia 10 V・wish3・Pixel 6", "終了済み"], "cue": "2026年や2027年" }
+        ]
+      }
+    },
+    {
+      "title": "中古Androidの選び方3つ（更新・容量・保証）",
+      "scene": {
+        "type": "checklist",
+        "heading": "買う前に確認する3つの条件",
+        "checks": false,
+        "items": [
+          { "text": "更新 2029年以降", "cue": "1つ目は" },
+          { "text": "容量 128GB以上", "cue": "2つ目は" },
+          { "text": "赤ロム永久・動作1か月〜", "cue": "3つ目は、赤ロム" }
+        ]
+      }
+    },
+    {
+      "title": "まとめ：予算別の正解とぼくの決断",
+      "scene": {
+        "type": "flow",
+        "heading": "予算と好みで選ぶ4台",
+        "q": "どれを選ぶ？",
+        "keepAll": true,
+        "branches": [
+          { "label": "SDと軽さ", "answer": "sense9", "sub": "43,780円" },
+          { "label": "見た目・カメラ", "answer": "Pixel 8", "sub": "49,280円" },
+          { "label": "年単価最小", "answer": "Pixel 8a", "sub": "49,980円", "pick": true },
+          { "label": "5年以上使う", "answer": "Pixel 9a", "sub": "65,980円" }
+        ],
+        "stamp": { "text": "Pixel 8a／に決定", "cue": "ハンコをポン", "x": 0.66, "y": 0.47, "size": 168 }
+      }
+    },
+    {
+      "title": "次におすすめの動画",
+      "scene": {
+        "type": "endScreen",
+        "heading": "次はこちらの動画がおすすめ",
+        "videos": [
+          { "id": "I1Y3rtIoQys", "title": "Android、あと何年使える？Pixel・Galaxy・Xperia・AQUOSの期限まとめ" },
+          { "id": "PnzihMV3q94", "title": "Pixel 7a・8a、まだ使う？保証5年と7年で1年あたり2.4倍差" }
+        ]
+      }
+    }
+  ]
+}

@@ -347,8 +347,11 @@ function arrowSvg(w: number, h: number, dir: "both" | "left", color: string): st
 /** 表のセルの ○・× を色つきの丸に（11/27〜） */
 function Mark({ v, size, pop = 1 }: { v: string; size: number; pop?: number }) {
   const ok = v === "○" || v === "◯" || v === "✓";
+  const warn = v === "△";
+  const bg = ok ? SITE.safe : warn ? "#D97706" : C.red;
+  const ch = ok ? "✓" : warn ? "△" : "×";
   return (
-    <div style={{ display: "flex", width: size, height: size, borderRadius: 999, background: ok ? SITE.safe : C.red, color: C.white, fontSize: Math.round(size * 0.66), fontWeight: 900, lineHeight: 1, alignItems: "center", justifyContent: "center", transform: `scale(${pop})` }}>{ok ? "✓" : "×"}</div>
+    <div style={{ display: "flex", width: size, height: size, borderRadius: 999, background: bg, color: C.white, fontSize: Math.round(size * (warn ? 0.58 : 0.66)), fontWeight: 900, lineHeight: 1, alignItems: "center", justifyContent: "center", transform: `scale(${pop})` }}>{ch}</div>
   );
 }
 
@@ -375,6 +378,11 @@ const GROW = 18;
 export function growPoints(tl: Timeline): number[] {
   const out: number[] = [];
   for (const ch of tl.chapters) {
+    if (ch.scene.type === "endScreen") {
+      const start = chapterShownAt(ch);
+      for (let k = 0; k <= 200; k++) out.push(start + k * 0.1);
+      continue;
+    }
     if (ch.scene.type !== "bars" && ch.scene.type !== "table" && ch.scene.type !== "gauges" && ch.scene.type !== "costs") continue;
     for (const [k, r] of Object.entries(ch.scene.reveal)) {
       if (!k.startsWith("item:")) continue;
@@ -726,8 +734,8 @@ function Table({ s, t, reveal }: { s: TableScene; t: number; reveal: Record<stri
             {s.columns.map((_, j) => {
               const v = r.cells[j] ?? "";
               const em = (r.emphasis ?? s.emphasis)?.includes(j);
-              // ○・× だけのセルは色つきの丸に。行が出た瞬間に少し大きく出る（揺れのコマを使う）
-              if (j > 0 && /^[○◯×✓]$/.test(v.trim())) {
+              // ○・△・× だけのセルは色つきの丸に。行が出た瞬間に少し大きく出る（揺れのコマを使う）
+              if (/^[○◯×✓△]$/.test(v.trim())) {
                 const k = (s as { pulse?: Record<string, number> }).pulse?.[`item:${i}`];
                 const pop = k === undefined ? 1 : 1 + 0.35 * (1 - Math.min(1, k / 8));
                 return <div key={j} style={{ display: "flex", width: widths[j], paddingLeft: PADX }}><Mark v={v.trim()} size={Math.round(cellFont * 1.15)} pop={pop} /></div>;
@@ -850,10 +858,10 @@ function Photo({ s, t, reveal }: { s: PhotoScene; t: number; reveal: Record<stri
   const img = loadImage(slides[cur].src);
   const credit = slides[cur].credit;
   const points = s.points ?? [];
-  const GAP = cap(40);
-  const boxW = points.length ? Math.round(INNER_W * 0.45) : INNER_W;
+  const GAP = cap(24);
+  const boxW = points.length ? Math.round(INNER_W * 0.54) : INNER_W;
   const creditFont = MIN_FOOT;
-  const boxH = bodyH(s.heading, s.note) - Math.ceil(creditFont * 1.45) - 12;
+  const boxH = bodyH(s.heading, s.note) + 32;
   // crop: 見せたい所だけを拡大（画像の幅・高さに対する割合。11/23）
   const cr0 = slides[cur].crop ?? { x: 0, y: 0, w: 1, h: 1 };
   const k0 = Math.min(boxW / (img.w * cr0.w), boxH / (img.h * cr0.h));
@@ -877,8 +885,8 @@ function Photo({ s, t, reveal }: { s: PhotoScene; t: number; reveal: Record<stri
     <div style={{ ...col, width: INNER_W, height: "100%" }}>
       <Heading text={s.heading} />
       <div style={{ ...row, width: INNER_W, alignItems: "flex-start" }}>
-        <div style={{ ...col, width: boxW, alignItems: "center" }}>
-          <div style={{ display: "flex", width: boxW, height: boxH, alignItems: "center", justifyContent: "center", ...(cur > 0 ? bump(s, `img:${cur - 1}`) : {}) }}>
+        <div style={{ ...col, position: "relative", width: boxW, marginTop: -14, alignItems: "center" }}>
+          <div style={{ display: "flex", width: boxW, height: boxH, alignItems: "center", justifyContent: "center" }}>
             {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
             <div style={{ display: "flex", position: "relative", width: w, height: h, overflow: "hidden", borderRadius: 12 }}>
               <img src={img.src} width={Math.round(img.w * k)} height={Math.round(img.h * k)} style={{ position: "absolute", left: -Math.round(cr.x * img.w * k), top: -Math.round(cr.y * img.h * k), width: Math.round(img.w * k), height: Math.round(img.h * k) }} />
@@ -918,16 +926,24 @@ function Photo({ s, t, reveal }: { s: PhotoScene; t: number; reveal: Record<stri
               })}
             </div>
           </div>
-          {credit ? <div style={{ display: "flex", marginTop: 12, width: boxW, justifyContent: "center", fontSize: creditFont, fontWeight: 500, color: C.sub }}>{credit}</div> : null}
+          {credit ? <div style={{ display: "flex", position: "absolute", bottom: -26, left: 0, width: boxW, justifyContent: "center", fontSize: creditFont, fontWeight: 500, color: "rgba(100,116,139,0.55)", whiteSpace: "nowrap" }}>{credit}</div> : null}
         </div>
         {points.length ? (
           <div style={{ ...col, width: textW, marginLeft: GAP }}>
-            {points.map((it, i) => (
-              <div key={i} style={{ ...col, width: textW, height: rowH, justifyContent: "center", opacity: shown(reveal, `item:${i}`, t), borderTop: i ? `2px solid ${C.line}` : "none", ...bump(s, `item:${i}`) }}>
-                <div style={{ display: "flex", fontSize: fit(it.text, textW, Math.min(cap(56), Math.floor(rowH * 0.5)), MIN_FONT, "写真の横の行"), fontWeight: 900, color: C.ink, lineHeight: 1.2 }}>{it.text}</div>
-                {it.sub ? <div style={{ display: "flex", marginTop: 2, fontSize: fit(it.sub, textW, Math.max(MIN_FONT + 4, Math.min(cap(46), Math.floor(rowH * 0.33))), MIN_FONT, "写真の横の補足"), fontWeight: 500, color: C.sub, lineHeight: 1.2 }}>{it.sub}</div> : null}
-              </div>
-            ))}
+            {points.map((it, i) => {
+              const isBad = it.text.startsWith("× ");
+              const labelText = isBad ? it.text.slice(2) : it.text;
+              const fs = fit(labelText, isBad ? textW - 60 : textW, Math.min(cap(56), Math.floor(rowH * 0.5)), MIN_FONT, "写真の横の行");
+              return (
+                <div key={i} style={{ ...col, width: textW, height: rowH, justifyContent: "center", opacity: shown(reveal, `item:${i}`, t), borderTop: i ? `2px solid ${C.line}` : "none", ...bump(s, `item:${i}`) }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: fs, fontWeight: 900, color: isBad ? C.red : C.ink, lineHeight: 1.2 }}>
+                    {isBad ? <Mark v="×" size={44} /> : null}
+                    <div style={{ display: "flex" }}>{labelText}</div>
+                  </div>
+                  {it.sub ? <div style={{ display: "flex", marginTop: 2, fontSize: fit(it.sub, textW, Math.max(MIN_FONT + 4, Math.min(cap(46), Math.floor(rowH * 0.33))), MIN_FONT, "写真の横の補足"), fontWeight: 500, color: C.sub, lineHeight: 1.2 }}>{it.sub}</div> : null}
+                </div>
+              );
+            })}
           </div>
         ) : null}
       </div>
@@ -955,8 +971,10 @@ function EndScreen({ s }: { s: EndScreenScene }) {
  * 終了画面の要素を置く枠（END_SCREEN・画面の座標）。カードと立ち絵の上に重ねて、動画の題とチャンネル登録の丸を描く
  * （Studio で要素をこの枠に合わせて置く。終了画面が出ない環境でも何の動画かわかる）
  */
-function EndScreenSlots({ s }: { s: EndScreenScene }) {
+function EndScreenSlots({ s, t = 0 }: { s: EndScreenScene; t?: number }) {
   const sub = END_SCREEN.subscribe;
+  const phase = Math.floor(((Math.max(0, t) % 1.2) / 1.2) * 12) / 12;
+  const rings = [phase, (phase + 0.5) % 1];
   return (
     <>
       {s.videos.map((v, i) => {
@@ -968,8 +986,16 @@ function EndScreenSlots({ s }: { s: EndScreenScene }) {
           </div>
         );
       })}
+      {rings.map((p, idx) => {
+        const grow = Math.round(12 + p * 84);
+        const rSize = sub.size + grow;
+        const op = Number(((1 - p) * 0.72).toFixed(2));
+        return (
+          <div key={`r${idx}`} style={{ display: "flex", position: "absolute", left: sub.x - Math.round(grow / 2), top: sub.y - Math.round(grow / 2), width: rSize, height: rSize, borderRadius: 999, border: `6px solid ${C.red}`, opacity: op }} />
+        );
+      })}
       <div style={{ display: "flex", position: "absolute", left: sub.x, top: sub.y, width: sub.size, height: sub.size, borderRadius: 999, background: C.barFill, border: `6px dashed ${C.line}`, alignItems: "center", justifyContent: "center", color: C.white, fontSize: 56, fontWeight: 900 }}>登録</div>
-      <div style={{ display: "flex", position: "absolute", left: sub.x - 40, top: sub.y + sub.size + 16, width: sub.size + 80, justifyContent: "center", fontSize: MIN_FONT, fontWeight: 900, color: C.url }}>チャンネル登録</div>
+      <div style={{ display: "flex", position: "absolute", left: sub.x - 40, top: sub.y + sub.size + 16, width: sub.size + 80, justifyContent: "center", fontSize: 40, fontWeight: 900, color: C.red }}>チャンネル登録</div>
     </>
   );
 }
@@ -1228,9 +1254,11 @@ function Overlays({ ch, t }: { ch: TimelineChapter; t: number }) {
             </div>
           );
         }
+        const stampFs = Math.min(44, Math.max(20, Math.floor((size * 0.72) / Math.max(3, longest * 0.78))));
+        const stampStroke = "-2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 2px 2px 0 #fff, 0 -2px 0 #fff, 0 2px 0 #fff, -2px 0 0 #fff, 2px 0 0 #fff";
         return (
-          <div style={{ display: "flex", position: "absolute", left, top, width: size, height: size, borderRadius: 999, border: `${Math.round(size / 16)}px solid ${C.red}`, background: "rgba(255,255,255,0.9)", alignItems: "center", justifyContent: "center", transform: `rotate(-14deg) scale(${stampScale})` }}>
-            <div style={{ display: "flex", width: Math.round(size * 0.8), height: Math.round(size * 0.8), borderRadius: 999, border: `5px solid ${C.red}`, alignItems: "center", justifyContent: "center", textAlign: "center", padding: 6, color: C.red, fontSize: Math.min(64, Math.floor((size * 0.8 - 30) / longest)), fontWeight: 900, lineHeight: 1.1, flexDirection: "column" }}>{lines.map((x, k) => <div key={k} style={{ display: "flex" }}>{x}</div>)}</div>
+          <div style={{ display: "flex", position: "absolute", left, top, width: size, height: size, borderRadius: 999, border: `${Math.round(size / 16)}px solid ${C.red}`, background: "rgba(255,255,255,0.94)", alignItems: "center", justifyContent: "center", transform: `rotate(-14deg) scale(${stampScale})` }}>
+            <div style={{ display: "flex", width: Math.round(size * 0.8), height: Math.round(size * 0.8), borderRadius: 999, border: `5px solid ${C.red}`, alignItems: "center", justifyContent: "center", textAlign: "center", padding: 4, color: C.red, fontSize: stampFs, fontWeight: 900, lineHeight: 1.08, textShadow: stampStroke, whiteSpace: "nowrap", flexDirection: "column" }}>{lines.map((x, k) => <div key={k} style={{ display: "flex" }}>{x}</div>)}</div>
           </div>
         );
       })() : null}
@@ -1570,7 +1598,7 @@ function Years({ s, t, reveal }: { s: YearsScene; t: number; reveal: Record<stri
               {r.to && r.to > s.today && ext > 0 ? (
                 <div style={{ display: "flex", position: "absolute", left: Math.round(x1), top: Math.round(rowH * 0.25), width: Math.max(4, Math.round(xExt - x1)), height: Math.round(rowH * 0.5), borderRadius: "0 10px 10px 0", background: r.pick ? "#FCA5A5" : "#BFDBFE" }} />
               ) : null}
-              <div style={{ display: "flex", position: "absolute", left: Math.round(x0), top: Math.round(rowH * 0.25), width: Math.max(8, Math.round(x1 - x0)), height: Math.round(rowH * 0.5), borderRadius: 10, background: r.pick ? C.red : C.barFill }} />
+              <div style={{ display: "flex", position: "absolute", left: Math.round(x0), top: Math.round(rowH * 0.25), width: Math.max(8, Math.round(x1 - x0)), height: Math.round(rowH * 0.5), borderRadius: r.to && r.to > s.today && ext > 0 ? "10px 0 0 10px" : 10, background: r.pick ? C.red : C.barFill }} />
               {sw > 0 && nowY > r.from ? (
                 <div style={{ display: "flex", position: "absolute", left: Math.round(sw >= 1 ? xExt : x1) + 14, top: Math.round(rowH * 0.2), height: Math.round(rowH * 0.6), alignItems: "center", padding: "0 14px", borderRadius: 10, background: C.white, border: `3px solid ${r.pick ? C.red : C.bar}`, fontSize: MIN_FONT, fontWeight: 900, color: r.pick ? C.red : C.ink, whiteSpace: "nowrap" }}>{ext >= 0.4 ? badge : `${age}年目`}</div>
               ) : null}
@@ -2292,7 +2320,7 @@ export function frameAt(tl: Timeline, t: number, opts: FrameOpts = {}): ReactEle
           <img src={burstImage(CARD.w, CARD.h)} width={CARD.w} height={CARD.h} style={{ position: "absolute", left: 0, top: 0, width: CARD.w, height: CARD.h, borderRadius: 24 }} />
         ) : null}
       </div>
-      {ch.scene.type === "endScreen" ? <EndScreenSlots s={ch.scene} /> : null}
+      {ch.scene.type === "endScreen" ? <EndScreenSlots s={ch.scene} t={local} /> : null}
       <ThinkBubble ch={ch} t={local} />
       {/* 立ち絵はカードの上に描く（d2 では立ち絵がカードの下の角に少し重なる） */}
       <SpeakerSlot who="ずんだもん" x={SLOT.left} active={who === "ずんだもん"} art={opts.art?.ずんだもん} mouthOpen={opts.mouthOpen} plate={plateOpacity(t)} dy={who === "ずんだもん" ? spkDy : 0} hideArt={base0 && who === "ずんだもん"} />
