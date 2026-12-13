@@ -144,7 +144,8 @@ export type TrendScene = {
   unit: string;
   series: { label: string; points: [string, number][]; color?: string }[];
   draw?: string;
-  callout?: { text: string };
+  /** at: 縦軸の値の位置に置く（12/13〜。線にかぶらない高さを指定。省略は上端） */
+  callout?: { text: string; at?: number };
   /** 点に添える札（12/12〜。最安の点など）: at は日付ラベル、below で点の下に出す */
   pins?: { at: string; text: string; below?: boolean }[];
   note?: string;

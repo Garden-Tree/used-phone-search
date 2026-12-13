@@ -1331,7 +1331,7 @@ function Trend({ s, t, reveal }: { s: TrendScene; t: number; reveal: Record<stri
         ))}
         {prog > 0 ? heads.map((h, k) => (
           <div key={k} style={{ ...col, position: "absolute", left: Math.min(INNER_W - AXIS_W - 320, h.x + 26), top: Math.round(h.y - 46), padding: "6px 16px", borderRadius: 12, background: h.c, color: C.white }}>
-            <div style={{ display: "flex", fontSize: cap(38), fontWeight: 700 }}>{h.label}</div>
+            {s.series.length > 1 ? <div style={{ display: "flex", fontSize: cap(38), fontWeight: 700 }}>{h.label}</div> : null}
             <div style={{ display: "flex", fontSize: cap(44), fontWeight: 900, lineHeight: 1.05 }}>{`${Math.round(h.v).toLocaleString("ja-JP")}${s.unit}`}</div>
           </div>
         )) : null}
@@ -1349,7 +1349,7 @@ function Trend({ s, t, reveal }: { s: TrendScene; t: number; reveal: Record<stri
           );
         })}
         {s.callout && prog >= 1 ? (
-          <div style={{ display: "flex", position: "absolute", left: Math.round(W0 * 0.32), top: 10, padding: "10px 26px", borderRadius: 16, background: C.red, color: C.white, fontSize: cap(48), fontWeight: 900, transform: `scale(${(() => { const k = (s as { pulse?: Record<string, number> }).pulse?.callout; return k === undefined ? 1 : 0.6 + 0.4 * easeOut(Math.min(1, k / 8)); })()})` }}>{s.callout.text}</div>
+          <div style={{ display: "flex", position: "absolute", left: Math.round(W0 * 0.32), top: s.callout.at === undefined ? 10 : Math.round(yAt(s.callout.at) - cap(48) * 0.75 - 10), padding: "10px 26px", borderRadius: 16, background: C.red, color: C.white, fontSize: cap(48), fontWeight: 900, transform: `scale(${(() => { const k = (s as { pulse?: Record<string, number> }).pulse?.callout; return k === undefined ? 1 : 0.6 + 0.4 * easeOut(Math.min(1, k / 8)); })()})` }}>{s.callout.text}</div>
         ) : null}
         </div>
       </div>

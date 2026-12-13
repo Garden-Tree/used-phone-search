@@ -10,7 +10,7 @@ import { modelToSlug } from "@/lib/catalog";
 import { applePrice } from "@/lib/applePrices";
 
 const MODELS = ["iPhone SE (第3世代)", "iPhone 12", "iPhone 13", "iPhone 13 mini", "iPhone 13 Pro", "iPhone 14", "iPhone 14 Pro", "iPhone 15", "iPhone 15 Pro", "iPhone 15 Pro Max", "iPhone 16", "iPhone 16e", "iPhone 16 Pro", "iPhone 16 Pro Max", "iPhone 17", "iPhone Air", "iPhone 17 Pro", "iPhone 17 Pro Max", "iPhone 11", "iPhone SE (第2世代)"];
-const DAYS = ["2026-10-15", "2026-11-01", "2026-11-15", "2026-11-27", "2026-12-01", "2026-12-07", "2026-12-11"];
+const DAYS = ["2026-10-15", "2026-11-01", "2026-11-15", "2026-11-27", "2026-12-01", "2026-12-07", "2026-12-11", "2026-12-13"];
 
 async function main() {
   const latest = await prisma.priceSnapshot.aggregate({ _max: { date: true } });
