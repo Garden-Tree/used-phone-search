@@ -74,6 +74,8 @@ export const VIDEOS = {
   shopPriceGap: { id: "tmTZVZR7_8U", title: "同じiPhoneでも店で1.5万円違う｜15・13・SE3を18店で比べた、差の正体は電池と保証【2026年12月】", minutes: 8, asOf: "2026-12-11", heading: "同じ iPhone が店でいくら違うかを動画で見る" },
   // 12/13 13:44 公開（年末に買うか初売りまで待つか。iPhone 13・15 のページに 1/7 まで出す＝ゲオの年末セールの枠と同じページ）
   yearEnd: { id: "MCWq2NGaYKg", title: "中古iPhone、年末に買う？初売りまで待つ？｜13は2か月で1円も下がらず、17 Pro Maxは1万4,500円安【2026年12月】", minutes: 8, asOf: "2026-12-13", heading: "年末に買うか初売りまで待つかを動画で見る" },
+  // 12/14 12:00 公開（安い中古Android 2万〜6万円台 買っていい4台・やめとけ4台。対象8機種のうち専用回がない機種に出す）
+  cheapAndroidJudge: { id: "CorGO3VsPkA", title: "安い中古Android、買っていい4台・やめとけ4台｜2万〜6万円台の正解を1年あたりで判定【2026年12月】", minutes: 9, asOf: "2026-12-13", heading: "2万〜6万円台の中古Androidの判定を動画で見る" },
 } satisfies Record<string, Video>;
 
 /**
@@ -110,6 +112,7 @@ export function videoForModel(model: string): Video | null {
   if (model === "iPad (第9世代)") return VIDEOS.ipad9Keep;
   if (/^iPhone (1[12]( mini| Pro( Max)?)?|X[SR]?( Max)?|SE \(第[23]世代\))$/.test(model)) return VIDEOS.howOld;
   if (model === "Pixel 7a" || model === "Pixel 8a") return VIDEOS.pixel7a8aKeep;
+  if (model === "Pixel 8" || model === "Pixel 9a" || model === "Pixel 6a" || model === "AQUOS sense9" || model === "AQUOS wish4" || model === "Xperia 10 V") return VIDEOS.cheapAndroidJudge;
   // Pixel を1年あたりで比べた回（6・6 Pro・6a・7・7 Pro・7a・8・8 Pro・8a・9・9a・10・10a）
   if (/^Pixel ([6-9]( Pro)?|[6-9]a|10a?)$/.test(model)) return VIDEOS.pixelPerYear;
   // Android のアップデート期限の回（スマホのみ。Galaxy Tab・Watch は除く）
