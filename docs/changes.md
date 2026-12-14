@@ -567,5 +567,6 @@
 - 12/13: STATE.md を 5KB 未満に整理（詳細は ideas/2026-12-13-state-archive.md へ）
 - 12/13 判定: Neon 転送量 12/1〜13 で 2.22GB。12/6 以降は1日約0.12GB で、12月は約4.4GB の見込み（5GB 未満）→ 追加策なし。A8 のゲオに iPhone 13・15 のページを掲載URLとして提出
 - 12/13 夕方: 16:00 時点の GA4・YouTube Studio 分析（ideas/2026-12-13.md）と競合実数での次期横動画再判定（ideas/2026-12-13-video-ideas.md）。1位「安い中古Android、買っていい4台・やめとけ4台」を作成・レビュー反映（グラフ/年表化、写真大型化、終了画面の登録赤文字＋波紋パルス演出、Pixel 8/8a 並べ図解、丸はんこ適正化）のうえ、YouTube Studio へアップロード・終了画面設定（I1Y3rtIoQys・PnzihMV3q94・登録）・サムネ3案 A/B テスト（CA1/CA2/CA3、`longform/thumb-cheap-android.tsx`）保存・12/14 12:00 公開予約完了（`CorGO3VsPkA`・9:05・-14.07 LUFS・ルール検査 0件）。20:40 ビルド後の本番 `/iphone/iphone-13`・`/iphone/iphone-15` でゲオ年末セール枠（PR・A8リンク）と年末回（`MCWq2NGaYKg`）埋め込みの表示を確認済み
+- 12/14 未明: `CorGO3VsPkA` の切り抜きショート `clip-pixel8flip.mp4`（40.7秒・12/15 18:00 枠用）を書き出し。次期横動画2位「iPhoneの電池交換、全機種いくら？」の最新 DB 集計（37,444件）・構成案・台本第1稿を作成（longform/2026-12-16-iphone-battery-swap/script.md・ルール検査 0件）。月曜 AI 検索確認（GSC 生成 AI 表示 3,244・Bing AI 7D 406引用/平均13ページ・ideas/2026-12-14.md）、GSC `gsc-queue` で Surface 残り12件を検査し未登録8件をリクエスト完了（Surface 全件完了）、12/14 X 下書き2案＋返信候補2件を作成（ideas/x-drafts-2026-12-14.md）
 - 12/13: YouTube コメントに6件返信（SE2 @坂田ゆきさかちゃん・11切り抜き @たかまる-e9h・Android @mayan226・@こうそくしんこう×3）。SE2 の au のコメントは 5G SA の文に直して承認待ち
 - 12/13: SE2 の @user-mz6tc9oh9f（au の SIM 制限）に 5G SA の返信を投稿（ユーザー承認）。未返信7件はすべて対応済み
