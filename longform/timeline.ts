@@ -49,7 +49,7 @@ const probe = (file: string) => Number(spawnSync("ffprobe", ["-v", "error", "-sh
 
 /** 1つの台詞を2行までのページに分ける（文末 → 読点 → 語の順で切る。行の分け方は scenes.tsx の wrapSubtitle） */
 export function subtitlePages(text: string): string[] {
-  const fits = (x: string) => wrapSubtitle(x.trim()).length <= 2;
+  const fits = (x: string) => wrapSubtitle(cleanSubtitle(x.trim())).length <= 2; // 画面に出す形（「、。」なし）で2行に収まるか
   if (fits(text)) return [text];
   // 文末: 「。」と、後ろが空白か終わりの「！」「？」（「いくら？」は のようなかっこの中では切らない）
   const sentences = text.split(/(?<=。[」』）]*[　 ]*|[！？]+[　 ]+)/).filter(Boolean);
@@ -110,7 +110,7 @@ function speechResumes(file: string): number[] {
 }
 
 /** 字幕に「、」「。」は出さず、スペース区切りにする（12/15 ユーザー）。声（台詞）はそのまま */
-const cleanSubtitle = (x: string) => x.replace(/[、。]/g, " ").replace(/[ 　]+/g, " ").trim();
+const cleanSubtitle = (x: string) => x.replace(/[、。]/g, " ").replace(/ {2,}/g, " ").trim(); // 全角スペース（一句の区切り）はそのまま
 
 function pagesWithTime(text: string, start: number, end: number, audio?: string): SubPage[] {
   const texts = subtitlePages(text);

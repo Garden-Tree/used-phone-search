@@ -81,7 +81,7 @@
             "overlay": "longform/assets/fx/burst-zunda.png"
           },
           {
-            "cue": "あぶなく損する",
+            "cue": "危うく損する",
             "after": true,
             "off": 0.05,
             "se": "sad"
@@ -93,25 +93,28 @@
       "title": "答え：交換で続投か、売って買い替えるか",
       "scene": {
         "type": "flow",
-        "heading": "電池80%のiPhone、どうする？",
+        "heading": "電池80%切りのiPhone、",
         "q": "今の機種は？",
         "keepAll": true,
         "branches": [
           {
             "label": "XR・SE2・11・12系",
             "answer": "売って買い替え",
-            "say": "XR、SE2"
+            "say": "XR、SE2",
+            "sub": "売値＜交換代"
           },
           {
             "label": "SE3・13シリーズ",
             "answer": "電池交換",
             "pick": true,
-            "say": "SE3、13シリーズ"
+            "say": "SE3、13シリーズ",
+            "sub": "交換 1.2〜1.6万円"
           },
           {
             "label": "14・15以降",
             "answer": "電池交換",
-            "say": "14、15以降"
+            "say": "14、15以降",
+            "sub": "交換 17,200円"
           }
         ]
       }
@@ -353,28 +356,46 @@
       }
     },
     {
-      "title": "安い中古＋電池交換 vs 最初から電池が元気な中古",
+      "title": "電池が弱った中古で電池交換を含めると？",
       "scene": {
-        "type": "versus",
-        "heading": "iPhone 13 128GBの総額の比べ方",
-        "left": {
-          "title": "安い中古＋電池交換",
-          "value": "約6.6万円",
-          "sub": "85%未満 本体約5.1万円＋交換約1.6万円",
-          "cue": "85%未満の中古は"
-        },
-        "right": {
-          "title": "最初から85%以上の中古",
-          "value": "約5.6万円",
-          "sub": "本体のみ（交換なし）",
-          "cue": "85%以上の13は"
-        },
-        "win": {
-          "side": "right",
+        "type": "costs",
+        "heading": "電池が弱った中古で電池交換を含めると？",
+        "unit": "円",
+        "style": "rows",
+        "items": [
+          {
+            "label": "弱った中古＋交換",
+            "parts": [
+              {
+                "label": "本体",
+                "value": 50800
+              },
+              {
+                "label": "電池交換",
+                "value": 15600
+              }
+            ],
+            "cue": "85%未満の中古は"
+          },
+          {
+            "label": "元気な中古",
+            "parts": [
+              {
+                "label": "本体",
+                "value": 55980
+              }
+            ],
+            "cue": "85%以上の13は",
+            "pick": true
+          }
+        ],
+        "diff": {
+          "from": 0,
+          "to": 1,
           "label": "約1万円安い",
           "cue": "約1万円安く"
         },
-        "note": "中央値・電池の数字が分かる在庫のみ（2026年12月15日）"
+        "note": "iPhone 13 128GB・中央値・電池の数字が分かる在庫のみ（2026年12月15日）"
       }
     },
     {

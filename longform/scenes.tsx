@@ -216,22 +216,28 @@ export function wrapSubtitle(text: string, lineEm = SUB_LINE_EM): string[] {
     else tokens.push(tok);
   }
   if (pending) tokens.push(pending);
-  const lines: string[] = [];
-  let cur = "";
-  for (const tok of tokens) {
-    if (cur && textEm(cur + tok) > lineEm) {
-      // 語の途中で折れないよう、直近のスペース（字幕は「、。」の代わりにスペース区切り・12/15）で切れるなら、そこから次の行へ
-      const sp = cur.trimEnd().lastIndexOf(" ");
-      if (sp > 0 && textEm(cur.slice(sp)) <= lineEm * 0.5) {
-        lines.push(cur.slice(0, sp).trim());
-        cur = cur.slice(sp).trimStart() + tok;
-      } else {
-        lines.push(cur.trim());
-        cur = tok.trimStart();
-      }
-    } else cur += tok;
-  }
-  if (cur.trim()) lines.push(cur.trim());
+  const run = (back: boolean): string[] => {
+    const out: string[] = [];
+    let cur = "";
+    for (const tok of tokens) {
+      if (cur && textEm(cur + tok) > lineEm) {
+        // 語の途中で折れないよう、直近のスペース（字幕は「、。」の代わりにスペース区切り・12/15）で切れるなら、そこから次の行へ
+        const sp = cur.trimEnd().lastIndexOf(" ");
+        if (back && sp > 0 && textEm(cur.slice(sp)) <= lineEm * 0.5) {
+          out.push(cur.slice(0, sp).trim());
+          cur = cur.slice(sp).trimStart() + tok;
+        } else {
+          out.push(cur.trim());
+          cur = tok.trimStart();
+        }
+      } else cur += tok;
+    }
+    if (cur.trim()) out.push(cur.trim());
+    return out;
+  };
+  // スペースで切ると行数が増えるときは、いつもの折り返しにする（3行にはみ出さない・12/15 ユーザー）
+  const plain = run(false);
+  const lines = run(true).length > plain.length ? plain : run(true);
   if (lines.length !== 2) return lines;
   // 2行のときは、句読点の後ろで切れるならそこで切る（真ん中にいちばん近いところ）。語の途中で折れた見た目を減らす
   const total = textEm(text);
