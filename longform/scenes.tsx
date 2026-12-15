@@ -1719,10 +1719,15 @@ function CostsNet({ s, t, reveal }: { s: CostsScene; t: number; reveal: Record<s
 function CostsRows({ s, t, reveal }: { s: CostsScene; t: number; reveal: Record<string, number> }) {
   const areaH = bodyH(s.heading, s.note);
   const n = s.items.length;
-  const LABEL = 330, VAL = 430;
+  const LABEL = s.partsInside ? 400 : 330, VAL = 430;
   const barMax = INNER_W - LABEL - VAL - 30;
   const rowH = Math.min(cap(170), Math.floor((areaH - 90) / n));
   const max = Math.max(...s.items.map(costGross));
+  // 内訳を棒の中に（12/15 ユーザー）。入らない幅は出さない（棒の下の右の行に出る）
+  const inLabel = (txt: string, wFull: number) => {
+    const fs = Math.min(cap(48), Math.floor((wFull - 20) / textEm(txt)));
+    return fs >= MIN_FONT ? <div style={{ display: "flex", fontSize: fs, fontWeight: 900, color: C.white, whiteSpace: "nowrap" }}>{txt}</div> : null;
+  };
   const diffOn = s.diff && reveal.diff !== undefined && t >= reveal.diff;
   const dk = (s as { pulse?: Record<string, number> }).pulse?.diff;
   const dPop = dk === undefined ? 1 : 0.6 + 0.4 * easeOut(Math.min(1, dk / 8));
@@ -1740,7 +1745,7 @@ function CostsRows({ s, t, reveal }: { s: CostsScene; t: number; reveal: Record<
           const bh = Math.round(rowH * 0.5);
           return (
             <div key={i} style={{ display: "flex", position: "absolute", left: 0, top: y0, width: INNER_W, height: rowH, opacity: p > 0 ? 1 : 0.15, background: it.pick ? "#ECF8F3" : "transparent", borderRadius: 18 }}>
-              <div style={{ display: "flex", position: "absolute", left: 24, top: 0, height: rowH, width: LABEL - 30, alignItems: "center", fontSize: fit(it.label, LABEL - 40, cap(48), MIN_FONT, "総額の名前"), fontWeight: 900, color: C.ink }}>{it.label}</div>
+              <div style={{ ...col, position: "absolute", left: 24, top: 0, height: rowH, width: LABEL - 30, justifyContent: "center", fontSize: fit([...it.label.split("\n")].sort((x, y) => textEm(y) - textEm(x))[0], LABEL - 40, cap(s.partsInside ? 64 : 48), MIN_FONT, "総額の名前"), fontWeight: 900, color: C.ink, lineHeight: 1.15 }}>{it.label.split("\n").map((x, k) => <div key={k} style={{ display: "flex" }}>{x}</div>)}</div>
               {minus === 0 && it.parts.length >= 2 ? (
                 // 足し算（本体＋電池交換など）は部品ごとに色を分けて横に積む（12/11〜）
                 (() => {
@@ -1749,11 +1754,11 @@ function CostsRows({ s, t, reveal }: { s: CostsScene; t: number; reveal: Record<
                     const w0 = (barMax * acc * g) / max, w1 = (barMax * q.value * g) / max;
                     acc += q.value;
                     const last = k === it.parts.length - 1;
-                    return <div key={k} style={{ display: "flex", position: "absolute", left: LABEL + Math.round(w0), top: Math.round((rowH - bh) / 2), width: Math.max(4, Math.round(w1)), height: bh, background: q.color ?? (k === 0 ? C.barFill : color), borderRadius: k === 0 ? (last ? 10 : "10px 0 0 10px") : last ? "0 10px 10px 0" : 0, borderLeft: k > 0 ? "3px solid #fff" : "none" }} />;
+                    return <div key={k} style={{ display: "flex", position: "absolute", left: LABEL + Math.round(w0), top: Math.round((rowH - bh) / 2), width: Math.max(4, Math.round(w1)), height: bh, background: q.color ?? (k === 0 ? C.barFill : color), borderRadius: k === 0 ? (last ? 10 : "10px 0 0 10px") : last ? "0 10px 10px 0" : 0, borderLeft: k > 0 ? "3px solid #fff" : "none", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>{s.partsInside && p > 0 ? inLabel(`${q.label} ${yen(q.value)}`, (barMax * q.value) / max) : null}</div>;
                   });
                 })()
               ) : (
-                <div style={{ display: "flex", position: "absolute", left: LABEL, top: Math.round((rowH - bh) / 2), width: Math.round(wn), height: bh, background: it.parts.length === 1 && it.parts[0].color ? it.parts[0].color : color, borderRadius: minus > 0 ? "10px 0 0 10px" : 10 }} />
+                <div style={{ display: "flex", position: "absolute", left: LABEL, top: Math.round((rowH - bh) / 2), width: Math.round(wn), height: bh, background: it.parts.length === 1 && it.parts[0].color ? it.parts[0].color : color, borderRadius: minus > 0 ? "10px 0 0 10px" : 10, alignItems: "center", justifyContent: "center", overflow: "hidden" }}>{s.partsInside && minus === 0 && p > 0 ? inLabel(`${it.parts[0].label} ${yen(it.parts[0].value)}`, (barMax * net) / max) : null}</div>
               )}
               {minus > 0 ? (
                 <div style={{ display: "flex", position: "absolute", left: LABEL + Math.round(wn), top: Math.round((rowH - bh) / 2), width: Math.max(4, Math.round(wm)), height: bh, border: `4px dashed ${color}`, borderLeft: "none", borderRadius: "0 10px 10px 0", overflow: "hidden" }}>
@@ -1764,13 +1769,13 @@ function CostsRows({ s, t, reveal }: { s: CostsScene; t: number; reveal: Record<
               <div style={{ ...col, position: "absolute", left: LABEL + Math.round(wn + wm) + 24, top: 0, height: rowH, justifyContent: "center" }}>
                 <div style={{ display: "flex", fontSize: cap(56), fontWeight: 900, color: it.pick ? SITE.safe : C.ink, whiteSpace: "nowrap", lineHeight: 1.05 }}>{p > 0 ? `${yen(net * g)}${s.unit}` : ""}</div>
                 {minus > 0 && p > 0 ? <div style={{ display: "flex", marginTop: 16, fontSize: MIN_FONT, fontWeight: 700, color: C.sub, whiteSpace: "nowrap" }}>{`${yen(gross)} − 売る ${yen(minus)}`}</div> : null}
-                {minus === 0 && it.parts.length >= 2 && p > 0 ? <div style={{ display: "flex", marginTop: 16, fontSize: MIN_FONT, fontWeight: 700, color: C.sub, whiteSpace: "nowrap" }}>{it.parts.map((q, k) => `${k ? `＋ ${q.label} ` : ""}${yen(q.value)}`).join(" ")}</div> : null}
+                {minus === 0 && it.parts.length >= 2 && p > 0 && !s.partsInside ? <div style={{ display: "flex", marginTop: 16, fontSize: MIN_FONT, fontWeight: 700, color: C.sub, whiteSpace: "nowrap" }}>{it.parts.map((q, k) => `${k ? `＋ ${q.label} ` : ""}${yen(q.value)}`).join(" ")}</div> : null}
               </div>
             </div>
           );
         })}
         {diffOn ? (
-          <div style={{ display: "flex", position: "absolute", left: 24, top: areaH - 92, whiteSpace: "nowrap", padding: "8px 26px", borderRadius: 14, background: C.red, color: C.white, fontSize: cap(46), fontWeight: 900, transform: `scale(${dPop})` }}>{s.diff!.label}</div>
+          <div style={{ display: "flex", position: "absolute", left: 0, top: areaH - 92, width: INNER_W, justifyContent: "center" }}><div style={{ display: "flex", whiteSpace: "nowrap", padding: "8px 26px", borderRadius: 14, background: C.red, color: C.white, fontSize: cap(46), fontWeight: 900, transform: `scale(${dPop})` }}>{s.diff!.label}</div></div>
         ) : null}
       </div>
       <Note text={s.note} />

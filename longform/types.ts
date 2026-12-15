@@ -182,6 +182,8 @@ export type CostsScene = {
   /** rows（横棒・既定 11/27〜）・stack（前の積み上げ）・net（縦棒＝払う額）・cards（カード＋内訳） */
   style?: "stack" | "net" | "rows" | "cards";
   legend?: { label: string; color: string; minus?: boolean }[];
+  /** rows: 内訳（本体 50,800 など）を棒の中に白字で出す。名前の改行は「\n」（12/15） */
+  partsInside?: boolean;
   note?: string;
 };
 
