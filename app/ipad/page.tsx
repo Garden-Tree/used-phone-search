@@ -22,14 +22,15 @@ import { IPAD_PICKS, pickPath } from "@/lib/picks";
 // iPad の機種一覧。在庫はビルド（1日4回）のたびに更新
 export const dynamic = "force-static"; // 静的書き出し: ビルド時に1回だけ作る（作り直しは1日4回のビルド）
 
-const TITLE = "中古iPadの相場・最安値を機種別に比較【毎日更新】";
+// AI の根拠の問い「ipad 中古 価格」の Share が 15%（/iphone は「価格・相場一覧」で 63%。12/15 の Bing AI Performance）→ /iphone と同じ「価格・相場一覧」に
+const TITLE = "中古iPad 価格・相場一覧【全機種・毎日更新】中古価格と最安値";
 // 店の数・店名は、いま在庫がある店だけ（lib/activeShops.ts）
 const describe = (shops: Shop[]) =>
   `中古iPad（iPad・iPad mini・iPad Air・iPad Pro）の相場（中央値）・最安値・在庫数を機種別に比較。${shopLabels(shops.slice(0, 3))}など${shops.length}店の在庫から毎日更新。`;
 
 export async function generateMetadata(): Promise<Metadata> {
   // タイトルの頭に、いちばん安い値段と機種（10/28〜・lib/hubSummary.ts の hubTitle）
-  const title = hubTitle("iPad", IPAD_MODELS, await getModelMarket([...IPAD_MODELS]), TITLE);
+  const title = hubTitle("iPad", IPAD_MODELS, await getModelMarket([...IPAD_MODELS]), TITLE, IPAD_MODELS, "中古iPad 価格・相場一覧");
   const description = describe(await activeShops(IPAD_SHOPS));
   return {
     title,
@@ -57,16 +58,16 @@ export default async function IpadIndexPage() {
   const total = [...stats.values()].reduce((n, r) => n + r.count, 0);
 
   // 冒頭の1文（/iphone と同じ形。AI の概要・「iPad 中古 相場」の検索向け。10/28〜）
-  const summary = hubSummary("iPad", IPAD_MODELS, stats, shops.length);
+  const summary = hubSummary("iPad", IPAD_MODELS, stats, shops.length, (m) => (m.match(/^iPad (mini|Air|Pro)/)?.[1] ?? "無印"));
 
   const jsonLd = [{
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: SITE_NAME, item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "中古iPadの相場一覧", item: `${SITE_URL}/ipad` },
+      { "@type": "ListItem", position: 2, name: "中古iPadの価格・相場一覧", item: `${SITE_URL}/ipad` },
     ],
-  }, ...hubWebPage("中古iPadの相場一覧", "/ipad", summary)];
+  }, ...hubWebPage("中古iPadの価格・相場一覧", "/ipad", summary)];
 
   return (
     <div className="min-h-screen text-ink">
@@ -81,7 +82,7 @@ export default async function IpadIndexPage() {
           <span className="text-ink-sub">中古iPad</span>
         </nav>
 
-        <h1 className="text-2xl md:text-3xl font-bold mb-3">中古iPadの相場・最安値</h1>
+        <h1 className="text-2xl md:text-3xl font-bold mb-3">中古iPadの価格・相場一覧</h1>
         <p className="text-ink-sub mb-4 leading-relaxed">
           {shopLabels(shops)}の中古iPad <strong>{total.toLocaleString()}件</strong>
           を機種別にまとめています。機種名から容量別・状態別の最安値へ。

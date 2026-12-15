@@ -13,13 +13,22 @@ const MIN_COUNT = 5;
 
 const man = (n: number) => `約${(Math.round(n / 1000) / 10).toFixed(1)}万円`;
 
-export function hubSummary(kind: string, models: string[], stats: Map<string, ModelMarket>, shopNum: number): string | null {
-  const picked = new Set(
-    models
-      .filter((m) => (stats.get(m)?.count ?? 0) >= MIN_COUNT)
-      .sort((a, b) => stats.get(b)!.count - stats.get(a)!.count)
-      .slice(0, SUMMARY_MAX),
-  );
+export function hubSummary(
+  kind: string,
+  models: string[],
+  stats: Map<string, ModelMarket>,
+  shopNum: number,
+  groupOf?: (model: string) => string,
+): string | null {
+  const byCount = models
+    .filter((m) => (stats.get(m)?.count ?? 0) >= MIN_COUNT)
+    .sort((a, b) => stats.get(b)!.count - stats.get(a)!.count);
+  // groupOf があれば、まず系統ごと（iPad なら mini・無印・Air・Pro）に在庫最多の1機種を入れ、残りを在庫の多い順に足す
+  // （在庫の多い順だけだと /ipad の文に Air・Pro が入らず「ipad 中古 価格」の AI 引用 Share が 15% だった。12/15）
+  const picked = new Set<string>();
+  if (groupOf) for (const m of byCount) if (![...picked].some((p) => groupOf(p) === groupOf(m))) picked.add(m);
+  const max = groupOf ? SUMMARY_MAX + 2 : SUMMARY_MAX; // 系統の枠で押し出される機種が出ないよう2つ足す
+  for (const m of byCount) if (picked.size < max) picked.add(m);
   if (picked.size === 0) return null;
   const today = new Date().toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo", year: "numeric", month: "numeric", day: "numeric" });
   const pickedModels = models.filter((m) => picked.has(m));

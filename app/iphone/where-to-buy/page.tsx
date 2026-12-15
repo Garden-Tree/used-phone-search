@@ -76,10 +76,19 @@ export default async function WhereToBuyPage() {
   // 表2: 1位と表に出した最後の店の最安値の差（機種ごと）の幅
   const spreads = w.popular.filter((p) => p.shops.length >= 2).map((p) => p.shops[p.shops.length - 1].minPrice - p.shops[0].minPrice);
 
+  // 目的別の答え（冒頭の1文と構造化データの説明に使う）
+  const leadParts = [
+    cheapLeaders.length ? `安さで選ぶなら${joinLabels(cheapLeaders)}（${w.modelsCompared}機種中${maxCheap}機種で最安値）` : null,
+    exactShops.length ? `電池の状態で選ぶならバッテリーを%で表示している${joinLabels(exactShops)}` : null,
+    longWarranty.length ? `保証で選ぶなら1年の返品・返金がある${joinLabels(longWarranty)}` : null,
+  ].filter(Boolean);
+  const lead = leadParts.length ? `${leadParts.join("、")}です。` : null;
+
   const summary = n > 0
     ? `${today}時点、中古iPhoneを扱う大手中古ショップ${n}店の在庫${w.total.toLocaleString()}件を集計。` +
       (cheapLeaders.length ? `最安値になっている機種がいちばん多いのは${joinLabels(cheapLeaders)}（${w.modelsCompared}機種中${maxCheap}機種）、` : "") +
-      `バッテリーを%で表示しているのは${exactShops.length}店、赤ロム保証を書いているのは${redRomShops.length}店です。`
+      `バッテリーを%で表示しているのは${exactShops.length}店、赤ロム保証を書いているのは${redRomShops.length}店です。` +
+      (lead ?? "")
     : null;
 
   const jsonLd = [
@@ -111,7 +120,9 @@ export default async function WhereToBuyPage() {
           </nav>
           <h1 className="text-2xl md:text-3xl font-bold mb-3">中古iPhoneはどこで買う？</h1>
           <p className="text-sm text-ink-sub">
-            大手中古ショップ{n}店の iPhone の在庫（{w.total.toLocaleString()}件・{today}時点）を、店ごとに数字で比べました。特定の店はおすすめしません。目的に合う店を選んでください。
+            大手中古ショップ{n}店の iPhone の在庫（{w.total.toLocaleString()}件・{today}時点）を、店ごとに数字で比べました。
+            {/* 冒頭で目的別の答えを先に言う（「中古iphone どこで買う」の AI 引用 Share が 23%。答えが Q&A の中にしかなかった。12/15） */}
+            {lead && <><strong className="text-ink">{lead}</strong>（おすすめ順ではなく、その日の数字です）</>}
           </p>
           <p className="text-[11px] md:text-xs text-ink-mute leading-relaxed mt-2">
             <span className="inline-block mr-1 px-1 py-px rounded border border-line font-bold">PR</span>
