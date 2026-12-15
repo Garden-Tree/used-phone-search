@@ -1,0 +1,478 @@
+{
+  "date": "2026-12-15",
+  "shops": 18,
+  "source": "script.md（data-query.log・集計 2026-12-15 20:44・18店）。Apple 技術仕様・サポート記事。公開の前日に取り直す",
+  "thumbnail": {
+    "lines": [
+      "親に買う",
+      "中古iPhone"
+    ],
+    "badge": [
+      {
+        "text": "正解3台"
+      },
+      {
+        "text": "SE2は避けて",
+        "red": true
+      }
+    ],
+    "footer": "画面・電池・事故の自動通報・保証で選ぶ【2026年12月】"
+  },
+  "bgm": [
+    {
+      "from": 1,
+      "file": "longform/assets/sound/nandeshou.mp3",
+      "vol": 0.094,
+      "credit": "BGM: なんでしょう？ by KK（OpenTracks https://opentracks.com/bgm/detail/710）"
+    },
+    {
+      "from": 2,
+      "file": "longform/assets/sound/pastel-house.mp3",
+      "vol": 0.038,
+      "credit": "BGM: パステルハウス by かずち（OpenTracks）"
+    },
+    {
+      "from": 6,
+      "file": "longform/assets/sound/nichiyou-no-gogo.mp3",
+      "vol": 0.091,
+      "credit": "BGM: 日曜の午後 by KK（OpenTracks）"
+    },
+    {
+      "from": 11,
+      "file": "longform/assets/sound/morning-loop.mp3",
+      "vol": 0.046,
+      "credit": "BGM: Morning by しゃろう（OpenTracks）"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "帰省前、母から「スマホを選んで」と頼まれた",
+      "scene": {
+        "type": "problems",
+        "heading": "母のスマホ、何を買えばいい？",
+        "who": "母のiPhone SE 第2世代",
+        "img": "longform/assets/irasutoya/old-smartphone.png",
+        "items": [
+          {
+            "text": "夕方に電池が切れる",
+            "cue": "電池がない"
+          },
+          {
+            "text": "字が小さくて読めない",
+            "cue": "いちばん安いSE2"
+          },
+          {
+            "text": "何を買えばいいか分からない",
+            "cue": "見る場所が違う"
+          }
+        ],
+        "fx": [
+          {
+            "cue": "いちばん後悔しやすい",
+            "off": -0.3,
+            "se": "dodon",
+            "zoom": {
+              "x": 0.06,
+              "y": 0.88,
+              "s": 2.4
+            },
+            "cut": true,
+            "shake": 0.6,
+            "overlay": "longform/assets/fx/burst-zunda.png"
+          }
+        ]
+      }
+    },
+    {
+      "title": "答え：迷ったら14、字の見やすさなら15 Plus、ホームボタンならSE3",
+      "scene": {
+        "type": "flow",
+        "heading": "親に買う中古iPhone、",
+        "q": "いちばん困っているのは？",
+        "keepAll": true,
+        "branches": [
+          {
+            "label": "迷ったら",
+            "answer": "iPhone 14",
+            "pick": true,
+            "say": "迷ったらiPhone 14",
+            "sub": "約6.5万円"
+          },
+          {
+            "label": "字が見えにくい",
+            "answer": "15 Plus",
+            "say": "字が見えにくいなら15 Plus",
+            "sub": "約6.9万円〜"
+          },
+          {
+            "label": "ホームボタンがいい",
+            "answer": "SE 第3世代",
+            "say": "ホームボタンのままがいいならSE",
+            "sub": "約3.1万円"
+          }
+        ]
+      }
+    },
+    {
+      "title": "親のスマホで見るのは4つだけ",
+      "scene": {
+        "type": "checklist",
+        "heading": "親のスマホで見る4つ",
+        "checks": false,
+        "items": [
+          {
+            "text": "画面の大きさ",
+            "cue": "1つ目は画面"
+          },
+          {
+            "text": "電池の持ち",
+            "cue": "2つ目は電池"
+          },
+          {
+            "text": "事故の自動通報",
+            "cue": "事故のときに自動で"
+          },
+          {
+            "text": "保証の長さ",
+            "cue": "4つ目は保証"
+          }
+        ]
+      }
+    },
+    {
+      "title": "本命 iPhone 14：13との差は1.4万円で、電池と安全が変わる",
+      "scene": {
+        "type": "table",
+        "heading": "iPhone 13 と 14、何が違う？",
+        "columns": [
+          "項目",
+          "iPhone 13",
+          "iPhone 14"
+        ],
+        "emphasis": [
+          2
+        ],
+        "rows": [
+          {
+            "cells": [
+              "中古相場",
+              "50,980円",
+              "64,980円"
+            ],
+            "cue": "値段だけ見ると"
+          },
+          {
+            "cells": [
+              "電池85%以上",
+              "17%",
+              "61%"
+            ],
+            "cue": "13だと17%"
+          },
+          {
+            "cells": [
+              "事故の自動通報",
+              "なし",
+              "あり"
+            ],
+            "cue": "衝突事故検出。14から"
+          },
+          {
+            "cells": [
+              "重さ・画面",
+              "173g・6.1型",
+              "172g・6.1型"
+            ],
+            "cue": "画面は6.1インチ"
+          }
+        ]
+      }
+    },
+    {
+      "title": "見やすさ重視 iPhone 15 Plus：6.7インチ・ビデオ26時間",
+      "scene": {
+        "type": "table",
+        "heading": "大きい画面の2台",
+        "columns": [
+          "項目",
+          "14 Plus",
+          "15 Plus"
+        ],
+        "emphasis": [
+          2
+        ],
+        "rows": [
+          {
+            "cells": [
+              "ビデオ再生",
+              "最大26時間",
+              "最大26時間"
+            ],
+            "cue": "最大26時間"
+          },
+          {
+            "cells": [
+              "中古相場",
+              "76,780円",
+              "104,291円"
+            ],
+            "cue": "相場だと14 Plus"
+          },
+          {
+            "cells": [
+              "電池85%以上",
+              "25%",
+              "58%"
+            ],
+            "cue": "14 Plusは25%"
+          },
+          {
+            "cells": [
+              "85%以上の最安",
+              "61,980円",
+              "68,980円"
+            ],
+            "cue": "約6.9万円から"
+          },
+          {
+            "cells": [
+              "端子・重さ",
+              "Lightning・203g",
+              "USB-C・201g"
+            ],
+            "cue": "USB-Cだから"
+          }
+        ]
+      }
+    },
+    {
+      "title": "予算を出せるなら iPhone 16e：電池の当たりが9割",
+      "scene": {
+        "type": "gauges",
+        "heading": "中古在庫で電池85%以上の割合",
+        "unit": "%",
+        "max": 100,
+        "items": [
+          {
+            "label": "iPhone 13",
+            "value": 17,
+            "say": "13"
+          },
+          {
+            "label": "iPhone 14",
+            "value": 61,
+            "say": "14"
+          },
+          {
+            "label": "15 Plus",
+            "value": 58,
+            "say": "15 Plus"
+          },
+          {
+            "label": "iPhone 16e",
+            "value": 93,
+            "cue": "93%もある",
+            "say": "16e"
+          }
+        ]
+      }
+    },
+    {
+      "title": "ホームボタンのまま SE第3世代：3.1万円・144グラム",
+      "scene": {
+        "type": "table",
+        "heading": "SE 第2世代と第3世代",
+        "columns": [
+          "項目",
+          "SE 第2世代",
+          "SE 第3世代"
+        ],
+        "emphasis": [
+          2
+        ],
+        "rows": [
+          {
+            "cells": [
+              "中古相場",
+              "20,980円",
+              "31,141円"
+            ],
+            "cue": "相場は約3.1万円"
+          },
+          {
+            "cells": [
+              "重さ",
+              "148g",
+              "144g"
+            ],
+            "cue": "重さは144グラム"
+          },
+          {
+            "cells": [
+              "指紋で開く",
+              "○",
+              "○"
+            ],
+            "cue": "指紋なら"
+          },
+          {
+            "cells": [
+              "画面",
+              "4.7型",
+              "4.7型"
+            ],
+            "cue": "画面は4.7インチ"
+          }
+        ]
+      }
+    },
+    {
+      "title": "安いけど避けたい2台：SE2と、miniシリーズ",
+      "scene": {
+        "type": "bars",
+        "heading": "ビデオ再生の最大時間",
+        "unit": "時間",
+        "rows": [
+          {
+            "label": "SE 第2世代",
+            "sub": "相場 約2.1万円",
+            "median": 13,
+            "say": "最大13時間",
+            "cue": "最大13時間"
+          },
+          {
+            "label": "SE 第3世代",
+            "sub": "相場 約3.1万円",
+            "median": 15
+          },
+          {
+            "label": "iPhone 14",
+            "sub": "相場 約6.5万円",
+            "median": 20
+          },
+          {
+            "label": "15 Plus",
+            "sub": "85%以上 約6.9万円〜",
+            "median": 26,
+            "say": "15 Plusの26時間",
+            "cue": "15 Plusの26時間"
+          }
+        ]
+      }
+    },
+    {
+      "title": "どこで買う？保証1年の店なら14が5.3万円から",
+      "scene": {
+        "type": "table",
+        "heading": "iPhone 14 をどこで買う？",
+        "columns": [
+          "買い方",
+          "最安",
+          "在庫"
+        ],
+        "emphasis": [
+          1
+        ],
+        "rows": [
+          {
+            "cells": [
+              "保証1年の店",
+              "53,200円",
+              "570件"
+            ],
+            "cue": "約5.3万円から"
+          },
+          {
+            "cells": [
+              "中古の相場",
+              "64,980円",
+              "2,584件"
+            ],
+            "cue": "相場の約6.5万円"
+          },
+          {
+            "cells": [
+              "電池85%以上",
+              "52,980円",
+              "1,182件"
+            ],
+            "cue": "%で書いている店"
+          }
+        ]
+      }
+    },
+    {
+      "title": "渡す前に設定しておく3つ",
+      "scene": {
+        "type": "checklist",
+        "heading": "渡す前に設定する3つ",
+        "checks": false,
+        "items": [
+          {
+            "text": "文字を大きく",
+            "cue": "1つ目は、文字"
+          },
+          {
+            "text": "緊急連絡先を登録",
+            "cue": "2つ目は、ヘルスケア"
+          },
+          {
+            "text": "クイックスタートで引っ越し",
+            "cue": "3つ目は、データ"
+          }
+        ]
+      }
+    },
+    {
+      "title": "ぼくの決断",
+      "scene": {
+        "type": "flow",
+        "heading": "親に買う中古iPhone",
+        "q": "母さんには？",
+        "keepAll": true,
+        "branches": [
+          {
+            "label": "迷ったら",
+            "answer": "iPhone 14",
+            "sub": "約6.5万円",
+            "pick": true
+          },
+          {
+            "label": "字が見えにくい",
+            "answer": "15 Plus",
+            "sub": "約6.9万円〜"
+          },
+          {
+            "label": "ホームボタンがいい",
+            "answer": "SE 第3世代",
+            "sub": "約3.1万円"
+          }
+        ],
+        "stamp": {
+          "text": "14に決定",
+          "cue": "買うのはこれ",
+          "x": 0.02,
+          "y": 0.12,
+          "size": 230
+        }
+      }
+    },
+    {
+      "title": "次におすすめの動画",
+      "scene": {
+        "type": "endScreen",
+        "heading": "次はこちらの動画がおすすめ",
+        "videos": [
+          {
+            "id": "_ees-4OS8j4",
+            "title": "iPhone 13・SE 3・12・11、あと何年使える？全19機種の答え"
+          },
+          {
+            "id": "vgvdCT7HCnY",
+            "title": "iPhoneの電池交換、全機種いくら？"
+          }
+        ]
+      }
+    }
+  ]
+}
