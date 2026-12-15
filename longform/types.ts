@@ -110,7 +110,7 @@ export type GaugesScene = {
   unit: string;
   /** ゲージのいちばん上の値（なければいちばん大きい値の 1.1 倍） */
   max?: number;
-  items: { label: string; value: number; sub?: string; cue?: string; pick?: boolean }[];
+  items: { label: string; value: number; sub?: string; cue?: string; /** 台詞で触れる言葉（揺れ・出る位置） */ say?: string; pick?: boolean }[];
   note?: string;
 };
 
@@ -156,7 +156,7 @@ export type FlowScene = {
   type: "flow";
   heading: string;
   q: string;
-  branches: { label: string; answer: string; sub?: string; cue?: string; pick?: boolean }[];
+  branches: { label: string; answer: string; sub?: string; cue?: string; /** 台詞でこの枝に触れる言葉（揺れ・SE。cue が無ければ最初から全部出す） */ say?: string; pick?: boolean }[];
   /** 次の答えが出ても前の答えを薄くしない（既定は今の答えだけ明るく） */
   keepAll?: boolean;
   note?: string;

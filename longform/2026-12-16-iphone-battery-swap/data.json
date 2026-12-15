@@ -3,15 +3,46 @@
   "shops": 18,
   "source": "script.md（data-query.log・集計 2026-12-15・18店・iPhone 36,764件）。修理料金 2026-12-02・にこスマ良品買取。公開の前日に取り直す",
   "thumbnail": {
-    "lines": ["iPhone電池交換", "全機種いくら？"],
-    "badge": [{ "text": "80%未満" }, { "text": "赤字5機種", "red": true }],
+    "lines": [
+      "iPhone電池交換",
+      "全機種いくら？"
+    ],
+    "badge": [
+      {
+        "text": "80%未満"
+      },
+      {
+        "text": "赤字5機種",
+        "red": true
+      }
+    ],
     "footer": "公式料金と売値で交換か買い替えか一発判定【2026年12月】"
   },
   "bgm": [
-    { "from": 1, "file": "longform/assets/sound/nandeshou.mp3", "vol": 0.094, "credit": "BGM: なんでしょう？ by KK（OpenTracks https://opentracks.com/bgm/detail/710）" },
-    { "from": 2, "file": "longform/assets/sound/pastel-house.mp3", "vol": 0.038, "credit": "BGM: パステルハウス by かずち（OpenTracks）" },
-    { "from": 6, "file": "longform/assets/sound/nichiyou-no-gogo.mp3", "vol": 0.091, "credit": "BGM: 日曜の午後 by KK（OpenTracks）" },
-    { "from": 11, "file": "longform/assets/sound/morning-loop.mp3", "vol": 0.046, "credit": "BGM: Morning by しゃろう（OpenTracks）" }
+    {
+      "from": 1,
+      "file": "longform/assets/sound/nandeshou.mp3",
+      "vol": 0.094,
+      "credit": "BGM: なんでしょう？ by KK（OpenTracks https://opentracks.com/bgm/detail/710）"
+    },
+    {
+      "from": 2,
+      "file": "longform/assets/sound/pastel-house.mp3",
+      "vol": 0.038,
+      "credit": "BGM: パステルハウス by かずち（OpenTracks）"
+    },
+    {
+      "from": 6,
+      "file": "longform/assets/sound/nichiyou-no-gogo.mp3",
+      "vol": 0.091,
+      "credit": "BGM: 日曜の午後 by KK（OpenTracks）"
+    },
+    {
+      "from": 12,
+      "file": "longform/assets/sound/morning-loop.mp3",
+      "vol": 0.046,
+      "credit": "BGM: Morning by しゃろう（OpenTracks）"
+    }
   ],
   "chapters": [
     {
@@ -19,16 +50,42 @@
       "scene": {
         "type": "problems",
         "heading": "最大容量78%、そのまま電池交換する？",
-        "who": "電池78% 検討中",
+        "who": "iPhone 11・電池78%",
         "img": "longform/assets/irasutoya/old-smartphone.png",
         "items": [
-          { "text": "夕方まで電池が持たない", "cue": "夕方まで持たなくなる" },
-          { "text": "最大容量が78%に低下", "cue": "最大容量が78%" },
-          { "text": "機種によっては交換で赤字", "cue": "交換すると赤字" }
+          {
+            "text": "夕方まで電池が持たない",
+            "cue": "夕方まで持たなくなる"
+          },
+          {
+            "text": "最大容量が78%に低下",
+            "cue": "最大容量が78%"
+          },
+          {
+            "text": "機種によっては交換で赤字",
+            "cue": "交換すると赤字"
+          }
         ],
         "fx": [
-          { "cue": "最大容量が78%", "off": -0.3, "se": "dodon", "zoom": { "x": 0.06, "y": 0.88, "s": 2.4 }, "cut": true, "shake": 0.6, "overlay": "longform/assets/fx/burst-zunda.png" },
-          { "cue": "あぶなく損する", "after": true, "off": 0.05, "se": "sad" }
+          {
+            "cue": "最大容量が78%",
+            "off": -0.3,
+            "se": "dodon",
+            "zoom": {
+              "x": 0.06,
+              "y": 0.88,
+              "s": 2.4
+            },
+            "cut": true,
+            "shake": 0.6,
+            "overlay": "longform/assets/fx/burst-zunda.png"
+          },
+          {
+            "cue": "あぶなく損する",
+            "after": true,
+            "off": 0.05,
+            "se": "sad"
+          }
         ]
       }
     },
@@ -40,9 +97,22 @@
         "q": "今の機種は？",
         "keepAll": true,
         "branches": [
-          { "label": "XR・SE2・11・12系", "answer": "売って買い替え", "cue": "XR、SE2" },
-          { "label": "SE3・13シリーズ", "answer": "電池交換", "cue": "SE3、13シリーズ", "pick": true },
-          { "label": "14・15以降", "answer": "電池交換", "cue": "14、15以降" }
+          {
+            "label": "XR・SE2・11・12系",
+            "answer": "売って買い替え",
+            "say": "XR、SE2"
+          },
+          {
+            "label": "SE3・13シリーズ",
+            "answer": "電池交換",
+            "pick": true,
+            "say": "SE3、13シリーズ"
+          },
+          {
+            "label": "14・15以降",
+            "answer": "電池交換",
+            "say": "14、15以降"
+          }
         ]
       }
     },
@@ -53,9 +123,27 @@
         "heading": "Apple公式のバッテリー交換料金",
         "unit": "円",
         "rows": [
-          { "label": "SE2・SE3", "sub": "ホームボタン機種", "median": 12000, "say": "SE第2世代", "cue": "SE第2世代と第3世代" },
-          { "label": "XR・11・12・13系", "sub": "XSは修理対象外", "median": 15600, "say": "XR、11", "cue": "XR、11、12、13" },
-          { "label": "14・15・16・17系", "sub": "最新世代まで共通", "median": 17200, "say": "14から最新", "cue": "14から最新" }
+          {
+            "label": "SE2・SE3",
+            "sub": "ホームボタン機種",
+            "median": 12000,
+            "say": "SE第2世代",
+            "cue": "SE第2世代と第3世代"
+          },
+          {
+            "label": "XR・11・12・13系",
+            "sub": "XSは修理対象外",
+            "median": 15600,
+            "say": "XR、11",
+            "cue": "XR、11、12、13"
+          },
+          {
+            "label": "14・15・16・17系",
+            "sub": "最新世代まで共通",
+            "median": 17200,
+            "say": "14から最新",
+            "cue": "14から最新"
+          }
         ]
       }
     },
@@ -65,14 +153,50 @@
         "type": "pairs",
         "heading": "電池交換代 vs にこスマ良品買取",
         "unit": "円",
-        "legend": ["公式電池交換", "良品買取"],
-        "colors": ["price", "brand600"],
+        "legend": [
+          "公式電池交換",
+          "良品買取"
+        ],
+        "colors": [
+          "price",
+          "brand600"
+        ],
         "rows": [
-          { "label": "iPhone XR", "a": 15600, "b": 7000, "cue": "XRは売値が" },
-          { "label": "iPhone SE2", "a": 12000, "b": 7000, "cue": "SE第2世代も" },
-          { "label": "iPhone 11", "a": 15600, "b": 11000, "cue": "11は売値" },
-          { "label": "12 mini", "a": 15600, "b": 13000, "cue": "12 miniは" },
-          { "label": "iPhone 12", "a": 15600, "b": 15000, "cue": "無印の12も" }
+          {
+            "label": "iPhone XR",
+            "a": 15600,
+            "b": 7000,
+            "cue": "XRは売値が",
+            "say": "XR"
+          },
+          {
+            "label": "iPhone SE2",
+            "a": 12000,
+            "b": 7000,
+            "cue": "SE第2世代も",
+            "say": "SE第2世代"
+          },
+          {
+            "label": "iPhone 11",
+            "a": 15600,
+            "b": 11000,
+            "cue": "11は売値",
+            "say": "11は"
+          },
+          {
+            "label": "12 mini",
+            "a": 15600,
+            "b": 13000,
+            "cue": "12 miniは",
+            "say": "12 mini"
+          },
+          {
+            "label": "iPhone 12",
+            "a": 15600,
+            "b": 15000,
+            "cue": "無印の12も",
+            "say": "無印の12"
+          }
         ]
       }
     },
@@ -81,13 +205,56 @@
       "scene": {
         "type": "table",
         "heading": "電池交換で続投が堅い機種",
-        "columns": ["機種", "公式交換", "良品買取", "中古相場"],
-        "emphasis": [1],
+        "columns": [
+          "機種",
+          "公式交換",
+          "良品買取",
+          "中古相場"
+        ],
+        "emphasis": [
+          1
+        ],
         "rows": [
-          { "say": "SE第3世代", "cells": ["SE3", "12,000円", "18,000円", "31,141円"], "cue": "SE第3世代は" },
-          { "say": "無印の13", "cells": ["iPhone 13", "15,600円", "31,000円", "50,980円"], "cue": "無印の13は" },
-          { "say": "13 mini", "cells": ["13 mini", "15,600円", "28,000円", "47,980円"], "cue": "13 miniや13 Pro" },
-          { "say": "13 Pro", "cells": ["13 Pro", "15,600円", "38,000円", "65,780円"], "cue": "13 miniや13 Pro" }
+          {
+            "say": "SE第3世代",
+            "cells": [
+              "SE3",
+              "12,000円",
+              "18,000円",
+              "31,141円"
+            ],
+            "cue": "SE第3世代は"
+          },
+          {
+            "say": "無印の13",
+            "cells": [
+              "iPhone 13",
+              "15,600円",
+              "31,000円",
+              "50,980円"
+            ],
+            "cue": "無印の13は"
+          },
+          {
+            "say": "13 mini",
+            "cells": [
+              "13 mini",
+              "15,600円",
+              "28,000円",
+              "47,980円"
+            ],
+            "cue": "13 miniや13 Pro"
+          },
+          {
+            "say": "13 Pro",
+            "cells": [
+              "13 Pro",
+              "15,600円",
+              "38,000円",
+              "65,780円"
+            ],
+            "cue": "13 miniや13 Pro"
+          }
         ]
       }
     },
@@ -96,13 +263,56 @@
       "scene": {
         "type": "table",
         "heading": "14・15・16シリーズは交換で長く使える",
-        "columns": ["機種", "公式交換", "良品買取", "中古相場"],
-        "emphasis": [1],
+        "columns": [
+          "機種",
+          "公式交換",
+          "良品買取",
+          "中古相場"
+        ],
+        "emphasis": [
+          1
+        ],
         "rows": [
-          { "say": "14は売値", "cells": ["iPhone 14", "17,200円", "40,000円", "64,980円"], "cue": "14は売値が" },
-          { "say": "14 Pro", "cells": ["14 Pro", "17,200円", "55,000円", "82,280円"], "cue": "14 Proは" },
-          { "say": "15はUSB-C", "cells": ["iPhone 15", "17,200円", "53,500円", "91,700円"], "cue": "15はUSB-C" },
-          { "say": "16は約7.1万円", "cells": ["iPhone 16", "17,200円", "71,000円", "113,980円"], "cue": "16は約7.1万円" }
+          {
+            "say": "14は売値",
+            "cells": [
+              "iPhone 14",
+              "17,200円",
+              "40,000円",
+              "64,980円"
+            ],
+            "cue": "14は売値が"
+          },
+          {
+            "say": "14 Pro",
+            "cells": [
+              "14 Pro",
+              "17,200円",
+              "55,000円",
+              "82,280円"
+            ],
+            "cue": "14 Proは"
+          },
+          {
+            "say": "15はUSB-C",
+            "cells": [
+              "iPhone 15",
+              "17,200円",
+              "53,500円",
+              "91,700円"
+            ],
+            "cue": "15はUSB-C"
+          },
+          {
+            "say": "16は約7.1万円",
+            "cells": [
+              "iPhone 16",
+              "17,200円",
+              "71,000円",
+              "113,980円"
+            ],
+            "cue": "16は約7.1万円"
+          }
         ]
       }
     },
@@ -114,11 +324,57 @@
         "unit": "%",
         "max": 100,
         "items": [
-          { "label": "iPhone 13", "value": 17, "pick": true, "cue": "12は30%" },
-          { "label": "iPhone 12", "value": 30, "cue": "12は30%" },
-          { "label": "iPhone 14", "value": 61, "cue": "14は61%" },
-          { "label": "iPhone 15", "value": 68, "cue": "15は68%" }
+          {
+            "label": "iPhone 12",
+            "value": 30,
+            "cue": "12は30%",
+            "say": "12は30%"
+          },
+          {
+            "label": "iPhone 13",
+            "value": 17,
+            "pick": true,
+            "cue": "13は17%",
+            "say": "13は17%"
+          },
+          {
+            "label": "iPhone 14",
+            "value": 61,
+            "cue": "14は61%",
+            "say": "14は61%"
+          },
+          {
+            "label": "iPhone 15",
+            "value": 68,
+            "cue": "15は68%",
+            "say": "15は68%"
+          }
         ]
+      }
+    },
+    {
+      "title": "安い中古＋電池交換 vs 最初から電池が元気な中古",
+      "scene": {
+        "type": "versus",
+        "heading": "iPhone 13 128GBの総額の比べ方",
+        "left": {
+          "title": "安い中古＋電池交換",
+          "value": "約6.6万円",
+          "sub": "85%未満 本体約5.1万円＋交換約1.6万円",
+          "cue": "85%未満の中古は"
+        },
+        "right": {
+          "title": "最初から85%以上の中古",
+          "value": "約5.6万円",
+          "sub": "本体のみ（交換なし）",
+          "cue": "85%以上の13は"
+        },
+        "win": {
+          "side": "right",
+          "label": "約1万円安い",
+          "cue": "約1万円安く"
+        },
+        "note": "中央値・電池の数字が分かる在庫のみ（2026年12月15日）"
       }
     },
     {
@@ -126,13 +382,51 @@
       "scene": {
         "type": "table",
         "heading": "良品で売って中古へ替える追い金目安",
-        "columns": ["乗り換え", "追い金目安", "中古相場"],
-        "emphasis": [1],
+        "columns": [
+          "乗り換え",
+          "追い金目安",
+          "中古相場"
+        ],
+        "emphasis": [
+          1
+        ],
         "rows": [
-          { "cells": ["SE2 → SE3", "約2.4万円", "31,141円"], "cue": "SE2からSE3" },
-          { "cells": ["11 → 13", "約4.0万円", "50,980円"], "cue": "11から13" },
-          { "cells": ["12 → 13", "約3.6万円", "50,980円"], "cue": "12から13" },
-          { "cells": ["12 → 15", "約7.7万円", "91,700円"], "cue": "12から15" }
+          {
+            "say": "11からだと",
+            "cells": [
+              "11 → 13",
+              "約4.0万円",
+              "50,980円"
+            ],
+            "cue": "11からだと"
+          },
+          {
+            "say": "12からだと",
+            "cells": [
+              "12 → 13",
+              "約3.6万円",
+              "50,980円"
+            ],
+            "cue": "12からだと"
+          },
+          {
+            "say": "12から15",
+            "cells": [
+              "12 → 15",
+              "約7.7万円",
+              "91,700円"
+            ],
+            "cue": "12から15"
+          },
+          {
+            "say": "SE2からSE3",
+            "cells": [
+              "SE2 → SE3",
+              "約2.4万円",
+              "31,141円"
+            ],
+            "cue": "SE2からSE3"
+          }
         ]
       }
     },
@@ -141,12 +435,39 @@
       "scene": {
         "type": "table",
         "heading": "Apple正規 vs 街の修理店",
-        "columns": ["項目", "Apple正規", "街の修理店"],
-        "emphasis": [1],
+        "columns": [
+          "項目",
+          "Apple正規",
+          "街の修理店"
+        ],
+        "emphasis": [
+          1
+        ],
         "rows": [
-          { "cells": ["部品・表示", "純正・正常表示", "互換品・警告あり"], "cue": "互換バッテリー" },
-          { "cells": ["最大容量", "100%表示", "見られない場合あり"], "cue": "最大容量が見られなく" },
-          { "cells": ["将来の買取", "減額なし", "大幅減額・不可あり"], "cue": "買取で大きく減額" }
+          {
+            "cells": [
+              "部品・表示",
+              "純正・正常表示",
+              "互換品・警告あり"
+            ],
+            "cue": "互換バッテリー"
+          },
+          {
+            "cells": [
+              "最大容量",
+              "100%表示",
+              "見られない場合あり"
+            ],
+            "cue": "最大容量が見られなく"
+          },
+          {
+            "cells": [
+              "将来の買取",
+              "減額なし",
+              "大幅減額・不可あり"
+            ],
+            "cue": "買取で大きく減額"
+          }
         ]
       }
     },
@@ -157,9 +478,18 @@
         "heading": "電池交換の前に確認する3つ",
         "checks": false,
         "items": [
-          { "text": "最大容量 80%未満", "cue": "1つ目は" },
-          { "text": "画面割れ・水没なし", "cue": "2つ目は" },
-          { "text": "事前にバックアップ", "cue": "3つ目は、交換前" }
+          {
+            "text": "最大容量 80%未満",
+            "cue": "1つ目は"
+          },
+          {
+            "text": "画面割れ・水没なし",
+            "cue": "2つ目は"
+          },
+          {
+            "text": "事前にバックアップ",
+            "cue": "3つ目は、交換前"
+          }
         ]
       }
     },
@@ -171,11 +501,30 @@
         "q": "どうする？",
         "keepAll": true,
         "branches": [
-          { "label": "XR・SE2・11・12系", "answer": "売って買い替え", "sub": "売値＜交換代" },
-          { "label": "SE3・13シリーズ", "answer": "電池交換", "sub": "12,000〜15,600円", "pick": true },
-          { "label": "14・15以降", "answer": "電池交換", "sub": "17,200円" }
+          {
+            "label": "XR・SE2・11・12系",
+            "answer": "売って買い替え",
+            "sub": "売値＜交換代",
+            "pick": true
+          },
+          {
+            "label": "SE3・13シリーズ",
+            "answer": "電池交換",
+            "sub": "12,000〜15,600円"
+          },
+          {
+            "label": "14・15以降",
+            "answer": "電池交換",
+            "sub": "17,200円"
+          }
         ],
-        "stamp": { "text": "13は交換／12は乗換", "cue": "ぼくの決断", "x": 0.88, "y": 0.21, "size": 200 }
+        "stamp": {
+          "text": "売って／買い替え",
+          "cue": "ぼくの決断",
+          "x": 0.02,
+          "y": 0.12,
+          "size": 230
+        }
       }
     },
     {
@@ -184,8 +533,14 @@
         "type": "endScreen",
         "heading": "次はこちらの動画がおすすめ",
         "videos": [
-          { "id": "_ees-4OS8j4", "title": "iPhone 13・SE 3・12・11、あと何年使える？全19機種の答え" },
-          { "id": "MCWq2NGaYKg", "title": "中古iPhone、年末に買う？初売りまで待つ？" }
+          {
+            "id": "_ees-4OS8j4",
+            "title": "iPhone 13・SE 3・12・11、あと何年使える？全19機種の答え"
+          },
+          {
+            "id": "MCWq2NGaYKg",
+            "title": "中古iPhone、年末に買う？初売りまで待つ？"
+          }
         ]
       }
     }

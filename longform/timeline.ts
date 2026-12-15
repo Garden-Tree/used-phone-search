@@ -109,6 +109,9 @@ function speechResumes(file: string): number[] {
   return [...(r.stderr ?? "").matchAll(/silence_end: ([\d.]+)/g)].map((m) => Number(m[1]));
 }
 
+/** 字幕に「、」「。」は出さず、スペース区切りにする（12/15 ユーザー）。声（台詞）はそのまま */
+const cleanSubtitle = (x: string) => x.replace(/[、。]/g, " ").replace(/[ 　]+/g, " ").trim();
+
 function pagesWithTime(text: string, start: number, end: number, audio?: string): SubPage[] {
   const texts = subtitlePages(text);
   const total = texts.reduce((a, p) => a + spokenWeight(p), 0);
@@ -121,7 +124,7 @@ function pagesWithTime(text: string, start: number, end: number, audio?: string)
       const near = resumes.filter((x) => x > t + 0.5 && x < end - 0.3).sort((x, y) => Math.abs(x - e) - Math.abs(y - e))[0];
       if (near !== undefined && Math.abs(near - e) <= 1.5) e = near;
     }
-    const page = { text: p, start: round(t), end: round(e) };
+    const page = { text: cleanSubtitle(p), start: round(t), end: round(e) };
     t = e;
     return page;
   });
@@ -135,7 +138,9 @@ const round = (x: number) => Math.round(x * 1000) / 1000;
  */
 function keywordOf(text: string | undefined): string | null {
   if (!text) return null;
-  const k = text.replace(/^(中古の|新品の)/, "").split(/[・（(→\s]| → /)[0].trim();
+  // 「iPhone 12」は「12」・「13 Pro」「12 mini」は途中で切らない（「iPhone」「12」だけだと別の機種にも当たる・12/15 ユーザー「無印の12の話で 12 mini が揺れた」）
+  const t = text.replace(/^(中古の|新品の)/, "").replace(/^iPhone\s+/, "").replace(/\s+(mini|Pro Max|Pro|Max|Plus|Ultra|Air|e)(?![A-Za-z])/g, "\u2063$1");
+  const k = t.split(/[・（(→\s]| → /)[0].replace(/\u2063/g, " ").trim();
   return k.length >= 2 ? k : null; // 1字（「8」など）は「2028年」にも当たるので使わない
 }
 /** 項目ごとの言葉（ラベル・行の先頭の語） */
@@ -147,11 +152,44 @@ function itemWords(scene: SceneData): Record<string, string | null> {
     case "bars": case "pairs": scene.rows.forEach((r, i) => (out[`item:${i}`] = (r as { say?: string }).say ?? keywordOf(r.label))); break;
     case "table": scene.rows.forEach((r, i) => (out[`item:${i}`] = (r as { say?: string }).say ?? keywordOf(r.cells[0]))); break;
     case "photo": (scene.points ?? []).forEach((it, i) => (out[`item:${i}`] = (it as { say?: string }).say ?? keywordOf(it.text))); break;
-    case "gauges": scene.items.forEach((it, i) => (out[`item:${i}`] = keywordOf(it.label))); break;
+    case "gauges": scene.items.forEach((it, i) => (out[`item:${i}`] = (it as { say?: string }).say ?? keywordOf(it.label))); break;
+    case "flow": scene.branches.forEach((b, i) => (out[`item:${i}`] = (b as { say?: string }).say ?? null)); break;
     case "screen": (scene.points ?? []).forEach((it, i) => (out[`item:${i}`] = keywordOf(it.text))); break;
     default: break;
   }
   return out;
+}
+
+
+/**
+ * 台詞の中で項目の言葉が出てくる位置（12/15 ユーザー「無印の12の話なのに 12 mini が揺れる」→ 仕組みから）。
+ * ① 英数字の途中は除く（「12」は「120」「A12」に当てない）② 別の項目のもっと長い言葉の一部は除く（「12」は「12 mini」の一部なら当てない）
+ */
+function occurrences(text: string, w: string, all: string[]): number[] {
+  const out: number[] = [];
+  const alnum = /[0-9A-Za-z]/;
+  const longer = all.filter((x) => x !== w && x.includes(w));
+  for (let i = text.indexOf(w); i >= 0; i = text.indexOf(w, i + 1)) {
+    if (alnum.test(w[0]) && i > 0 && alnum.test(text[i - 1])) continue;
+    const nx = text[i + w.length];
+    if (alnum.test(w[w.length - 1]) && nx && /[0-9A-Za-z.,]/.test(nx)) continue;
+    if (longer.some((x) => { for (let k = x.indexOf(w); k >= 0; k = x.indexOf(w, k + 1)) if (i - k >= 0 && text.startsWith(x, i - k)) return true; return false; })) continue;
+    out.push(i);
+  }
+  return out;
+}
+const allWordsOf = (words: Record<string, string | null>): string[] => Object.values(words).filter((x): x is string => !!x);
+
+/** 項目の言葉の点検: 同じ言葉が2項目にある・短すぎる（2字以下の数字だけ）は、別の項目が揺れる・光る元になるので警告（12/15） */
+function auditWords(scene: SceneData, title: string, warn: string[]) {
+  const words = itemWords(scene);
+  const seen = new Map<string, string>();
+  for (const [k, w] of Object.entries(words)) {
+    if (!w) continue;
+    const prev = seen.get(w);
+    if (prev) warn.push(`「${title}」の ${prev} と ${k} が同じ言葉「${w}」です（揺れ・蛍光ペンが取り違えられます。say で言い分けてください）`);
+    else seen.set(w, k);
+  }
 }
 
 /** scene の cue → 章の頭からの秒。見つからない cue は警告して 0（最初から出す） */
@@ -173,7 +211,7 @@ function resolveReveal(scene: SceneData, lines: TimelineLine[], chStart: number,
     // その台詞の中に項目の言葉があれば、言葉の位置まで遅らせる（棒が台詞に合わせて1本ずつ伸びる。11/23）
     const w = words[key];
     const l = lines[i];
-    const idx = w ? l.text.indexOf(w) : -1;
+    const idx = w ? (occurrences(l.text, w, allWordsOf(words))[0] ?? -1) : -1;
     reveal[key] = round((idx > 0 ? l.start + ((l.end - l.start) * idx) / Math.max(1, l.text.length) : l.start) - chStart);
     lastLine = Math.max(lastLine, i);
   };
@@ -243,7 +281,7 @@ function resolveMentions(scene: SceneData, lines: TimelineLine[], chStart: numbe
     // 台詞の中の位置で秒を割り振る（「電池交換、14 Pro、15、17e」を言うたびに震わせる。11/23）。出た瞬間から 0.3 秒以内は除く
     const ts: number[] = [];
     for (const l of lines) {
-      for (let idx = l.text.indexOf(w); idx >= 0; idx = l.text.indexOf(w, idx + w.length)) {
+      for (const idx of occurrences(l.text, w, allWordsOf(itemWords(scene)))) {
         const tm = round(l.start + ((l.end - l.start) * idx) / Math.max(1, l.text.length) - chStart);
         if (tm > at + 0.3) ts.push(tm);
       }
@@ -263,7 +301,7 @@ function resolveMarks(scene: SceneData, lines: TimelineLine[], chStart: number, 
   for (const l of lines) {
     let best: [string, number] | null = null;
     for (const [key, w] of words) {
-      const idx = l.text.indexOf(w);
+      const idx = occurrences(l.text, w, words.map((e) => e[1]))[0] ?? -1;
       if (idx >= 0 && idx < 10 && (!best || idx < best[1])) best = [key, idx];
     }
     if (!best) continue;
@@ -305,6 +343,7 @@ export async function buildTimeline(dir: string, speed = DEFAULT_LONG_SPEED): Pr
       t += dur;
     }
     const { reveal, lastLine } = resolveReveal(d.scene, lines, chStart, ch.title, warnings);
+    auditWords(d.scene, ch.title, warnings);
     // 見本の静止画: 最後に出る項目の台詞（なければ真ん中の台詞）の最初のページの途中
     const sl = lines[lastLine >= 0 ? lastLine : Math.floor(lines.length / 2)];
     const p0 = sl.pages[0];
