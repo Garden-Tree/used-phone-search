@@ -22,6 +22,7 @@ export const LONG_PAUSE = 0.5;
  * 「7万件」「新しめ」などショートでも出る読み違いは shorts/voice.ts の READING_FIXES（speakable が合成の前に通す）
  */
 export function forVoice(text: string): string {
+  text = text.replace(/\\n|\r?\n/g, ""); // 改行（文字の \n も）は読まない（「かうならえぬ」・12/15）
   const words: [RegExp, string | ((...a: string[]) => string)][] = [
     // Tensor を「テンソー」と読む（Pixel の回・11/6）
     [/Tensor G2/g, "テンサージーツー"], [/Tensor G3/g, "テンサージースリー"], [/Tensor G4/g, "テンサージーフォー"], [/G3/g, "ジースリー"],
