@@ -76,6 +76,8 @@ export const VIDEOS = {
   yearEnd: { id: "MCWq2NGaYKg", title: "中古iPhone、年末に買う？初売りまで待つ？｜13は2か月で1円も下がらず、17 Pro Maxは1万4,500円安【2026年12月】", minutes: 8, asOf: "2026-12-13", heading: "年末に買うか初売りまで待つかを動画で見る" },
   // 12/14 12:00 公開（安い中古Android 2万〜6万円台 買っていい4台・やめとけ4台。対象8機種のうち専用回がない機種に出す）
   cheapAndroidJudge: { id: "CorGO3VsPkA", title: "安い中古Android、買っていい4台・やめとけ4台｜2万〜6万円台の正解を1年あたりで判定【2026年12月】", minutes: 9, asOf: "2026-12-13", heading: "2万〜6万円台の中古Androidの判定を動画で見る" },
+  // 12/16 12:00 公開（電池交換 全機種いくら？交換で得する機種・売って買い替える5機種。/iphone/battery の 10/26 の回と入れ替え）
+  batterySwap: { id: "vgvdCT7HCnY", title: "iPhoneの電池交換、全機種いくら？80%で交換して得する機種・売って買い替えるべき5機種【2026年12月】", minutes: 8, asOf: "2026-12-15", heading: "電池交換と買い替え、どっちが得かを動画で見る" },
 } satisfies Record<string, Video>;
 
 /**

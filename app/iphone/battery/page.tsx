@@ -181,7 +181,7 @@ export default async function BatteryPage() {
           </ul>
         </section>
 
-        <VideoEmbed video={VIDEOS.battery} heading={VIDEOS.battery.heading} />
+        <VideoEmbed video={VIDEOS.batterySwap} heading={VIDEOS.batterySwap.heading} />
 
         <section className="flex flex-col gap-3">
           <h2 className="text-lg md:text-xl font-bold">よくある質問</h2>
