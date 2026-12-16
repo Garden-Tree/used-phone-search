@@ -688,6 +688,9 @@ function youtubeText(dir: string, tl: Timeline, artFiles: string[]): string {
   if (artFiles.some((f) => /zundamon/.test(f))) credits.push("ずんだもん立ち絵：坂本アヒル様");
   // 写真・公式のスクショの出典（data.json の photo の credit。同じものは1回）
   for (const c of new Set(data.chapters.flatMap((ch) => (ch.scene.type === "photo" ? [ch.scene.credit, ...(ch.scene.images ?? []).map((i) => i.credit)].filter(Boolean) : [])))) credits.push(`画像：${c}`);
+  // サムネの写真の出典（data.json の thumbnail.photoCredit・12/17〜。再書き出しで消えないように）
+  const tc = (data as { thumbnail?: { photoCredit?: string } }).thumbnail?.photoCredit;
+  if (tc) credits.push(`サムネの写真（背景を切り抜き）: ${tc}`);
   // script.md に概要欄の下書き（チャプターの置き場所つき）があれば、それを本文にする。クレジットはここで作る
   const draft = md.match(/^## 概要欄（下書き）\s*\n```\s*\n([\s\S]*?)\n```/m)?.[1];
   if (draft?.includes(CHAPTERS_PLACEHOLDER)) {
