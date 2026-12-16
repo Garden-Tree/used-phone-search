@@ -598,3 +598,4 @@
 - 12/16 14時: 電池交換の横動画 vgvdCT7HCnY のサムネ A/B（3案）が実行中なのを確認。固定コメント（/iphone/battery・pin_20261216）を投稿して固定。切り抜き clip-battery65 のアップロードは権限の判定で止まり未実施
 - 12/16 14:30: 切り抜き clip-battery65 を HrkiefSUhlw として 12/16 18:00 に予約（関連動画 vgvdCT7HCnY）
 - 12/16: 親に中古iPhone のサムネ3案（PA1 紺「正解は3台」・PA2 黄＋ずんだもん「SE2は避けて」・PA3 赤の帯「迷ったら iPhone 14／保証1年で 5.3万円」）。longform/thumb-parent.tsx・thumb-parent-prep.py
+- 12/16 23時: 最新データ（GA4 週比較・Studio）を ideas/2026-12-16.md に。安いAndroid の A/B は黄背景が勝ち（43.4%）
