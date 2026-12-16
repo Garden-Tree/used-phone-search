@@ -599,3 +599,4 @@
 - 12/16 14:30: 切り抜き clip-battery65 を HrkiefSUhlw として 12/16 18:00 に予約（関連動画 vgvdCT7HCnY）
 - 12/16: 親に中古iPhone のサムネ3案（PA1 紺「正解は3台」・PA2 黄＋ずんだもん「SE2は避けて」・PA3 赤の帯「迷ったら iPhone 14／保証1年で 5.3万円」）。longform/thumb-parent.tsx・thumb-parent-prep.py
 - 12/16 23時: 最新データ（GA4 週比較・Studio）を ideas/2026-12-16.md に。安いAndroid の A/B は黄背景が勝ち（43.4%）
+- 12/17 親に中古iPhone: サムネ PA1〜3 で A/B に決定。価格を取り直し（14 相場 65,500・主要な数字は変わらず、12/15 時点の表記のまま）。概要欄にサムネ写真のクレジットを追加。アップロード用 mp4 を用意
