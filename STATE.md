@@ -27,7 +27,7 @@
 - **買取価格**: ネットオフ・にこスマ・モバステ 週1回（`/iphone/kaitori`）
 - **特集**: 相場 `/iphone/report/<月>`（1日）、`/how-long`、選び方 `/<種>/guide`（6種）、`/resale-value`、電池 `/iphone/battery`
 - **YouTube**: 予約は2日後まで
-- **X**: 下書きのみAI・投稿返信は手動・URLなし（12/17 ラベル解除で量制限なし）。12/17〜 表・回答7／隣の村向け2／日常1・18時以降（`ideas/2026-12-17-x-yebisu.md`）
+- **X**: 下書きのみAI・投稿返信は手動。URL は自分へのリプに（12/17〜）。12/17〜 表・回答7／隣の村向け2／日常1・18時以降（`ideas/2026-12-17-x-yebisu.md`）
 - **公開**: 横動画 週3〜4・切り抜きは横動画の翌日だけ週3〜4（12/13〜）。切り抜きは3択か発見の数字。セールはショート
 - **横動画**: 「まだ使う？」継続・月1 BEST5。登録お願い・サイト案内は各3回（1回目は3分まで・12/15〜）。構成の決まりは `longform/README.md`
 - **掲載機種**（Watch・Galaxy 表は広げない）: iPhone・iPad・Pixel・Galaxy・Mac（据え置き）・Xperia・AQUOS・OPPO・Xiaomi・Watch 3社・Surface・AirPods・Galaxy Tab
