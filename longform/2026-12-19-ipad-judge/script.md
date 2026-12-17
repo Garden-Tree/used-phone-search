@@ -175,8 +175,19 @@
 
 ## 概要欄（下書き）
 
-中古iPadの相場と在庫一覧（毎日更新）: https://used.gadelog.com/ipad?utm_source=youtube&utm_medium=social&utm_campaign=long_20261219
+```
+中古iPadの相場一覧（毎日更新）: https://used.gadelog.com/ipad?utm_source=youtube&utm_medium=social&utm_campaign=long_20261218
+iPad（第9世代）の在庫と最安値: https://used.gadelog.com/ipad/ipad-9th-gen?utm_source=youtube&utm_medium=social&utm_campaign=long_20261218
+iPad Air（第5世代）の在庫と最安値: https://used.gadelog.com/ipad/ipad-air-5th-gen?utm_source=youtube&utm_medium=social&utm_campaign=long_20261218
+条件で探す（電池85%以上・保証1年）: https://used.gadelog.com/search?warranty=1&utm_source=youtube&utm_medium=social&utm_campaign=long_20261218
 
-大手中古ショップ14店・13,145件の在庫（2026/12/17時点）とApple公式仕様をもとに、買っていい中古iPad 4台とやめとけ4台を比べました。
+大手中古ショップ14店・13,145件の在庫（2026/12/17時点）とApple公式仕様（iPadOS 27対応・新品価格・重さ）をもとに、買っていい中古iPad 4台とやめとけ4台を比べました。
+
+（チャプターは書き出し後の実測）
+
+VOICEVOX:春日部つむぎ
+VOICEVOX:ずんだもん
+イラスト：いらすとや
 
 #中古iPad #iPadおすすめ #中古スマホ
+```
