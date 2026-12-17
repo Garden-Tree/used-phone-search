@@ -190,9 +190,9 @@
 
 ```
 親に買う中古iPhone、今日の相場（毎日更新）
-https://used.gadelog.com/iphone?utm_source=youtube&utm_medium=social&utm_campaign=long_20261219
-保証1年の店で探す: https://used.gadelog.com/search?warranty=1&utm_source=youtube&utm_medium=social&utm_campaign=long_20261219
-中古iPhoneはどこで買う？: https://used.gadelog.com/iphone/where-to-buy?utm_source=youtube&utm_medium=social&utm_campaign=long_20261219
+https://used.gadelog.com/iphone?utm_source=youtube&utm_medium=social&utm_campaign=long_20261217
+保証1年の店で探す: https://used.gadelog.com/search?warranty=1&utm_source=youtube&utm_medium=social&utm_campaign=long_20261217
+中古iPhoneはどこで買う？: https://used.gadelog.com/iphone/where-to-buy?utm_source=youtube&utm_medium=social&utm_campaign=long_20261217
 
 大手中古ショップ18店のiPhone在庫（2026年12月15日時点）と Apple 公式の技術仕様から、親に買うならどの中古iPhoneがいいかを、画面・電池・事故の自動通報・保証の4つで比べました。
 
