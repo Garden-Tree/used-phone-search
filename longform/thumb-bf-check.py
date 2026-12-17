@@ -27,6 +27,7 @@ SETS = {
     "pixel7a8akeep": ("2026-12-08-pixel7a-8a-keep", "pixel7a8akeep-layers", {"PX1": "pxk-big", "PX2": "pxk-big"}),
     "android": ("2026-12-10-android-how-long", "android-layers", {"AN1": "and-stack", "AN2": "and-stack"}),
     "parent": ("2026-12-19-parent-iphone", "parent-layers", {"PA1": "p-big", "PA2": "p-zun", "PA3": "p-card"}),
+    "ipadjudge": ("2026-12-19-ipad-judge", "ipadjudge-layers", {"IJ1": "j-big", "IJ2": "j-zun", "IJ3": "j-card"}),
     "yearend": ("2026-12-14-yearend-buy-wait", "yearend-layers", {"Y1": "13k-big", "Y2": "zun-phone2", "Y3": "card-phone"}),
     "shopgap": ("2026-12-12-shop-price-gap", "15-layers", {"SG1": "15-big", "SG2": "15-big"}),
     "howlong": ("2026-12-06-how-long-summary", "howlong-layers", {"H1": "hl-stack", "H2": "hl-stack"}),
@@ -42,7 +43,7 @@ LAYERS = SETS[SET][1]
 NAMES = list(SETS[SET][2])
 LAYER = SETS[SET][2]
 # 一覧に並べる案（16e は 11/19 にユーザーが「iPhone 16e」を入れる案を求めたので R2 と比べる）
-CONTACT = {"parent": ["PA1", "PA2", "PA3"], "yearend": ["Y1", "Y2", "Y3"], "shopgap": ["SG1", "SG2"], "android": ["AN1", "AN2"], "13buy": ["I1", "I2"], "12buy": ["I1", "I2"], "16buy": ["I1", "I2"], "15": ["F1", "F2", "F3"], "13keep": ["K1", "K2", "K3"], "bf": ["R1", "R2", "R3"], "16e": ["R2", "R4", "R5"], "bfa": ["B1", "B2"], "14keep": ["A1", "A2"], "xrkeep": ["X1", "X2"], "xrkeep2": ["X3", "X4"], "pro1213keep2": ["P3", "P4"], "se2keep": ["T1", "T2"], "pro1213keep": ["P1", "P2"], "mini1213keep": ["M1", "M2"], "howlong": ["H1", "H2"], "ipad9keep": ["I1", "I2"], "pixel7a8akeep": ["PX1", "PX2"], "bfacc": ["BF1", "BF2"], "dec": ["D3", "D4"]}[SET]
+CONTACT = {"ipadjudge": ["IJ1", "IJ2", "IJ3"], "parent": ["PA1", "PA2", "PA3"], "yearend": ["Y1", "Y2", "Y3"], "shopgap": ["SG1", "SG2"], "android": ["AN1", "AN2"], "13buy": ["I1", "I2"], "12buy": ["I1", "I2"], "16buy": ["I1", "I2"], "15": ["F1", "F2", "F3"], "13keep": ["K1", "K2", "K3"], "bf": ["R1", "R2", "R3"], "16e": ["R2", "R4", "R5"], "bfa": ["B1", "B2"], "14keep": ["A1", "A2"], "xrkeep": ["X1", "X2"], "xrkeep2": ["X3", "X4"], "pro1213keep2": ["P3", "P4"], "se2keep": ["T1", "T2"], "pro1213keep": ["P1", "P2"], "mini1213keep": ["M1", "M2"], "howlong": ["H1", "H2"], "ipad9keep": ["I1", "I2"], "pixel7a8akeep": ["PX1", "PX2"], "bfacc": ["BF1", "BF2"], "dec": ["D3", "D4"]}[SET]
 
 
 def contact():
