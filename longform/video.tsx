@@ -485,9 +485,8 @@ function camFilter(fx: FxEv[]): { until: number; zp: string } | null {
 
 async function encode(work: string, preset: string, p: Plan, tl?: Timeline) {
   // チャンネル登録の重ねも、ここで一緒に（映像を2回作らない）
-  const at = tl ? subscribeAt(tl) : null;
-  const sub = at !== null && existsSync(SUBSCRIBE_GB);
-  const T = (at ?? 0).toFixed(3);
+  const ats = tl ? subscribeTimes(tl) : [];
+  const sub = ats.length > 0 && existsSync(SUBSCRIBE_GB);
   const inputs: string[] = ["-f", "concat", "-safe", "0", "-i", join(work, LIST.base)];
   const chain: string[] = [`[0:v]fps=${FPS},format=yuv420p[l0]`];
   let last = "l0", n = 1;
@@ -517,15 +516,21 @@ async function encode(work: string, preset: string, p: Plan, tl?: Timeline) {
     console.log(`  演出 ズーム・揺れ（0〜${cam.until} 秒）`);
   }
   if (sub) {
-    inputs.push("-i", SUBSCRIBE_GB);
-    chain.push(`[${n}:v]trim=0:${SUBSCRIBE_SEC},setpts=PTS-STARTPTS+${T}/TB,chromakey=0x00FF01:0.15:0.02,despill=type=green,format=yuva444p,split[ck][ka]`, `[ka]alphaextract,erosion[ke]`, `[ck][ke]alphamerge[ov]`, `[${last}][ov]overlay=0:0:enable='between(t,${T},${((at ?? 0) + SUBSCRIBE_SEC).toFixed(3)})':eof_action=pass,format=yuv420p[v]`);
+    ats.forEach((at, i) => {
+      const T = at.toFixed(3);
+      inputs.push("-i", SUBSCRIBE_GB);
+      chain.push(`[${n}:v]trim=0:${SUBSCRIBE_SEC},setpts=PTS-STARTPTS+${T}/TB,chromakey=0x00FF01:0.15:0.02,despill=type=green,format=yuva444p,split[ck${i}][ka${i}]`, `[ka${i}]alphaextract,erosion[ke${i}]`, `[ck${i}][ke${i}]alphamerge[sbo${i}]`, `[${last}][sbo${i}]overlay=0:0:enable='between(t,${T},${(at + SUBSCRIBE_SEC).toFixed(3)})':eof_action=pass[sb${i}]`);
+      last = `sb${i}`;
+      n++;
+    });
+    chain.push(`[${last}]format=yuv420p[v]`);
   } else chain.push(`[${last}]format=yuv420p[v]`);
   const codec = USE_GPU
     ? ["-c:v", "h264_amf", "-quality", "quality", "-rc", "cqp", "-qp_i", "18", "-qp_p", "20", "-qp_b", "22", "-g", String(FPS * 10)]
     : ["-c:v", "libx264", "-preset", preset, "-tune", "stillimage", "-crf", "20", "-g", String(FPS * 10), "-threads", FF_THREADS, "-x264-params", `threads=${FF_THREADS}`];
   await ffmpeg(
     ["-y", "-threads", FF_THREADS, ...inputs, "-filter_complex", chain.join(";"), "-map", "[v]", "-frames:v", String(p.totalFrames + 1), "-fps_mode", "cfr", ...codec, "-an", "-movflags", "+faststart", join(work, "video-only.mp4")],
-    `映像（${USE_GPU ? "GPU h264_amf" : `H.264 ${preset}`}・重ねる層 ${n - 1}${sub ? `・チャンネル登録 ${T} 秒` : ""}）`,
+    `映像（${USE_GPU ? "GPU h264_amf" : `H.264 ${preset}`}・重ねる層 ${n - 1}${sub ? `・チャンネル登録 ${ats.map((a) => a.toFixed(1)).join("・")} 秒` : ""}）`,
   );
 }
 
@@ -641,23 +646,25 @@ async function audio(dir: string, tl: Timeline, work: string) {
  */
 const SUBSCRIBE_GB = "longform/assets/gb/subscribe-jp-like-bell-green-1080-miirriin01-click.mp4";
 const SUBSCRIBE_SEC = 8;
-function subscribeAt(tl: Timeline): number | null {
+/** 登録のお願いの台詞ごとに（章ごとに最初の1回・終了画面の章は除く。12/17〜 毎回ボタンを出す） */
+function subscribeTimes(tl: Timeline): number[] {
+  const out: number[] = [];
   for (const ch of tl.chapters) {
     if (ch.scene.type === "endScreen") continue;
     const l = ch.lines.find((x) => x.text.includes("チャンネル登録"));
-    if (l) return l.start;
+    if (l && (out.length === 0 || l.start - out[out.length - 1] >= SUBSCRIBE_SEC)) out.push(l.start);
   }
-  return null;
+  return out;
 }
 
 async function mux(dir: string, work: string, tl?: Timeline) {
-  const at = tl ? subscribeAt(tl) : null;
-  if (at !== null && existsSync(SUBSCRIBE_GB)) {
+  const ats = tl ? subscribeTimes(tl) : [];
+  if (ats.length && existsSync(SUBSCRIBE_GB)) {
     // 映像は encode で重ね済み。ここではクリック音だけを本編の音に足す（映像はそのまま写す）
-    const ms = Math.round(at * 1000);
-    const fc = `[2:a]atrim=0:${SUBSCRIBE_SEC},aresample=48000,adelay=${ms}|${ms},volume=0.8[ca];[1:a][ca]amix=inputs=2:duration=first:normalize=0[a]`;
+    const parts = ats.map((at, i) => { const ms = Math.round(at * 1000); return `[2:a]atrim=0:${SUBSCRIBE_SEC},aresample=48000,adelay=${ms}|${ms},volume=0.8[ca${i}]`; });
+    const fc = `[2:a]asplit=${ats.length}${ats.map((_, i) => `[sa${i}]`).join("")};` + parts.map((x, i) => x.replace("[2:a]", `[sa${i}]`)).join(";") + `;[1:a]${ats.map((_, i) => `[ca${i}]`).join("")}amix=inputs=${ats.length + 1}:duration=first:normalize=0[a]`;
     await ffmpeg(["-y", "-i", join(work, "video-only.mp4"), "-i", join(work, "audio.m4a"), "-i", SUBSCRIBE_GB, "-filter_complex", fc, "-map", "0:v", "-map", "[a]",
-      "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", join(dir, "video.mp4")], `映像と音をまとめる（チャンネル登録の音 ${at.toFixed(3)} 秒）`);
+      "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", join(dir, "video.mp4")], `映像と音をまとめる（チャンネル登録の音 ${ats.map((a) => a.toFixed(1)).join("・")} 秒）`);
     return;
   }
   await ffmpeg(["-y", "-i", join(work, "video-only.mp4"), "-i", join(work, "audio.m4a"), "-map", "0:v", "-map", "1:a", "-c", "copy", "-shortest", "-movflags", "+faststart", join(dir, "video.mp4")], "映像と音をまとめる");
