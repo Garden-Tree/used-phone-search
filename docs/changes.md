@@ -609,3 +609,4 @@
 - 12/17 親に中古iPhone 4Q0_O1fDFTA を 12/17 12:00 に予約（A/B は PA1〜3 で設定、予約中は「対象外」表示→公開後に確認）
 - 12/17 親に中古iPhone（4Q0_O1fDFTA）公開後処理: A/B（PA1〜3）実行中を確認、固定コメント（pin_20261217・/search?warranty=1）を投稿して固定、lib/videos.ts に parentIphone を登録し /iphone/guide に埋め込み、docs/videos.md 再生成
 - 12/17 切り抜き clip-parent1314（iPhone 13 と 14・51秒）を Z-72LfiM7g0 として 12/18 18:00 に予約（関連動画 4Q0_O1fDFTA・API で publishAt 確認）
+- 12/17 切り抜き Z-72LfiM7g0 を 12/17 18:00 に前倒し（ユーザー判断・横動画と同日に送客を優先。「切り抜きは翌日」から外れる）
