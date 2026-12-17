@@ -259,6 +259,8 @@ function resolveReveal(scene: SceneData, lines: TimelineLine[], chStart: number,
   if (scene.type === "years") { scene.rows.forEach((r, i) => find(`item:${i}`, r.cue)); words.sweep = scene.sweep ?? null; find("sweep", scene.sweep); if (scene.divider?.cue) find("divider", scene.divider.cue); }
   if (scene.type === "costs") { scene.items.forEach((it, i) => find(`item:${i}`, it.cue)); if (scene.diff) { words.diff = scene.diff.cue ?? null; find("diff", scene.diff.cue); } }
   if (scene.type === "checklist") scene.items.forEach((it, i) => { if (it.checkCue) { words[`check:${i}`] = null; find(`check:${i}`, it.checkCue); } });
+  // 横棒の差の札（12/17・それまで at を手で入れていた）
+  if (scene.type === "bars") (scene.diffs ?? []).forEach((d, k) => { words[`diff:${k}`] = d.cue ?? null; find(`diff:${k}`, d.cue); });
   // 同じ秒に出る項目が並んだら、0.2 秒ずつずらして上から順に出す（横棒が1本ずつ伸びる。11/23）
   if (scene.type === "bars") {
     const seen: Record<string, number> = {};

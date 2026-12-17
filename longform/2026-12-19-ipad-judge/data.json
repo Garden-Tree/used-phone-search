@@ -1,0 +1,476 @@
+{
+  "date": "2026-12-17",
+  "shops": 14,
+  "source": "script.md（data-query.log・集計 2026-12-17 13:56 JST・14店・13,145件）。Apple 公式技術仕様・iPadOS 27対応・新品価格",
+  "thumbnail": {
+    "lines": [
+      "中古iPad",
+      "買っていい4台"
+    ],
+    "badge": [
+      {
+        "text": "やめとけ4台",
+        "red": true
+      }
+    ],
+    "footer": "2万円台〜9万円台の正解と最低ライン【2026年12月】"
+  },
+  "bgm": [
+    {
+      "from": 1,
+      "file": "longform/assets/sound/nandeshou.mp3",
+      "vol": 0.094,
+      "credit": "BGM: なんでしょう？ by KK（OpenTracks https://opentracks.com/bgm/detail/710）"
+    },
+    {
+      "from": 2,
+      "file": "longform/assets/sound/pastel-house.mp3",
+      "vol": 0.038,
+      "credit": "BGM: パステルハウス by かずち（OpenTracks）"
+    },
+    {
+      "from": 5,
+      "file": "longform/assets/sound/nichiyou-no-gogo.mp3",
+      "vol": 0.091,
+      "credit": "BGM: 日曜の午後 by KK（OpenTracks）"
+    },
+    {
+      "from": 11,
+      "file": "longform/assets/sound/morning-loop.mp3",
+      "vol": 0.046,
+      "credit": "BGM: Morning by しゃろう（OpenTracks）"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "安い中古iPad、2万円台なら即買いでしょ？",
+      "scene": {
+        "type": "problems",
+        "heading": "安い中古iPadに潜む3つの罠",
+        "who": "安さで選ぼうとするずんだもん",
+        "img": "longform/assets/irasutoya/old-smartphone.png",
+        "items": [
+          {
+            "text": "第8世代は在庫最多だがOS非対応",
+            "cue": "第8世代"
+          },
+          {
+            "text": "最新OSが入らずアプリが止まる",
+            "cue": "最新のiPadOS"
+          },
+          {
+            "text": "14店・約1.3万件の在庫で判定",
+            "cue": "14店"
+          }
+        ],
+        "fx": [
+          {
+            "cue": "今すぐポチる",
+            "off": -0.3,
+            "se": "dodon",
+            "zoom": {
+              "x": 0.06,
+              "y": 0.88,
+              "s": 2.4
+            },
+            "cut": true,
+            "shake": 0.6,
+            "dur": 5.2
+          },
+          {
+            "cue": "ちょっと待って",
+            "se": "buzzer",
+            "shake": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "title": "答え：買っていい4台・やめとけ4台",
+      "scene": {
+        "type": "flow",
+        "heading": "予算別・買っていい中古iPad 4台",
+        "q": "予算と用途は？",
+        "branches": [
+          {
+            "label": "4万円台・入門",
+            "answer": "iPad 第9世代",
+            "sub": "約4.2万円",
+            "cue": "第9世代"
+          },
+          {
+            "label": "5万円台・軽さ",
+            "answer": "mini 第6世代",
+            "sub": "約5.6万円",
+            "cue": "mini第6世代"
+          },
+          {
+            "label": "7万円台・本命",
+            "answer": "Air 第5世代",
+            "sub": "約7.2万円",
+            "pick": true,
+            "cue": "Air第5世代"
+          },
+          {
+            "label": "9万円台・長く",
+            "answer": "Air 11 M2",
+            "sub": "約9.7万円",
+            "cue": "Air M2"
+          }
+        ],
+        "keepAll": true
+      }
+    },
+    {
+      "title": "やめとけ4台①：iPadOS 27 非対応の3台",
+      "scene": {
+        "type": "table",
+        "heading": "やめとけ① iPadOS 27 非対応の3台",
+        "columns": [
+          "機種",
+          "相場",
+          "容量",
+          "iPadOS 27"
+        ],
+        "emphasis": [
+          3
+        ],
+        "rows": [
+          {
+            "cells": [
+              "iPad 第8世代",
+              "24,620円",
+              "32GB",
+              "× 非対応"
+            ],
+            "cue": "第8世代は"
+          },
+          {
+            "cells": [
+              "mini 第5世代",
+              "26,800円",
+              "64GB",
+              "× 非対応"
+            ],
+            "cue": "mini第5世代"
+          },
+          {
+            "cells": [
+              "Pro 11 第1世代",
+              "49,438円",
+              "64GB",
+              "× 非対応"
+            ],
+            "cue": "Pro 11インチ"
+          }
+        ]
+      }
+    },
+    {
+      "title": "やめとけ4台②：新品と820円差の「中古 iPad A16」",
+      "scene": {
+        "type": "bars",
+        "heading": "新品と中古、差額はわずか820円",
+        "unit": "円",
+        "motion": true,
+        "rows": [
+          {
+            "label": "新品 A16",
+            "sub": "128GB・Apple公式",
+            "median": 74800,
+            "cue": "新品価格"
+          },
+          {
+            "label": "中古 A16",
+            "sub": "128GB・中古相場",
+            "median": 73980,
+            "cue": "iPad A16"
+          },
+          {
+            "label": "中古 第10世代",
+            "sub": "64GB・中古相場",
+            "median": 63580,
+            "cue": "第10世代"
+          }
+        ],
+        "diffs": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "差額わずか820円",
+            "cue": "約800円差"
+          }
+        ]
+      }
+    },
+    {
+      "title": "買っていい①：4万円台の最低ライン「iPad 第9世代」",
+      "scene": {
+        "type": "photo",
+        "heading": "買っていい① iPad 第9世代",
+        "src": "longform/assets/commons/ipad9-cabanatuan-captainmorly.jpg",
+        "credit": "Captainmorly / CC BY-SA 4.0（Wikimedia Commons）",
+        "points": [
+          {
+            "text": "64GB相場 41,591円",
+            "cue": "約4.2万円"
+          },
+          {
+            "text": "iPadOS 27 最低ライン",
+            "cue": "iPadOS 27"
+          },
+          {
+            "text": "在庫2,037件・1年保証226件",
+            "cue": "2,000件以上"
+          },
+          {
+            "text": "× Lightning・Pencil第1世代",
+            "cue": "Lightning端子"
+          }
+        ]
+      }
+    },
+    {
+      "title": "買っていい②：5万円台・293gの「iPad mini 第6世代」",
+      "scene": {
+        "type": "bars",
+        "heading": "買っていい② 重さ比べ",
+        "unit": "g",
+        "pickLabel": "最軽量",
+        "rows": [
+          {
+            "label": "mini 第6世代",
+            "median": 293,
+            "sub": "55,980円",
+            "pick": true,
+            "say": "293g",
+            "cue": "2台目は"
+          },
+          {
+            "label": "Air 第5世代",
+            "median": 461,
+            "sub": "72,430円",
+            "say": "比較用Air",
+            "cue": "約200g"
+          },
+          {
+            "label": "iPad 第9世代",
+            "median": 487,
+            "sub": "41,591円",
+            "say": "第9世代",
+            "cue": "約200g"
+          }
+        ],
+        "wideLabel": true
+      }
+    },
+    {
+      "title": "買っていい③：7万円台の本命「iPad Air 第5世代」",
+      "scene": {
+        "type": "table",
+        "heading": "買っていい③ 7万円台の3択比較",
+        "columns": [
+          "機種",
+          "値段",
+          "チップ",
+          "AI対応"
+        ],
+        "emphasis": [
+          1
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Air 第5世代",
+              "72,430円",
+              "M1",
+              "○ 対応"
+            ],
+            "cue": "Air第5世代"
+          },
+          {
+            "cells": [
+              "中古 iPad A16",
+              "73,980円",
+              "A16",
+              "× 非対応"
+            ],
+            "cue": "iPad A16より"
+          },
+          {
+            "cells": [
+              "新品 iPad A16",
+              "74,800円",
+              "A16・128GB",
+              "× 非対応"
+            ],
+            "cue": "新品A16の128GB"
+          }
+        ]
+      }
+    },
+    {
+      "title": "買っていい④：長く使う本命「iPad Air M2」",
+      "scene": {
+        "type": "table",
+        "heading": "買っていい④ 128GB・電池良品の3択",
+        "columns": [
+          "機種",
+          "128GB相場",
+          "電池85%以上",
+          "特徴"
+        ],
+        "emphasis": [
+          2
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Air 11 M2",
+              "96,580円",
+              "90%",
+              "M2・AI対応"
+            ],
+            "cue": "Air 11インチ",
+            "say": "Air 11インチ"
+          },
+          {
+            "cells": [
+              "mini A17 Pro",
+              "77,930円",
+              "89%",
+              "小型・AI対応"
+            ],
+            "cue": "mini A17 Pro"
+          },
+          {
+            "cells": [
+              "Pro 11 第3世代",
+              "90,980円",
+              "68%",
+              "M1・120Hz"
+            ],
+            "cue": "Pro 11の第3世代"
+          }
+        ]
+      }
+    },
+    {
+      "title": "いま持っている人は買い替え不要？続投ライン",
+      "scene": {
+        "type": "table",
+        "heading": "今持っている機種の買い替えライン",
+        "columns": [
+          "続投",
+          "今の機種",
+          "OS 27・判定"
+        ],
+        "emphasis": [],
+        "rows": [
+          {
+            "cells": [
+              "○",
+              "第9世代・mini 6・Air 4",
+              "対応・続投OK"
+            ],
+            "cue": "第9世代、mini"
+          },
+          {
+            "cells": [
+              "○",
+              "Air 5・M2・Pro M1",
+              "対応・続投OK"
+            ],
+            "cue": "iPadOS 27に"
+          },
+          {
+            "cells": [
+              "×",
+              "第8世代以前・mini 5・Pro第1",
+              "非対応・買い替え検討"
+            ],
+            "cue": "第8世代以前"
+          }
+        ]
+      }
+    },
+    {
+      "title": "中古iPadを買う前に見る3つの条件",
+      "scene": {
+        "type": "checklist",
+        "heading": "中古iPadを買う前の3条件",
+        "checks": false,
+        "items": [
+          {
+            "text": "iPadOS 27 対応機種から選ぶ",
+            "cue": "1つ目は"
+          },
+          {
+            "text": "容量64GB以上（長くなら128GB）",
+            "cue": "2つ目は"
+          },
+          {
+            "text": "電池表記と保証期間を確認",
+            "cue": "3つ目は"
+          }
+        ]
+      }
+    },
+    {
+      "title": "まとめ：ぼくが選ぶ中古iPadはこれなのだ",
+      "scene": {
+        "type": "flow",
+        "heading": "予算別・中古iPadの正解",
+        "q": "どれを選ぶ？",
+        "keepAll": true,
+        "branches": [
+          {
+            "label": "4万円台",
+            "answer": "iPad 第9世代",
+            "sub": "41,591円"
+          },
+          {
+            "label": "5万円台",
+            "answer": "mini 第6世代",
+            "sub": "55,980円"
+          },
+          {
+            "label": "7万円台",
+            "answer": "Air 第5世代",
+            "sub": "72,430円",
+            "pick": true
+          },
+          {
+            "label": "新品派",
+            "answer": "iPad A16",
+            "sub": "74,800円"
+          }
+        ],
+        "stamp": {
+          "text": "Air 5／に決定",
+          "cue": "Air 第5世代",
+          "x": 0.67,
+          "y": 0.45,
+          "size": 144
+        }
+      }
+    },
+    {
+      "title": "次におすすめの動画",
+      "scene": {
+        "type": "endScreen",
+        "heading": "次はこちらの動画がおすすめ",
+        "videos": [
+          {
+            "id": "Dm5DO_wCWpA",
+            "title": "iPad（第9世代）、まだ使う？電池修理1.6万円の答え"
+          },
+          {
+            "id": "SHyQRQ8wAic",
+            "title": "【中古iPad】いま買うならどれ？使い方別に選んだ"
+          }
+        ]
+      }
+    }
+  ]
+}

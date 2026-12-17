@@ -582,7 +582,9 @@ function BigNumber({ s, t, reveal }: { s: BigNumberScene; t: number; reveal: Rec
 }
 
 function Bars({ s, t, reveal }: { s: BarsScene; t: number; reveal: Record<string, number> }) {
-  const LABEL = cap(340), VALUE = cap(300), GAP = 28, PICK = 190;
+  // wideLabel: 値の列が短い（293g など）ときに右の余白を詰め、機種名と札を大きくする（12/17）
+  const WIDE = !!s.wideLabel;
+  const LABEL = cap(WIDE ? 620 : 340), VALUE = cap(WIDE ? 190 : 300), GAP = 28, PICK = WIDE ? 200 : 190;
   const track = INNER_W - LABEL - VALUE - GAP * 2;
   const max = axisMax(s.rows.flatMap((r) => [r.median, r.min ?? 0]));
   const rowH = Math.min(cap(150), Math.floor(bodyH(s.heading, s.note) / s.rows.length));
@@ -593,7 +595,7 @@ function Bars({ s, t, reveal }: { s: BarsScene; t: number; reveal: Record<string
   const fitRow = (px: number, lh: number) => (CARD.scale > 1 ? Math.max(MIN_FONT, Math.min(px, Math.floor((rowH - MIN_FONT * LH) / lh))) : px);
   const F = dense
     ? { label: fitRow(cap(44), LH), sub: MIN_FONT + 4, value: fitRow(cap(44), 1.1), small: MIN_FONT + 4 }
-    : { label: fitRow(cap(52), LH), sub: fitRow(cap(42), LH), value: fitRow(cap(56), 1.1), small: MIN_FONT + 4 };
+    : { label: fitRow(cap(WIDE ? 62 : 52), LH), sub: fitRow(cap(42), LH), value: fitRow(cap(56), 1.1), small: MIN_FONT + 4 };
   const DOT = 30;
   const MIN_H = MIN_FONT + 4;
   return (
@@ -616,7 +618,7 @@ function Bars({ s, t, reveal }: { s: BarsScene; t: number; reveal: Record<string
             <div style={{ ...col, width: LABEL }}>
               <div style={{ ...row }}>
                 <div style={{ display: "flex", fontSize: labelFont, fontWeight: 900, color: C.ink, lineHeight: LH, whiteSpace: "nowrap" }}>{r.label}</div>
-                {r.pick ? <div style={{ display: "flex", flexShrink: 0, marginLeft: 12, padding: "0 18px", borderRadius: 8, background: C.red, color: C.white, fontSize: MIN_FONT, fontWeight: 900 }}>{r.pickLabel ?? "おすすめ"}</div> : null}
+                {r.pick ? <div style={{ display: "flex", flexShrink: 0, marginLeft: 12, padding: "0 18px", borderRadius: 8, background: C.red, color: C.white, fontSize: WIDE ? MIN_FONT + 10 : MIN_FONT, fontWeight: 900 }}>{r.pickLabel ?? "おすすめ"}</div> : null}
               </div>
               {subs.map((line, k) => (
                 <div key={k} style={{ display: "flex", fontSize: F.sub, fontWeight: 500, color: C.sub, lineHeight: LH, whiteSpace: "nowrap" }}>{line}</div>
@@ -642,7 +644,7 @@ function Bars({ s, t, reveal }: { s: BarsScene; t: number; reveal: Record<string
       })}
       {s.motion && s.diffs
         ? s.diffs.map((d, k) => {
-            const u = t - (d.at ?? 1e9);
+            const u = t - (d.at ?? reveal[`diff:${k}`] ?? 1e9);
             if (u < 0) return null;
             const headH = headingH(s.heading);
             const y1 = headH + rowH * (d.from + 0.5), y2 = headH + rowH * (d.to + 0.5);

@@ -29,6 +29,8 @@ export type BarsScene = {
   diffs?: { from: number; to: number; label: string; cue?: string; at?: number }[];
   /** 数字の札・値のポップを出す（11/27 動きの見本〜） */
   motion?: boolean;
+  /** 機種名の列を広く・大きく、値の列を詰める（値が短いとき・12/17） */
+  wideLabel?: boolean;
 };
 
 /** 2本ずつの棒（新品と中古・無印と Pro） */
