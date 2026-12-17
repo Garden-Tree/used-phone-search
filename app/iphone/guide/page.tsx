@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import type { Prisma } from "@prisma/client";
 import SiteHeader from "@/app/components/SiteHeader";
 import SiteFooter from "@/app/components/SiteFooter";
+import VideoEmbed from "@/app/components/VideoEmbed";
+import { VIDEOS } from "@/lib/videos";
 import prisma from "@/lib/prisma";
 import { medianPrice, modelWhere } from "@/lib/modelInventory";
 import { getModelMarket } from "@/lib/marketStats";
@@ -309,6 +311,8 @@ export default async function GuidePage() {
           </ol>
           <p className="text-[11px] text-ink-mute">店の保証は「初期不良14日」から「返品・交換1年」まで店で違います。気づくのが遅れると期間が過ぎるので、届いた日に。</p>
         </section>
+
+        <VideoEmbed video={VIDEOS.parentIphone} heading={VIDEOS.parentIphone.heading} />
 
         <section className="flex flex-col gap-3">
           <h2 className="text-lg md:text-xl font-bold">よくある質問</h2>
