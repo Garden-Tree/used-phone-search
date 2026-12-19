@@ -1,0 +1,442 @@
+{
+  "date": "2026-12-20",
+  "shops": 18,
+  "source": "script.md（data-query.log・集計 2026-12-20 03:13 JST・18店・5,203件）。Samsung・ドコモ公式仕様・アップデート方針",
+  "thumbnail": {
+    "lines": [
+      "型落ちGalaxy",
+      "買っていい3台"
+    ],
+    "badge": [
+      {
+        "text": "やめとけ3台",
+        "red": true
+      }
+    ],
+    "footer": "S24・Z Flip6・S22を1年あたりで判定【2026年12月】",
+    "photoCredit": "Galaxy S24シリーズ（Samsung Galaxy s24 series.jpg）— 可恩Ke En / CC BY 3.0 / Wikimedia Commons（https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_s24_series.jpg）"
+  },
+  "bgm": [
+    {
+      "from": 1,
+      "file": "longform/assets/sound/nandeshou.mp3",
+      "vol": 0.094,
+      "credit": "BGM: なんでしょう？ by KK（OpenTracks https://opentracks.com/bgm/detail/710）"
+    },
+    {
+      "from": 2,
+      "file": "longform/assets/sound/pastel-house.mp3",
+      "vol": 0.038,
+      "credit": "BGM: パステルハウス by かずち（OpenTracks）"
+    },
+    {
+      "from": 5,
+      "file": "longform/assets/sound/nichiyou-no-gogo.mp3",
+      "vol": 0.091,
+      "credit": "BGM: 日曜の午後 by KK（OpenTracks）"
+    },
+    {
+      "from": 10,
+      "file": "longform/assets/sound/morning-loop.mp3",
+      "vol": 0.046,
+      "credit": "BGM: Morning by しゃろう（OpenTracks）"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "安い中古Galaxy、3万円台なら即買いでしょ？",
+      "scene": {
+        "type": "problems",
+        "heading": "安い中古Galaxyに潜む3つの罠",
+        "who": "安さで選ぼうとするずんだもん",
+        "img": "longform/assets/irasutoya/old-smartphone.png",
+        "items": [
+          {
+            "text": "更新の期限がすぐ来る型落ち",
+            "cue": "更新の期限"
+          },
+          {
+            "text": "本家とほぼ同額の下位モデル",
+            "cue": "値札だけで"
+          },
+          {
+            "text": "18店・約5,200件の在庫で判定",
+            "cue": "18店"
+          }
+        ],
+        "fx": [
+          {
+            "cue": "今すぐポチる",
+            "off": -0.3,
+            "se": "dodon",
+            "zoom": {
+              "x": 0.06,
+              "y": 0.88,
+              "s": 2.4
+            },
+            "cut": true,
+            "shake": 0.6,
+            "dur": 5.2
+          },
+          {
+            "cue": "ちょっと待って",
+            "se": "buzzer",
+            "shake": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "title": "答え：買っていい3台・やめとけ3台",
+      "scene": {
+        "type": "flow",
+        "heading": "型落ち中古Galaxyの正解3台",
+        "q": "重視するポイントは？",
+        "branches": [
+          {
+            "label": "王道・本命",
+            "answer": "Galaxy S24",
+            "sub": "約7.5万円",
+            "pick": true,
+            "cue": "本命のS24"
+          },
+          {
+            "label": "1年単価1位",
+            "answer": "Z Flip6",
+            "sub": "約6.6万円",
+            "cue": "Z Flip6"
+          },
+          {
+            "label": "大画面・上位",
+            "answer": "S24 Ultra",
+            "sub": "約11万円",
+            "cue": "S24 Ultra"
+          },
+          {
+            "label": "判定ライン",
+            "answer": "更新7年組",
+            "sub": "2024年以降",
+            "cue": "更新7年"
+          }
+        ],
+        "keepAll": true
+      }
+    },
+    {
+      "title": "やめとけ①：更新が近いS22と、在庫最多のA25 5G",
+      "scene": {
+        "type": "table",
+        "heading": "やめとけ① 更新と性能に注意の2台",
+        "columns": [
+          "機種",
+          "相場",
+          "容量",
+          "更新の目安"
+        ],
+        "emphasis": [
+          3
+        ],
+        "rows": [
+          {
+            "cells": [
+              "S22",
+              "38,280円",
+              "256GB",
+              "× 計算上2027年"
+            ],
+            "say": "S22",
+            "cue": "S22は"
+          },
+          {
+            "cells": [
+              "A25 5G",
+              "23,782円",
+              "64GB",
+              "× 年数記載なし"
+            ],
+            "say": "A25",
+            "cue": "A25 5G"
+          }
+        ]
+      }
+    },
+    {
+      "title": "やめとけ②：約2,600円差の「S24 FE」とS23",
+      "scene": {
+        "type": "bars",
+        "heading": "本家S24と値段が近すぎる2台",
+        "unit": "円",
+        "motion": true,
+        "rows": [
+          {
+            "label": "S24 FE",
+            "sub": "128GB・Exynos・68件",
+            "median": 71980,
+            "say": "S24 FE",
+            "cue": "S24 FEは"
+          },
+          {
+            "label": "S24",
+            "sub": "256GB・Snapdragon",
+            "median": 74580,
+            "pick": true,
+            "say": "本家のS24",
+            "cue": "本家のS24"
+          },
+          {
+            "label": "S23",
+            "sub": "256GB・計算上2028年",
+            "median": 58080,
+            "say": "S23",
+            "cue": "S23は"
+          }
+        ],
+        "diffs": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "差額わずか2,600円",
+            "cue": "2,600円"
+          }
+        ]
+      }
+    },
+    {
+      "title": "1年あたりの値段で比べると逆転する",
+      "scene": {
+        "type": "bars",
+        "heading": "残りの更新目安で割った1年単価",
+        "unit": "万円",
+        "pickLabel": "1位",
+        "motion": true,
+        "rows": [
+          {
+            "label": "Z Flip6 4.6年",
+            "median": 1.4,
+            "pick": true,
+            "say": "Z Flip6",
+            "cue": "Z Flip6で"
+          },
+          {
+            "label": "S24 4.3年",
+            "median": 1.7,
+            "say": "S24",
+            "cue": "本命のS24"
+          },
+          {
+            "label": "S25 参考 5.2年",
+            "median": 2.0,
+            "say": "S25",
+            "cue": "新しいS25"
+          },
+          {
+            "label": "S24 Ultra 4.3年",
+            "median": 2.5,
+            "say": "S24 Ultra",
+            "cue": "S24 Ultraも"
+          },
+          {
+            "label": "S22 1年",
+            "median": 3.8,
+            "say": "S22",
+            "cue": "やめとけのS22"
+          }
+        ]
+      }
+    },
+    {
+      "title": "買っていい①：王道の本命「Galaxy S24」",
+      "scene": {
+        "type": "photo",
+        "heading": "買っていい① Galaxy S24",
+        "src": "longform/assets/commons/galaxy-s24-series-keen.jpg",
+        "credit": "可恩Ke En / CC BY 3.0（Wikimedia Commons）",
+        "points": [
+          {
+            "text": "256GB相場 74,580円",
+            "cue": "約7.5万円"
+          },
+          {
+            "text": "S26より約5.2万円安い",
+            "cue": "約5.2万円"
+          },
+          {
+            "text": "6.2型有機EL・在庫393件",
+            "cue": "6.2インチ"
+          },
+          {
+            "text": "× 電池%は要確認",
+            "cue": "最大容量"
+          }
+        ]
+      }
+    },
+    {
+      "title": "買っていい②：単価がいちばん低い「Z Flip6」",
+      "scene": {
+        "type": "photo",
+        "heading": "買っていい② Galaxy Z Flip6",
+        "src": "longform/assets/commons/galaxy-zflip6-miyako.jpg",
+        "credit": "Miyako Fujimiya / CC BY 4.0（Wikimedia Commons）",
+        "points": [
+          {
+            "text": "256GB相場 65,780円",
+            "cue": "約6.6万円"
+          },
+          {
+            "text": "1年単価 約1.4万円・412件",
+            "cue": "412件"
+          },
+          {
+            "text": "7年更新・三脚いらずの撮影",
+            "cue": "半分に折って"
+          },
+          {
+            "text": "× 折り目・フィルム劣化注意",
+            "cue": "折り目"
+          }
+        ]
+      }
+    },
+    {
+      "title": "買っていい③：大画面の本命「S24 Ultra」",
+      "scene": {
+        "type": "bars",
+        "heading": "S24 Ultraと新しい世代の差",
+        "unit": "円",
+        "motion": true,
+        "rows": [
+          {
+            "label": "S24 Ultra",
+            "sub": "256GB・7年更新",
+            "median": 109780,
+            "pick": true,
+            "cue": "約11万円"
+          },
+          {
+            "label": "S25 Ultra",
+            "sub": "256GB・7年更新",
+            "median": 143980,
+            "cue": "S25 Ultraは"
+          },
+          {
+            "label": "S26 Ultra",
+            "sub": "256GB・最新世代",
+            "median": 197780,
+            "cue": "S26 Ultraは"
+          }
+        ],
+        "diffs": [
+          {
+            "from": 0,
+            "to": 2,
+            "label": "差額 約8.8万円",
+            "cue": "約8.8万円"
+          }
+        ]
+      }
+    },
+    {
+      "title": "今のGalaxyの買い替えラインと確認ポイント",
+      "scene": {
+        "type": "table",
+        "heading": "手持ちGalaxyの買い替えライン",
+        "columns": [
+          "シリーズ",
+          "発売年",
+          "更新の目安",
+          "判定"
+        ],
+        "emphasis": [
+          3
+        ],
+        "rows": [
+          {
+            "cells": [
+              "S24・Z6以降",
+              "2024年〜",
+              "7年更新",
+              "◯ 続投"
+            ],
+            "cue": "S24やZ6"
+          },
+          {
+            "cells": [
+              "S23・Z5",
+              "2023年",
+              "計算上2028年",
+              "△ 続投OK"
+            ],
+            "cue": "S23やZ5"
+          },
+          {
+            "cells": [
+              "S22・Z4以前",
+              "〜2022年",
+              "計算上2027年",
+              "× 検討"
+            ],
+            "cue": "S22やZ4"
+          }
+        ]
+      }
+    },
+    {
+      "title": "まとめ：ぼくが選ぶ中古Galaxyはこれなのだ",
+      "scene": {
+        "type": "flow",
+        "heading": "ぼくが選ぶ型落ち中古Galaxy",
+        "q": "どれにする？",
+        "branches": [
+          {
+            "label": "王道・安心",
+            "answer": "Galaxy S24",
+            "sub": "約7.5万円",
+            "pick": true,
+            "cue": "Galaxy S24"
+          },
+          {
+            "label": "1年単価1位",
+            "answer": "Z Flip6",
+            "sub": "約6.6万円"
+          },
+          {
+            "label": "大画面・上位",
+            "answer": "S24 Ultra",
+            "sub": "約11万円"
+          },
+          {
+            "label": "予算さらに上",
+            "answer": "Galaxy S25",
+            "sub": "約10.4万円"
+          }
+        ],
+        "stamp": {
+          "text": "S24／に決定",
+          "x": 0.19,
+          "y": 0.51,
+          "size": 124,
+          "cue": "Galaxy S24」にする"
+        },
+        "keepAll": true
+      }
+    },
+    {
+      "title": "次におすすめの動画",
+      "scene": {
+        "type": "endScreen",
+        "heading": "次はこちらの動画がおすすめ",
+        "videos": [
+          {
+            "id": "I1Y3rtIoQys",
+            "title": "Android、あと何年使える？期限まとめ"
+          },
+          {
+            "id": "CorGO3VsPkA",
+            "title": "安い中古Android、買っていい4台・やめとけ4台"
+          }
+        ]
+      }
+    }
+  ]
+}

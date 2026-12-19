@@ -86,6 +86,9 @@ export function forVoice(text: string): string {
     [/NIMASO/g, "ニマソ"],
     [/\bMIL\b/g, "ミル"], [/(\d[\d,]*)mAh/g, "$1ミリアンペアアワー"],
     [/(\d+(?:\.\d+)?)W(?![A-Za-z])/g, "$1ワット"], [/(\d+(?:\.\d+)?)mm\b/g, "$1ミリ"], [/(\d+(?:\.\d+)?)m(?![A-Za-z])/g, "$1メートル"],
+    // Galaxy 回（12/21）: Dimensity 6100+ の「+」を「タス」と読まない・Z4/Z5/Z6 を「ズィイ」と読まない
+    [/Dimensity\s*6100\+/g, "ディメンシティ ロクセンヒャクプラス"],
+    [/\bZ4\b/g, "ゼット4"], [/\bZ5\b/g, "ゼット5"], [/\bZ6\b/g, "ゼット6"],
   ];
   return words.reduce((t, [re, to]) => t.replace(re, to as string), text);
 }
