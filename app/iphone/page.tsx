@@ -65,10 +65,18 @@ function MarketTable({ rows }: { rows: Row[] }) {
             return (
               <tr key={model} className="border-t border-line-soft hover:bg-ground">
                 <td className="pl-4 pr-2 py-2.5">
-                  <Link href={modelPagePath(model)} className="font-bold text-ink hover:text-brand-800 whitespace-nowrap">{model}</Link>
+                  <Link href={modelPagePath(model)} className="font-bold text-ink hover:text-brand-800 whitespace-nowrap block">{model}</Link>
                 </td>
-                <td className="px-2 py-2.5 text-right font-bold text-ink whitespace-nowrap">{market ? <>{yen(market.medianPrice)}{market.medianStorage ? <span className="block text-[10px] font-normal text-ink-mute">{storageLabel(market.medianStorage, model)}</span> : null}</> : "-"}</td>
-                <td className="px-2 py-2.5 text-right font-bold text-price whitespace-nowrap">{market ? yen(market.minPrice) : <span className="text-gray-300 font-normal">在庫なし</span>}</td>
+                <td className="px-2 py-2.5 text-right font-bold text-ink whitespace-nowrap">
+                  <Link href={modelPagePath(model)} className="block text-ink hover:text-brand-800">
+                    {market ? <>{yen(market.medianPrice)}{market.medianStorage ? <span className="block text-[10px] font-normal text-ink-mute">{storageLabel(market.medianStorage, model)}</span> : null}</> : "-"}
+                  </Link>
+                </td>
+                <td className="px-2 py-2.5 text-right font-bold text-price whitespace-nowrap">
+                  <Link href={modelPagePath(model)} className="block hover:opacity-80">
+                    {market ? yen(market.minPrice) : <span className="text-gray-300 font-normal">在庫なし</span>}
+                  </Link>
+                </td>
                 <td className="px-2 py-2.5 text-right text-ink-mute whitespace-nowrap hidden sm:table-cell">{market ? `${market.count.toLocaleString()}件` : "-"}</td>
                 <td className="px-2 py-2.5 text-ink-mute whitespace-nowrap hidden md:table-cell">{spec?.released ?? "-"}</td>
                 <td className="pl-2 pr-4 py-2.5 text-ink-mute whitespace-nowrap hidden md:table-cell">{spec?.port ?? "-"}</td>

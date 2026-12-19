@@ -80,6 +80,8 @@ export const VIDEOS = {
   batterySwap: { id: "vgvdCT7HCnY", title: "iPhoneの電池交換、全機種いくら？80%で交換して得する機種・売って買い替えるべき5機種【2026年12月】", minutes: 8, asOf: "2026-12-15", heading: "電池交換と買い替え、どっちが得かを動画で見る" },
   // 12/17 12:00 公開（親に買う中古iPhone：迷ったら14・字なら15 Plus・ホームボタンならSE3、避けたいSE2とmini。/iphone/guide）
   parentIphone: { id: "4Q0_O1fDFTA", title: "親に中古iPhoneを買うならどれ？画面・電池・見守りで選ぶ正解3台と、安いけど避けたい2台【2026年12月】", minutes: 8, asOf: "2026-12-15", heading: "親に買うならどれかを動画で見る" },
+  // 12/18 12:00 公開（中古iPad 買っていい4台・やめとけ4台。第9世代は専用回のまま、その他の対象機種ページに）
+  ipadJudge: { id: "iIDRDmFspPo", title: "中古iPad、買っていい4台・やめとけ4台｜2万円台〜9万円台の正解と最低ライン【2026年12月】", minutes: 9, asOf: "2026-12-17", heading: "買っていい4台・やめとけ4台を動画で見る" },
 } satisfies Record<string, Video>;
 
 /**
@@ -114,6 +116,7 @@ export function videoForModel(model: string): Video | null {
   if (/^MacBook Air 13インチ (M2|M5)$/.test(model)) return VIDEOS.mbpVsAir;
   if (model === "MacBook Air M1") return VIDEOS.m1Air;
   if (model === "iPad (第9世代)") return VIDEOS.ipad9Keep;
+  if (model === "iPad (第8世代)" || model === "iPad (第10世代)" || model === "iPad (A16)" || model === "iPad Air (第5世代)" || model === "iPad Air 11インチ (M2)" || model === "iPad mini (第5世代)" || model === "iPad mini (第6世代)" || model === "iPad Pro 11インチ (第1世代)") return VIDEOS.ipadJudge;
   if (/^iPhone (1[12]( mini| Pro( Max)?)?|X[SR]?( Max)?|SE \(第[23]世代\))$/.test(model)) return VIDEOS.howOld;
   if (model === "Pixel 7a" || model === "Pixel 8a") return VIDEOS.pixel7a8aKeep;
   if (model === "Pixel 8" || model === "Pixel 9a" || model === "Pixel 6a" || model === "AQUOS sense9" || model === "AQUOS wish4" || model === "Xperia 10 V") return VIDEOS.cheapAndroidJudge;

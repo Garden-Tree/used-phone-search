@@ -498,6 +498,31 @@ export default function SearchClient({ activeShopNames }: { activeShopNames?: st
               </button>
             </div>
             <div className="overflow-y-auto px-4 py-4">
+              {(showBatteryToggle || hasYearWarrantyStock || warrantyOnly) && (
+                <div className="mb-4 pb-3 border-b border-line-soft">
+                  <p className="text-xs font-bold text-ink-sub mb-2">おすすめ条件</p>
+                  <div className="flex flex-wrap gap-2">
+                    {showBatteryToggle && (
+                      <button type="button" aria-pressed={mb === 85}
+                        onClick={() => updateParams({ minBattery: mb === 85 ? null : '85' })}
+                        className={`h-10 px-3.5 rounded-full border text-[13px] font-bold flex items-center gap-1 ${
+                          mb === 85 ? 'bg-safe border-safe text-white' : 'bg-[#ECFDF5]/60 border-[#A7F3D0] text-safe'
+                        }`}>
+                        {mb === 85 ? '✓ ' : ''}バッテリー85%以上だけ
+                      </button>
+                    )}
+                    {(hasYearWarrantyStock || warrantyOnly) && (
+                      <button type="button" aria-pressed={warrantyOnly}
+                        onClick={() => updateParams({ warranty: warrantyOnly ? null : '1' })}
+                        className={`h-10 px-3.5 rounded-full border text-[13px] font-bold flex items-center gap-1 ${
+                          warrantyOnly ? 'bg-brand-800 border-brand-800 text-white' : 'bg-brand-50 border-brand-200 text-brand-800'
+                        }`}>
+                        {warrantyOnly ? '✓ ' : ''}保証1年だけ
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
               <FilterPanel key={filterKey} activeShopNames={activeShopNames} />
             </div>
             <div className="shrink-0 px-4 pt-2.5 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-line grid grid-cols-[auto_1fr] gap-2">

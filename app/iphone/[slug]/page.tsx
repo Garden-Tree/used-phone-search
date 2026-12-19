@@ -593,20 +593,20 @@ export default async function ModelPage({ params }: Props) {
       {pc && <p className="text-sm font-bold">{model}</p>}
       {pc ? (
         <>
-          <div className="flex flex-col">
+          <a href="#list" className="flex flex-col rounded-lg -mx-1 px-1 py-0.5 hover:bg-ground active:bg-ground transition-colors">
             <span className="text-[11px] text-ink-mute">最安値</span>
             <span className="text-[32px] font-bold text-price leading-[1.1]">{stats.minPrice!.toLocaleString()}<span className="text-[15px]">円</span></span>
-          </div>
+          </a>
           <div className="flex justify-between">
             <div className="flex flex-col"><span className="text-[11px] text-ink-mute">{medianLabel(stats.medianStorage, model)}</span><span className="text-xl font-bold">{yen(stats.medianPrice!)}</span></div>
             <div className="flex flex-col items-end"><span className="text-[11px] text-ink-mute">在庫</span><span className="text-xl font-bold">{stats.count.toLocaleString()}件 <span className="text-[11px] font-normal text-ink-mute">{stats.shopCount}店</span></span></div>
           </div>
         </>
       ) : (
-        <div className="flex items-end justify-between gap-2">
+        <a href="#list" className="flex items-end justify-between gap-2 rounded-lg -mx-1 px-1 py-0.5 hover:bg-ground active:bg-ground transition-colors">
           <div className="flex flex-col"><span className="text-[11px] text-ink-mute">最安値</span><span className="text-[32px] font-bold text-price leading-[1.1]">{stats.minPrice!.toLocaleString()}<span className="text-sm">円</span></span></div>
           <div className="flex flex-col items-end"><span className="text-[11px] text-ink-mute">{medianLabel(stats.medianStorage, model)}</span><span className="text-xl font-bold leading-[1.1]">{stats.medianPrice!.toLocaleString()}<span className="text-xs">円</span></span></div>
-        </div>
+        </a>
       )}
       {!pc && pickRows && <PickSummary rows={pickRows} embedded />}
       {priceBand}

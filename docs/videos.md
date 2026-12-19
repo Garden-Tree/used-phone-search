@@ -113,7 +113,7 @@
 | 2026-11-24 | stockipad | 春日部つむぎ | 実写 | 中古でいちばん多いiPadはiPad（第9世代）！在庫2,534件ランキング |  |  |  |  |
 | 2026-11-25 | stockup | ずんだもん | AI | 先週から在庫がいちばん増えた中古iPhoneはAir！+53件ランキング |  |  |  |  |
 
-## 横動画（57本・台本だけの回を含む）
+## 横動画（58本・台本だけの回を含む）
 
 | 日付 | フォルダ | タイトル | 要約 | 視聴 | ID |
 |---|---|---|---|---|---|
@@ -173,4 +173,5 @@
 | 2026-12-14 | yearend-buy-wait | 中古iPhone、年末に買う？初売りまで待つ？｜13は2か月で1円も下がらず、17 Pro Maxは1万4,500円安【2026年12月】 | iPhone 13 の店ごとの在庫と値段・ゲオの年末セール（12/31まで・4万480円）のリンク: https://used.gadelog.com/iphone/iphone- |  |  |
 | 2026-12-15 | cheap-android-judge | 安い中古Android、買っていい4台・やめとけ4台｜2万〜6万円台の正解を1年あたりで判定【2026年12月】 | 中古Pixel・AQUOS・Galaxy・Xperiaの今日の相場（毎日更新） https://used.gadelog.com/pixel?utm_source=youtube& |  |  |
 | 2026-12-16 | iphone-battery-swap | iPhoneの電池交換、全機種いくら？80%で交換して得する機種・売って買い替えるべき5機種【2026年12月】 | iPhoneの買取価格3店比較: https://used.gadelog.com/iphone/kaitori?utm_source=youtube&utm_medium=soc |  |  |
+| 2026-12-19 | ipad-judge | 中古iPad、買っていい4台・やめとけ4台｜2万円台〜9万円台の正解と最低ライン【2026年12月】 | 中古iPadの相場一覧（毎日更新）: https://used.gadelog.com/ipad?utm_source=youtube&utm_medium=social&utm_ |  |  |
 | 2026-12-19 | parent-iphone | 親に中古iPhoneを買うならどれ？画面・電池・見守りで選ぶ正解3台と、安いけど避けたい2台【2026年12月】 | 保証1年の店で探す: https://used.gadelog.com/search?warranty=1&utm_source=youtube&utm_medium=social |  |  |
