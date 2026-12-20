@@ -19,9 +19,8 @@ export default function PickSummary({ rows, embedded = false, compact = false }:
   const sameStorage = Boolean(firstCap) && rows.every((r) => r.device.storage === first.storage);
   return (
     <div className={embedded ? "border-t border-line-soft pt-2" : "bg-white border border-line rounded-xl px-3.5 pt-2.5 pb-1"}>
-      <p className="flex items-center gap-1.5 text-[11px] text-ink-mute">
+      <p className="text-[11px] text-ink-mute">
         条件ごとの最安{sameStorage ? `（${firstCap}）` : ""}
-        <span className="text-[10px] font-normal border border-line rounded px-1 py-px leading-none">PR</span>
       </p>
       {rows.map((r, i) => {
         const d = r.device;

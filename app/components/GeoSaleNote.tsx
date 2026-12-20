@@ -28,7 +28,6 @@ export default function GeoSaleNote({ model, median }: { model: string; median?:
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <p className="flex items-center gap-1.5 text-[12px] font-bold text-ink-sub">
           ゲオの年末セール・12/31まで
-          <span className="rounded border border-line px-1 text-[10px] font-normal leading-tight text-ink-mute">PR</span>
         </p>
         <p className="flex flex-wrap items-baseline gap-x-2">
           <span className="text-[13px] text-ink-sub">{s.storage}</span>

@@ -148,69 +148,26 @@ export default async function IphoneIndexPage() {
           <span className="text-ink-sub">中古iPhoneの相場一覧</span>
         </nav>
 
-        <h1 className="text-2xl md:text-3xl font-bold mb-3">中古iPhoneの価格・相場一覧</h1>
-        <p className="text-ink-sub mb-4 leading-relaxed">
-          大手中古ショップ{shopNum}社の中古iPhone <strong>{total.toLocaleString()}件</strong>から、機種ごとの中古価格（相場＝中央値と最安値）を一覧にまとめています。
-          在庫は6時間ごとに更新しています。
+        <h1 className="text-2xl md:text-3xl font-bold mb-1.5">中古iPhoneの価格・相場一覧</h1>
+        <p className="text-sm text-ink-sub mb-1.5">
+          {shopNum}社・<strong>{total.toLocaleString()}件</strong>（6時間ごと更新）
         </p>
-        {summary && <p className="text-[13px] text-ink-mute mb-3 leading-relaxed">{summary}</p>}
-        <p className="text-sm mb-4">
-          <Link href="/iphone/price-factors" className="font-bold text-brand-600 hover:underline underline-offset-4">電池・状態ランク・容量・世代で、値段はいくら違う？ &rarr;</Link>
-        </p>
-        <p className="text-sm mb-4">
-          <Link href="/iphone/how-long" className="font-bold text-brand-600 hover:underline underline-offset-4">中古iPhoneはいつまで使える？iOS 27・修理・バッテリー交換を機種別に &rarr;</Link>
-        </p>
-        <p className="text-sm mb-4">
-          <Link href="/iphone/battery" className="font-bold text-brand-600 hover:underline underline-offset-4">バッテリーは交換と買い替えどっちが得？1年あたりで計算 &rarr;</Link>
-        </p>
-        <p className="text-sm mb-4">
-          <Link href="/iphone/kaitori" data-kaitori-link="iphone-hub" className="font-bold text-brand-600 hover:underline underline-offset-4">iPhoneの買取価格を3店で比較（機種ごとの一覧） &rarr;</Link>
-        </p>
-        <p className="text-sm mb-4">
-          <Link href="/iphone/resale-value" className="font-bold text-brand-600 hover:underline underline-offset-4">発売から何年でいくら下がる？発売時の値段と中古の相場 &rarr;</Link>
-        </p>
-        <p className="text-sm mb-4">
-          <Link href="/iphone/where-to-buy" className="font-bold text-brand-600 hover:underline underline-offset-4">中古iPhoneはどこで買う？店ごとの在庫・保証・電池表記の比較 &rarr;</Link>
-        </p>
-        {latestReport && (
-          <p className="text-sm mb-4">
-            <Link href={`/iphone/report/${latestReport}`} className="font-bold text-brand-600 hover:underline underline-offset-4">中古iPhone相場レポート {monthJa(latestReport)}（1か月の値下がり・新品との差） &rarr;</Link>
-          </p>
-        )}
+        {summary && <p className="text-xs text-ink-mute mb-2 leading-relaxed">{summary}</p>}
         <AdDisclosure compact />
-
-        <details className="my-6 rounded-xl bg-ground p-4 text-sm text-ink-sub">
-          <summary className="font-bold text-ink-sub cursor-pointer">「相場」の出し方</summary>
-          <p className="mt-2 leading-relaxed">
-            機種ごとに<strong>在庫がいちばん多い容量</strong>の販売中の在庫を安い順に並べ、<strong>ちょうど真ん中の値（中央値）</strong>を相場としています（相場の下に小さく書いた容量）。
-            容量をまぜると在庫の多い容量の値段に引っぱられ、最安値は1台だけの特価やジャンク品のことが多いためです。
-            状態ランクはすべて含みます。ほかの容量の値段は各機種のページで確認できます。
-          </p>
-        </details>
-
-        <PriceDrops drops={drops} title="この1週間で値下がりした中古iPhone" />
-
-        {/* 比較ページへの入口（11/8〜。/iphone から比較へのリンクが0本だった） */}
-        <section className="my-6">
-          <h2 className="text-[17px] font-bold mb-2.5">よく比べられる組</h2>
-          <CompareCards pairs={FEATURED_COMPARES} prices={market} className="grid grid-cols-2 md:grid-cols-6 gap-2" />
-        </section>
+        <div className="my-2 flex flex-wrap gap-3 text-xs font-bold text-brand-600">
+          <a href="#guides" className="hover:underline underline-offset-4">ガイド・比較・値下がり ↓</a>
+        </div>
 
         {cheapest.length > 0 && (
-          <section className="my-8">
+          <section className="mt-4 mb-8">
             <h2 className="text-xl md:text-2xl font-bold mb-1">相場が安い中古iPhone TOP{cheapest.length}</h2>
             <p className="text-xs text-ink-mute mb-4">iOS 27 に対応する機種のうち、在庫10件以上のもの</p>
             <MarketTable rows={cheapest} />
           </section>
         )}
 
-        <PopularModels />
-
-        {/* 予算別のおすすめを解説した横動画（10/21 公開） */}
-        <VideoEmbed video={VIDEOS.iphoneDore} heading="予算別のおすすめを動画で見る" className="my-8" />
-
-        {IPHONE_CATALOG.map((series) => (
-          <section key={series.series} className="my-8">
+        {IPHONE_CATALOG.map((series, idx) => (
+          <section key={series.series} className={cheapest.length === 0 && idx === 0 ? "mt-4 mb-8" : "my-8"}>
             <h2 className="text-lg md:text-xl font-bold mb-3">{series.series}</h2>
             <MarketTable rows={series.models.map(rowOf)} />
           </section>
@@ -222,9 +179,51 @@ export default async function IphoneIndexPage() {
           <MarketTable rows={LEGACY_SERIES.flatMap((s) => s.models).map(rowOf)} />
         </section>
 
-        <p className="text-sm">
-          <Link href="/ipad" className="font-bold text-brand-600 hover:underline underline-offset-4">中古iPadの相場はこちら &rarr;</Link>
-        </p>
+        <section id="guides" className="my-8 scroll-mt-4">
+          <h2 className="text-lg font-bold mb-3">ガイド・特集</h2>
+          <div className="flex flex-wrap gap-2">
+            <Link href="/iphone/price-factors" className="px-3.5 min-h-10 inline-flex items-center rounded-full text-sm font-bold bg-white border border-line text-ink-sub hover:border-brand-200 hover:text-brand-800">電池・状態ランク・容量・世代で、値段はいくら違う？</Link>
+            <Link href="/iphone/how-long" className="px-3.5 min-h-10 inline-flex items-center rounded-full text-sm font-bold bg-white border border-line text-ink-sub hover:border-brand-200 hover:text-brand-800">中古iPhoneはいつまで使える？iOS 27・修理・バッテリー交換を機種別に</Link>
+            <Link href="/iphone/battery" className="px-3.5 min-h-10 inline-flex items-center rounded-full text-sm font-bold bg-white border border-line text-ink-sub hover:border-brand-200 hover:text-brand-800">バッテリーは交換と買い替えどっちが得？1年あたりで計算</Link>
+            <Link href="/iphone/kaitori" data-kaitori-link="iphone-hub" className="px-3.5 min-h-10 inline-flex items-center rounded-full text-sm font-bold bg-white border border-line text-ink-sub hover:border-brand-200 hover:text-brand-800">iPhoneの買取価格を3店で比較（機種ごとの一覧）</Link>
+            <Link href="/iphone/resale-value" className="px-3.5 min-h-10 inline-flex items-center rounded-full text-sm font-bold bg-white border border-line text-ink-sub hover:border-brand-200 hover:text-brand-800">発売から何年でいくら下がる？発売時の値段と中古の相場</Link>
+            <Link href="/iphone/where-to-buy" className="px-3.5 min-h-10 inline-flex items-center rounded-full text-sm font-bold bg-white border border-line text-ink-sub hover:border-brand-200 hover:text-brand-800">中古iPhoneはどこで買う？店ごとの在庫・保証・電池表記の比較</Link>
+            {latestReport && (
+              <Link href={`/iphone/report/${latestReport}`} className="px-3.5 min-h-10 inline-flex items-center rounded-full text-sm font-bold bg-white border border-line text-ink-sub hover:border-brand-200 hover:text-brand-800">中古iPhone相場レポート {monthJa(latestReport)}（1か月の値下がり・新品との差）</Link>
+            )}
+          </div>
+
+          <PriceDrops drops={drops} title="この1週間で値下がりした中古iPhone" />
+
+          {/* 比較ページへの入口（11/8〜。/iphone から比較へのリンクが0本だった） */}
+          <section className="my-6">
+            <h2 className="text-[17px] font-bold mb-2.5">よく比べられる組</h2>
+            <CompareCards pairs={FEATURED_COMPARES} prices={market} className="grid grid-cols-2 md:grid-cols-6 gap-2" />
+          </section>
+
+          <PopularModels />
+
+          {/* 予算別のおすすめを解説した横動画（10/21 公開） */}
+          <VideoEmbed video={VIDEOS.iphoneDore} heading="予算別のおすすめを動画で見る" className="my-8" />
+        </section>
+
+        <section className="mt-8 pt-6 border-t border-line-soft space-y-3 text-xs text-ink-mute leading-relaxed">
+          <p>
+            大手中古ショップ{shopNum}社の中古iPhone <strong>{total.toLocaleString()}件</strong>から、機種ごとの中古価格（相場＝中央値と最安値）を一覧にまとめています。
+            在庫は6時間ごとに更新しています。
+          </p>
+          <details className="rounded-xl bg-ground p-4 text-sm text-ink-sub">
+            <summary className="font-bold text-ink-sub cursor-pointer">「相場」の出し方</summary>
+            <p className="mt-2 leading-relaxed">
+              機種ごとに<strong>在庫がいちばん多い容量</strong>の販売中の在庫を安い順に並べ、<strong>ちょうど真ん中の値（中央値）</strong>を相場としています（相場の下に小さく書いた容量）。
+              容量をまぜると在庫の多い容量の値段に引っぱられ、最安値は1台だけの特価やジャンク品のことが多いためです。
+              状態ランクはすべて含みます。ほかの容量の値段は各機種のページで確認できます。
+            </p>
+          </details>
+          <p className="text-sm">
+            <Link href="/ipad" className="font-bold text-brand-600 hover:underline underline-offset-4">中古iPadの相場はこちら &rarr;</Link>
+          </p>
+        </section>
       </main>
 
       <SiteFooter />

@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import SiteHeader from "@/app/components/SiteHeader";
 import SiteFooter from "@/app/components/SiteFooter";
+import AdDisclosure from "@/app/components/AdDisclosure";
 import { modelPagePath } from "@/lib/catalog";
 import { SIM_PLANS, SIM_PRICES_CHECKED, repTier } from "@/lib/simPlans";
 import { SIM_HEADLINE_MODEL, SIM_TOTAL_MONTHS, SIM_TOTAL_STORAGE, getSimTotalRows, manYen } from "@/lib/simTotals";
@@ -70,10 +71,10 @@ export default async function SimPage() {
         </nav>
         <h1 className="text-2xl md:text-3xl font-bold">中古スマホ＋格安SIM、2年でいくら？</h1>
         {headText && <p className="text-base font-bold leading-snug">{headText} <span className="whitespace-nowrap">{headAmount}</span></p>}
+        <AdDisclosure compact />
 
         {rows.length > 0 && plans.length > 0 && (
           <div className="bg-white rounded-xl border border-line p-2 md:p-3 flex flex-col gap-2">
-            <span className="self-end text-[10px] text-ink-mute border border-line rounded px-1 py-px leading-none">PR</span>
             <table className={`w-full table-fixed tabular-nums ${many ? "text-[12px]" : "text-[14px]"} md:text-[15px]`}>
               <thead>
                 <tr>

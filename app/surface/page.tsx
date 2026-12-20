@@ -73,27 +73,19 @@ export default async function SurfaceIndexPage() {
           <span className="text-ink-sub">中古Surface</span>
         </nav>
 
-        <h1 className="text-2xl md:text-3xl font-bold mb-3">中古Surfaceの相場・最安値（Pro・Laptop・Go）</h1>
+        <h1 className="text-2xl md:text-3xl font-bold mb-1.5">中古Surfaceの相場・最安値（Pro・Laptop・Go）</h1>
         {total > 0 ? (
-          <p className="text-ink-sub mb-4 leading-relaxed">
-            {shopLabels(shops)}の中古Surface <strong>{total.toLocaleString()}件</strong>を機種別にまとめています。機種名から、メモリ・ストレージ別、状態ランク別の最安値へ。
+          <p className="text-sm text-ink-sub mb-1.5">
+            {shops.length}社・<strong>{total.toLocaleString()}件</strong>
           </p>
         ) : (
-          <p className="text-ink-sub mb-4 leading-relaxed">
-            中古Surface（Pro・Laptop・Laptop Go・Go）の在庫取り込みを準備しています。
-          </p>
+          <p className="text-sm text-ink-sub mb-1.5">在庫準備中</p>
         )}
-        {summary && <p className="text-[13px] text-ink-mute mb-3 leading-relaxed">{summary}</p>}
-        <p className="text-sm text-ink-mute mb-4 leading-relaxed">
-          載せているのは、Windows 11 に対応する主要モデルです
-          （Microsoft Learn「<a href={SURFACE_OS_URL} target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-800">Surface でサポートされているオペレーティング システム</a>」）。
-          Surface Pro・Go はキーボード（タイプカバー）が別売りの在庫が多いため、付属品の有無を各店の商品ページで確認してください。
-          ほかの Windows ノートパソコンは<Link href="/pc" className="underline hover:text-brand-800">中古パソコンの一覧</Link>へ。
-        </p>
+        {summary && <p className="text-xs text-ink-mute mb-2 leading-relaxed">{summary}</p>}
         <AdDisclosure compact />
 
-        {SURFACE_CATALOG.map(({ series, models }) => (
-          <section key={series} className="my-8">
+        {SURFACE_CATALOG.map(({ series, models }, idx) => (
+          <section key={series} className={idx === 0 ? "mt-4 mb-8" : "my-8"}>
             <h2 className="text-xl font-bold mb-3">{series}</h2>
             <div className="bg-white rounded-xl border border-line overflow-hidden">
               {models.map((model, i) => {
@@ -131,9 +123,26 @@ export default async function SurfaceIndexPage() {
           </section>
         ))}
 
-        <p className="text-xs text-ink-mute leading-relaxed">
-          発売年月・ドライバーおよびファームウェアのサービス終了年月・画面サイズは Microsoft 公式ドキュメントで確認した値です。出典: Microsoft Learn「<a href={SURFACE_LIFECYCLE_URL} target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-800">Surface デバイス ドライバーとファームウェアのライフサイクル</a>」「<a href={SURFACE_OS_URL} target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-800">Surface でサポートされているオペレーティング システム</a>」「<a href={SURFACE_SKU_URL} target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-800">Surface システム SKU リファレンス</a>」。
-        </p>
+        <section className="mt-8 pt-6 border-t border-line-soft space-y-2 text-xs text-ink-mute leading-relaxed">
+          {total > 0 ? (
+            <p>
+              {shopLabels(shops)}の中古Surface <strong>{total.toLocaleString()}件</strong>を機種別にまとめています。機種名から、メモリ・ストレージ別、状態ランク別の最安値へ。
+            </p>
+          ) : (
+            <p>
+              中古Surface（Pro・Laptop・Laptop Go・Go）の在庫取り込みを準備しています。
+            </p>
+          )}
+          <p>
+            載せているのは、Windows 11 に対応する主要モデルです
+            （Microsoft Learn「<a href={SURFACE_OS_URL} target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-800">Surface でサポートされているオペレーティング システム</a>」）。
+            Surface Pro・Go はキーボード（タイプカバー）が別売りの在庫が多いため、付属品の有無を各店の商品ページで確認してください。
+            ほかの Windows ノートパソコンは<Link href="/pc" className="underline hover:text-brand-800">中古パソコンの一覧</Link>へ。
+          </p>
+          <p>
+            発売年月・ドライバーおよびファームウェアのサービス終了年月・画面サイズは Microsoft 公式ドキュメントで確認した値です。出典: Microsoft Learn「<a href={SURFACE_LIFECYCLE_URL} target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-800">Surface デバイス ドライバーとファームウェアのライフサイクル</a>」「<a href={SURFACE_OS_URL} target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-800">Surface でサポートされているオペレーティング システム</a>」「<a href={SURFACE_SKU_URL} target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-800">Surface システム SKU リファレンス</a>」。
+          </p>
+        </section>
       </main>
 
       <SiteFooter />

@@ -6,7 +6,6 @@ import { modelPagePath, modelToSlug } from "@/lib/catalog";
 import { storageLabel, yen } from "@/lib/format";
 
 const SRC = "underline underline-offset-2 hover:text-brand-600";
-const PR_BADGE = <span className="text-[10px] font-normal text-ink-mute border border-line rounded px-1 py-px leading-none">PR</span>;
 
 /** 1.0万円 単位（小数1桁） */
 const man = (n: number) => `約${(Math.abs(n) / 10000).toFixed(1)}万円`;
@@ -76,7 +75,7 @@ export default function RepairOrReplace({ model, medianPrice, medianStorage, nex
         </span>
       )}
       <div className="mt-1 pt-1.5 border-t border-line-soft flex flex-col gap-1">
-        <span className="flex items-center gap-1.5 text-[10px] text-ink-mute">修理で済ませるなら {PR_BADGE}</span>
+        <span className="flex items-center gap-1.5 text-[10px] text-ink-mute">修理で済ませるなら</span>
         {REPAIR_PROGRAMS.map((p) => (
           <a
             key={p.name}

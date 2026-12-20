@@ -30,7 +30,7 @@
 - **X**: 下書きのみAI・投稿返信は手動。URL は自分へのリプに（12/17〜）。12/17〜 表・回答7／隣の村向け2／日常1・18時以降（`ideas/2026-12-17-x-yebisu.md`）
 - **公開**: 横動画 週3〜4・切り抜きは横動画の翌日だけ週3〜4（12/13〜）。切り抜きは3択か発見の数字。セールはショート
 - **横動画**: 「まだ使う？」継続・月1 BEST5。登録お願い・サイト案内は各3回（1回目は3分まで・12/15〜）。構成の決まりは `longform/README.md`
-- **掲載機種**（Watch・Galaxy 表は広げない）: iPhone・iPad・Pixel・Galaxy・Mac（据え置き）・Xperia・AQUOS・OPPO・Xiaomi・Watch 3社・Surface・AirPods・Galaxy Tab
+- **掲載機種**（Watch・Galaxy表は広げない）: iPhone・iPad・Pixel・Galaxy・Mac（据置）・Xperia・AQUOS・OPPO・Xiaomi・Watch 3社・Surface・AirPods・Galaxy Tab
 - **中古 PC**: `/pc`。PC WRAP・Qualit・PC next・Be-Stock は A8、他は楽天
 
 ## 確認台帳（計測・判定）
@@ -45,6 +45,7 @@
 | 1/5 | 登録・サイト案内 各3回（12/17〜の回） | 登録率 0.12%・long_* 流入と比べる |
 | 1/7 | X の型（12/18〜・`ideas/2026-12-17-x-yebisu.md`） | 表示・フォロワー（12/17 32人）→ 記事用に有料1か月か |
 | 1/12 | /ipad title・where-to-buy 冒頭（12/15） | Bing の Share（ipad 中古 価格 15%・どこで買う 23%） |
+| 1/10 | 全ハブ統一・`/pc`改修・PR整理（12/20） | 直帰率・`/pc`店クリック・AI引用（1/12と併用） |
 | **毎月1日** | 出典確認・相場レポート | 変化なしでもログ |
 | **毎週月** | AI 検索クエリ | 2週未回答→作成 |
 | **毎朝** | GSC `gsc-queue` | 未登録のみ |

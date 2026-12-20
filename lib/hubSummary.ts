@@ -34,10 +34,15 @@ export function hubSummary(
   const pickedModels = models.filter((m) => picked.has(m));
   const parts = pickedModels.map((m) => {
     const s = stats.get(m)!;
-    return `${m}${s.medianStorage ? `（${storageLabel(s.medianStorage, m)}）` : ""}${man(s.medianPrice)}`;
+    return `${m}${s.medianStorage ? `（${storageLabel(s.medianStorage, m)}）` : " "}${man(s.medianPrice)}`;
   });
   const noCapacity = pickedModels.every((m) => !stats.get(m)?.medianStorage);
-  return `${today}時点の中古${kind}の相場は、${parts.join("、")}です（大手中古ショップ${shopNum}社の在庫から${noCapacity ? "の中央値" : "、在庫がいちばん多い容量の中央値"}）。`;
+  const isCaseSize = !noCapacity && pickedModels.every((m) => {
+    const st = stats.get(m)?.medianStorage;
+    return !st || storageLabel(st, m).endsWith("mm");
+  });
+  const basis = noCapacity ? "の中央値" : isCaseSize ? "、在庫がいちばん多いサイズの中央値" : "、在庫がいちばん多い容量の中央値";
+  return `${today}時点の中古${kind}の相場は、${parts.join("、")}です（大手中古ショップ${shopNum}社の在庫から${basis}）。`;
 }
 
 export function hubWebPage(name: string, path: string, summary: string | null) {

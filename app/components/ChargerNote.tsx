@@ -19,7 +19,6 @@ export default function ChargerNote({ model, count, className = '' }: { model: s
         札に<b className="text-[#9A3412]">「充電ケーブルなし」「充電ホルダーなし」</b>とある品{count ? `（${count.toLocaleString()}件）` : ''}は、充電器が付きません。別に必要です。
       </span>
       <span className="inline-flex items-center gap-1.5">
-        <span className="text-[10px] text-ink-mute border border-line rounded px-1 py-px leading-none bg-white">PR</span>
         <a href={rakutenSearchAffiliateUrl(keyword)} target="_blank" rel="sponsored noopener noreferrer"
           data-shop-click="" data-shop="楽天市場（充電器）" data-model={model} data-link-type="rakuten"
           className="font-bold text-brand-600 hover:text-brand-800 underline underline-offset-2">

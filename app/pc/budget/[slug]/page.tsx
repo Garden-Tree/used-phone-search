@@ -133,7 +133,7 @@ export default async function PcBudgetPage({ params }: Props) {
         {inBudget.length > 0 && (
           <section className="my-8">
             <h2 className="text-xl font-bold mb-3">{man(max)}以内の在庫（安い順）</h2>
-            <PcItemList items={inBudget.map(withLink)} />
+            <PcItemList items={inBudget.map(withLink)} presetLocked />
           </section>
         )}
 

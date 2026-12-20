@@ -20,7 +20,6 @@ export default function ModelSimCalc({ model, bodyPrice, storageText, updatedTex
     <div data-placement="model_sim" className="bg-white border border-line rounded-xl p-3 flex flex-col gap-2.5">
       <div className="flex items-center justify-between gap-2">
         <b className="text-[15px] leading-snug">中古の{model}＋回線で月いくら？</b>
-        <span className="shrink-0 text-[10px] font-normal text-ink-mute border border-line rounded px-1 py-px leading-none">PR</span>
       </div>
       <div className="text-xs text-ink-sub">月に使うデータ量は？</div>
       <div role="group" aria-label="月に使うデータ量" className="grid grid-cols-4 gap-[3px] bg-ground rounded-[10px] p-[3px]">

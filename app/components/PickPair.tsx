@@ -1,6 +1,5 @@
 import { MissingChargerTag, batteryLabel, rankStyle, shopLabel, shopLinkProps, specLine, type Device } from '@/app/components/DeviceCard';
 import { findShop } from '@/lib/shops';
-import { affiliateUrl, isAffiliateUrl } from '@/lib/affiliate';
 import { BUILD_TIME } from '@/lib/buildTime';
 
 /**
@@ -35,7 +34,6 @@ export default function PickPair({ good, year, showModel = false, baseline = nul
         const shop = findShop(d.shopName);
         const bat = batteryLabel(d);
         const spec = specLine(d, showModel);
-        const pr = isAffiliateUrl(affiliateUrl(d.shopName, d.url));
         return (
           <a key={r.placement} {...shopLinkProps(d)} data-placement={r.placement}
             className="flex gap-2.5 px-3.5 py-3 text-ink bg-[#ECFDF5] border-b border-line-soft hover:bg-[#D1FAE5]/70 focus-visible:bg-[#D1FAE5]/70">
@@ -47,7 +45,6 @@ export default function PickPair({ good, year, showModel = false, baseline = nul
               <span className="flex justify-between items-baseline gap-2">
                 <span className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[13px] font-bold text-safe min-w-0">
                   {r.labels.map((l, i) => <span key={l} className="whitespace-nowrap">{i > 0 ? '・' : ''}{l}</span>)}
-                  {pr && <span className="text-[10px] font-normal text-ink-mute border border-line rounded px-1 py-px leading-none bg-white/80">PR</span>}
                 </span>
                 <span className="text-[17px] font-bold text-price whitespace-nowrap tabular-nums">{d.price.toLocaleString()}円</span>
               </span>

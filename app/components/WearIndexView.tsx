@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { hubTitle } from "@/lib/hubSummary";
+import { hubSummary, hubTitle, hubWebPage } from "@/lib/hubSummary";
 import SiteHeader from "@/app/components/SiteHeader";
 import SiteFooter from "@/app/components/SiteFooter";
 import AdDisclosure from "@/app/components/AdDisclosure";
@@ -99,15 +99,16 @@ export default async function WearIndexView({ kind }: { kind: WearKind }) {
   // 相場（中央値）・最安値・件数。/watch・機種ページと同じ集計
   const stats = await getModelMarket(hub.models);
   const total = [...stats.values()].reduce((n, r) => n + r.count, 0);
+  const summary = hubSummary(hub.label, [...hub.models], stats, shops.length);
 
-  const jsonLd = {
+  const jsonLd = [{
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: SITE_NAME, item: SITE_URL },
       { "@type": "ListItem", position: 2, name: `${hub.name}の相場一覧`, item: `${SITE_URL}${hub.path}` },
     ],
-  };
+  }, ...hubWebPage(`${hub.name}の相場一覧`, hub.path, summary)];
 
   return (
     <div className="min-h-screen text-ink">
@@ -122,17 +123,15 @@ export default async function WearIndexView({ kind }: { kind: WearKind }) {
           <span className="text-ink-sub">{hub.name}</span>
         </nav>
 
-        <h1 className="text-2xl md:text-3xl font-bold mb-3">{hub.name}の相場・最安値</h1>
-        <p className="text-ink-sub mb-4 leading-relaxed">
-          {/* 在庫のある店がまだない（取り込み前）ときは店名と「の」を出さない */}
-          {shops.length > 0 && `${shopLabels(shops)}の`}{hub.name} <strong>{total.toLocaleString()}件</strong>
-          を機種別にまとめています。機種から、ケースのサイズ（mm）別・状態別の最安値へ。
+        <h1 className="text-2xl md:text-3xl font-bold mb-1.5">{hub.name}の相場・最安値</h1>
+        <p className="text-sm text-ink-sub mb-1.5">
+          {shops.length > 0 && `${shops.length}社・`}<strong>{total.toLocaleString()}件</strong>
         </p>
-        <p className="text-sm text-ink-mute mb-4 leading-relaxed">{hub.note}</p>
+        {summary && <p className="text-xs text-ink-mute mb-2 leading-relaxed">{summary}</p>}
         <AdDisclosure compact />
 
-        {hub.catalog.map((series) => (
-          <section key={series.series} className="my-8">
+        {hub.catalog.map((series, idx) => (
+          <section key={series.series} className={idx === 0 ? "mt-4 mb-8" : "my-8"}>
             <h2 className="text-xl font-bold mb-3">{series.series}</h2>
             <div className="bg-white rounded-xl border border-line overflow-hidden">
               {series.models.map((model, i) => {
@@ -161,10 +160,18 @@ export default async function WearIndexView({ kind }: { kind: WearKind }) {
           </section>
         ))}
 
-        <p className="text-xs text-ink-mute leading-relaxed">
-          ケースのサイズ・通信方式は公式の情報です（発売年月は公式で確かめられていないので載せていません）。出典:{" "}
-          <a href={hub.source.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-800">{hub.source.name}</a>
-        </p>
+        <section className="mt-8 pt-6 border-t border-line-soft space-y-2 text-xs text-ink-mute leading-relaxed">
+          <p>
+            {/* 在庫のある店がまだない（取り込み前）ときは店名と「の」を出さない */}
+            {shops.length > 0 && `${shopLabels(shops)}の`}{hub.name} <strong>{total.toLocaleString()}件</strong>
+            を機種別にまとめています。機種から、ケースのサイズ（mm）別・状態別の最安値へ。
+          </p>
+          <p>{hub.note}</p>
+          <p>
+            ケースのサイズ・通信方式は公式の情報です（発売年月は公式で確かめられていないので載せていません）。出典:{" "}
+            <a href={hub.source.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-800">{hub.source.name}</a>
+          </p>
+        </section>
       </main>
 
       <SiteFooter />

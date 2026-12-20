@@ -73,26 +73,19 @@ export default async function AirpodsIndexPage() {
           <span className="text-ink-sub">中古AirPods</span>
         </nav>
 
-        <h1 className="text-2xl md:text-3xl font-bold mb-3">中古AirPodsの相場・最安値（Pro・Max・第2〜5世代）</h1>
+        <h1 className="text-2xl md:text-3xl font-bold mb-1.5">中古AirPodsの相場・最安値（Pro・Max・第2〜5世代）</h1>
         {total > 0 ? (
-          <p className="text-ink-sub mb-4 leading-relaxed">
-            {shopLabels(shops)}の中古AirPods <strong>{total.toLocaleString()}件</strong>を世代・端子別にまとめています。機種名から、状態ランク別・ショップ別の最安値へ。
+          <p className="text-sm text-ink-sub mb-1.5">
+            {shops.length}社・<strong>{total.toLocaleString()}件</strong>
           </p>
         ) : (
-          <p className="text-ink-sub mb-4 leading-relaxed">
-            中古AirPods（AirPods Pro・AirPods・AirPods Max）の在庫取り込みを準備しています。
-          </p>
+          <p className="text-sm text-ink-sub mb-1.5">在庫準備中</p>
         )}
-        {summary && <p className="text-[13px] text-ink-mute mb-3 leading-relaxed">{summary}</p>}
-        <p className="text-sm text-ink-mute mb-4 leading-relaxed">
-          掲載しているのは左右イヤホンと充電ケースが揃った本体セット（AirPods Max は本体）のみです。
-          片耳のみ・充電ケース単品・欠品あり・保護ケースやイヤーチップなどの付属品・AirPods（第1世代）は除外しています。
-          AirPods はバッテリー最大容量（%）の記載がない店が多いため、状態ランクと保証期間を確認して選ぶのがおすすめです。
-        </p>
+        {summary && <p className="text-xs text-ink-mute mb-2 leading-relaxed">{summary}</p>}
         <AdDisclosure compact />
 
-        {AIRPODS_CATALOG.map(({ series, models }) => (
-          <section key={series} className="my-8">
+        {AIRPODS_CATALOG.map(({ series, models }, idx) => (
+          <section key={series} className={idx === 0 ? "mt-4 mb-8" : "my-8"}>
             <h2 className="text-xl font-bold mb-3">{series}</h2>
             <div className="bg-white rounded-xl border border-line overflow-hidden">
               {models.map((model, i) => {
@@ -128,9 +121,25 @@ export default async function AirpodsIndexPage() {
           </section>
         ))}
 
-        <p className="text-xs text-ink-mute leading-relaxed">
-          発売年・搭載チップ・ノイズキャンセリングの有無・充電端子は Apple 公式ページで確認した値です。出典: Apple「<a href={AIRPODS_IDENTIFY_URL} target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-800">AirPods のモデルを調べる</a>」「<a href={AIRPODS_COMPARE_URL} target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-800">AirPods を比較する</a>」。
-        </p>
+        <section className="mt-8 pt-6 border-t border-line-soft space-y-2 text-xs text-ink-mute leading-relaxed">
+          {total > 0 ? (
+            <p>
+              {shopLabels(shops)}の中古AirPods <strong>{total.toLocaleString()}件</strong>を世代・端子別にまとめています。機種名から、状態ランク別・ショップ別の最安値へ。
+            </p>
+          ) : (
+            <p>
+              中古AirPods（AirPods Pro・AirPods・AirPods Max）の在庫取り込みを準備しています。
+            </p>
+          )}
+          <p>
+            掲載しているのは左右イヤホンと充電ケースが揃った本体セット（AirPods Max は本体）のみです。
+            片耳のみ・充電ケース単品・欠品あり・保護ケースやイヤーチップなどの付属品・AirPods（第1世代）は除外しています。
+            AirPods はバッテリー最大容量（%）の記載がない店が多いため、状態ランクと保証期間を確認して選ぶのがおすすめです。
+          </p>
+          <p>
+            発売年・搭載チップ・ノイズキャンセリングの有無・充電端子は Apple 公式ページで確認した値です。出典: Apple「<a href={AIRPODS_IDENTIFY_URL} target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-800">AirPods のモデルを調べる</a>」「<a href={AIRPODS_COMPARE_URL} target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-800">AirPods を比較する</a>」。
+          </p>
+        </section>
       </main>
 
       <SiteFooter />

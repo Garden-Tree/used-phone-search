@@ -78,33 +78,21 @@ export default async function MacIndexPage() {
           <span className="text-ink-sub">中古Mac（MacBook・デスクトップ）</span>
         </nav>
 
-        <h1 className="text-2xl md:text-3xl font-bold mb-3">中古Macの相場・最安値（MacBook・Mac mini・iMac）</h1>
-        <p className="text-ink-sub mb-4 leading-relaxed">
-          {shopLabels(shops)}の中古MacBook <strong>{total.toLocaleString()}件</strong>
-          {deskTotal > 0 && <>・Mac デスクトップ <strong>{deskTotal.toLocaleString()}件</strong></>}
-          を機種別にまとめています。機種名から、メモリ・SSD別、状態別の最安値へ。
+        <h1 className="text-2xl md:text-3xl font-bold mb-1.5">中古Macの相場・最安値（MacBook・Mac mini・iMac）</h1>
+        <p className="text-sm text-ink-sub mb-1.5">
+          {shops.length}社・MacBook <strong>{total.toLocaleString()}件</strong>
+          {deskTotal > 0 && <>・デスクトップ <strong>{deskTotal.toLocaleString()}件</strong></>}
         </p>
-        {summary && <p className="text-[13px] text-ink-mute mb-3 leading-relaxed">{summary}</p>}
-        <p className="text-sm text-ink-mute mb-4 leading-relaxed">
-          載せているのは、macOS 27 Golden Gate に対応する Apple シリコン搭載モデルと MacBook Neo です
-          （Apple 公式「<a href="https://www.apple.com/jp/os/macos/" target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-800">macOS</a>」）。
-          Intel 搭載のモデルは対象外です。メモリと SSD は購入後に増やせないので、同じ機種でも組み合わせごとに値段が違います。
-        </p>
+        {summary && <p className="text-xs text-ink-mute mb-2 leading-relaxed">{summary}</p>}
         <AdDisclosure compact />
+        <div className="my-2 flex flex-wrap gap-3 text-xs font-bold text-brand-600">
+          <a href="#guides" className="hover:underline underline-offset-4">選び方ガイド・M6比較 ↓</a>
+        </div>
 
-        <p className="my-4">
-          <Link href="/mac/guide" className="font-bold text-brand-600 hover:underline underline-offset-4">中古MacBookの選び方 完全ガイド（チップ・AirとPro・メモリ・SSD） &rarr;</Link>
-        </p>
-
-        {/* 新型 MacBook Pro 14インチ（M6・10/27 発表）と中古の旧型の比較（10/28〜） */}
-        <p className="my-4">
-          <Link href="/mac/macbook-pro-m6-new-vs-used" className="font-bold text-brand-600 hover:underline underline-offset-4">新型MacBook Pro M6と中古のM5・M4、いくら違う？ &rarr;</Link>
-        </p>
-
-        {FAMILIES.map(({ family, title }) => {
+        {FAMILIES.map(({ family, title }, idx) => {
           const models = MAC_MODELS.filter((m) => MAC_INFO[m].family === family);
           return (
-            <section key={family} className="my-8">
+            <section key={family} className={idx === 0 ? "mt-4 mb-8" : "my-8"}>
               <h2 className="text-xl font-bold mb-3">{title}</h2>
               <div className="bg-white rounded-xl border border-line overflow-hidden">
                 {models.map((model, i) => {
@@ -135,12 +123,7 @@ export default async function MacIndexPage() {
           );
         })}
 
-        {/* MacBook の出典（MacBook の欄のすぐ下。11/15〜） */}
-        <p className="text-xs text-ink-mute leading-relaxed">
-          発売年は Apple 公式の情報です。出典: Apple「<a href="https://support.apple.com/ja-jp/102869" target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-800">MacBook Air の識別</a>」
-          「<a href="https://support.apple.com/ja-jp/108052" target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-800">MacBook Pro の識別</a>」
-          「<a href="https://www.apple.com/jp/macbook-neo/specs/" target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-800">MacBook Neo の技術仕様</a>」
-        </p>
+        {/* MacBook の出典（移動済み: ページ下部 section） */}
 
         {/* Mac デスクトップ（Mac mini・iMac・Mac Studio。2026-11-15〜）。在庫がある機種だけ（在庫が入るまでは欄ごと出さない。MacBook の件数・相場の文とは分ける） */}
         {deskStock.length > 0 && (
@@ -191,6 +174,35 @@ export default async function MacIndexPage() {
           </section>
         )}
 
+        <section id="guides" className="my-8 scroll-mt-4">
+          <p className="my-4">
+            <Link href="/mac/guide" className="font-bold text-brand-600 hover:underline underline-offset-4">中古MacBookの選び方 完全ガイド（チップ・AirとPro・メモリ・SSD） &rarr;</Link>
+          </p>
+
+          {/* 新型 MacBook Pro 14インチ（M6・10/27 発表）と中古の旧型の比較（10/28〜） */}
+          <p className="my-4">
+            <Link href="/mac/macbook-pro-m6-new-vs-used" className="font-bold text-brand-600 hover:underline underline-offset-4">新型MacBook Pro M6と中古のM5・M4、いくら違う？ &rarr;</Link>
+          </p>
+        </section>
+
+        <section className="mt-8 pt-6 border-t border-line-soft space-y-2 text-xs text-ink-mute leading-relaxed">
+          <p>
+            {shopLabels(shops)}の中古MacBook <strong>{total.toLocaleString()}件</strong>
+            {deskTotal > 0 && <>・Mac デスクトップ <strong>{deskTotal.toLocaleString()}件</strong></>}
+            を機種別にまとめています。機種名から、メモリ・SSD別、状態別の最安値へ。
+          </p>
+          <p>
+            載せているのは、macOS 27 Golden Gate に対応する Apple シリコン搭載モデルと MacBook Neo です
+            （Apple 公式「<a href="https://www.apple.com/jp/os/macos/" target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-800">macOS</a>」）。
+            Intel 搭載のモデルは対象外です。メモリと SSD は購入後に増やせないので、同じ機種でも組み合わせごとに値段が違います。
+          </p>
+          {/* MacBook の出典（MacBook の欄のすぐ下。11/15〜） */}
+          <p>
+            発売年は Apple 公式の情報です。出典: Apple「<a href="https://support.apple.com/ja-jp/102869" target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-800">MacBook Air の識別</a>」
+            「<a href="https://support.apple.com/ja-jp/108052" target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-800">MacBook Pro の識別</a>」
+            「<a href="https://www.apple.com/jp/macbook-neo/specs/" target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-800">MacBook Neo の技術仕様</a>」
+          </p>
+        </section>
       </main>
 
       <SiteFooter />

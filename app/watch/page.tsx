@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { hubTitle } from "@/lib/hubSummary";
+import { hubSummary, hubTitle, hubWebPage } from "@/lib/hubSummary";
 import SiteHeader from "@/app/components/SiteHeader";
 import SiteFooter from "@/app/components/SiteFooter";
 import AdDisclosure from "@/app/components/AdDisclosure";
@@ -46,15 +46,16 @@ export default async function WatchIndexPage() {
   // 相場（中央値）・最安値・件数。/mac・機種ページと同じ集計
   const stats = await getModelMarket(WATCH_MODELS);
   const total = [...stats.values()].reduce((n, r) => n + r.count, 0);
+  const summary = hubSummary("Apple Watch", [...WATCH_MODELS], stats, shops.length);
 
-  const jsonLd = {
+  const jsonLd = [{
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: SITE_NAME, item: SITE_URL },
       { "@type": "ListItem", position: 2, name: "中古Apple Watchの相場一覧", item: `${SITE_URL}/watch` },
     ],
-  };
+  }, ...hubWebPage("中古Apple Watchの相場一覧", "/watch", summary)];
 
   return (
     <div className="min-h-screen text-ink">
@@ -69,27 +70,15 @@ export default async function WatchIndexPage() {
           <span className="text-ink-sub">中古Apple Watch</span>
         </nav>
 
-        <h1 className="text-2xl md:text-3xl font-bold mb-3">中古Apple Watchの相場・最安値</h1>
-        <p className="text-ink-sub mb-4 leading-relaxed">
-          {shopLabels(shops)}の中古Apple Watch <strong>{total.toLocaleString()}件</strong>
-          を世代別にまとめています。世代から、ケースのサイズ（mm）別・状態別の最安値へ。
+        <h1 className="text-2xl md:text-3xl font-bold mb-1.5">中古Apple Watchの相場・最安値</h1>
+        <p className="text-sm text-ink-sub mb-1.5">
+          {shops.length}社・<strong>{total.toLocaleString()}件</strong>
         </p>
-        <p className="text-sm text-ink-mute mb-4 leading-relaxed">
-          載せているのは Series 6 以降・Ultra・SE です（Series 5 以前は対象外）。
-          watchOS 27 に対応しているかは Apple 公式（
-          <a href="https://www.apple.com/jp/watchos/" target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-800">watchOS</a>
-          ）のとおりで、対応する機種は Series 9〜12・Ultra 2〜4・SE 3 です。使うには iOS 27 の iPhone 11 以降、または iPhone SE（第2世代以降）が必要です。
-          バンドの有無は載せていません。
-        </p>
+        {summary && <p className="text-xs text-ink-mute mb-2 leading-relaxed">{summary}</p>}
         <AdDisclosure compact />
-        <p className="my-4">
-          <Link href="/watch/guide" className="font-bold text-brand-600 hover:underline underline-offset-4">中古Apple Watchの選び方 完全ガイド（世代・サイズ・GPSとセルラー） &rarr;</Link>
-        </p>
 
-        <VideoEmbed video={VIDEOS.watchDore} heading={VIDEOS.watchDore.heading} className="my-6" />
-
-        {WATCH_CATALOG.map((series) => (
-          <section key={series.series} className="my-8">
+        {WATCH_CATALOG.map((series, idx) => (
+          <section key={series.series} className={idx === 0 ? "mt-4 mb-8" : "my-8"}>
             <h2 className="text-xl font-bold mb-3">{FAMILY_TITLES[series.series] ?? series.series}</h2>
             <div className="bg-white rounded-xl border border-line overflow-hidden">
               {series.models.map((model, i) => {
@@ -121,11 +110,21 @@ export default async function WatchIndexPage() {
           </section>
         ))}
 
-        <p className="text-xs text-ink-mute leading-relaxed">
-          ケースのサイズは Apple 公式の情報です（発売年は公式のページにないので載せていません）。出典: Apple「
-          <a href="https://support.apple.com/ja-jp/108056" target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-800">Apple Watch を識別する</a>」
-          「<a href="https://www.apple.com/jp/watchos/" target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-800">watchOS の対応機種</a>」
+        <p className="my-4">
+          <Link href="/watch/guide" className="font-bold text-brand-600 hover:underline underline-offset-4">中古Apple Watchの選び方 完全ガイド（世代・サイズ・GPSとセルラー） &rarr;</Link>
         </p>
+
+        <VideoEmbed video={VIDEOS.watchDore} heading={VIDEOS.watchDore.heading} className="my-6" />
+
+        <section className="mt-8 pt-6 border-t border-line-soft space-y-2 text-xs text-ink-mute leading-relaxed">
+          <p>{shopLabels(shops)}の中古Apple Watch <strong>{total.toLocaleString()}件</strong>（Series 6 以降・Ultra・SE／バンド有無除く）を世代別にまとめています。</p>
+          <p>
+            watchOS 27 対応機種は Series 9〜12・Ultra 2〜4・SE 3（iOS 27 の iPhone 11 以降または SE 第2世代以降が必要）。
+            ケースのサイズは Apple 公式の情報です。出典: Apple「
+            <a href="https://support.apple.com/ja-jp/108056" target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-800">Apple Watch を識別する</a>」
+            「<a href="https://www.apple.com/jp/watchos/" target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-800">watchOS の対応機種</a>」
+          </p>
+        </section>
       </main>
 
       <SiteFooter />

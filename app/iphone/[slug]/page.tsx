@@ -628,7 +628,6 @@ export default async function ModelPage({ params }: Props) {
   const nextModel = showRepair ? nextGeneration(model) : null;
   const nextAt = nextModel && stats.medianStorage !== null ? await getMedianAt(nextModel, stats.medianStorage) : null;
   const nextGen = nextModel && nextAt && nextAt.count >= 3 && nextAt.median !== null ? { model: nextModel, median: nextAt.median } : null;
-  const PR_BADGE = <span className="text-[10px] font-normal text-ink-mute border border-line rounded px-1 py-px leading-none">PR</span>;
   // 店ごとの買取価格（iPhone・表 BuybackPrice・週1回）。タイルは相場の容量（なければいちばん小さい容量）の行だけ、全容量は「買取価格（店ごと）」に
   const buyback = showBuyback && isIphone ? await getModelBuyback(model) : [];
   const buybackRow = buyback.find((r) => r.storage === stats.medianStorage) ?? buyback[0] ?? null;
@@ -637,7 +636,7 @@ export default async function ModelPage({ params }: Props) {
   // 10/27〜 相場の1行と各社の説明文は出さない（文字を減らす）
   const buybackTile = showBuyback ? (
     <div className="bg-white border border-line rounded-xl p-3 flex flex-col gap-1">
-      <span className="flex items-center gap-1.5 text-[10px] text-ink-mute">今のスマホを売る {PR_BADGE}</span>
+      <span className="flex items-center gap-1.5 text-[10px] text-ink-mute">今のスマホを売る</span>
       {buybackRow && (
         <div className="flex flex-col">
           <span className="text-[11px] text-ink-sub">{model}（{storageLabel(buybackRow.storage, model)}）の買取価格・きれいな状態</span>
