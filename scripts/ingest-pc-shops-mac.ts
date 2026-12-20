@@ -71,6 +71,9 @@ async function pcwrap(): Promise<Row[]> {
   return rows;
 }
 
+// 一覧は読めたが全部売り切れだった店（0件でも失敗にせず、在庫を空にする。12/20 Qualit の MacBook が全部売り切れで毎回失敗した）
+const soldOut = new Set<string>();
+
 // Qualit: MacBook（ct25・EUC-JP）。売り切れが後ろにまとまるので、在庫のある商品がないページで止める
 async function qualit(): Promise<Row[]> {
   const rows: Row[] = [];
@@ -88,6 +91,7 @@ async function qualit(): Promise<Row[]> {
       if (r) rows.push(r);
     }
     console.log(`[Qualit] page ${page}: ${items.length} 件（在庫あり ${inStock}）→ 累計 ${rows.length} 件`);
+    if (page === 1 && items.length > 0 && inStock === 0) soldOut.add("Qualit");
     if (items.length === 0 || inStock === 0) break;
     await sleep(2000);
   }
@@ -123,6 +127,11 @@ async function main() {
       if (DRY) {
         rows.slice(0, 10).forEach((r) => console.log(r.modelName, r.memoryGB, r.storage, r.conditionRank, r.price, r.url));
         console.log(`[${shopName}] ${rows.length} 件（--dry: 取り込みなし）`);
+        continue;
+      }
+      if (rows.length === 0 && soldOut.has(shopName)) {
+        await prisma.deviceInventory.deleteMany({ where: { shopName } });
+        console.log(`::warning::[${shopName}] 一覧の商品が全部売り切れ。在庫を空にしました`);
         continue;
       }
       if (rows.length === 0) throw new Error(`[${shopName}] 0件`);
