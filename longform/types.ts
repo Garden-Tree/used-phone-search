@@ -26,7 +26,7 @@ export type BarsScene = {
   rows: { label: string; sub?: string; median: number; min?: number; minLabel?: string; stock?: string; pick?: boolean; /** 札の文字（なければ「おすすめ」） */ pickLabel?: string; /** 台詞の中でこの行を指す言葉（なければラベルの先頭の語） */ say?: string; cue?: string; minCue?: string }[];
   note?: string;
   /** 2つの行の差の札（11/27 動きの見本〜）。at はその章の頭からの秒（timeline が cue から入れる） */
-  diffs?: { from: number; to: number; label: string; cue?: string; at?: number }[];
+  diffs?: { from: number; to: number; label: string; cue?: string; at?: number; pos?: "top" | "mid" | "bottom" }[];
   /** 数字の札・値のポップを出す（11/27 動きの見本〜） */
   motion?: boolean;
   /** 機種名の列を広く・大きく、値の列を詰める（値が短いとき・12/17） */

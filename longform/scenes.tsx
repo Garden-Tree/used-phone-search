@@ -589,7 +589,7 @@ function Bars({ s, t, reveal }: { s: BarsScene; t: number; reveal: Record<string
   const max = axisMax(s.rows.flatMap((r) => [r.median, r.min ?? 0]));
   const rowH = Math.min(cap(150), Math.floor(bodyH(s.heading, s.note) / s.rows.length));
   // 1行 100px 未満か、補足が2行（sub に改行）の行があれば行の間を詰める（10/24・10/25）。補足・在庫も本文なので MIN_FONT より小さくしない（10/29）
-  const dense = rowH < 100 || s.rows.some((r) => r.sub?.includes("\n"));
+  const dense = rowH < 100 || s.rows.some((r) => r.sub?.includes("\n")) || (rowH < 150 && s.rows.some((r) => !!r.sub));
   const LH = dense ? 1.1 : 1.2;
   // 上限を広げた配置（scale > 1）でも、ラベル＋補足1行・値＋在庫が行の高さに入る大きさまで（legacy では 44・52・56 のまま）
   const fitRow = (px: number, lh: number) => (CARD.scale > 1 ? Math.max(MIN_FONT, Math.min(px, Math.floor((rowH - MIN_FONT * LH) / lh))) : px);
@@ -648,13 +648,14 @@ function Bars({ s, t, reveal }: { s: BarsScene; t: number; reveal: Record<string
             if (u < 0) return null;
             const headH = headingH(s.heading);
             const y1 = headH + rowH * (d.from + 0.5), y2 = headH + rowH * (d.to + 0.5);
+            const badgeY = d.pos === "top" ? headH + rowH * (d.from + 1) : d.pos === "bottom" ? headH + rowH * d.to : (y1 + y2) / 2;
             const sc = popScale(u, 1.25);
             const x = INNER_W - VALUE - GAP - 20;
             return (
               <div key={`d${k}`} style={{ display: "flex", position: "absolute", left: 0, top: 0, width: INNER_W, height: "100%" }}>
                 {/* 2つの行をつなぐ括弧（右の値の手前） */}
                 <div style={{ display: "flex", position: "absolute", left: x, top: y1, width: 18, height: y2 - y1, borderTop: `6px solid ${C.red}`, borderRight: `6px solid ${C.red}`, borderBottom: `6px solid ${C.red}`, borderRadius: 6, opacity: ease(u / 0.25) }} />
-                <div style={{ display: "flex", position: "absolute", right: VALUE + GAP + 60, top: (y1 + y2) / 2 - 46, height: 92, alignItems: "center", padding: "0 28px", borderRadius: 18, background: C.red, color: C.white, fontSize: 52, fontWeight: 900, whiteSpace: "nowrap", boxShadow: "0 8px 24px rgba(0,0,0,0.25)", transform: `scale(${sc})`, transformOrigin: "right center" }}>{d.label}</div>
+                <div style={{ display: "flex", position: "absolute", right: VALUE + GAP + 60, top: badgeY - 46, height: 92, alignItems: "center", padding: "0 28px", borderRadius: 18, background: C.red, color: C.white, fontSize: 52, fontWeight: 900, whiteSpace: "nowrap", boxShadow: "0 8px 24px rgba(0,0,0,0.25)", transform: `scale(${sc})`, transformOrigin: "right center" }}>{d.label}</div>
               </div>
             );
           })

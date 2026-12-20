@@ -198,6 +198,13 @@
             "label": "差額わずか2,600円",
             "cue": "2,600円"
           }
+        ],
+        "fx": [
+          {
+            "cue": "2,600円",
+            "off": 1.06,
+            "se": "dodon"
+          }
         ]
       }
     },
@@ -211,32 +218,37 @@
         "motion": true,
         "rows": [
           {
-            "label": "Z Flip6 4.6年",
+            "label": "Z Flip6",
+            "sub": "残り4.6年",
             "median": 1.4,
             "pick": true,
             "say": "Z Flip6",
             "cue": "Z Flip6で"
           },
           {
-            "label": "S24 4.3年",
+            "label": "S24",
+            "sub": "残り4.3年",
             "median": 1.7,
             "say": "S24",
             "cue": "本命のS24"
           },
           {
-            "label": "S25 参考 5.2年",
+            "label": "S25",
+            "sub": "参考・残り5.2年",
             "median": 2.0,
             "say": "S25",
             "cue": "新しいS25"
           },
           {
-            "label": "S24 Ultra 4.3年",
+            "label": "S24 Ultra",
+            "sub": "残り4.3年",
             "median": 2.5,
             "say": "S24 Ultra",
             "cue": "S24 Ultraも"
           },
           {
-            "label": "S22 1年",
+            "label": "S22",
+            "sub": "残り1年",
             "median": 3.8,
             "say": "S22",
             "cue": "やめとけのS22"
@@ -317,13 +329,13 @@
             "label": "S25 Ultra",
             "sub": "256GB・7年更新",
             "median": 143980,
-            "cue": "S25 Ultraは"
+            "cue": "S25 Ultra"
           },
           {
             "label": "S26 Ultra",
             "sub": "256GB・最新世代",
             "median": 197780,
-            "cue": "S26 Ultraは"
+            "cue": "S26 Ultra"
           }
         ],
         "diffs": [
@@ -331,7 +343,15 @@
             "from": 0,
             "to": 2,
             "label": "差額 約8.8万円",
-            "cue": "約8.8万円"
+            "cue": "約8.8万円",
+            "pos": "top"
+          }
+        ],
+        "fx": [
+          {
+            "cue": "約8.8万円",
+            "off": 0.6,
+            "se": "dodon"
           }
         ]
       }
