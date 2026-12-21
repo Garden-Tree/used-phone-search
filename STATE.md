@@ -14,24 +14,24 @@
 
 ## 決定事項
 
-- **計測・基盤**: GA4（556047315）、Clarity、Neon（Launch）、IndexNow 毎日送信
-- **デザイン・動画**: `docs/design.md`。サムネ毎回 A/B（テイスト3案。まだ使う？の札は「電池◯万円」）
-- **相場**: 在庫最多容量の中央値（容量明記）。予算別冒頭も相場。機種冒頭は容量別・良品最安・主要店・OS対応、title に年月
-- **ページ方針**: 全ページ静的（1日4回）。比較は冒頭に違いの表。budget/under-N は3機種未満・`/search` は noindex。横動画は関連ページに埋め込み（`lib/videos.ts`）
-- **保証1年の1台**: 価格カード・在庫先頭 `PickPair`・`/search` の絞込
-- **店・電池情報**: `lib/shops.ts` で一元管理。表示店数は在庫ありの店のみ
-- **公式値**: スペック・保証・発売日・修理料金・Pencil・新品価格は公式確認値のみ（毎月1日見直し）
-- **楽天ショップ**: 9店（`lib/shops.ts`）。同じ会社の別売り場は公式側に統合（イオシス⇔楽天、エムモバ⇔エムコム）
-- **Yahoo! 7店・Amazon**: VC（2025875、もしも否認）。Amazon は 11/22 復活
-- **収益枠**: 回線（機種 `ModelSimCalc`、他 `SimTile`・`/sim`）、買取（`/kaitori`）、直す？買い替える？（`RepairOrReplace.tsx`）
-- **買取価格**: ネットオフ・にこスマ・モバステ 週1回（`/iphone/kaitori`）
-- **特集**: 相場 `/iphone/report/<月>`（1日）、`/how-long`、選び方 `/<種>/guide`（6種）、`/resale-value`、電池 `/iphone/battery`
+- **計測・基盤**: GA4（556047315）、Clarity、Neon、IndexNow毎日送信
+- **デザイン・動画**: `docs/design.md`。サムネ毎回A/B（3案。まだ使う？札は「電池◯万円」）
+- **相場**: 最多容量の中央値（容量明記）。機種冒頭は容量別・良品最安・主要店・OS対応、titleに年月
+- **ページ方針**: 全ページ静的（1日4回）。比較冒頭に違いの表。under-N 3機種未満・`/search`はnoindex。横動画は`lib/videos.ts`で埋込
+- **保証1年の1台**: 価格カード・`PickPair`・`/search`絞込
+- **店・電池情報**: `lib/shops.ts`一元管理。表示店数は在庫ありのみ
+- **公式値**: スペック・保証・発売日・修理代・Pencil・新品は公式確認値のみ（毎月1日見直し）
+- **楽天ショップ**: 9店（`lib/shops.ts`）。同社の別売場は公式統合（イオシス・エムモバ）
+- **Yahoo! 7店・Amazon**: VC（2025875）。Amazon 11/22復活
+- **収益枠**: 回線（`ModelSimCalc`・`SimTile`・`/sim`）、買取（`/kaitori`）、`RepairOrReplace.tsx`
+- **買取価格**: ネットオフ・にこスマ・モバステ週1回（`/iphone/kaitori`）
+- **特集**: `/iphone/report/<月>`（1日）、`/how-long`、`/<種>/guide`、`/resale-value`、`/iphone/battery`
 - **YouTube**: 予約は2日後まで
-- **X**: 下書きのみAI・投稿返信は手動。URL は自分へのリプに（12/17〜）。12/17〜 表・回答7／隣の村向け2／日常1・18時以降（`ideas/2026-12-17-x-yebisu.md`）
-- **公開**: 横動画 週3〜4・切り抜きは横動画の翌日だけ週3〜4（12/13〜）。切り抜きは3択か発見の数字。セールはショート
-- **横動画**: 「まだ使う？」継続・月1 BEST5。登録お願い・サイト案内は各3回（1回目は3分まで・12/15〜）。構成の決まりは `longform/README.md`
-- **掲載機種**（Watch・Galaxy表は広げない）: iPhone・iPad・Pixel・Galaxy・Mac（据置）・Xperia・AQUOS・OPPO・Xiaomi・Watch 3社・Surface・AirPods・Galaxy Tab
-- **中古 PC**: `/pc`。PC WRAP・Qualit・PC next・Be-Stock は A8、他は楽天
+- **X**: 下書きのみAI・投稿返信は手動。URLは自分リプに。表・回答7／隣村2／日常1・18時以降（`ideas/2026-12-17-x-yebisu.md`）
+- **公開**: 横動画週3〜4・切り抜きは翌日のみ週3〜4（3択か発見の数字）。セールはショート
+- **横動画**: 広いスマホ8割・ニッチ2割（iPad・店単体は月1以下）。「まだ使う？」継続・月1 BEST5。登録・案内各3回。12/21〜逆転フック後半回収・未登録9割本音・悩み名指し終了画面・複数機種10〜12分OK・17〜18時公開テスト（`longform/README.md`）
+- **掲載機種**: iPhone・iPad・Pixel・Galaxy・Mac据置・Xperia・AQUOS・OPPO・Xiaomi・Watch3社・Surface・AirPods・Galaxy Tab
+- **中古PC**: `/pc`。PC WRAP・Qualit・PC next・Be-StockはA8、他楽天
 
 ## 確認台帳（計測・判定）
 
@@ -45,6 +45,7 @@
 | 1/7 | X の型（12/18〜・`ideas/2026-12-17-x-yebisu.md`） | 表示・フォロワー（12/17 32人）→ 記事用に有料1か月か |
 | 1/12 | /ipad title・where-to-buy 冒頭（12/15） | Bing の Share（ipad 中古 価格 15%・どこで買う 23%） |
 | 1/10 | 全ハブ統一・`/pc`改修・PR整理（12/20） | 直帰率・`/pc`店クリック・AI引用（1/12と併用） |
+| 1/6 | 横動画17〜18時公開・逆転フック・終盤導線（12/21〜） | 初動インプ（12時回比）・登録率・コア視聴者>0% |
 | **毎月1日** | 出典確認・相場レポート | 変化なしでもログ |
 | **毎週月** | AI 検索クエリ | 2週未回答→作成 |
 | **毎朝** | GSC `gsc-queue` | 未登録のみ |
@@ -59,4 +60,5 @@
 ```
 1. 12/21夕〜: サムネ A/B（XR・XS／12Pro・13Pro）結果確認
 2. X の B2（親の車なら14以降）投稿（ユーザー・相場は12/21も同じ）
+3. 次回横動画の制作時: scenes.tsx 未解説行ディム＋現在行ハイライトを1本試験導入
 ```

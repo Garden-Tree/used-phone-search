@@ -643,3 +643,4 @@
 - 12/21 Galaxy 回 _hi69lHtnd0 公開後処理: 固定コメント（pin_20261221・/galaxy）を投稿・固定、lib/videos.ts に galaxyJudge を登録（S22・S23・S24・S24 FE・S24 Ultra・Z Flip6・A25 5G の機種ページ。期限の回より先）、STATE 優先タスク更新
 - 12/21 横動画「iPhoneの画面割れ、直す？売って中古に買い替える？」（12/23 公開予定・longform/2026-12-23-iphone-screen-crack）を台本〜書き出しまで作成（8:24・14章・-14.1 LUFS）。Apple 公式の画面・背面ガラス修理代と AppleCare+ を 12/21 に公式料金表で確認（lib と一致）、にこスマ「本体割れ」の買取区分を使用。読み修正 AppleCare+・True Tone を longform/script.ts に追加
 - 12/21 15:10: 最新データ取得（GA4 12/20 確定 173PV/66S/42clk・12/21 途中 72PV/26S、Galaxy回 `_hi69lHtnd0` 公開3hで 22回/CTR 15.9%/平均 4:35・A/B実行中、XR・XS と 12Pro・13Pro の A/B 残り約2h10m）と未返信コメント1件（`@KINGMARU` / `4P5c1LG_57s`）への返信完了を `ideas/2026-12-21.md` に追記
+- 12/21 YouTube 伸び鈍化分析・競合構成調査（タコ12月最新・ずんだもん解説3本・小規模急上昇組）を ideas/2026-12-21-youtube-growth.md と docs/video-competitors.md に記録。横動画ルールを更新（広いスマホ8割・ニッチ2割、冒頭45秒逆転フック→7分以降回収、未登録9割本音＋悩み名指し終了画面、17〜18時公開を2〜3本テスト、複数機種回は10〜12分OK、悩み導入は無理しない・longform/README.md・STATE.md・判定 1/6）。scenes.tsx の未解説行ディム＋現在行ハイライトは次回制作時に1本試験導入
