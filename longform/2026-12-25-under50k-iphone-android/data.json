@@ -1,0 +1,562 @@
+{
+  "date": "2026-12-21",
+  "shops": 18,
+  "source": "script.md（data-query.log・集計 2026-12-21 16:44 JST・18店）。Pixel は Google の保証期限、AQUOS sense9 はシャープのセキュリティ更新期限、iPhone は XR・XS の実績からの見込み。公開の前日に取り直す",
+  "thumbnail": {
+    "lines": [
+      "5万円スマホ",
+      "どっちが長持ち？"
+    ],
+    "badge": [
+      {
+        "text": "iPhone vs Android"
+      },
+      {
+        "text": "6台勝ち抜き",
+        "red": true
+      }
+    ],
+    "footer": "1年あたりで決着【2026年12月】"
+  },
+  "bgm": [
+    {
+      "from": 1,
+      "file": "longform/assets/sound/nandeshou.mp3",
+      "vol": 0.094,
+      "credit": "BGM: なんでしょう？ by KK（OpenTracks https://opentracks.com/bgm/detail/710）"
+    },
+    {
+      "from": 2,
+      "file": "longform/assets/sound/pastel-house.mp3",
+      "vol": 0.038,
+      "credit": "BGM: パステルハウス by かずち（OpenTracks）"
+    },
+    {
+      "from": 4,
+      "file": "longform/assets/sound/nichiyou-no-gogo.mp3",
+      "vol": 0.091,
+      "credit": "BGM: 日曜の午後 by KK（OpenTracks）"
+    },
+    {
+      "from": 13,
+      "file": "longform/assets/sound/morning-loop.mp3",
+      "vol": 0.046,
+      "credit": "BGM: Morning by しゃろう（OpenTracks）"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "予算5万円、iPhoneとAndroidどっちにする？",
+      "scene": {
+        "type": "problems",
+        "heading": "予算5万円の中古スマホ、どっちにする？",
+        "who": "予算5万円・中古スマホ",
+        "img": "longform/assets/irasutoya/old-smartphone.png",
+        "items": [
+          {
+            "text": "iPhoneにするかAndroidにするか",
+            "cue": "どっちにするの"
+          },
+          {
+            "text": "なるべく長く使いたい",
+            "cue": "とにかく長く"
+          },
+          {
+            "text": "安いほど早く使えなくなる？",
+            "cue": "2年で使えなく"
+          }
+        ],
+        "fx": [
+          {
+            "cue": "今のスマホが限界",
+            "off": -0.3,
+            "se": "dodon",
+            "zoom": {
+              "x": 0.06,
+              "y": 0.88,
+              "s": 2.4
+            },
+            "cut": true,
+            "shake": 0.6,
+            "overlay": "longform/assets/fx/burst-zunda.png"
+          },
+          {
+            "cue": "勝ち抜き戦！？",
+            "se": "dodon",
+            "shake": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "答え：長く使うならこの1台",
+      "scene": {
+        "type": "flow",
+        "heading": "予算5万円の中古スマホ",
+        "q": "何を優先する？",
+        "keepAll": true,
+        "branches": [
+          {
+            "label": "Androidでいい",
+            "answer": "Pixel 8",
+            "say": "いちばん長く使える",
+            "sub": "2030年10月まで保証",
+            "pick": true
+          },
+          {
+            "label": "大きい画面のiPhone",
+            "answer": "iPhone 13",
+            "say": "iPhoneの大きい画面",
+            "sub": "本命"
+          },
+          {
+            "label": "1年あたり安く",
+            "answer": "？",
+            "say": "Pixel 8より安いiPhone",
+            "sub": "決勝で発表"
+          }
+        ]
+      }
+    },
+    {
+      "title": "長く使える年数：iPhoneは見込み、Androidは公式",
+      "scene": {
+        "type": "table",
+        "heading": "あと何年使える？ 2026年12月から",
+        "columns": [
+          "機種",
+          "期限",
+          "あと"
+        ],
+        "emphasis": [
+          2
+        ],
+        "focus": true,
+        "rows": [
+          {
+            "cells": [
+              "Pixel 8",
+              "2030年10月（保証）",
+              "約3.8年"
+            ],
+            "cue": "Pixel 8は、2030年10月"
+          },
+          {
+            "cells": [
+              "Pixel 7a",
+              "2028年5月（保証）",
+              "約1.4年"
+            ],
+            "cue": "7aは2028年5月"
+          },
+          {
+            "cells": [
+              "AQUOS sense9",
+              "2029年10月",
+              "約2.8年"
+            ],
+            "cue": "AQUOS sense9は2029年"
+          },
+          {
+            "cells": [
+              "iPhone 13・SE3",
+              "2029年秋（見込み）",
+              "約2.8年"
+            ],
+            "cue": "2021年の13なら"
+          },
+          {
+            "cells": [
+              "iPhone 12",
+              "2028年秋（見込み）",
+              "約1.8年"
+            ],
+            "cue": "2020年の12は"
+          }
+        ],
+        "note": "iPhoneはXR・XSの実績（発売8年後に新しいiOSが来なくなった）からの見込み"
+      }
+    },
+    {
+      "title": "出場6台と1年あたりの出し方",
+      "scene": {
+        "type": "table",
+        "heading": "出場6台・12月21日の相場",
+        "columns": [
+          "試合",
+          "iPhone",
+          "Android"
+        ],
+        "focus": true,
+        "rows": [
+          {
+            "cells": [
+              "1回戦①",
+              "12　36,080円",
+              "Pixel 7a　34,980円"
+            ],
+            "cue": "3万円台のiPhone 12"
+          },
+          {
+            "cells": [
+              "1回戦②",
+              "13　50,859円",
+              "Pixel 8　49,280円"
+            ],
+            "cue": "5万円前後のiPhone 13"
+          },
+          {
+            "cells": [
+              "1回戦③",
+              "SE3　32,780円",
+              "sense9　43,780円"
+            ],
+            "cue": "3万から4万円台"
+          }
+        ],
+        "note": "1年あたり＝相場 ÷ あと使える年数（当チャンネルの計算）"
+      }
+    },
+    {
+      "title": "予選落ち：値札は安いのに1年あたりが高い4台",
+      "scene": {
+        "type": "table",
+        "heading": "予選落ち：1年あたりが高い",
+        "columns": [
+          "機種",
+          "相場",
+          "期限",
+          "1年あたり"
+        ],
+        "emphasis": [
+          3
+        ],
+        "focus": true,
+        "rows": [
+          {
+            "cells": [
+              "Pixel 6a",
+              "30,580円",
+              "2027年7月",
+              "約5.2万円"
+            ],
+            "cue": "Pixel 6aは約3.1万円"
+          },
+          {
+            "cells": [
+              "iPhone 11",
+              "30,980円",
+              "2027年秋（見込み）",
+              "約4.1万円"
+            ],
+            "cue": "11は約3.1万円"
+          },
+          {
+            "cells": [
+              "SE2",
+              "19,778円",
+              "2027年秋（見込み）",
+              "約2.6万円"
+            ],
+            "cue": "SE第2世代も11と"
+          },
+          {
+            "cells": [
+              "Xperia 10 V",
+              "32,780円",
+              "2026年6月で終了",
+              "—"
+            ],
+            "cue": "Xperia 10 V"
+          }
+        ],
+        "note": "iPhoneの期限は過去の実績からの見込み（公式の約束なし）"
+      }
+    },
+    {
+      "title": "1回戦①：iPhone 12 vs Pixel 7a",
+      "scene": {
+        "type": "versus",
+        "heading": "1回戦①　1年あたり",
+        "left": {
+          "title": "iPhone 12",
+          "value": "約2.1万円",
+          "sub": "電池85%以上 32%",
+          "details": [
+            "電池交換込み 約3.0万円"
+          ],
+          "cue": "12が約2.1万円"
+        },
+        "right": {
+          "title": "Pixel 7a",
+          "value": "約2.5万円",
+          "sub": "電池85%以上 94%",
+          "details": [
+            "2028年5月まで保証"
+          ],
+          "cue": "7aが約2.5万円"
+        },
+        "win": {
+          "side": "right",
+          "label": "電池込みで逆転",
+          "cue": "7aが逆転"
+        }
+      }
+    },
+    {
+      "title": "1回戦②：iPhone 13 vs Pixel 8",
+      "scene": {
+        "type": "versus",
+        "heading": "1回戦②　1年あたり",
+        "left": {
+          "title": "iPhone 13",
+          "value": "約1.8万円",
+          "sub": "あと約2.8年（見込み）",
+          "details": [
+            "電池85%以上 21%",
+            "電池交換込み 約2.4万円"
+          ],
+          "cue": "13の見込みが"
+        },
+        "right": {
+          "title": "Pixel 8",
+          "value": "約1.3万円",
+          "sub": "あと約3.8年（保証）",
+          "details": [
+            "電池85%以上 84%"
+          ],
+          "cue": "Pixel 8は約3.8年"
+        },
+        "win": {
+          "side": "right",
+          "label": "Pixel 8の勝ち",
+          "cue": "Pixel 8の勝ちだね"
+        }
+      }
+    },
+    {
+      "title": "1回戦③：SE3 vs AQUOS sense9",
+      "scene": {
+        "type": "versus",
+        "heading": "1回戦③　1年あたり",
+        "left": {
+          "title": "iPhone SE3",
+          "value": "約1.2万円",
+          "sub": "4.7インチ・64GB",
+          "details": [
+            "電池85%以上 49%"
+          ],
+          "cue": "SE第3世代は約3.3万円"
+        },
+        "right": {
+          "title": "AQUOS sense9",
+          "value": "約1.5万円",
+          "sub": "6.1インチ・128GB",
+          "details": [
+            "2029年10月まで"
+          ],
+          "cue": "sense9は約1.5万円"
+        },
+        "win": {
+          "side": "left",
+          "label": "SE3の勝ち",
+          "cue": "SE第3世代の勝ちなのだ"
+        }
+      }
+    },
+    {
+      "title": "準決勝：Pixel 7a vs Pixel 8",
+      "scene": {
+        "type": "versus",
+        "heading": "準決勝　1年あたり",
+        "left": {
+          "title": "Pixel 7a",
+          "value": "約2.5万円",
+          "sub": "2028年5月まで保証",
+          "details": [
+            "相場 34,980円"
+          ],
+          "cue": "7aのほうが約1.4万円"
+        },
+        "right": {
+          "title": "Pixel 8",
+          "value": "約1.3万円",
+          "sub": "2030年10月まで保証",
+          "details": [
+            "相場 49,280円"
+          ],
+          "cue": "Pixel 8は2030年10月"
+        },
+        "win": {
+          "side": "right",
+          "label": "ほぼ半分",
+          "cue": "ほぼ半分"
+        }
+      }
+    },
+    {
+      "title": "中古の電池、iPhoneとAndroidでこんなに違う",
+      "scene": {
+        "type": "table",
+        "heading": "中古の在庫で電池85%以上の割合",
+        "columns": [
+          "機種",
+          "電池85%以上",
+          "発売"
+        ],
+        "emphasis": [
+          1
+        ],
+        "focus": true,
+        "rows": [
+          {
+            "cells": [
+              "Pixel 7a",
+              "94%",
+              "2023年"
+            ],
+            "cue": "Pixel 7aは94%"
+          },
+          {
+            "cells": [
+              "Pixel 8",
+              "84%",
+              "2023年"
+            ],
+            "cue": "Pixel 8は84%"
+          },
+          {
+            "cells": [
+              "iPhone SE3",
+              "49%",
+              "2022年"
+            ],
+            "cue": "SE第3世代が49%"
+          },
+          {
+            "cells": [
+              "iPhone 12",
+              "32%",
+              "2020年"
+            ],
+            "cue": "12が32%"
+          },
+          {
+            "cells": [
+              "iPhone 13",
+              "21%",
+              "2021年"
+            ],
+            "cue": "13は21%"
+          }
+        ],
+        "note": "在庫がいちばん多い容量・電池の表記がある在庫（2026年12月21日）"
+      }
+    },
+    {
+      "title": "iPhoneからAndroidに替えるときの手間",
+      "scene": {
+        "type": "checklist",
+        "heading": "iPhoneからAndroidに替える前に",
+        "checks": false,
+        "items": [
+          {
+            "text": "写真・連絡先は移せる",
+            "cue": "1つ目、写真"
+          },
+          {
+            "text": "有料アプリは買い直し",
+            "cue": "2つ目"
+          },
+          {
+            "text": "LINEは引き継ぎの準備を先に",
+            "cue": "3つ目は"
+          }
+        ]
+      }
+    },
+    {
+      "title": "決勝：Pixel 8 vs SE3",
+      "scene": {
+        "type": "versus",
+        "heading": "決勝　1年あたり",
+        "left": {
+          "title": "Pixel 8",
+          "value": "約1.3万円",
+          "sub": "2030年10月まで保証",
+          "details": [
+            "6.2インチ・128GB",
+            "電池85%以上 84%"
+          ],
+          "cue": "Pixel 8より安いiPhoneがこれ"
+        },
+        "right": {
+          "title": "iPhone SE3",
+          "value": "約1.2万円",
+          "sub": "見込み・4.7インチ",
+          "details": [
+            "電池85%以上 49%",
+            "電池交換込み 約1.6万円"
+          ],
+          "cue": "SE第3世代だよ"
+        },
+        "win": {
+          "side": "left",
+          "label": "長く使える優勝",
+          "cue": "長く使える優勝"
+        }
+      }
+    },
+    {
+      "title": "まとめ：ぼくはこれにするのだ",
+      "scene": {
+        "type": "flow",
+        "heading": "予算5万円の中古スマホ",
+        "q": "どれにする？",
+        "keepAll": true,
+        "branches": [
+          {
+            "label": "Androidでいい",
+            "answer": "Pixel 8",
+            "sub": "2030年10月まで",
+            "pick": true
+          },
+          {
+            "label": "大きい画面のiPhone",
+            "answer": "iPhone 13",
+            "sub": "電池85%以上で"
+          },
+          {
+            "label": "小さいiPhoneでいい",
+            "answer": "SE3",
+            "sub": "1年あたりが安い"
+          }
+        ],
+        "stamp": {
+          "text": "Pixel 8に／決定",
+          "cue": "Pixel 8にするのだ",
+          "x": 0.02,
+          "y": 0.12,
+          "size": 200
+        }
+      }
+    },
+    {
+      "title": "次におすすめの動画",
+      "scene": {
+        "type": "endScreen",
+        "heading": "次はこちらの動画がおすすめ",
+        "videos": [
+          {
+            "id": "CorGO3VsPkA",
+            "title": "安い中古Android、買っていい4台・やめとけ4台"
+          },
+          {
+            "id": "_ees-4OS8j4",
+            "title": "iPhone 13・SE 3・12・11、あと何年使える？"
+          }
+        ]
+      }
+    }
+  ]
+}

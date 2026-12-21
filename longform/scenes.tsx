@@ -284,6 +284,14 @@ const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 const ease = (x: number) => 1 - Math.pow(1 - clamp01(x), 3);
 /** 項目が出る進み具合（0〜1）。0.4 秒で出きる */
 const shown = (reveal: Record<string, number>, key: string, t: number) => ease((t - (reveal[key] ?? 0)) / 0.4);
+/** focus（12/21 試験）: 最後に出た行だけ濃く、それより前に出た行は薄くする。薄くなるのは次の行が出てから 0.4 秒かけて */
+const focusOpacity = (on: boolean | undefined, n: number, reveal: Record<string, number>, t: number, i: number) => {
+  if (!on) return 1;
+  let last = -1;
+  for (let j = 0; j < n; j++) if (shown(reveal, `item:${j}`, t) > 0) last = j;
+  if (last <= i) return 1;
+  return 1 - 0.6 * shown(reveal, `item:${last}`, t);
+};
 /** 集中線（11/27〜）: burst の秒から BURST_SEC 秒だけ出す */
 export const BURST_SEC = 1.2;
 export const burstOn = (reveal: Record<string, number>, local: number) => reveal.burst !== undefined && local >= reveal.burst && local < reveal.burst + BURST_SEC;
@@ -614,7 +622,7 @@ function Bars({ s, t, reveal }: { s: BarsScene; t: number; reveal: Record<string
         const needH = Math.max(labelFont * LH + subs.length * F.sub * LH, F.value * 1.1 + (r.stock ? F.small * LH : 0), DOT + 8 + (r.min !== undefined ? MIN_H : 0));
         if (needH > rowH + 2) report(`棒の行「${r.label}」は高さ ${Math.round(needH)}px 要るが ${rowH}px しかない（行を減らすか補足を短く）`);
         return (
-          <div key={i} style={{ ...row, width: INNER_W, height: rowH, opacity: p > 0 ? 1 : 0, borderTop: i ? `2px solid ${C.line}` : "none", background: isMarked(s, `item:${i}`, t) ? MARK_BG : "transparent", borderRadius: 10, ...bump(s, `item:${i}`) }}>
+          <div key={i} style={{ ...row, width: INNER_W, height: rowH, opacity: p > 0 ? focusOpacity(s.focus, s.rows.length, reveal, t, i) : 0, borderTop: i ? `2px solid ${C.line}` : "none", background: isMarked(s, `item:${i}`, t) ? MARK_BG : "transparent", borderRadius: 10, ...bump(s, `item:${i}`) }}>
             <div style={{ ...col, width: LABEL }}>
               <div style={{ ...row }}>
                 <div style={{ display: "flex", fontSize: labelFont, fontWeight: 900, color: C.ink, lineHeight: LH, whiteSpace: "nowrap" }}>{r.label}</div>
@@ -746,7 +754,7 @@ function Table({ s, t, reveal }: { s: TableScene; t: number; reveal: Record<stri
       {s.rows.map((r, i) => {
         const p = shown(reveal, `item:${i}`, t);
         return (
-          <div key={i} style={{ ...row, width: INNER_W, height: rowH, background: isMarked(s, `item:${i}`, t) ? MARK_BG : i % 2 ? C.rowAlt : C.white, borderBottom: `2px solid ${C.line}`, opacity: p, ...bump(s, `item:${i}`) }}>
+          <div key={i} style={{ ...row, width: INNER_W, height: rowH, background: isMarked(s, `item:${i}`, t) ? MARK_BG : i % 2 ? C.rowAlt : C.white, borderBottom: `2px solid ${C.line}`, opacity: p * focusOpacity(s.focus, s.rows.length, reveal, t, i), ...bump(s, `item:${i}`) }}>
             {s.columns.map((_, j) => {
               const v = r.cells[j] ?? "";
               const em = (r.emphasis ?? s.emphasis)?.includes(j);

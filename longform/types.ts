@@ -31,6 +31,8 @@ export type BarsScene = {
   motion?: boolean;
   /** 機種名の列を広く・大きく、値の列を詰める（値が短いとき・12/17） */
   wideLabel?: boolean;
+  /** いま話している行（最後に出た行）以外を薄くする（12/21 試験・TV 視聴向け） */
+  focus?: boolean;
 };
 
 /** 2本ずつの棒（新品と中古・無印と Pro） */
@@ -54,6 +56,8 @@ export type TableScene = {
   rows: { cells: string[]; cue?: string; emphasis?: number[] }[];
   /** 行が少ない表を大きく出す（12/12〜）: 行を高く・文字を大きく、1列目は太字でさらに大きく */
   large?: boolean;
+  /** いま話している行（最後に出た行）以外を薄くする（12/21 試験・TV 視聴向け） */
+  focus?: boolean;
   note?: string;
 };
 
