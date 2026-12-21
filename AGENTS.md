@@ -18,5 +18,5 @@ This version has breaking changes — APIs, conventions, and file structure may 
 # 作業環境の使い分け（Claude Code / Antigravity）
 
 - スキルは `.claude/skills/` に一元管理し、Antigravity からは `.agents/skills.json` 経由で同じスキルを読み込む。
-- ブラウザ操作は、Claude Code では専用 Chrome プロファイル「used」（`list_connected_browsers` の Browser 1 を `select_browser`）、Antigravity では `browser` サブエージェントを使う。
+- ブラウザ操作は、Claude Code では専用 Chrome プロファイル「used」（`list_connected_browsers` の Windows の Chrome のうち、Studio のチャンネル名が「中古スマホ一括検索」のもの。番号は変わる（12/21 は Browser 3））、Antigravity では `browser` サブエージェントを使う。
 - Windows のシェルは Claude Code が Git Bash、Antigravity が PowerShell（`pwsh`）。環境変数の指定（`VAR=val cmd` と `$env:VAR="val"; cmd`）や `curl`（PowerShell では `curl.exe`）などは実行環境に合わせて使う。

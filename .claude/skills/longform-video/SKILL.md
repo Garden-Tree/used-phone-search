@@ -23,7 +23,7 @@ description: >-
 8. **動画書き出しとレビュー**: `npx tsx longform/video.tsx <dir>` → `npx tsx longform/video.tsx <dir> check` → レビュー画面 `longform/review` で確認（`longform/README.md`「4.」参照）。
 9. **公開前日のデータ再取得**: 手順2を再実行し、価格が大きく変わっていれば台本・`data.json`・概要欄を修正して再書き出しする。
 10. **サムネイル制作**: スキル `youtube-thumbnail` に従って作成する。
-11. **YouTube Studio へのアップロード**: `video.mp4` を `upload-<日付>-<名前>.mp4` にコピー → ブラウザで YouTube Studio を開く（Claude Code は専用 Chrome プロファイル「used」＝`list_connected_browsers` の Browser 1 を `select_browser`、Antigravity は `browser` サブエージェントを使用）。チャンネルが「中古スマホ一括検索」であることを確認し、エクスプローラーで動画ファイルを開いて**ユーザーにドラッグ＆ドロップしてもらう**（10MB 超のファイルはブラウザのファイル送信機能でアップロードできないため）。アップロード完了後、動画尺が正しいか確認する。
+11. **YouTube Studio へのアップロード**: `video.mp4` を `upload-<日付>-<名前>.mp4` にコピー → ブラウザで YouTube Studio を開く（Claude Code は専用 Chrome プロファイル「used」＝`list_connected_browsers` の Windows の Chrome のうち、Studio のチャンネル名が「中古スマホ一括検索」のもの。番号は変わる（12/21 は Browser 3）、Antigravity は `browser` サブエージェントを使用）。チャンネルが「中古スマホ一括検索」であることを確認し、エクスプローラーで動画ファイルを開いて**ユーザーにドラッグ＆ドロップしてもらう**（10MB 超のファイルはブラウザのファイル送信機能でアップロードできないため）。アップロード完了後、動画尺が正しいか確認する。
 12. **Studio 設定（ブラウザ操作用サブエージェント）**: タイトル・概要欄（`longform/README.md`「概要欄」の形式でキーボード入力）・サムネイル（A/B テスト）・「子ども向けではありません」・AI 利用開示・タグ・カテゴリ「科学と技術」・終了画面（`endscreen.txt` 準拠）・公開または予約公開（2日後まで）を設定する。
 13. **公開後の後処理**: 固定コメントを投稿 → `lib/videos.ts` へ登録（push はユーザーの承認後）→ `npx tsx scripts/video-index.ts` で一覧を更新 → `STATE.md` と `docs/changes.md` を更新する。
 

@@ -8,7 +8,7 @@ description: >-
 
 # 各種指標の取得と分析
 
-報告は日本語で、表を使って簡潔にまとめる。ブラウザ操作は Claude Code なら専用 Chrome プロファイル「used」（`list_connected_browsers` の Browser 1 を `select_browser`）、Antigravity なら `browser` サブエージェントを使う。分析結果は `ideas/YYYY-MM-DD.md` に記録し、前回値と比較する。計測定義は `docs/measurement.md` を参照。
+報告は日本語で、表を使って簡潔にまとめる。ブラウザ操作は Claude Code なら専用 Chrome プロファイル「used」（`list_connected_browsers` の Windows の Chrome のうち、Studio のチャンネル名が「中古スマホ一括検索」のもの。番号は変わる（12/21 は Browser 3））、Antigravity なら `browser` サブエージェントを使う。分析結果は `ideas/YYYY-MM-DD.md` に記録し、前回値と比較する。計測定義は `docs/measurement.md` を参照。
 
 ## 指標の取得方法
 

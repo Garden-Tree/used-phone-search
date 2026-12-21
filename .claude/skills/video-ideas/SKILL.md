@@ -9,7 +9,7 @@ description: >-
 
 # 横動画の企画立案
 
-報告は日本語で簡潔にまとめる。ブラウザを使った競合調査・Studio 確認はサブエージェントに任せ（Claude Code は専用 Chrome プロファイル「used」＝`list_connected_browsers` の Browser 1 を `select_browser`、Antigravity は `browser` サブエージェント）、分析と企画立案はメインエージェントで行う。
+報告は日本語で簡潔にまとめる。ブラウザを使った競合調査・Studio 確認はサブエージェントに任せ（Claude Code は専用 Chrome プロファイル「used」＝`list_connected_browsers` の Windows の Chrome のうち、Studio のチャンネル名が「中古スマホ一括検索」のもの。番号は変わる（12/21 は Browser 3）、Antigravity は `browser` サブエージェント）、分析と企画立案はメインエージェントで行う。
 
 ## 必須ルール
 
