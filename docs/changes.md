@@ -640,3 +640,4 @@
 - 12/20 X の B1（iPad A16 中古が新品より高い・画像付き）を投稿 2134538929022054740（15:38）。同日 表示 46
 - 12/21 11:30 GA4 日別（12/18〜の減少は chatgpt.com の波 12/12〜17 が終わり平常 32〜35／日に戻ったため・12/20 ハブ統一とは無関係）・YouTube Data API・AI 検索クエリ週次（新規作成なし）・B2 相場（変化なし）を ideas/2026-12-21.md に追記。Actions は 12/20 11:47 UTC 以降すべて成功（Qualit 修正が効いた）
 - 12/21 Galaxy 切り抜き clip-galaxy-s24fe（S24 FE vs S24 約2,600円差・33.8秒）を 9Gv3pUJlBb4 として 12/21 18:00 に予約（関連動画 _hi69lHtnd0・ユーザー指示で横動画と同日）。ブラウザ番号が変わっていた（used=Browser 3）ため、AGENTS.md と3スキルの「Browser 1」をチャンネル名で見分ける記述に変更
+- 12/21 Galaxy 回 _hi69lHtnd0 公開後処理: 固定コメント（pin_20261221・/galaxy）を投稿・固定、lib/videos.ts に galaxyJudge を登録（S22・S23・S24・S24 FE・S24 Ultra・Z Flip6・A25 5G の機種ページ。期限の回より先）、STATE 優先タスク更新

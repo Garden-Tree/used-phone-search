@@ -82,6 +82,8 @@ export const VIDEOS = {
   parentIphone: { id: "4Q0_O1fDFTA", title: "親に中古iPhoneを買うならどれ？画面・電池・見守りで選ぶ正解3台と、安いけど避けたい2台【2026年12月】", minutes: 8, asOf: "2026-12-15", heading: "親に買うならどれかを動画で見る" },
   // 12/18 12:00 公開（中古iPad 買っていい4台・やめとけ4台。第9世代は専用回のまま、その他の対象機種ページに）
   ipadJudge: { id: "iIDRDmFspPo", title: "中古iPad、買っていい4台・やめとけ4台｜2万円台〜9万円台の正解と最低ライン【2026年12月】", minutes: 9, asOf: "2026-12-17", heading: "買っていい4台・やめとけ4台を動画で見る" },
+  // 12/21 12:00 公開（型落ち中古Galaxy 買っていい3台・やめとけ3台。Galaxy のスマホは期限の回より先に）
+  galaxyJudge: { id: "_hi69lHtnd0", title: "型落ち中古Galaxy、買っていい3台・やめとけ3台｜S24・Z Flip6・S22を1年あたりで判定【2026年12月】", minutes: 8, asOf: "2026-12-20", heading: "買っていい3台・やめとけ3台を動画で見る" },
 } satisfies Record<string, Video>;
 
 /**
@@ -120,6 +122,7 @@ export function videoForModel(model: string): Video | null {
   if (/^iPhone (1[12]( mini| Pro( Max)?)?|X[SR]?( Max)?|SE \(第[23]世代\))$/.test(model)) return VIDEOS.howOld;
   if (model === "Pixel 7a" || model === "Pixel 8a") return VIDEOS.pixel7a8aKeep;
   if (model === "Pixel 8" || model === "Pixel 9a" || model === "Pixel 6a" || model === "AQUOS sense9" || model === "AQUOS wish4" || model === "Xperia 10 V") return VIDEOS.cheapAndroidJudge;
+  if (model === "Galaxy S22" || model === "Galaxy S23" || model === "Galaxy S24" || model === "Galaxy S24 FE" || model === "Galaxy S24 Ultra" || model === "Galaxy Z Flip6" || model === "Galaxy A25 5G") return VIDEOS.galaxyJudge;
   // Pixel を1年あたりで比べた回（6・6 Pro・6a・7・7 Pro・7a・8・8 Pro・8a・9・9a・10・10a）
   if (/^Pixel ([6-9]( Pro)?|[6-9]a|10a?)$/.test(model)) return VIDEOS.pixelPerYear;
   // Android のアップデート期限の回（スマホのみ。Galaxy Tab・Watch は除く）
