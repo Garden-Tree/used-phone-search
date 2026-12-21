@@ -89,6 +89,8 @@ export function forVoice(text: string): string {
     // Galaxy 回（12/21）: Dimensity 6100+ の「+」を「タス」と読まない・Z4/Z5/Z6 を「ズィイ」と読まない
     [/Dimensity\s*6100\+/g, "ディメンシティ ロクセンヒャクプラス"],
     [/\bZ4\b/g, "ゼット4"], [/\bZ5\b/g, "ゼット5"], [/\bZ6\b/g, "ゼット6"],
+    // 画面割れ回（12/21）: AppleCare+ の「+」を「タス」、True Tone を「トルウトオン」と読まない
+    [/AppleCare\+/g, "アップルケアプラス"], [/True\s*Tone/g, "トゥルートーン"],
   ];
   return words.reduce((t, [re, to]) => t.replace(re, to as string), text);
 }

@@ -1,0 +1,954 @@
+[
+ {
+  "index": 1,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\dddbd6758708da495ab3.wav",
+  "text": "つむぎ！iPhone 12を落として、画面がバキバキに割れたのだ！",
+  "heard": "つむぎ、iPhone12を落として、画面がバキバキに割れたのだ",
+  "score": 1.0,
+  "kana": "ツムギ'、アイフォ'ン/ジュウニ'オ/オトシ'テ、ガメンガ'/バ'キバキニ/ワレタ'/ノダ'"
+ },
+ {
+  "index": 2,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\5f7b4d67325291bbf82f.wav",
+  "text": "うわっ、痛そう。タッチはちゃんと反応する？",
+  "heard": "うわ、痛そう!タッチはちゃんと反応する!",
+  "score": 0.971,
+  "kana": "ウワ'ッ、イタ'ソオ、タ'ッチワ/チャント'/ハンノオスル'？"
+ },
+ {
+  "index": 3,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\15f263f8078d29000b9b.wav",
+  "text": "使えるけど、指が引っかかるのだ。明日アップルで直してくるのだ！",
+  "heard": "使えるけど指が引っかかるのだ明日アップルで直してくるのだ",
+  "score": 1.0,
+  "kana": "_ツカエ'ルケド、ユビ'ガ/ヒッカカ'ル/ノダ'、ア_シタ'/ア'ップルデ/ナオシ'テ/ク'ル/ノダ'"
+ },
+ {
+  "index": 4,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\7d1b46758030f13d3b06.wav",
+  "text": "ずんだもん先輩、ちょっと待って。12の画面修理、いくらか知ってる？",
+  "heard": "ズンダモン先輩ちょっと待って12の画面修理いくらか知ってる",
+  "score": 1.0,
+  "kana": "ズンダモンセ'ンパイ、チョ'ット/マ'ッテ、ジュウニ'ノ/ガメンシュ'ウリ、イ'クラカ/シッテ'ル？"
+ },
+ {
+  "index": 5,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\18500ce6125c1e2be1b5.wav",
+  "text": "1万円くらいじゃないのだ？",
+  "heard": "1万円くらいじゃないのだ",
+  "score": 1.0,
+  "kana": "イチマンエンク'ライジャナイ/ノダ'？"
+ },
+ {
+  "index": 6,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\2a3f5f5f389dc4a53e37.wav",
+  "text": "アップル公式だと約4.6万円。中古の12が1台買える金額なんだよ。",
+  "heard": "アップル公式だと約4.6万円中古の12が一台買える金額なんだよ",
+  "score": 0.967,
+  "kana": "ア'ップル/コオ_シキダト'/ヤ'ク/ヨンテンロクマン'エン、チュウコノ'/ジュウニ'ガ/イチ'ダイ/カエル'/キンガクナ'/ン'ダヨ"
+ },
+ {
+  "index": 7,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\0047a2c4e9548d9ed662.wav",
+  "text": "ええっ！？修理代のほうが本体より高いのだ！？",
+  "heard": "え、修理台の方が本体より高いのだ",
+  "score": 0.788,
+  "kana": "エ'エッ？、シュウリ'ダイノ/ホ'オガ/ホ'ンタイヨリ/タカ'イ/ノダ'？"
+ },
+ {
+  "index": 8,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\1d180b49ea41ebb92989.wav",
+  "text": "じゃあ、割れたiPhoneは直すのと買い替えるの、どっちが得なのだ？",
+  "heard": "じゃあ、割れたiPhoneは直すのとかいかえるの、どっちが得なのだ?",
+  "score": 0.935,
+  "kana": "ジャ'ア、ワレタ'/アイフォ'ンワ/ナオ'ス/ノト'/カイカエ'ルノ、ド'ッチガ/トクナ'/ノダ'？"
+ },
+ {
+  "index": 9,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\084ab23d9fe9d7db412e.wav",
+  "text": "アップルの修理代と、割れたまま売って中古を買い直す金額を比べたんだ。",
+  "heard": "アップルの修理台とバレたままうって中高階直す金楽をくられたんだ",
+  "score": 0.698,
+  "kana": "ア'ップルノ/シュウリ'ダイト、ワレタ'/ママ'/ウッテ'/チュウコオ'/カイナオ'_ス/キンガクオ'/クラベタ'/ン'ダ"
+ },
+ {
+  "index": 10,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\d08628074b45975ef8df.wav",
+  "text": "でも、割れたiPhoneなんて売れるのだ？",
+  "heard": "でも、割れたiPhoneなんて売れるのだ?",
+  "score": 1.0,
+  "kana": "デ'モ、ワレタ'/アイフォ'ン/ナンテ'/ウレル'/ノダ'？"
+ },
+ {
+  "index": 11,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\892a71bf663df6a9bee6.wav",
+  "text": "普通に動けば、本体割れとして買い取ってもらえるよ。",
+  "heard": "普通に動けば、本体割れとして買い取ってもらえるよ",
+  "score": 1.0,
+  "kana": "_フツウニ'/ウゴ'ケバ、ホンタイワレト_シテ'/カイト'ッテ/モラエルヨ'"
+ },
+ {
+  "index": 12,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\1c1da27d21a4d5987551.wav",
+  "text": "ただし背面のガラスまで割れている人は、答えが逆になる機種があるの。",
+  "heard": "ただし廃電のガラスまで割れている人は、答えが逆になる機種があるの",
+  "score": 0.935,
+  "kana": "タ'ダ_シ/ハイメンノ'/ガラスマ'デ/ワレテ'/イル'/_ヒトワ'、コタ'エガ/ギャクニ'/ナ'ル/キ'シュガ/ア'ルノ"
+ },
+ {
+  "index": 13,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\cf64b382d712ae0359ed.wav",
+  "text": "背面のガラス？気になるのだ！",
+  "heard": "背面のガラス気になるのだ",
+  "score": 1.0,
+  "kana": "ハイメンノ'/ガラス'？、キニ'/ナ'ル/ノダ'"
+ },
+ {
+  "index": 14,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\a77141b912150683afd0.wav",
+  "text": "それはあとで見せるね。先に全体の答えから。",
+  "heard": "それは後で見せるね!先に先帯の答えから",
+  "score": 0.811,
+  "kana": "ソレワ'/ア'トデ/ミセ'ルネ、サキニ'/ゼンタイノ'/コタ'エカラ"
+ },
+ {
+  "index": 15,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\d0e43893ddf2c4237dd0.wav",
+  "text": "12、12 mini、SE第2世代、11は、売って買い替えるほうが安いよ。",
+  "heard": "12 12ミニ SE第二世代11は売って買い替える方が安いよ",
+  "score": 0.814,
+  "kana": "ジュウニ'、ジュウニ'/ミ'ニ、エ'スイイ/ダイニセ'ダイ、ジュウイチ'ワ、ウッテ'/カイカエ'ル/ホ'オガ/ヤス'イヨ"
+ },
+ {
+  "index": 16,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\c002b2ebceae9b17085e.wav",
+  "text": "13はどうなのだ？",
+  "heard": "13はどうなのだ?",
+  "score": 1.0,
+  "kana": "ジュウサンワ'/ド'オナ/ノダ'？"
+ },
+ {
+  "index": 17,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\e8dcf792d810b01c1757.wav",
+  "text": "13と12 Proは、どちらを選んでもさわ、1,000円くらいなんだ。",
+  "heard": "13と12プロはどちらを選んでもさは1000円くらいなんだ",
+  "score": 0.881,
+  "kana": "ジュウサント'/ジュウニ'/プ'ロワ、ド'チラオ/エラ'ンデモ/サ'ワ、センエンク'ライ/ナ'ンダ"
+ },
+ {
+  "index": 18,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\d77f4faa78a93df3e392.wav",
+  "text": "SE第3世代、13 mini、14から先は、直して使うほうが得だね。",
+  "heard": "SE第三世代13ミニ14から先は直して使う方が得だね",
+  "score": 0.8,
+  "kana": "エ'スイイ/ダイサンセ'ダイ、ジュウサン'/ミ'ニ、ジュウヨ'ンカラ/サキワ'、ナオシ'テ/_ツカウ'/ホ'オガ/トクダネ'"
+ },
+ {
+  "index": 19,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\29686574ee2a72d579e7.wav",
+  "text": "自分の機種がどこに入るか、すぐ分かるのだ！",
+  "heard": "自分の記者がどこに入るかすぐわかるのだ",
+  "score": 0.842,
+  "kana": "ジブンノ'/キ'シュガ/ド'コニ/ハ'イルカ、ス'グ/ワカ'ル/ノダ'"
+ },
+ {
+  "index": 20,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\788f6651efce8bd65298.wav",
+  "text": "今日の中古の相場は、概要欄のサイトで毎日更新しているよ。",
+  "heard": "今日の中古の相場は、概要欄のサイトで毎日更新しているよ",
+  "score": 1.0,
+  "kana": "キョ'オノ/チュウコノ'/ソオバワ'、ガイヨオ'ランノ/サイトデ'/マ'イニ_チ/コオシン_シテ'/イルヨ'"
+ },
+ {
+  "index": 21,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\8f56508399c6aa76b7aa.wav",
+  "text": "みんなはiPhoneの画面、割ったことあるのだ？コメントで教えてほしいのだ！",
+  "heard": "みんなはiPhoneの画面、割ったことあるのだ?コメントで教えてほしいのだ!",
+  "score": 1.0,
+  "kana": "ミンナ'ワ/アイフォ'ンノ/ガメン'、ワッタ'/コト'/ア'ル/ノダ'？、コメントデ'/オシエテホシイ'/ノダ'"
+ },
+ {
+  "index": 22,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\2e835eb8a5cecd187a42.wav",
+  "text": "そもそも、アップルの画面修理っていくらなのだ？",
+  "heard": "そもそもアップルの画面修理っていくらなのだ",
+  "score": 1.0,
+  "kana": "ソ'モソモ、ア'ップルノ/ガメンシュ'ウリッテ/イ'クラナ/ノダ'？"
+ },
+ {
+  "index": 23,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\e185d666cd5bff6d59f3.wav",
+  "text": "アップルケアプラスに入っていない場合は、機種でかなり違うよ。",
+  "heard": "アップルケプラスに入っていない場合は機種でかなり違いよ",
+  "score": 0.945,
+  "kana": "アップルケアプ'ラスニ/ハ'イッテ/イナイ'/バアイワ'、キ'シュデ/カ'ナリ/チガウヨ'"
+ },
+ {
+  "index": 24,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\659c34e514e8a67490bb.wav",
+  "text": "いちばん安いのはSE第2世代と第3世代で、約2.1万円。",
+  "heard": "一番安いのはSES第2世代と第3世代で約2.1万円",
+  "score": 0.857,
+  "kana": "イチ'バン/ヤス'イ/ノワ'/エ'スイイ/ダイニセ'ダイト/ダイサンセ'ダイデ、ヤ'ク/ニ'イテン/イチマン'エン"
+ },
+ {
+  "index": 25,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\8b7c1d8726c45700959d.wav",
+  "text": "ホームボタンの機種は安いのだ！",
+  "heard": "ホームボタンの機種は安いのだ",
+  "score": 1.0,
+  "kana": "ホオムボ'タンノ/キ'シュワ/ヤス'イ/ノダ'"
+ },
+ {
+  "index": 26,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\e5eca15310fd7f934b7c.wav",
+  "text": "11は約3.1万円、12 miniと13 miniは約3.8万円だね。",
+  "heard": "11は約3.1万円12ミニと13ミニは約3.8万円だね",
+  "score": 0.778,
+  "kana": "ジュウイチ'ワ/ヤ'_ク/サンテンイチマン'エン、ジュウニ'/ミ'ニト/ジュウサン'/ミ'ニワ/ヤ'_ク/サンテンハチマン'エンダネ"
+ },
+ {
+  "index": 27,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\78005cc06fb293d3b55a.wav",
+  "text": "普通サイズの12や13はどうなのだ？",
+  "heard": "普通サイズの12や13はどうなのか?",
+  "score": 0.941,
+  "kana": "_フツウ'/サ'イズノ/ジュウニ'ヤ/ジュウサンワ'/ド'オナ/ノダ'？"
+ },
+ {
+  "index": 28,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\0aab78dc1f0ecc6c6209.wav",
+  "text": "12から16までの無印は、どれも約4.6万円なんだ。",
+  "heard": "12から16までの無印はどれも約4.6万円なんだ",
+  "score": 1.0,
+  "kana": "ジュウニ'カラ/ジュウロク'マデノ/ムジ'ルシワ、ド'レモ/ヤ'ク/ヨンテンロクマン'エンナ/ン'ダ"
+ },
+ {
+  "index": 29,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\2d650f2a7b245affb714.wav",
+  "text": "14 Pro以降のProとPlusは約5.8万円、Pro Maxは約6.5万円まで上がるよ。",
+  "heard": "14分以降のプロとプラスは約5.8万円プロマックスは約6.5万円まで上がるよ",
+  "score": 0.632,
+  "kana": "ジュウヨン'/プ'ロ/イ'コオノ/プ'ロト/プラスワ'/ヤ'ク/ゴ'オテン/ハチマン'エン、プロマ'ッ_クスワ/ヤ'ク/ロ_クテンゴマン'エンマデ/アガルヨ'"
+ },
+ {
+  "index": 30,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\efd3a7771aba74baf485.wav",
+  "text": "画面だけで、中古のiPhoneが1台買えそうな値段なのだ！",
+  "heard": "画面だけで中古のiPhoneが一大買えそうな値段なのだ",
+  "score": 0.926,
+  "kana": "ガメンダケデ'、チュウコノ'/アイフォ'ンガ/イチ'ダイ/カエ'ソオナ/ネダンナ'/ノダ'"
+ },
+ {
+  "index": 31,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\ed032562eaf15e8471de.wav",
+  "text": "こういう損しない数字を毎週出しているから、今のうちにチャンネル登録しておいてね。",
+  "heard": "こういう損しない数字を毎週出しているから今のうちにチャンネル登録しておいてね",
+  "score": 1.0,
+  "kana": "コオユウ'/ソ'ン/シナイ'/スウジオ'/マイシュウ'/ダ'_シテ/イル'カラ、イ'マノ/ウチニ'/チャンネルト'オロク_シテ/オ'イテネ"
+ },
+ {
+  "index": 32,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\2670e293068b0e37efcd.wav",
+  "text": "割れたiPhoneって、いくらで売れるのだ？",
+  "heard": "割れたiPhoneって、いくらで売れるのだ?",
+  "score": 1.0,
+  "kana": "ワレタ'/アイフォ'ン/ッ'テ、イ'クラデ/ウレル'/ノダ'？"
+ },
+ {
+  "index": 33,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\3763a26067c14087499e.wav",
+  "text": "にこスマの買取で、きれいな良品と本体割れを比べたよ。",
+  "heard": "ニコスマの買取で、きれいな良品と本体割を比べたよ",
+  "score": 0.979,
+  "kana": "ニコスマノ'/カイトリデ'、キ'レイナ/リョオヒント'/ホンタイワレオ'/クラベタ'ヨ"
+ },
+ {
+  "index": 34,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\3d1b107b307cd93c95a9.wav",
+  "text": "12は良品なら約1.5万円、割れていると約4,500円。",
+  "heard": "12は良品なら約1.5万円割れていると約4500円",
+  "score": 1.0,
+  "kana": "ジュウニ'ワ/リョオヒンナラ'/ヤ'ク/イッテンゴマン'エン、ワレテ'/イルト'/ヤ'ク/ヨンセンゴヒャク'エン"
+ },
+ {
+  "index": 35,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\5e54a961daf680e86073.wav",
+  "text": "13や14はどうなのだ？",
+  "heard": "13や14はどうなのだ?",
+  "score": 1.0,
+  "kana": "ジュウサンヤ'/ジュウヨ'ンワ/ド'オナ/ノダ'？"
+ },
+ {
+  "index": 36,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\564b999b99a08540adc6.wav",
+  "text": "13は約3.1万円が約7,000円、14は約4万円が約1.2万円になるの。",
+  "heard": "13は約3.1万円が約7000円14は約4万円が約1.2万円になるの",
+  "score": 1.0,
+  "kana": "ジュウサンワ'/ヤ'_ク/サンテンイチマン'エンガ/ヤ'ク/ナナセン'エン、ジュウヨ'ンワ/ヤ'ク/ヨンマン'エンガ/ヤ'ク/イッテンニマン'エンニ/ナ'ルノ"
+ },
+ {
+  "index": 37,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\dc0190cbdbe1cbb183f7.wav",
+  "text": "割れると、良品の2割か3割まで下がるのだ！",
+  "heard": "割れると、要品の2割か3割まで下がるのだ",
+  "score": 0.947,
+  "kana": "ワレルト'、リョオヒンノ'/ニ'ワリカ/サン'ワリマデ/サガ'ル/ノダ'"
+ },
+ {
+  "index": 38,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\7d533233d801718fca6c.wav",
+  "text": "しかもタッチが効かないとか画面が映らないと、機能不良になってもっと下がるよ。",
+  "heard": "しかもタッチが効かないとか画面がつらないと 昨日不良になってもっと下がるよ",
+  "score": 0.917,
+  "kana": "_シカ'モ/タ'ッチガ/_キカナイトカ'/ガメンガ'/ウツラ'ナイト、キノオフ'リョオニ/ナ'ッテ/モ'ット/サガ'ルヨ"
+ },
+ {
+  "index": 39,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\e4212dc11e7246f2d840.wav",
+  "text": "13だと約2,000円だから、普通に使えるうちに決めるのが大事なんだ。",
+  "heard": "13だと約2000円だから、普通に使える値に決めるのが大事なんだ",
+  "score": 0.952,
+  "kana": "ジュウサンダト'/ヤ'ク/ニセン'エンダカラ、_フツウニ'/_ツカエ'ル/ウチニ'/キメル'/ノガ'/ダイジナ'/ン'ダ"
+ },
+ {
+  "index": 40,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\d01465c3e2d05ecf55eb.wav",
+  "text": "買い替えが得な4機種、どれくらい違うのだ？",
+  "heard": "開会が得な4期種、どれくらい違うのだ?",
+  "score": 0.778,
+  "kana": "カイカエガ'/トクナ'/ヨン'_キシュ、ドレク'ライ/チガウ'/ノダ'？"
+ },
+ {
+  "index": 41,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\8cabd9d34986f72be0af.wav",
+  "text": "いちばん差が大きいのは、無印の12だよ。",
+  "heard": "一番差が大きいのは、無印の12だよ",
+  "score": 0.824,
+  "kana": "イチバン'サガ/オオキ'イ/ノワ'、ムジ'ルシノ/ジュウニ'ダヨ"
+ },
+ {
+  "index": 42,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\3030bd2be9167e9b45e7.wav",
+  "text": "修理は約4.6万円だよ。",
+  "heard": "修理は約4.6万円だよ",
+  "score": 1.0,
+  "kana": "シュ'ウリワ/ヤ'ク/ヨンテンロクマン'エンダヨ"
+ },
+ {
+  "index": 43,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\76b315473bd9bd330ac7.wav",
+  "text": "割れた12を売って、中古の12を買うと？",
+  "heard": "割れた銃鋳を売って 銃鋳の銃鋳を買うと",
+  "score": 0.667,
+  "kana": "ワレタ'/ジュウニ'オ/ウッテ'、チュウコノ'/ジュウニ'オ/カウト'？"
+ },
+ {
+  "index": 44,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\90a3527d4164aa4eb472.wav",
+  "text": "実質約3.2万円なの。",
+  "heard": "実質約3.2万円なの",
+  "score": 1.0,
+  "kana": "ジッ_シツ'/ヤ'_ク/サンテンニマン'エンナノ"
+ },
+ {
+  "index": 45,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\5c82b3ae856b9abe04ea.wav",
+  "text": "直すより、約1.4万円も安いのだ！",
+  "heard": "直すより約1.4万円も安いのだ",
+  "score": 1.0,
+  "kana": "ナオ'スヨリ、ヤ'ク/イッテンヨンマン'エンモ/ヤス'イ/ノダ'"
+ },
+ {
+  "index": 46,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\e89d7882a6f5d9e77951.wav",
+  "text": "12 miniは約6,700円、SE第2世代は約2,200円、11は約1,800円、買い替えのほうが安いよ。",
+  "heard": "12ミニは約6700円SE第2世代は約2200円11は約1800円開会の方が安いよ",
+  "score": 0.828,
+  "kana": "ジュウニ'/ミ'ニワ/ヤ'ク/ロ_クセンナナヒャク'エン、エ'スイイ/ダイニセ'ダイワ/ヤ'ク/ニセンニヒャク'エン、ジュウイチ'ワ/ヤ'_クセン/ハッピャク'エン、カイカエノ'/ホ'オガ/ヤス'イヨ"
+ },
+ {
+  "index": 47,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\e0a6fae421bd57859bf9.wav",
+  "text": "しかも中古に替えれば、画面もきれいになるのだ！",
+  "heard": "しかも中古に帰れば画面も綺麗になるのだ",
+  "score": 0.8,
+  "kana": "_シカ'モ/チュウコニ'/カエレ'バ、ガメンモ'/キ'レイニ/ナ'ル/ノダ'"
+ },
+ {
+  "index": 48,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\b6c39673d9328827625b.wav",
+  "text": "ただ中古は電池が減っていることもあるから、選び方はあとで話すね。",
+  "heard": "ただ中高は電池が減っていることもあるから選び方は後で話すね",
+  "score": 0.915,
+  "kana": "タ'ダ/チュウコワ'/デ'ンチガ/ヘッテ'/イル'/コト'モ/ア'ルカラ、エラビカタワ'/ア'トデ/ハナ'スネ"
+ },
+ {
+  "index": 49,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\355327814ad941ee25ee.wav",
+  "text": "でもせっかく買い替えるなら、同じ12より新しいのがいいのだ。",
+  "heard": "でもせっかく買い替えるなら、同じ12より新しいのがいいのだ",
+  "score": 1.0,
+  "kana": "デ'モ/セッカク'/カイカエ'ルナラ、オナジ'/ジュウニ'ヨリ/アタラシ'イ/ノガ'/イ'イ/ノダ'"
+ },
+ {
+  "index": 50,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\af5e35abf1c136f92175.wav",
+  "text": "そこで意外な数字があるの。割れた12を売って、中古の13に乗り換える場合だよ。",
+  "heard": "そこで意外な数字があるのバレた12を売って中古の13に乗り換える場合だよ",
+  "score": 0.972,
+  "kana": "ソコデ'/イガイナ'/スウジガ'/ア'ルノ、ワレタ'/ジュウニ'オ/ウッテ'、チュウコノ'/ジュウサンニ'/ノリカ'エル/バアイダヨ'"
+ },
+ {
+  "index": 51,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\78aee672439b2bdd62b6.wav",
+  "text": "中古の13は約5.3万円。割れた12の買取を引くと、実質約4.8万円になるんだ。",
+  "heard": "中古の13割約5.3万円割れた12の買取を引くと自室約4.8万円になるんだ",
+  "score": 0.914,
+  "kana": "チュウコノ'/ジュウサンワ'/ヤ'ク/ゴ'オテン/サンマン'エン、ワレタ'/ジュウニ'ノ/カイトリオ'/_ヒクト'、ジッ_シツ'/ヤ'ク/ヨンテンハチマン'エンニ/ナ'ル/ン'ダ"
+ },
+ {
+  "index": 52,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\c468d90a76b7640dd2b7.wav",
+  "text": "修理代は約4.6万円だったのだ。ってことは？",
+  "heard": "修理台は約4.6万円だったのだってことは",
+  "score": 0.947,
+  "kana": "シュウリ'ダイワ/ヤ'ク/ヨンテンロクマン'エンダッタ/ノダ'、ッテ'/コト'ワ？"
+ },
+ {
+  "index": 53,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\e466c5a78061ff2004d0.wav",
+  "text": "修理代に約2,300円足すだけで、1年新しい13にできるんだ。",
+  "heard": "修理台に約2300円たすだけで1年新しい13人できるんだ",
+  "score": 0.893,
+  "kana": "シュウリ'ダイニ/ヤ'ク/ニセンサンビャク'エン/タスダケデ'、イチ'ネン/アタラシ'イ/ジュウサンニ'/デキ'ル/ン'ダ"
+ },
+ {
+  "index": 54,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\d5c79977099c3a3006d4.wav",
+  "text": "約2,300円で13！？直している場合じゃないのだ！",
+  "heard": "約2300円で13?直している場合じゃないのだ",
+  "score": 1.0,
+  "kana": "ヤ'ク/ニセンサンビャク'エンデ/ジュウサン'？、ナオシ'テ/イル'/バアイジャナイ'/ノダ'"
+ },
+ {
+  "index": 55,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\c81755b1a2286dfe8f4c.wav",
+  "text": "面白い数字だと思ったら、ここでチャンネル登録していってね。",
+  "heard": "面白い数字だと思ったらここでチャンネル登録していってね",
+  "score": 1.0,
+  "kana": "オモシロ'イ/スウジダト'/オモ'ッタラ、ココデ'/チャンネルト'オロク_シテ/イッテネ'"
+ },
+ {
+  "index": 56,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\ca89cbc4bdc79f2fa002.wav",
+  "text": "登録はタダなのだ。画面の修理は約4.6万円かかるのだ……。",
+  "heard": "登録はただなのだ画面の修理は約4.6万円かかるのだ",
+  "score": 1.0,
+  "kana": "トオロクワ'/タ'ダナ/ノダ'、ガメンノ'/シュ'ウリワ/ヤ'ク/ヨンテンロクマン'エン/カカ'ル/ノダ'"
+ },
+ {
+  "index": 57,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\aef1e472ba91de94e71a.wav",
+  "text": "12 miniやSE第2世代も、乗り換えられるのだ？",
+  "heard": "週二ミニアイスイイ大二世代も 乗り換えられるのだ",
+  "score": 0.522,
+  "kana": "ジュウニ'/ミ'ニヤ/エ'スイイ/ダイニセ'ダイモ、ノリカエラレ'ル/ノダ'？"
+ },
+ {
+  "index": 58,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\b9b850d181813a627a1b.wav",
+  "text": "12 miniから13 miniは、修理代に約7,100円足すと乗り換えられるよ。",
+  "heard": "12・12から13・22は、修理台に約7,100円タスト乗り換えられるよ",
+  "score": 0.765,
+  "kana": "ジュウニ'/ミニ'カラ/ジュウサン'/ミ'ニワ、シュウリ'ダイニ/ヤ'ク/ナナセンヒャク'エン/タ_スト'/ノリカエラレ'ルヨ"
+ },
+ {
+  "index": 59,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\a506db427e8e840d8a3d.wav",
+  "text": "SE第2世代から第3世代は、約8,200円足せば替えられるね。",
+  "heard": "SE第二世代から第三世代は約8200円たせば買えられるね",
+  "score": 0.857,
+  "kana": "エ'スイイ/ダイニセ'ダイカラ/ダイサンセ'ダイワ、ヤ'_ク/ハッセンニヒャク'エン/タセ'バ/カエラレルネ'"
+ },
+ {
+  "index": 60,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\cfa291d7ce9c04adbc03.wav",
+  "text": "11はどうなのだ？",
+  "heard": "11はどうなのだ?",
+  "score": 1.0,
+  "kana": "ジュウイチ'ワ/ド'オナ/ノダ'？"
+ },
+ {
+  "index": 61,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\c312e5b0f75957327e3f.wav",
+  "text": "11からSE第3世代なら、修理代より約1,700円安いの。",
+  "heard": "11からSE第三世代なら、修理台より約1700円安いの",
+  "score": 0.923,
+  "kana": "ジュウイチ'カラ/エ'スイイ/ダイサンセ'ダイナラ、シュウリ'ダイヨリ/ヤ'_クセン/ナナヒャク'エン/ヤス'イノ"
+ },
+ {
+  "index": 62,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\e7b451644f114db7f879.wav",
+  "text": "ただ画面が6.1インチから4.7インチになるから、大きい画面のままなら13で約2万円足すことになるよ。",
+  "heard": "ただ画面が6.1インチから4.7インチになるから、大きい画面のままなら13出役に万円足すことになるよ。",
+  "score": 0.936,
+  "kana": "タ'ダ/ガメンガ'/ロ_クテンイチイ'ン_チカラ/ヨンテンナナイ'ンチニ/ナ'ルカラ、オオキ'イ/ガメンノ'/ママ'ナラ/ジュウサンデ'/ヤ'ク/ニマン'エン/タ_ス'/コト'ニ/ナ'ルヨ"
+ },
+ {
+  "index": 63,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\ff5c230d1a01deb28015.wav",
+  "text": "小さくてもいいなら、SE第3世代で安く済むのだ！",
+  "heard": "小さくてもいいならSE第三世代で安くすむのだ",
+  "score": 0.909,
+  "kana": "チイサ'_クテモ/イ'イナラ、エ'スイイ/ダイサンセ'ダイデ/ヤス'_クスム/ノダ'"
+ },
+ {
+  "index": 64,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\df5582afe0213dd71788.wav",
+  "text": "逆に、直したほうがいいのはどれなのだ？",
+  "heard": "逆に直した方がいいのはどれなのだ?",
+  "score": 0.909,
+  "kana": "ギャクニ'、ナオシ'タ/ホ'オガ/イ'イ/ノワ'/ド'レナ/ノダ'？"
+ },
+ {
+  "index": 65,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\96471950256ebd71f45e.wav",
+  "text": "SE第3世代は修理が約2.1万円で、買い替えより約4,900円安いよ。",
+  "heard": "SE第三世代は修理が約2.1万円で、 開会より約4,900円安いよ",
+  "score": 0.867,
+  "kana": "エ'スイイ/ダイサンセ'ダイワ/シュ'ウリガ/ヤ'ク/ニ'イテン/イチマン'エンデ、カイカエヨ'リ/ヤ'ク/ヨンセンキュウヒャク'エン/ヤス'イヨ"
+ },
+ {
+  "index": 66,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\c1c8dfdb0d761a152428.wav",
+  "text": "13 miniは約6,000円、14は約7,000円、直すほうが安いんだ。",
+  "heard": "13ミニは約6000円、14は約7000円、直す方が安いんだ",
+  "score": 0.847,
+  "kana": "ジュウサン'/ミ'ニワ/ヤ'ク/ロ_クセン'エン、ジュウヨ'ンワ/ヤ'ク/ナナセン'エン、ナオ'_ス/ホ'オガ/ヤス'イ/ン'ダ"
+ },
+ {
+  "index": 67,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\ea25fb20770c54c6bac3.wav",
+  "text": "13 Proはどうなのだ？",
+  "heard": "13プロはどうなのか",
+  "score": 0.667,
+  "kana": "ジュウサン'/プ'ロワ/ド'オナ/ノダ'？"
+ },
+ {
+  "index": 68,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\af960e420910ef3414ed.wav",
+  "text": "13 Proは約8,600円安いよ。",
+  "heard": "13プロは約8600円安いよ",
+  "score": 0.828,
+  "kana": "ジュウサン'/プ'ロワ/ヤ'_ク/ハッセンロッピャク'エン/ヤス'イヨ"
+ },
+ {
+  "index": 69,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\ef06fbd8d6b58c4fb094.wav",
+  "text": "15から先はどうなのだ？",
+  "heard": "15から先はどうなのか",
+  "score": 0.909,
+  "kana": "ジュウゴ'カラ/サキワ'/ド'オナ/ノダ'？"
+ },
+ {
+  "index": 70,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\c90645643bf67967a3c3.wav",
+  "text": "15は修理のほうが約3万円も安いから、迷わず直していいね。",
+  "heard": "15は修理の方が約30,000円の安いから迷わず直していいね",
+  "score": 0.821,
+  "kana": "ジュウゴ'ワ/シュ'ウリノ/ホ'オガ/ヤ'_ク/サンマン'エンモ/ヤス'イカラ、マヨワ'ズ/ナオシ'テイイネ"
+ },
+ {
+  "index": 71,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\77639db2b4797dffe420.wav",
+  "text": "新しい機種ほど中古が高いから、直すのが得なのだ！",
+  "heard": "新しい機種ほど中古が高いから直すのが得なのだ",
+  "score": 1.0,
+  "kana": "アタラシ'イ/_キシュホド'/チュウコガ'/タカ'イカラ、ナオ'ス/ノガ'/トクナ'/ノダ'"
+ },
+ {
+  "index": 72,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\30632dc450f92ac61a34.wav",
+  "text": "13と12 Proは差が1,000円くらいだから、電池が減っていたら買い替え、元気なら修理で決めるといいよ。",
+  "heard": "13と12プロは探せ円加えだからレンチが減っていたら買い換え元気なら修理で決めるといいよ",
+  "score": 0.731,
+  "kana": "ジュウサント'/ジュウニ'/プ'ロワ/サガ'/センエンク'ライダカラ、デ'ンチガ/ヘッテ'/イタ'ラ/カイカエ'、ゲ'ンキナラ/シュ'ウリデ/キメルト'/イ'イヨ"
+ },
+ {
+  "index": 73,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\8dc90b557640df3ea369.wav",
+  "text": "ぼくの12、実は電池も80%を切っているのだ。",
+  "heard": "僕の銃に、実は電池も80%を切っているのだ",
+  "score": 0.829,
+  "kana": "ボ'クノ/ジュウニ'、ジツ'ワ/デ'ンチモ/ハチジュッパアセ'ントオ/キ'ッテ/イル'/ノダ'"
+ },
+ {
+  "index": 74,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\aa6f83d8634b444cba8a.wav",
+  "text": "それなら電池交換も足して考えないとね。13で計算してみるよ。",
+  "heard": "それなら電池交換を持たして考えないとね13で計算してみるよ",
+  "score": 0.912,
+  "kana": "ソレナ'ラ/デン_チコ'オカンモ/タ_シテ'/カンガエ'ナイトネ、ジュウサンデ'/ケエサン_シテ'/ミ'ルヨ"
+ },
+ {
+  "index": 75,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\26ebb3e71bb61e39649d.wav",
+  "text": "画面が約4.6万円、電池が約1.6万円だから、まとめて直すと約6.1万円。",
+  "heard": "画面が約4.6万円 電池が約1.6万円だからまとめてのおすと約6.1万円",
+  "score": 0.952,
+  "kana": "ガメンガ'/ヤ'ク/ヨンテンロクマン'エン、デ'ンチガ/ヤ'ク/イッテンロクマン'エンダカラ、マトメテ'/ナオ'_スト/ヤ'ク/ロ_クテンイチマン'エン"
+ },
+ {
+  "index": 76,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\3caccbe5a9eb879d6b66.wav",
+  "text": "割れた13を売って中古の13を買うと、いくらなのだ？",
+  "heard": "割れた13を追って15の13を買うと、いくらなのだ?",
+  "score": 0.875,
+  "kana": "ワレタ'/ジュウサンオ'/ウッテ'/チュウコノ'/ジュウサンオ'/カウト'、イ'クラナ/ノダ'？"
+ },
+ {
+  "index": 77,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\98048cb981a75fbe81b1.wav",
+  "text": "実質約4.6万円だから、買い替えのほうが約1.6万円安いんだ。",
+  "heard": "自質約4.6万円だから、開会の方が約1.6万円安いんだ",
+  "score": 0.784,
+  "kana": "ジッ_シツ'/ヤ'ク/ヨンテンロクマン'エンダカラ、カイカエノ'/ホ'オガ/ヤ'ク/イッテンロクマン'エン/ヤス'イ/ン'ダ"
+ },
+ {
+  "index": 78,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\c9a1592944934a8a50b4.wav",
+  "text": "14でも、画面と電池をまとめて直すと約6.3万円で、買い替えより約1万円高くなるよ。",
+  "heard": "14でも画面と電池をまとめて直すと約6.3万円で、開会より約1万円高くなるよ",
+  "score": 0.919,
+  "kana": "ジュウヨ'ンデモ、ガメント'/デ'ンチオ/マトメテ'/ナオ'_スト/ヤ'ク/ロ_クテンサンマン'エンデ、カイカエヨ'リ/ヤ'ク/イチマン'エン/タカ'クナルヨ"
+ },
+ {
+  "index": 79,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\426dd6a2edf6145bf532.wav",
+  "text": "電池も弱っていたら、直す派の14でも買い替えのほうが安いのだ！",
+  "heard": "電池も弱っていたら、ナオス派の14でも買い替えの方が安いのだ",
+  "score": 0.897,
+  "kana": "デ'ンチモ/ヨワ'ッテ/イタ'ラ、ナオ'_ス/ハ'ノ/ジュウヨ'ンデモ/カイカエノ'/ホ'オガ/ヤス'イ/ノダ'"
+ },
+ {
+  "index": 80,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\ed2ada3cdd569ad2fbcc.wav",
+  "text": "そういえば、最初に言ってた背面ガラスの話を聞きたいのだ！",
+  "heard": "そういえば、最初に言ってた背面バラスの話を聞きたいのだ",
+  "score": 0.962,
+  "kana": "ソオ'/イ'エバ、サイショニ'/イッテタ'/ハイメンガ'ラスノ/ハナシ'オ/_キキタ'イ/ノダ'"
+ },
+ {
+  "index": 81,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\98a4c7082f70f3e10375.wav",
+  "text": "実は背面のガラスの修理代が、機種によってすごく高いの。",
+  "heard": "実は背面のガラスの修理台が機種によってすごく高いの",
+  "score": 0.96,
+  "kana": "ジツ'ワ/ハイメンノ'/ガラスノ'/シュウリ'ダイガ、キ'シュニヨッテ/スゴ'_クタカイノ"
+ },
+ {
+  "index": 82,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\4c2c7c34bdaee97eedbb.wav",
+  "text": "13は約6.7万円。中古の13が1台買える約5.3万円より高いんだ。",
+  "heard": "13は約6.7万円中古の13台値台買える約5.3万円より高いんだ",
+  "score": 0.933,
+  "kana": "ジュウサンワ'/ヤ'ク/ロ_クテンナナマン'エン、チュウコノ'/ジュウサンガ'/イチ'ダイ/カエル'/ヤ'ク/ゴ'オテン/サンマン'エンヨリ/タカ'イ/ン'ダ"
+ },
+ {
+  "index": 83,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\5d5bbe49c0887cae31a7.wav",
+  "text": "ええっ！？背中のほうが画面より高いのだ！？",
+  "heard": "え、背中の方が画面より高いのだ",
+  "score": 0.839,
+  "kana": "エ'エッ？、セナカノ'/ホ'オガ/ガメンヨ'リ/タカ'イ/ノダ'？"
+ },
+ {
+  "index": 84,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\01699a2fd1e71b651dc5.wav",
+  "text": "13 Proは約8.4万円、14 Proは約9.3万円もするよ。",
+  "heard": "13プロは約8.4万円14プロは約9.3万円もするよ",
+  "score": 0.8,
+  "kana": "ジュウサン'/プ'ロワ/ヤ'_ク/ハッテンヨンマン'エン、ジュウヨン'/プ'ロワ/ヤ'_ク/キュウテンサンマン'エンモ/スルヨ'"
+ },
+ {
+  "index": 85,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\20ac5937f7076f5e3bbc.wav",
+  "text": "だから直す派の13 Proや14 Proも、背面まで割れたら買い替えのほうが安くなるの。",
+  "heard": "だからなオスファの13プロや14プロも 配面まで割れたら開会の方が安くなるの",
+  "score": 0.649,
+  "kana": "ダ'カラ/ナオ'_ス/ハ'ノ/ジュウサン'/プ'ロヤ/ジュウヨン'/プロモ'、ハイメンマ'デ/ワレタ'ラ/カイカエノ'/ホ'オガ/ヤス'クナルノ"
+ },
+ {
+  "index": 86,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\cc858d36432ca9e951a8.wav",
+  "text": "14はどうなのだ？",
+  "heard": "14はどうなのか?",
+  "score": 0.875,
+  "kana": "ジュウヨ'ンワ/ド'オナ/ノダ'？"
+ },
+ {
+  "index": 87,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\1a8bff69fe59c0780a90.wav",
+  "text": "無印の14から先は背面が約2.8万円だから、答えは変わらないよ。",
+  "heard": "無印の14から先は配連な役にいって8万円だから答えは変わらないよ",
+  "score": 0.787,
+  "kana": "ムジ'ルシノ/ジュウヨ'ンカラ/サキワ'/ハイメンガ'/ヤ'ク/ニ'イテン/ハチマン'エンダカラ、コタ'エワ/カワラナイヨ'"
+ },
+ {
+  "index": 88,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\dc688b405d973352f7c6.wav",
+  "text": "街の修理店なら、画面の交換がもっと安いのだ？",
+  "heard": "街の修理店なら画面の交換はもっと安いのだ",
+  "score": 0.95,
+  "kana": "マチ'ノ/シュウリ'テンナラ、ガメンノ'/コオカンガ'/モ'ット/ヤス'イ/ノダ'？"
+ },
+ {
+  "index": 89,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\d35630f976bd1e06a209.wav",
+  "text": "安いお店もあるけど、純正ではない画面には注意が要るよ。",
+  "heard": "安いお店もあるけど、純正ではない画面には注意がいるよ",
+  "score": 0.96,
+  "kana": "ヤス'イ/オミセモ'/ア'ルケド、ジュンセエデ'ワ/ナ'イ/ガメンニワ'/チュ'ウイガ/イルヨ'"
+ },
+ {
+  "index": 90,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\cdbfbb594335575ac0cd.wav",
+  "text": "アップルの説明だと、画面の一部がタッチに反応しなくなることがあるの。",
+  "heard": "Appleの説明だと画面の一部がタッチに反応しなくなることがあるの",
+  "score": 0.862,
+  "kana": "ア'ップルノ/セツメエダト'、ガメンノ'/イチ'ブガ/タ'ッチニ/ハンノオ'/シナク'/ナ'ル/コト'ガ/ア'ルノ"
+ },
+ {
+  "index": 91,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\010e09a129dfe510af8a.wav",
+  "text": "タッチが効かないのは困るのだ！",
+  "heard": "タッチが効かないのは困るのだ",
+  "score": 1.0,
+  "kana": "タ'ッチガ/_キカナイ'/ノワ'/コマ'ル/ノダ'"
+ },
+ {
+  "index": 92,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\7dd3cf72d3d3cee1c9a7.wav",
+  "text": "トゥルートーンが正しく動かなかったり、明るさが不安定になったりすることもあるんだ。",
+  "heard": "トゥルトゥーンが正しく動かなかったり、明るさが不安定になったりすることもあるんだ",
+  "score": 0.987,
+  "kana": "トゥルウト'オンガ/タダ_シクウゴカナカッタ'リ、アカル'サガ/フア'ンテエニ/ナッタ'リスル/コト'モ/ア'ル/ン'ダ"
+ },
+ {
+  "index": 93,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\2217f592bc1b357d1bf1.wav",
+  "text": "安く直しても、使いにくくなったら意味がないのだ！",
+  "heard": "安く直しても使いにくくなったら意味がないのだ",
+  "score": 1.0,
+  "kana": "ヤス'クナオ_シテモ、_ツカイニ_ククナッタ'ラ/イ'ミガ/ナ'イ/ノダ'"
+ },
+ {
+  "index": 94,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\2427a56f3b4e825975e2.wav",
+  "text": "しかも設定アプリに「不明な部品」と出て、下取りの値段に影響することがあるよ。",
+  "heard": "しかも設定アプリに、不明な部品、とてて、下取りの値段に影響することがあるよ",
+  "score": 0.971,
+  "kana": "_シカ'モ/セッテエア'プリニ、フメエナ'/ブヒン'、ト'/デテ'、_シタドリノ'/ネダンニ'/エエキョオスル'/コト'ガ/ア'ルヨ"
+ },
+ {
+  "index": 95,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\57eb20d0b5c82ceba827.wav",
+  "text": "売るときに安くなるなら、結局損するかもしれないのだ。",
+  "heard": "売る時に安くなるなら、結局損するかもしれないのだ",
+  "score": 0.936,
+  "kana": "ウル'/ト'キニ/ヤス'クナルナラ、ケッキョク'/ソ'ンスルカモ/シレナイ'/ノダ'"
+ },
+ {
+  "index": 96,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\aea615c59a0dea88bf05.wav",
+  "text": "実際に決める前に、確認することはあるのだ？",
+  "heard": "実際に決める前に確認することはあるのが",
+  "score": 0.947,
+  "kana": "ジッサイニ'/キメル'/マ'エニ、カクニンスル'/コト'ワ/ア'ル/ノダ'？"
+ },
+ {
+  "index": 97,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\08260dc6a8224bcb1b17.wav",
+  "text": "3つあるよ。1つ目は、アップルケアプラスに入っているか。",
+  "heard": "3つあるよ!1つ目はアップルケプラスに入っているか",
+  "score": 0.98,
+  "kana": "ミッツ'/ア'ルヨ、_ヒトツ'メワ、アップルケアプ'ラスニ/ハ'イッテ/イル'カ"
+ },
+ {
+  "index": 98,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\01fa5d29c848eb1af995.wav",
+  "text": "入っていれば、画面も背面も全機種3,700円で直せるから、直す一択だね。",
+  "heard": "入っていれば画面も背面も前期所3700円で直せるから直す一応だね",
+  "score": 0.875,
+  "kana": "ハ'イッテ/イレ'バ、ガメンモ'/ハイメンモ'/ゼン'_キシュ/サンゼンナナヒャク'エンデ/ナオセ'ルカラ、ナオ'ス/イチ'/ヨダネ'"
+ },
+ {
+  "index": 99,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\ec211b201a1a16a60c6e.wav",
+  "text": "それは安いのだ！2つ目は？",
+  "heard": "それは安いのだ!二つ目は!",
+  "score": 0.909,
+  "kana": "ソレワ'/ヤス'イ/ノダ'、_フタツ'メワ？"
+ },
+ {
+  "index": 100,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\e3712f3ab31085af738e.wav",
+  "text": "2つ目は、中古を買うなら電池の最大容量を見ること。",
+  "heard": "2つ目は、中高価なら電池の最大容量を見ること",
+  "score": 0.864,
+  "kana": "_フタツ'メワ、チュウコオ'/カウナラ'/デ'ンチノ/サイダイヨオリョ'オオ/ミ'ル/コト'"
+ },
+ {
+  "index": 101,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\9a858b51801a2eeb12b2.wav",
+  "text": "中古の13は、最大容量85%以上の在庫が約2割しかなかったの。",
+  "heard": "中古の13は最大容量85%以上の在庫が役に割りしかなかったの",
+  "score": 0.915,
+  "kana": "チュウコノ'/ジュウサンワ'、サイダイヨオリョ'オ/ハチジュウゴパアセ'ント/イ'ジョオノ/ザイコガ'/ヤ'ク/ニ'ワリ_シカ/ナ'カッタノ"
+ },
+ {
+  "index": 102,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\49ec0f13f05c3386e9f9.wav",
+  "text": "10台に2台しかないのだ！",
+  "heard": "10代に2代しかないのだ",
+  "score": 0.833,
+  "kana": "ジュウ'ダイニ/ニ'ダイ_シカ/ナ'イ/ノダ'"
+ },
+ {
+  "index": 103,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\c8c4097323830f8cb4c8.wav",
+  "text": "それと、設定アプリの「部品と修理の履歴」で、画面が純正かも見られるよ。",
+  "heard": "それと設定アプリの部品と修理の履歴で 画面が純正かも見られるよ",
+  "score": 1.0,
+  "kana": "ソレト'、セッテエア'プリノ、ブヒント'/シュ'ウリノ/リレキ'、デ'、ガメンガ'/ジュンセエカ'モ/ミラレ'ルヨ"
+ },
+ {
+  "index": 104,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\82998c57b1148d12de49.wav",
+  "text": "安い個体ほど、気をつけて見るのだ。3つ目は？",
+  "heard": "安い答えほど気をつけてみるのだ3つ目は",
+  "score": 0.842,
+  "kana": "ヤス'イ/コタイホド'、キオ'/_ツケ'テ/ミ'ル/ノダ'、ミッツ'メワ？"
+ },
+ {
+  "index": 105,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\162fa240cf04580f2252.wav",
+  "text": "3つ目は、割れたiPhoneでもバックアップを取っておくこと。",
+  "heard": "3つ目は、割れたiPhoneでもワックアップを取っておくこと",
+  "score": 0.966,
+  "kana": "ミッツ'メワ、ワレタ'/アイフォ'ン/デ'モ/バックア'ップオ/ト'ッテ/オ_ク'/コト'"
+ },
+ {
+  "index": 106,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\fcf520d58014533fb446.wav",
+  "text": "タッチが効くうちなら、クイックスタートで新しいiPhoneにそのまま移せるよ。",
+  "heard": "タッチがきくちなら、クイックスタートで新しいiPhoneにそのまま付けるよ!",
+  "score": 0.901,
+  "kana": "タ'ッチガ/_キク'/ウチナラ'、クイッ_クス'タアトデ/アタラシ'イ/アイフォ'ンニ/ソノママ'/ウ_ツセ'ルヨ"
+ },
+ {
+  "index": 107,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\8ebf78fc94eb9b0b0180.wav",
+  "text": "みんなは割れたiPhone、直して使う？それとも売って買い替えるのだ？",
+  "heard": "みんなは割れたiPhone 直して使う?それともって買い替えるのだ",
+  "score": 0.984,
+  "kana": "ミンナ'ワ/ワレタ'/アイフォ'ン、ナオシ'テ/_ツカウ'？、ソレト'モ/ウッテ'/カイカエ'ル/ノダ'？"
+ },
+ {
+  "index": 108,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\c29c538b6902d506963c.wav",
+  "text": "今日の話を聞いて、12のぼくが決めたのはこれなのだ！",
+  "heard": "今日の話を聞いて中二の僕が決めたのはこれなのだ",
+  "score": 0.851,
+  "kana": "キョ'オノ/ハナシ'オ/キイテ'、ジュウニ'ノ/ボ'クガ/キメタ'/ノワ'/コレナ'/ノダ'"
+ },
+ {
+  "index": 109,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\82020d62c996f9ca7ea3.wav",
+  "text": "どうするの？",
+  "heard": "どうするの?",
+  "score": 1.0,
+  "kana": "ド'オ/スル'ノ？"
+ },
+ {
+  "index": 110,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\06dacecb45a9f283740f.wav",
+  "text": "割れた12を売って、中古の13に乗り換えるのだ！",
+  "heard": "割れた12を売って、中古の13に乗り換えるのだ",
+  "score": 1.0,
+  "kana": "ワレタ'/ジュウニ'オ/ウッテ'、チュウコノ'/ジュウサンニ'/ノリカ'エル/ノダ'"
+ },
+ {
+  "index": 111,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\b4e4c5de18e4ec032149.wav",
+  "text": "修理代に約2,300円足すだけで、1年新しくなるもんね。",
+  "heard": "修理台に約2300円たすだけで1年新しくなるもんで",
+  "score": 0.88,
+  "kana": "シュウリ'ダイニ/ヤ'ク/ニセンサンビャク'エン/タスダケデ'、イチ'ネン/アタラシ'クナル/モ'ンネ"
+ },
+ {
+  "index": 112,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\3cca5536744beca86ab9.wav",
+  "text": "乗り換え先の相場は、概要欄のサイトで毎日見られるよ。",
+  "heard": "乗り返先の相場は、概要欄のサイトで毎日見られるよ",
+  "score": 0.936,
+  "kana": "ノリカエサキノ'/ソオバワ'、ガイヨオ'ランノ/サイトデ'/マ'イニチ/ミラレ'ルヨ"
+ },
+ {
+  "index": 113,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\fb713aa47af0e787094d.wav",
+  "text": "みんなの機種名と、割れたのは画面か背面か、コメントで教えてほしいのだ！",
+  "heard": "みんなの機種名と、割れたのは画面か背面かコメントで教えてほしいのだ",
+  "score": 1.0,
+  "kana": "ミンナ'ノ/_キシュ'メエト、ワレタ'/ノワ'/ガメンカ'/ハイメンカ'、コメントデ'/オシエテホシイ'/ノダ'"
+ },
+ {
+  "index": 114,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\37b3dbe043796d9ad849.wav",
+  "text": "参考になったら高評価もよろしく。",
+  "heard": "参考になったら高評価もよろしく",
+  "score": 1.0,
+  "kana": "サンコオニ'/ナ'ッタラ/コオヒョ'オカモ/ヨロ_シク'"
+ },
+ {
+  "index": 115,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\4525c3b29b6b6ccf66da.wav",
+  "text": "電池も弱っている人は、「電池交換、全機種いくら？」も見てね。",
+  "heard": "電池も弱っている人は電池交換!先期シークラーも見てね!",
+  "score": 0.851,
+  "kana": "デ'ンチモ/ヨワ'ッテ/イル'/_ヒトワ'、デン_チコ'オカン、ゼン_キシュイ'クラ？、モ'/ミ'テネ"
+ },
+ {
+  "index": 116,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\f5f39e77fc3a17329345.wav",
+  "text": "チャンネル登録も待ってるよ。",
+  "heard": "チャンネル登録も待ってるよ",
+  "score": 1.0,
+  "kana": "チャンネルト'オロクモ/マッテ'ルヨ"
+ },
+ {
+  "index": 117,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\4c172d1341f07c73fa9f.wav",
+  "text": "最後に、今日の一句なのだ！",
+  "heard": "最後に今日のイッグなのだ",
+  "score": 0.783,
+  "kana": "サ'イゴニ、キョ'オノ/イ'ックナ/ノダ'"
+ },
+ {
+  "index": 118,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\9206d0f76cc74d0e5023.wav",
+  "text": "割れ画面……、直すその前……、売値見よ！",
+  "heard": "我がめん、直すその前、売り寝みよう",
+  "score": 0.5,
+  "kana": "ワレ'/ガメン'、ナオ'ス/ソノ'/マ'エ、ウリネ'/ミ'ヨ"
+ },
+ {
+  "index": 119,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\8bdb212ef8d9f166ef91.wav",
+  "text": "落とす前に、ケースもつけておこうね！",
+  "heard": "落とす前にケースもつけておこうね",
+  "score": 1.0,
+  "kana": "オト'ス/マ'エニ、ケ'エスモ/_ツケ'テ/オ'コオネ"
+ }
+]

@@ -1,0 +1,635 @@
+{
+  "date": "2026-12-21",
+  "shops": 18,
+  "source": "script.md（data-query.log・集計 2026-12-21 12:27 JST・18店）。Apple 公式の画面・背面ガラス修理代 2026-12-21 確認・にこスマ買取（良品・本体割れ・機能不良）。公開の前日に取り直す",
+  "thumbnail": {
+    "lines": [
+      "iPhone画面割れ",
+      "直す？買い替え？"
+    ],
+    "badge": [
+      {
+        "text": "修理4.6万円"
+      },
+      {
+        "text": "12は買い替え",
+        "red": true
+      }
+    ],
+    "footer": "全機種の修理代と相場で一発判定【2026年12月】"
+  },
+  "bgm": [
+    {
+      "from": 1,
+      "file": "longform/assets/sound/nandeshou.mp3",
+      "vol": 0.094,
+      "credit": "BGM: なんでしょう？ by KK（OpenTracks https://opentracks.com/bgm/detail/710）"
+    },
+    {
+      "from": 2,
+      "file": "longform/assets/sound/pastel-house.mp3",
+      "vol": 0.038,
+      "credit": "BGM: パステルハウス by かずち（OpenTracks）"
+    },
+    {
+      "from": 6,
+      "file": "longform/assets/sound/nichiyou-no-gogo.mp3",
+      "vol": 0.091,
+      "credit": "BGM: 日曜の午後 by KK（OpenTracks）"
+    },
+    {
+      "from": 10,
+      "file": "longform/assets/sound/morning-loop.mp3",
+      "vol": 0.046,
+      "credit": "BGM: Morning by しゃろう（OpenTracks）"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "画面が割れたiPhone 12、そのまま直す？",
+      "scene": {
+        "type": "problems",
+        "heading": "画面が割れたiPhone、そのまま直す？",
+        "who": "iPhone 12・画面割れ",
+        "img": "longform/assets/irasutoya/old-smartphone.png",
+        "items": [
+          {
+            "text": "画面にヒビ、でもタッチは使える",
+            "cue": "使えるけど"
+          },
+          {
+            "text": "Appleの修理代が想像より高い",
+            "cue": "Apple公式だと"
+          },
+          {
+            "text": "直すか買い替えか迷う",
+            "cue": "修理代のほうが"
+          }
+        ],
+        "fx": [
+          {
+            "cue": "バキバキに割れた",
+            "off": -0.3,
+            "se": "dodon",
+            "zoom": {
+              "x": 0.06,
+              "y": 0.88,
+              "s": 2.4
+            },
+            "cut": true,
+            "shake": 0.6,
+            "overlay": "longform/assets/fx/burst-zunda.png"
+          },
+          {
+            "cue": "ちょっと待って",
+            "se": "buzzer",
+            "shake": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "title": "答え：直す機種・買い替える機種",
+      "scene": {
+        "type": "flow",
+        "heading": "画面が割れたiPhone、",
+        "q": "今の機種は？",
+        "keepAll": true,
+        "branches": [
+          {
+            "label": "12・12 mini・SE2・11",
+            "answer": "売って買い替え",
+            "say": "12、12 mini",
+            "sub": "修理代＞買い替え"
+          },
+          {
+            "label": "13・12 Pro",
+            "answer": "どちらでも",
+            "say": "13と12 Pro",
+            "sub": "差は約1,000円"
+          },
+          {
+            "label": "SE3・13 mini・14以降",
+            "answer": "直す",
+            "pick": true,
+            "say": "SE第3世代、13 mini",
+            "sub": "修理のほうが安い"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Apple公式の画面修理代、全機種いくら？",
+      "scene": {
+        "type": "bars",
+        "heading": "Apple公式の画面修理代（保証なし）",
+        "unit": "円",
+        "rows": [
+          {
+            "label": "SE2・SE3",
+            "sub": "ホームボタン機種",
+            "median": 20800,
+            "cue": "SE第2世代と第3世代"
+          },
+          {
+            "label": "iPhone 11",
+            "sub": "液晶",
+            "median": 30800,
+            "cue": "11は約3.1万円"
+          },
+          {
+            "label": "12 mini・13 mini",
+            "sub": "5.4インチ",
+            "median": 37800,
+            "cue": "12 miniと13 mini"
+          },
+          {
+            "label": "12〜16の無印",
+            "sub": "12 Pro・13 Proも同じ",
+            "median": 45800,
+            "cue": "16までの無印"
+          },
+          {
+            "label": "14 Pro以降のPro・Plus",
+            "sub": "6.1〜6.7インチ",
+            "median": 57800,
+            "cue": "ProとPlusは"
+          },
+          {
+            "label": "Pro Max",
+            "sub": "14 Pro Max以降",
+            "median": 64800,
+            "cue": "Pro Maxは"
+          }
+        ]
+      }
+    },
+    {
+      "title": "割れたまま売るといくら？",
+      "scene": {
+        "type": "table",
+        "heading": "割れたまま売るといくら？（にこスマ）",
+        "columns": [
+          "機種",
+          "良品",
+          "本体割れ"
+        ],
+        "emphasis": [
+          2
+        ],
+        "rows": [
+          {
+            "cells": [
+              "iPhone 12",
+              "15,000円",
+              "4,500円"
+            ],
+            "cue": "12は良品なら"
+          },
+          {
+            "cells": [
+              "iPhone 13",
+              "31,000円",
+              "7,000円"
+            ],
+            "cue": "13は約3.1万円"
+          },
+          {
+            "cells": [
+              "iPhone 14",
+              "40,000円",
+              "12,000円"
+            ],
+            "cue": "14は約4万円"
+          },
+          {
+            "cells": [
+              "iPhone 15",
+              "53,500円",
+              "15,500円"
+            ],
+            "cue": "2割か3割"
+          }
+        ],
+        "note": "本体割れ＝割れていても機能に問題がない区分（にこスマ・12月16日）"
+      }
+    },
+    {
+      "title": "買い替えが得な4機種：12・12 mini・SE2・11",
+      "scene": {
+        "type": "pairs",
+        "heading": "画面修理 vs 割れを売って同じ機種の中古へ",
+        "unit": "円",
+        "legend": [
+          "画面修理",
+          "買い替え（実質）"
+        ],
+        "colors": [
+          "price",
+          "brand600"
+        ],
+        "rows": [
+          {
+            "label": "iPhone 12",
+            "a": 45800,
+            "b": 31580,
+            "cue": "修理は約4.6万円"
+          },
+          {
+            "label": "12 mini",
+            "a": 37800,
+            "b": 31080,
+            "cue": "12 miniは約6,700円"
+          },
+          {
+            "label": "SE2",
+            "a": 20800,
+            "b": 18580,
+            "cue": "SE第2世代は約2,200円"
+          },
+          {
+            "label": "iPhone 11",
+            "a": 30800,
+            "b": 28980,
+            "cue": "11は約1,800円"
+          }
+        ],
+        "fx": [
+          {
+            "cue": "約1.4万円も",
+            "off": 0.3,
+            "se": "dodon"
+          }
+        ]
+      }
+    },
+    {
+      "title": "修理代で1つ上に乗り換え：12 → 13 は約2,300円差",
+      "scene": {
+        "type": "costs",
+        "heading": "12を直す vs 割れた12を売って中古の13へ",
+        "unit": "円",
+        "style": "rows",
+        "items": [
+          {
+            "label": "12を直す",
+            "parts": [
+              {
+                "label": "画面修理",
+                "value": 45800
+              }
+            ],
+            "cue": "修理代は約4.6万円"
+          },
+          {
+            "label": "中古の13へ\n乗り換え",
+            "parts": [
+              {
+                "label": "実質",
+                "value": 48080
+              }
+            ],
+            "cue": "実質約4.8万円",
+            "pick": true
+          }
+        ],
+        "diff": {
+          "from": 0,
+          "to": 1,
+          "label": "差 約2,300円",
+          "cue": "約2,300円足す"
+        },
+        "note": "中古の13（128GB）相場52,580円 − 割れた12の買取4,500円（2026年12月21日）",
+        "partsInside": true,
+        "fx": [
+          {
+            "cue": "約2,300円足す",
+            "off": 0.4,
+            "se": "dodon"
+          }
+        ]
+      }
+    },
+    {
+      "title": "ほかの機種も乗り換えるといくら？",
+      "scene": {
+        "type": "table",
+        "heading": "割れたまま売って1つ上へ",
+        "columns": [
+          "乗り換え",
+          "実質",
+          "修理代と比べて"
+        ],
+        "emphasis": [
+          2
+        ],
+        "rows": [
+          {
+            "cells": [
+              "12 mini → 13 mini",
+              "44,900円",
+              "＋7,100円"
+            ],
+            "cue": "12 miniから13 mini"
+          },
+          {
+            "cells": [
+              "SE2 → SE3",
+              "29,041円",
+              "＋8,200円"
+            ],
+            "cue": "SE第2世代から第3世代"
+          },
+          {
+            "cells": [
+              "11 → SE3",
+              "29,141円",
+              "1,700円安い"
+            ],
+            "cue": "11からSE第3世代"
+          },
+          {
+            "cells": [
+              "11 → 13",
+              "50,580円",
+              "＋19,800円"
+            ],
+            "cue": "大きい画面のまま"
+          }
+        ]
+      }
+    },
+    {
+      "title": "直したほうが得な機種：SE3・13 mini・14・Pro",
+      "scene": {
+        "type": "table",
+        "heading": "直すほうが安い機種",
+        "columns": [
+          "機種",
+          "画面修理",
+          "買い替え",
+          "直すと"
+        ],
+        "emphasis": [
+          3
+        ],
+        "rows": [
+          {
+            "cells": [
+              "SE3",
+              "20,800円",
+              "25,741円",
+              "4,900円安い"
+            ],
+            "cue": "SE第3世代は修理"
+          },
+          {
+            "cells": [
+              "13 mini",
+              "37,800円",
+              "43,800円",
+              "6,000円安い"
+            ],
+            "cue": "13 miniは約6,000円"
+          },
+          {
+            "cells": [
+              "iPhone 14",
+              "45,800円",
+              "52,800円",
+              "7,000円安い"
+            ],
+            "cue": "14は約7,000円"
+          },
+          {
+            "cells": [
+              "13 Pro",
+              "45,800円",
+              "54,380円",
+              "8,600円安い"
+            ],
+            "cue": "13 Proは約8,600円"
+          },
+          {
+            "cells": [
+              "iPhone 15",
+              "45,800円",
+              "76,200円",
+              "3万円安い"
+            ],
+            "cue": "15は修理"
+          }
+        ]
+      }
+    },
+    {
+      "title": "電池も弱っていたら？画面と電池をまとめて直すと",
+      "scene": {
+        "type": "costs",
+        "heading": "13で画面と電池をまとめて直すと？",
+        "unit": "円",
+        "style": "rows",
+        "items": [
+          {
+            "label": "画面＋電池を\n直す",
+            "parts": [
+              {
+                "label": "画面",
+                "value": 45800
+              },
+              {
+                "label": "電池",
+                "value": 15600
+              }
+            ],
+            "cue": "まとめて直すと約6.1万円"
+          },
+          {
+            "label": "中古の13に\n買い替え",
+            "parts": [
+              {
+                "label": "実質",
+                "value": 45580
+              }
+            ],
+            "cue": "実質約4.6万円",
+            "pick": true
+          }
+        ],
+        "diff": {
+          "from": 0,
+          "to": 1,
+          "label": "約1.6万円安い",
+          "cue": "約1.6万円安い"
+        },
+        "note": "iPhone 13 128GB・中古の相場52,580円 − 割れた13の買取7,000円（2026年12月21日）",
+        "partsInside": true
+      }
+    },
+    {
+      "title": "答えが逆転：背面ガラスも割れていたら",
+      "scene": {
+        "type": "pairs",
+        "heading": "背面ガラスの修理代 vs 中古の相場",
+        "unit": "円",
+        "legend": [
+          "背面ガラス修理",
+          "中古の相場"
+        ],
+        "colors": [
+          "price",
+          "brand600"
+        ],
+        "rows": [
+          {
+            "label": "iPhone 13",
+            "a": 66800,
+            "b": 52580,
+            "cue": "13は約6.7万円"
+          },
+          {
+            "label": "13 Pro",
+            "a": 83800,
+            "b": 65780,
+            "cue": "13 Proは約8.4万円"
+          },
+          {
+            "label": "14 Pro",
+            "a": 92800,
+            "b": 82280,
+            "cue": "14 Proは約9.3万円"
+          },
+          {
+            "label": "iPhone 14",
+            "a": 27800,
+            "b": 64800,
+            "cue": "無印の14から先"
+          }
+        ],
+        "fx": [
+          {
+            "cue": "背中のほうが",
+            "off": -0.2,
+            "se": "dodon",
+            "shake": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "街の修理店で直すと？Apple公式が挙げる注意点",
+      "scene": {
+        "type": "table",
+        "heading": "純正の画面 vs 純正ではない画面",
+        "columns": [
+          "項目",
+          "Apple純正",
+          "純正ではない画面"
+        ],
+        "emphasis": [
+          2
+        ],
+        "rows": [
+          {
+            "cells": [
+              "タッチ",
+              "正常",
+              "一部が反応しないことも"
+            ],
+            "cue": "タッチに反応しなく"
+          },
+          {
+            "cells": [
+              "明るさ・色",
+              "True Toneが動く",
+              "正しく動かないことも"
+            ],
+            "cue": "True Tone"
+          },
+          {
+            "cells": [
+              "設定の表示",
+              "純正部品",
+              "不明な部品・下取りに影響"
+            ],
+            "cue": "不明な部品"
+          }
+        ],
+        "note": "Apple「iPhoneの純正ディスプレイについて」より"
+      }
+    },
+    {
+      "title": "直す前・買い替える前に確認する3つ",
+      "scene": {
+        "type": "checklist",
+        "heading": "決める前に確認する3つ",
+        "checks": false,
+        "items": [
+          {
+            "text": "AppleCare+なら 3,700円",
+            "cue": "1つ目は"
+          },
+          {
+            "text": "中古は電池85%以上・修理の履歴",
+            "cue": "2つ目は"
+          },
+          {
+            "text": "タッチが効くうちにバックアップ",
+            "cue": "3つ目は"
+          }
+        ]
+      }
+    },
+    {
+      "title": "まとめ：ぼくのiPhone 12はこうするのだ",
+      "scene": {
+        "type": "flow",
+        "heading": "画面割れの分かれ道",
+        "q": "どうする？",
+        "keepAll": true,
+        "branches": [
+          {
+            "label": "12・12 mini・SE2・11",
+            "answer": "売って買い替え",
+            "sub": "12 → 13は＋2,300円",
+            "pick": true
+          },
+          {
+            "label": "13・12 Pro",
+            "answer": "どちらでも",
+            "sub": "差は約1,000円"
+          },
+          {
+            "label": "SE3・13 mini・14以降",
+            "answer": "直す",
+            "sub": "修理のほうが安い"
+          }
+        ],
+        "stamp": {
+          "text": "13に／乗り換え",
+          "cue": "中古の13に乗り換える",
+          "x": 0.02,
+          "y": 0.12,
+          "size": 200
+        }
+      }
+    },
+    {
+      "title": "次におすすめの動画",
+      "scene": {
+        "type": "endScreen",
+        "heading": "次はこちらの動画がおすすめ",
+        "videos": [
+          {
+            "id": "vgvdCT7HCnY",
+            "title": "iPhoneの電池交換、全機種いくら？"
+          },
+          {
+            "id": "_ees-4OS8j4",
+            "title": "iPhone 13・SE 3・12・11、あと何年使える？"
+          }
+        ]
+      }
+    }
+  ]
+}

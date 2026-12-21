@@ -19,6 +19,14 @@ async function main() {
     const fix = A != null && B != null && rp ? A - B - rp.screen : null;
     console.log([m.padEnd(16), `${k.medianPrice}(${st}GB/${k.count}) 最安${k.minPrice}`, `画面${rp?.screen ?? "-"} 電池${rp?.battery ?? "-"}`, `A ${A ?? "-"} / B ${B ?? "-"} / C ${C ?? "-"}`, `直す差 ${fix ?? "-"}`, `割れ売り→中古 ${B != null ? k.medianPrice - B : "-"}`].join(" | "));
   }
+  console.log("\n== 中古の電池85%以上の割合（在庫最多容量・ジャンク除く・電池の表記あり）");
+  for (const m of ["iPhone 12", "iPhone 13", "iPhone 13 mini", "iPhone SE (第3世代)", "iPhone 14"]) {
+    const st = mk.get(m)?.medianStorage;
+    const base = { modelName: m, isSoldOut: false, NOT: { conditionRank: "J" }, ...(st ? { storage: st } : {}) };
+    const known = await prisma.deviceInventory.count({ where: { ...base, batteryHealth: { not: null } } });
+    const b85 = await prisma.deviceInventory.count({ where: { ...base, batteryHealth: { gte: 85 } } });
+    console.log(`${m} (${st}GB): 85%以上 ${b85}/${known}件 (${Math.round((b85 / known) * 100)}%)`);
+  }
   await prisma.$disconnect();
 }
 main();
