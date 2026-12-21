@@ -121,10 +121,10 @@ function seAuto(tl: Timeline): SeEv[] {
     for (const [k, r] of Object.entries(ch.scene.reveal)) {
       if (r <= 0.05) continue;
       if (/^cross:/.test(k)) raw.push({ at: ch.start + r, kind: "buzzer" });
-      else if (k === "stamp") raw.push({ at: ch.start + r, kind: "dodon" });
+      else if (k === "stamp" || k === "win") raw.push({ at: ch.start + r, kind: "dodon" });
       else if (/^item:/.test(k) && ch.scene.type === "photo" && pts && BAD.test(pts[Number(k.slice(5))]?.text ?? "")) raw.push({ at: ch.start + r, kind: "buzzer" });
       else if (/^item:/.test(k) && ch.scene.type === "problems") raw.push({ at: ch.start + r, kind: "buzzer" });
-      else if (/^(item|img|chk):/.test(k)) raw.push({ at: ch.start + r, kind: "pop" });
+      else if (/^(item|img|chk|detail):/.test(k)) raw.push({ at: ch.start + r, kind: "pop" });
     }
     for (const ts of Object.values(ch.scene.mention ?? {})) if (ts.length) raw.push({ at: ch.start + ts[0], kind: "shake" });
     for (const rs of Object.values(ch.scene.marks ?? {})) for (const [a] of rs) raw.push({ at: ch.start + a + 0.05, kind: "mark" });

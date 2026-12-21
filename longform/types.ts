@@ -43,6 +43,8 @@ export type PairsScene = {
   legend: [string, string];
   colors: [PaletteKey, PaletteKey];
   rows: { label: string; a: number; b: number; diffLabel?: string; cue?: string }[];
+  /** いま話している行（最後に出た行）以外を薄くする（12/21 試験・TV 視聴向け） */
+  focus?: boolean;
   note?: string;
 };
 
@@ -209,11 +211,12 @@ export type YearsScene = {
 };
 
 /** 2択のカード（11/27〜）: 左右に1枚ずつ、cue で出る。win の cue で勝った方に札 */
+export type VersusDetail = string | { text: string; cue?: string; red?: boolean };
 export type VersusScene = {
   type: "versus";
   heading: string;
-  left: { title: string; value: string; sub?: string; details?: string[]; cue?: string; /** ない機能: 言葉の上に赤い ✕（cue で出る・11/27〜） */ crosses?: { text: string; cue?: string }[] };
-  right: { title: string; value: string; sub?: string; details?: string[]; cue?: string; crosses?: { text: string; cue?: string }[] };
+  left: { title: string; value: string; sub?: string; src?: string; details?: VersusDetail[]; cue?: string; /** ない機能: 言葉の上に赤い ✕（cue で出る・11/27〜） */ crosses?: { text: string; cue?: string }[] };
+  right: { title: string; value: string; sub?: string; src?: string; details?: VersusDetail[]; cue?: string; crosses?: { text: string; cue?: string }[] };
   win?: { side: "left" | "right"; label: string; cue?: string };
   note?: string;
 };

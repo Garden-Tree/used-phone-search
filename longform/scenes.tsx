@@ -445,7 +445,7 @@ export function animAt(tl: Timeline, t: number): { items: Record<string, number>
     }
   }
   const grow: Record<string, number> = {};
-  if (ch.scene.type === "bars" || ch.scene.type === "table" || ch.scene.type === "gauges" || ch.scene.type === "costs") {
+  if (ch.scene.type === "bars" || ch.scene.type === "pairs" || ch.scene.type === "table" || ch.scene.type === "gauges" || ch.scene.type === "costs") {
     for (const [k, r] of Object.entries(ch.scene.reveal)) {
       if (!k.startsWith("item:")) continue;
       const base = r > 0 ? ch.start + r : chapterShownAt(ch);
@@ -616,7 +616,10 @@ function Bars({ s, t, reveal }: { s: BarsScene; t: number; reveal: Record<string
         const w = Math.max(4, Math.round((track * r.median * p * g) / max));
         const shownValue = money(r.median * g, s.unit);
         const subs = (r.sub ?? "").split("\n").filter(Boolean);
-        const labelFont = fit(r.label, r.pick ? LABEL - PICK : LABEL - 10, F.label, MIN_FONT, "棒のラベル");
+        const pickFs = WIDE ? MIN_FONT + 10 : MIN_FONT;
+        const pickText = r.pickLabel ?? "おすすめ";
+        const pickW = r.pick ? Math.ceil(textEm(pickText) * pickFs) + 52 : 10;
+        const labelFont = fit(r.label, Math.max(80, LABEL - pickW), F.label, MIN_FONT, "棒のラベル");
         for (const line of subs) fit(line, LABEL - 10, F.sub, MIN_FONT, "棒の補足");
         // 縦: ラベル＋補足・値＋在庫・棒＋最安が行の高さに入るか
         const needH = Math.max(labelFont * LH + subs.length * F.sub * LH, F.value * 1.1 + (r.stock ? F.small * LH : 0), DOT + 8 + (r.min !== undefined ? MIN_H : 0));
@@ -626,7 +629,7 @@ function Bars({ s, t, reveal }: { s: BarsScene; t: number; reveal: Record<string
             <div style={{ ...col, width: LABEL }}>
               <div style={{ ...row }}>
                 <div style={{ display: "flex", fontSize: labelFont, fontWeight: 900, color: C.ink, lineHeight: LH, whiteSpace: "nowrap" }}>{r.label}</div>
-                {r.pick ? <div style={{ display: "flex", flexShrink: 0, marginLeft: 12, padding: "0 18px", borderRadius: 8, background: C.red, color: C.white, fontSize: WIDE ? MIN_FONT + 10 : MIN_FONT, fontWeight: 900 }}>{r.pickLabel ?? "おすすめ"}</div> : null}
+                {r.pick ? <div style={{ display: "flex", flexShrink: 0, marginLeft: 12, padding: "0 18px", borderRadius: 8, background: C.red, color: C.white, fontSize: pickFs, fontWeight: 900, whiteSpace: "nowrap" }}>{pickText}</div> : null}
               </div>
               {subs.map((line, k) => (
                 <div key={k} style={{ display: "flex", fontSize: F.sub, fontWeight: 500, color: C.sub, lineHeight: LH, whiteSpace: "nowrap" }}>{line}</div>
@@ -702,15 +705,16 @@ function Pairs({ s, t, reveal }: { s: PairsScene; t: number; reveal: Record<stri
       <Heading text={s.heading} rightW={legendW + 20} right={legend} />
       {s.rows.map((r, i) => {
         const p = shown(reveal, `item:${i}`, t);
+        const g = (s as { grow?: Record<string, number> }).grow?.[`item:${i}`] ?? p;
         const diff = r.diffLabel ?? signed(r.b - r.a, s.unit);
         return (
-          <div key={i} style={{ ...row, width: INNER_W, height: rowH, opacity: p > 0 ? 1 : 0, borderTop: i ? `2px solid ${C.line}` : "none", ...bump(s, `item:${i}`) }}>
+          <div key={i} style={{ ...row, width: INNER_W, height: rowH, opacity: p > 0 ? focusOpacity(s.focus, s.rows.length, reveal, t, i) : 0, borderTop: i ? `2px solid ${C.line}` : "none", ...bump(s, `item:${i}`) }}>
             <div style={{ display: "flex", width: LABEL, fontSize: labelFont, fontWeight: 900, color: C.ink, whiteSpace: "nowrap" }}>{r.label}</div>
             <div style={{ ...col, width: track + VALUE, marginLeft: GAP }}>
               {[r.a, r.b].map((v, k) => (
                 <div key={k} style={{ ...row, height: barH + 6 }}>
-                  <div style={{ display: "flex", width: Math.max(4, Math.round((track * v * p) / max)), height: barH, background: colors[k], borderRadius: 6 }} />
-                  <div style={{ display: "flex", marginLeft: 14, fontSize: valueFont, fontWeight: 900, color: C.ink, opacity: p, whiteSpace: "nowrap" }}>{money(v, s.unit)}</div>
+                  <div style={{ display: "flex", width: Math.max(4, Math.round((track * v * g) / max)), height: barH, background: colors[k], borderRadius: 6 }} />
+                  <div style={{ display: "flex", marginLeft: 14, fontSize: valueFont, fontWeight: 900, color: C.ink, opacity: p, whiteSpace: "nowrap" }}>{money(v * g, s.unit)}</div>
                 </div>
               ))}
             </div>
@@ -1032,7 +1036,7 @@ function Gauges({ s, t, reveal }: { s: GaugesScene; t: number; reveal: Record<st
   const areaH = bodyH(s.heading, s.note);
   const colW = Math.floor(INNER_W / n);
   const bodyW = Math.min(170, Math.floor(colW * 0.5));
-  const capH = 22, labelH = cap(64), valueH = cap(70);
+  const capH = 22, labelH = cap(84), valueH = cap(70);
   const bodyHt = areaH - labelH - valueH - capH - 40;
   return (
     <div style={{ ...col, width: INNER_W, height: "100%" }}>
@@ -1051,9 +1055,9 @@ function Gauges({ s, t, reveal }: { s: GaugesScene; t: number; reveal: Record<st
               <div style={{ display: "flex", width: bodyW, height: bodyHt, border: `8px solid ${C.ink}`, borderRadius: 20, alignItems: "flex-end", justifyContent: "center", padding: 6 }}>
                 <div style={{ display: "flex", width: bodyW - 28, height: Math.max(0, fillH), background: color, borderRadius: 10 }} />
               </div>
-              <div style={{ ...col, height: labelH, marginTop: 12, alignItems: "center" }}>
-                <div style={{ display: "flex", fontSize: fit(it.label, colW - 16, cap(44), MIN_FONT, "ゲージの名前"), fontWeight: 900, color: C.ink, whiteSpace: "nowrap" }}>{it.label}</div>
-                {it.sub ? <div style={{ display: "flex", fontSize: MIN_FONT, fontWeight: 500, color: C.sub, whiteSpace: "nowrap" }}>{it.sub}</div> : null}
+              <div style={{ ...col, height: labelH, marginTop: 14, alignItems: "center", justifyContent: "flex-start" }}>
+                <div style={{ display: "flex", fontSize: fit(it.label, colW - 16, cap(40), MIN_FONT, "ゲージの名前"), fontWeight: 900, color: C.ink, lineHeight: 1.15, whiteSpace: "nowrap" }}>{it.label}</div>
+                {it.sub ? <div style={{ display: "flex", marginTop: 6, fontSize: MIN_FONT, fontWeight: 500, color: C.sub, lineHeight: 1.1, whiteSpace: "nowrap" }}>{it.sub}</div> : null}
               </div>
             </div>
           );
@@ -1131,20 +1135,30 @@ function Versus({ s, t, reveal }: { s: VersusScene; t: number; reveal: Record<st
     const p = shown(reveal, `item:${i}`, t);
     const won = winOn && s.win!.side === side;
     const lost = winOn && s.win!.side !== side;
+    const img = c.src ? loadImage(c.src) : null;
+    const imgH = img ? Math.round(areaH * 0.22) : 0;
+    const imgW = img ? Math.round((img.w * imgH) / img.h) : 0;
     return (
-      <div style={{ ...col, position: "relative", width: cardW, height: areaH - 36, alignItems: "center", justifyContent: "center", paddingTop: c.crosses?.length ? 40 : 56, background: won ? "#FFF5F5" : C.rowAlt, border: `4px solid ${won ? C.red : C.line}`, boxShadow: won ? `0 0 0 6px ${C.red}` : "none", borderRadius: 28, opacity: p * (lost ? 0.55 : 1), ...bump(s, `item:${i}`) }}>
+      <div style={{ ...col, position: "relative", width: cardW, height: areaH - 36, alignItems: "center", justifyContent: "center", paddingTop: c.crosses?.length ? 10 : 56, background: won ? "#FFF5F5" : C.rowAlt, border: `4px solid ${won ? C.red : C.line}`, boxShadow: won ? `0 0 0 6px ${C.red}` : "none", borderRadius: 28, opacity: p * (lost ? 0.55 : 1), ...bump(s, `item:${i}`) }}>
+        {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+        {img ? <img src={img.src} width={imgW} height={imgH} style={{ width: imgW, height: imgH, borderRadius: 12, marginBottom: 10 }} /> : null}
         <div style={{ display: "flex", fontSize: fit(c.title, cardW - 60, cap(52), MIN_FONT, "2択の題"), fontWeight: 900, color: C.ink }}>{c.title}</div>
         <div style={{ display: "flex", marginTop: 10, fontSize: fit(c.value, cardW - 60, cap(c.details?.length ? 92 : 110), MIN_FONT, "2択の値"), fontWeight: 900, color: won ? C.red : C.ink, lineHeight: 1 }}>{c.value}</div>
         {c.sub ? <div style={{ display: "flex", marginTop: 10, fontSize: fit(c.sub, cardW - 60, cap(42), MIN_FONT + 4, "2択の補足"), fontWeight: 700, color: C.sub }}>{c.sub}</div> : null}
         {c.details?.length ? (
-          <div style={{ ...col, marginTop: 12, gap: 6, alignItems: "center" }}>
-            {c.details.map((d, k) => (
-              <div key={k} style={{ display: "flex", fontSize: fit(d, cardW - 50, cap(40), MIN_FONT + 4, "2択の詳細"), fontWeight: 700, color: C.ink }}>{d}</div>
-            ))}
+          <div style={{ ...col, marginTop: 14, gap: 8, alignItems: "center" }}>
+            {c.details.map((d, k) => {
+              const item = typeof d === "string" ? { text: d } : d;
+              const dKey = `detail:${side}:${k}`;
+              const dp = item.cue ? shown(reveal, dKey, t) : 1;
+              return (
+                <div key={k} style={{ display: "flex", fontSize: fit(item.text, cardW - 90, cap(40), MIN_FONT + 4, "2択の詳細"), fontWeight: item.red ? 900 : 700, color: item.red ? C.red : C.ink, background: item.red ? "#FEE2E2" : "transparent", padding: item.red ? "4px 20px" : "0", borderRadius: item.red ? 12 : 0, opacity: dp, ...bump(s, dKey) }}>{item.text}</div>
+              );
+            })}
           </div>
         ) : null}
         {c.crosses?.length ? (
-          <div style={{ ...row, marginTop: 14, gap: 24 }}>
+          <div style={{ ...row, marginTop: 14, gap: 14, flexWrap: "wrap", justifyContent: "center", width: cardW - 40 }}>
             {c.crosses.map((x, k) => {
               // 場所は最初から取っておき、cue で ✕ つきの言葉を出す（それまでは見せない・11/27 ユーザー）
               const at = reveal[`cross:${side}:${k}`];
