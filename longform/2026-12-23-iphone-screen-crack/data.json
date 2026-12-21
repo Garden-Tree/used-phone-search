@@ -187,28 +187,28 @@
             "label": "iPhone 12",
             "a": 15000,
             "b": 4500,
-            "diffLabel": "30%",
+            "diffLabel": "良品の30%",
             "cue": "12は良品なら"
           },
           {
             "label": "iPhone 13",
             "a": 31000,
             "b": 7000,
-            "diffLabel": "23%",
+            "diffLabel": "良品の23%",
             "cue": "13は約3.1万円"
           },
           {
             "label": "iPhone 14",
             "a": 40000,
             "b": 12000,
-            "diffLabel": "30%",
+            "diffLabel": "良品の30%",
             "cue": "14は約4万円"
           },
           {
             "label": "iPhone 15",
             "a": 53500,
             "b": 15500,
-            "diffLabel": "29%",
+            "diffLabel": "良品の29%",
             "cue": "2割か3割"
           }
         ],
@@ -307,14 +307,6 @@
           "to": 1,
           "label": "差 約2,300円",
           "cue": "約2,300円足す"
-        },
-        "stamp": {
-          "text": "＋2,300円で／13に",
-          "style": "square",
-          "cue": "直している場合じゃない",
-          "x": 0.72,
-          "y": 0.72,
-          "size": 175
         },
         "note": "中古の13（128GB）相場52,580円 − 割れた12の買取4,500円（2026年12月21日）",
         "partsInside": true,
@@ -527,7 +519,7 @@
         "left": {
           "title": "Apple純正",
           "value": "公式修理",
-          "sub": "動作・下取り◎",
+          "sub": "純正の部品",
           "cue": "純正ではない画面",
           "details": [
             {
@@ -545,27 +537,21 @@
           ]
         },
         "right": {
-          "title": "非純正の画面",
-          "value": "街の修理店",
-          "sub": "安いが注意点あり",
+          "title": "純正ではない画面",
+          "value": "注意が必要",
+          "sub": "安いお店もある",
           "cue": "安いお店もあるけど",
-          "crosses": [
+          "details": [
             {
-              "text": "タッチ",
+              "text": "タッチ 反応しないことも",
               "cue": "タッチに反応"
             },
             {
-              "text": "True Tone",
+              "text": "True Tone 不具合も",
               "cue": "True Tone"
             },
             {
-              "text": "純正部品",
-              "cue": "不明な部品"
-            }
-          ],
-          "details": [
-            {
-              "text": "下取りに影響",
+              "text": "不明な部品と表示",
               "cue": "不明な部品",
               "red": true
             }

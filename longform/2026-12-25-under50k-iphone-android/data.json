@@ -112,7 +112,7 @@
             "sub": "本命"
           },
           {
-            "label": "1年あたり最安",
+            "label": "1年あたり安く",
             "answer": "？",
             "cue": "Pixel 8より安いiPhone",
             "say": "Pixel 8より安いiPhone",
@@ -127,7 +127,7 @@
         "type": "years",
         "heading": "あと何年使える？ 過去実績・公式保証",
         "start": 2020,
-        "end": 2033,
+        "end": 2035,
         "today": 2026.95,
         "todayLabel": "今",
         "sweep": "メーカーが期限",
@@ -223,7 +223,7 @@
         "rows": [
           {
             "label": "Pixel 6a",
-            "sub": "3.1万円・2027/7まで",
+            "sub": "2027年7月まで",
             "median": 5.2,
             "pick": true,
             "pickLabel": "値札超え",
@@ -232,28 +232,20 @@
           },
           {
             "label": "iPhone 11",
-            "sub": "3.1万円・2027年秋見込み",
+            "sub": "2027年秋見込み",
             "median": 4.1,
             "say": "11",
             "cue": "11は約3.1万円"
           },
           {
             "label": "iPhone SE2",
-            "sub": "2.0万円・2027年秋見込み",
+            "sub": "2027年秋見込み",
             "median": 2.6,
             "say": "SE第2世代",
             "cue": "SE第2世代も11と"
           }
         ],
-        "stamp": {
-          "text": "Xperia 10 V／更新終了",
-          "style": "square",
-          "cue": "Xperia 10 V",
-          "x": 0.51,
-          "y": 0.72,
-          "size": 210
-        },
-        "note": "iPhoneの期限は過去の実績からの見込み（公式の約束なし）"
+        "note": "Xperia 10 Vは2026年6月に更新終了。iPhoneの期限は過去の実績からの見込み"
       }
     },
     {
@@ -264,17 +256,12 @@
         "left": {
           "title": "iPhone 12",
           "value": "年 2.1万円",
-          "sub": "本体 3.6万円",
+          "sub": "2028年秋見込み",
           "cue": "12が約2.1万円",
           "details": [
             {
-              "text": "電池85%以上 32%",
-              "cue": "電池が85%以上"
-            },
-            {
-              "text": "交換込み 約3.0万円",
-              "cue": "交換は約1.6万円",
-              "red": true
+              "text": "電池交換込み 約3.0万円",
+              "cue": "交換込みだと"
             }
           ]
         },
@@ -285,16 +272,17 @@
           "cue": "7aが約2.5万円",
           "details": [
             {
-              "text": "電池85%以上 94%",
-              "cue": "7aは9割以上"
+              "text": "電池交換込み 約3.5万円",
+              "cue": "7aは約3.5万円"
             }
           ]
         },
         "win": {
-          "side": "right",
-          "label": "電池込みで逆転",
-          "cue": "7aが逆転"
-        }
+          "side": "left",
+          "label": "iPhone 12 の勝ち",
+          "cue": "iPhone 12の勝ちなのだ"
+        },
+        "note": "電池交換 12＝Apple 15,600円・7a＝iCracked 15,180円"
       }
     },
     {
@@ -309,13 +297,8 @@
           "cue": "13が約5.1万円",
           "details": [
             {
-              "text": "電池85%以上 21%",
+              "text": "電池85%以上 約2割",
               "cue": "電池85%以上の在庫"
-            },
-            {
-              "text": "交換込み 約2.4万円",
-              "cue": "交換込みだと",
-              "red": true
             }
           ]
         },
@@ -328,10 +311,6 @@
             {
               "text": "1年長く使える",
               "cue": "1年長いのだ"
-            },
-            {
-              "text": "電池85%以上 84%",
-              "cue": "Pixel 8が約1.3万円"
             }
           ]
         },
@@ -383,19 +362,19 @@
       }
     },
     {
-      "title": "準決勝：Pixel 7a vs Pixel 8",
+      "title": "準決勝：iPhone 12 vs Pixel 8",
       "scene": {
         "type": "versus",
         "heading": "準決勝　1年あたり",
         "left": {
-          "title": "Pixel 7a",
-          "value": "年 2.5万円",
-          "sub": "本体 3.5万円",
-          "cue": "7aのほうが約1.4万円",
+          "title": "iPhone 12",
+          "value": "年 2.1万円",
+          "sub": "本体 3.6万円",
+          "cue": "12のほうが約1.3万円",
           "details": [
             {
-              "text": "2028/5まで保証",
-              "cue": "保証は2028年5月"
+              "text": "2028年秋見込み",
+              "cue": "見込みは2028年"
             }
           ]
         },
@@ -407,39 +386,25 @@
           "details": [
             {
               "text": "2030/10まで保証",
-              "cue": "2年以上長いの"
+              "cue": "2年くらい長い"
             }
           ]
         },
         "win": {
           "side": "right",
-          "label": "1年あたりほぼ半分",
-          "cue": "ほぼ半分"
+          "label": "Pixel 8 の勝ち",
+          "cue": "値札が安い12"
         }
       }
     },
     {
-      "title": "中古の電池、iPhoneとAndroidでこんなに違う",
+      "title": "中古iPhoneの電池、85%以上はどのくらい？",
       "scene": {
         "type": "gauges",
-        "heading": "電池85%以上の在庫割合",
+        "heading": "電池85%以上の在庫割合 iPhone",
         "unit": "%",
         "max": 100,
         "items": [
-          {
-            "label": "Pixel 7a",
-            "value": 94,
-            "sub": "2023年",
-            "say": "Pixel 7a",
-            "cue": "Pixel 7aは94%"
-          },
-          {
-            "label": "Pixel 8",
-            "value": 84,
-            "sub": "2023年",
-            "say": "Pixel 8",
-            "cue": "Pixel 8は84%"
-          },
           {
             "label": "SE3",
             "value": 49,
@@ -509,8 +474,8 @@
               "cue": "Pixel 8が約1.3万円"
             },
             {
-              "text": "公式の長期保証",
-              "cue": "公式の保証なのだ"
+              "text": "あと約3.8年",
+              "cue": "Pixel 8は約3.8年"
             }
           ]
         },
@@ -521,13 +486,8 @@
           "cue": "SE第3世代だよ",
           "details": [
             {
-              "text": "電池85%以上 約半分",
-              "cue": "在庫の約半分"
-            },
-            {
-              "text": "交換込み 約1.6万円で逆転",
-              "cue": "約1.6万円になって逆転",
-              "red": true
+              "text": "あと約2.8年見込み",
+              "cue": "見込みで約2.8年"
             }
           ]
         },

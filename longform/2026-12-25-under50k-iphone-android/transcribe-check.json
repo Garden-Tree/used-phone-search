@@ -65,11 +65,11 @@
  },
  {
   "index": 9,
-  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\d6b05b468a906d0edf1d.wav",
-  "text": "先に答えを言うね。いちばん長く使えるのは、Pixel 8だよ。",
-  "heard": "先に答えを言うね。一番長く使えるのはピクセイ8だよ",
-  "score": 0.706,
-  "kana": "サキニ'/コタ'エオ/イウネ'、イチバン'/ナガ'_クツカエル/ノワ'、ピ'_クセル/ハ'チダ/ヨ'"
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\bfe8f308140e86d20062.wav",
+  "text": "先に答えを言うね。この6台でいちばん長く使えるのは、Pixel 8だよ。",
+  "heard": "先に答えを言うね。このおくだいで一番長く使えるのは、ピクセ8だよ。",
+  "score": 0.677,
+  "kana": "サキニ'/コタ'エオ/イウネ'、コノ'/ロク'ダイデ/イチバン'/ナガ'_クツカエル/ノワ'、ピ'_クセル/ハ'チダ/ヨ'"
  },
  {
   "index": 10,
@@ -313,11 +313,11 @@
  },
  {
   "index": 40,
-  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\11d97fabecbc0da022d4.wav",
-  "text": "3万円以下の安いスマホは、出場できないのだ？",
-  "heard": "3万円以下の安いスマホは出場できないのだ",
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\7e867b93093901ed5f57.wav",
+  "text": "もっと安いスマホは、出場できないのだ？",
+  "heard": "もっと安いスマホは出場できないのだ",
   "score": 1.0,
-  "kana": "サンマン'エン/イ'カノ/ヤス'イ/スマホワ'、_シュツジョオ'/デキ'ナイ/ノダ'？"
+  "kana": "モ'ット/ヤス'イ/スマホワ'、_シュツジョオ'/デキ'ナイ/ノダ'？"
  },
  {
   "index": 41,
@@ -417,51 +417,51 @@
  },
  {
   "index": 53,
-  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\8de08ed2e4b679646606.wav",
-  "text": "12の勝ちなのだ！",
-  "heard": "12の勝ちなのだ",
-  "score": 1.0,
-  "kana": "ジュウニ'ノ/カチ'ナ/ノダ'"
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\3e35e2ef0a3da9cabdaf.wav",
+  "text": "でも、12は電池がヘタっていそうなのだ。",
+  "heard": "でも、中には電池が下手っていそうなのだ",
+  "score": 0.778,
+  "kana": "デ'モ、ジュウニ'ワ/デ'ンチガ/ヘタ'ッテ/イ'ソオナ/ノダ'"
  },
  {
   "index": 54,
-  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\778a5b1795e7aa808668.wav",
-  "text": "待って。12の在庫で、電池が85%以上あるのは約3割しかないの。",
-  "heard": "待って、12の最高でレンチが85%以上あるのは約3割しかないの",
-  "score": 0.847,
-  "kana": "マ'ッテ、ジュウニ'ノ/ザイコデ'、デ'ンチガ/ハチジュウゴパアセ'ント/イ'ジョオ/ア'ル/ノワ'/ヤ'_ク/サン'ワリ_シカ/ナ'イノ"
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\e294f6fd41bfb8949278.wav",
+  "text": "いいところに気づいたね。両方とも電池を交換した場合も計算してみたよ。",
+  "heard": "いいところに気づいたね。 両方とも電池を交換した場合も計算してみたよ。",
+  "score": 1.0,
+  "kana": "イ'イ/トコロニ'/キズ'イタネ、リョオホ'オトモ/デ'ンチオ/コオカン_シタ'/バアイモ'/ケエサン_シテ'/ミ'タヨ"
  },
  {
   "index": 55,
-  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\2a27b842198eaaa81c1f.wav",
-  "text": "7aは9割以上が85%以上なんだ。",
-  "heard": "7円は9割以上が85%以上なんだ",
-  "score": 0.938,
-  "kana": "ナ'ナエエワ/キュウ'ワリ/イ'ジョオガ/ハチジュウゴパアセ'ント/イ'ジョオナ/ン'ダ"
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\79d1063e33402b8d0971.wav",
+  "text": "交換込みだと、12は約3万円、7aは約3.5万円。",
+  "heard": "交換コミだと12は約3万円、7は約3.5万円",
+  "score": 0.927,
+  "kana": "コオカンコミダト'、ジュウニ'ワ/ヤ'_ク/サンマン'エン、ナ'ナエエワ/ヤ'_ク/サンテンゴマン'エン"
  },
  {
   "index": 56,
-  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\4ec061cbfe2141e06891.wav",
-  "text": "12は電池がヘタっている個体が多いのだ。",
-  "heard": "周囲には電池が下手っている個体が多いのが",
-  "score": 0.718,
-  "kana": "ジュウニ'ワ/デ'ンチガ/ヘタ'ッテ/イル'/コタイガ'/オ'オイ/ノダ'"
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\137cb823b3d92e82a491.wav",
+  "text": "電池を替えても、順番は変わらないのだ！",
+  "heard": "電池を変えても順番は変わらないのだ",
+  "score": 0.941,
+  "kana": "デ'ンチオ/カエテモ'、ジュンバンワ'/カワラナイ'/ノダ'"
  },
  {
   "index": 57,
-  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\c98e5c432f165341b025.wav",
-  "text": "12の電池交換は約1.6万円。足すと1年あたり約3万円で、7aが逆転するよ。",
-  "heard": "12の電池交換は約1.6万円タスト1年あたり約3万円で7円が逆転するよ",
-  "score": 0.941,
-  "kana": "ジュウニ'ノ/デン_チコ'オカンワ/ヤ'ク/イッテンロクマン'エン、タ_スト'/イチネンア'タリ/ヤ'_ク/サンマン'エンデ、ナ'ナエエガ/ギャ_クテン'/スルヨ'"
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\1c36ef3aa4cd58f8a7c3.wav",
+  "text": "7aの保証は2028ねん5月までで、12の見込みより少し短いんだ。",
+  "heard": "7への保証は、2028年5月までで、12の見込みより少し短いんだ",
+  "score": 0.918,
+  "kana": "ナ'ナエエノ/ホショオワ'/ニセンニジュウハチ'ネン/ゴ'ガツマデデ、ジュウニ'ノ/ミコミヨ'リ/_スコ'シ/ミジカ'イ/ン'ダ"
  },
  {
   "index": 58,
-  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\a2d4b983f4db2f564b89.wav",
-  "text": "電池込みだと、Pixel 7aの勝ちなのだ！",
-  "heard": "電池込みだとピクセル7Aの価値なのだ",
-  "score": 0.649,
-  "kana": "デン_チコミダト'、ピ'_クセル/ナナエ'エ/ノ'/カチ'ナ/ノダ'"
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\e42274226ce065f7a16f.wav",
+  "text": "1試合目は、iPhone 12の勝ちなのだ！",
+  "heard": "一試合目はiPhone12の勝ちなのだ",
+  "score": 0.947,
+  "kana": "イ_チシアイ'メワ、アイフォ'ン/ジュウニ'ノ/カチ'ナ/ノダ'"
  },
  {
   "index": 59,
@@ -513,19 +513,19 @@
  },
  {
   "index": 65,
-  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\5799f75147c8f46aad26.wav",
-  "text": "5台に1台なのだ！電池を替えたら、もっと差が開くのだ。",
-  "heard": "5台に1台なのだ 電池を変えたらもっと差が開くのだ",
-  "score": 0.958,
-  "kana": "ゴ'ダイニ/イチ'ダイナ/ノダ'、デ'ンチオ/カエタ'ラ、モ'ット/サガ'/ヒラ'ク/ノダ'"
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\477a34e9388258ea142c.wav",
+  "text": "5台に1台なのだ！13を選ぶなら、電池も見ないといけないのだ。",
+  "heard": "5台に1台なのだ、13を選ぶなら、電池も見ないといけないのだ",
+  "score": 1.0,
+  "kana": "ゴ'ダイニ/イチ'ダイナ/ノダ'、ジュウサンオ'/エラ'ブナラ、デ'ンチモ/ミ'ナイト/イケナイ'/ノダ'"
  },
  {
   "index": 66,
-  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\71da9292fc4590baffec.wav",
-  "text": "交換込みだと約2.4万円。Pixel 8の勝ちだね。",
-  "heard": "交換コミだと約2.4万円キクセ8の勝ちだね",
-  "score": 0.762,
-  "kana": "コオカンコミダト'/ヤ'ク/ニ'イテン/ヨンマン'エン、ピ'_クセル/ハチ'/ノ'/カチ'ダネ"
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\e6546a884f30d3132ae3.wav",
+  "text": "2試合目は、Pixel 8の勝ちだね。",
+  "heard": "2試合目は、ピクセイ8の勝ちだね",
+  "score": 0.71,
+  "kana": "ニシアイ'メワ、ピ'_クセル/ハチ'/ノ'/カチ'ダネ"
  },
  {
   "index": 67,
@@ -585,27 +585,27 @@
  },
  {
   "index": 74,
-  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\a1399633fb5df8b34883.wav",
-  "text": "準決勝は、Pixel同士の対決なのだ！",
-  "heard": "純決勝はピクセル同士の対決なのだ",
-  "score": 0.667,
-  "kana": "ジュンケ'ッショオワ、ピ'_クセル/ド'オシノ/タイケツナ'/ノダ'"
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\257fb4860e594350fb25.wav",
+  "text": "準決勝は、iPhone 12とPixel 8の対決なのだ！",
+  "heard": "純潔症はiPhone12とPixel 8の対決なのだ",
+  "score": 0.88,
+  "kana": "ジュンケ'ッショオワ、アイフォ'ン/ジュウニ'ト/ピ'_クセル/ハチ'/ノ'/タイケツナ'/ノダ'"
  },
  {
   "index": 75,
-  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\1cad76df92f41fbcc1ce.wav",
-  "text": "7aのほうが約1.4万円安いけど、保証は2028ねん5月まで。",
-  "heard": "7への方が約1.4万円安いけど、ご昇は2028年5月まで",
-  "score": 0.778,
-  "kana": "ナ'ナエエノ/ホ'オガ/ヤ'ク/イッテンヨンマン'エン/ヤス'イケド、ホショオワ'/ニセンニジュウハチ'ネン/ゴ'ガツマデ"
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\7e6590d331cb995b8971.wav",
+  "text": "12のほうが約1.3万円安いけど、見込みは2028年の秋まで。",
+  "heard": "12の方が約1.3万円安いけど、見込みは2028年の秋まで",
+  "score": 0.945,
+  "kana": "ジュウニ'ノ/ホ'オガ/ヤ'ク/イッテンサンマン'エン/ヤス'イケド、ミコミワ'/ニセンニジュウハチ'ネンノ/ア'キマデ"
  },
  {
   "index": 76,
-  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\b0a833256dff57e75678.wav",
-  "text": "Pixel 8は2030ねん10月までだから、2年以上長いの。",
-  "heard": "6.8は2030年10月までだから2年以上長いの",
-  "score": 0.824,
-  "kana": "ピ'_クセル/ハチワ'/ニセンサンジュウ'ネン/ジュウガツ'マデダカラ、ニ'ネン/イ'ジョオ/ナガ'イノ"
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\abd2ad1a6948c6b98831.wav",
+  "text": "Pixel 8は2030ねん10月までだから、2年くらい長いの。",
+  "heard": "キクセル8は2030年10月までだから2年くらい長いの",
+  "score": 0.786,
+  "kana": "ピ'_クセル/ハチワ'/ニセンサンジュウ'ネン/ジュウガツ'マデダカラ、ニネンク'ライ/ナガ'イノ"
  },
  {
   "index": 77,
@@ -617,67 +617,67 @@
  },
  {
   "index": 78,
-  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\33cd63346096d6fd0bb0.wav",
-  "text": "7aが約2.5万円、Pixel 8が約1.3万円で、ほぼ半分だよ。",
-  "heard": "7Aが約2.5万円Gyx8が約1.3万円でほぼ半分だよ",
-  "score": 0.885,
-  "kana": "ナ'ナエエガ/ヤ'ク/ニ'イテン/ゴマン'エン、ピ'_クセル/ハチ'ガ/ヤ'ク/イッテンサンマン'エンデ、ホ'ボ/ハンブ'ンダヨ"
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\b653331325c4b65f0c3c.wav",
+  "text": "12が約2.1万円、Pixel 8が約1.3万円だよ。",
+  "heard": "12が約2.1万円機癖8が約1.3万円だよ",
+  "score": 0.829,
+  "kana": "ジュウニ'ガ/ヤ'ク/ニ'イテン/イチマン'エン、ピ'_クセル/ハチ'ガ/ヤ'ク/イッテンサンマン'エンダヨ"
  },
  {
   "index": 79,
-  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\9d1d087ae1f6dd7fe3bb.wav",
-  "text": "安い7aのほうが、1年あたりは倍近く高いのだ！",
-  "heard": "安い7Aの方が1年あたりは倍近く高いのだ",
-  "score": 0.927,
-  "kana": "ヤス'イ/ナ'ナエエノ/ホ'オガ、イチネンア'タリワ/バイ'/チ'カ_クタカイ/ノダ'"
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\6b2a53714644ce0ec3cc.wav",
+  "text": "値札が安い12のほうが、1年あたりは高いのだ！",
+  "heard": "目札が安い12の方が1年あたりは高いのだ",
+  "score": 0.878,
+  "kana": "ネフダガ'/ヤス'イ/ジュウニ'ノ/ホ'オガ、イチネンア'タリワ/タカ'イ/ノダ'"
  },
  {
   "index": 80,
-  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\9db3a999668e8816b70a.wav",
-  "text": "予算を3,000円ほど足せるなら、8aも1年あたり約1.2万円で並ぶんだ。",
-  "heard": "予算を3000円ほど足せるなら8円も1年あたり約1.2万円で並ぶんだ",
-  "score": 0.97,
-  "kana": "ヨ'サンオ/サンゼンエンホド'/タセルナラ'、ハチ'エエモ/イチネンア'タリ/ヤ'ク/イッテンニマン'エンデ/ナラブ'/ン'ダ"
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\3069563e06482f130e75.wav",
+  "text": "予算を3,000円ほど足せるなら、2031ねん5月まで保証の8aも選べるの。",
+  "heard": "予算を3000円ほど足せるなら2031年5月まで保証の8円も選べるの",
+  "score": 0.928,
+  "kana": "ヨ'サンオ/サンゼンエンホド'/タセルナラ'、ニセンサンジュウイチ'ネン/ゴ'ガツマデ/ホショオノ'/ハチ'エエモ/エラベ'ルノ"
  },
  {
   "index": 81,
-  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\09795a2bef4db2100bd6.wav",
-  "text": "それにしても、Pixelは電池が元気な在庫が多いのだ。",
-  "heard": "それにしても、リクセルは電池が電気な材料が多いのだ",
-  "score": 0.694,
-  "kana": "ソレニ_シテ'モ、ピ'_クセルワ/デ'ンチガ/ゲ'ンキナ/ザイコガ'/オ'オイ/ノダ'"
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\499bd65ef9bb6f2e4afb.wav",
+  "text": "8aの1年あたりは、いくらなのだ？",
+  "heard": "8Aの1年あたりは、いくらなのだ?",
+  "score": 1.0,
+  "kana": "ハチ'エエノ/イチネンア'タリワ、イ'クラナ/ノダ'？"
  },
  {
   "index": 82,
-  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\0a40afc6d5b1077e1d2f.wav",
-  "text": "中古の在庫で、電池が85%以上ある割合を並べてみるね。",
-  "heard": "中古の最古で電池が85%以上ある割合を鳴られてみるね",
-  "score": 0.824,
-  "kana": "チュウコノ'/ザイコデ'、デ'ンチガ/ハチジュウゴパアセ'ント/イ'ジョオ/ア'ル/ワリアイオ'/ナラベテ'/ミ'ルネ"
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\6b1201f431bfdfe05823.wav",
+  "text": "約1.2万円。Pixel 8と迷ったら、8aも見てみてね。",
+  "heard": "約1.2万円ピクセル8と迷ったら8Aも見てみてね",
+  "score": 0.809,
+  "kana": "ヤ'ク/イッテンニマン'エン、ピ'_クセル/ハ_チト'/マヨ'ッタラ、ハチ'エエモ/ミ'テ/ミ'テネ"
  },
  {
   "index": 83,
-  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\3ef7b2c16dc98445f29c.wav",
-  "text": "Pixel 7aは94%、Pixel 8は84%あるの。",
-  "heard": "リクセル7Aは94%、リクセル8Aは84%あるの",
-  "score": 0.596,
-  "kana": "ピ'_クセル/ナナエエワ'/キュウジュウヨンパアセ'ント、ピ'_クセル/ハチワ'/ハチジュウヨンパアセ'ント/ア'ルノ"
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\2222fbc7a1cd7372076f.wav",
+  "text": "中古は、電池の減りも気になるのだ。",
+  "heard": "収穫は電池の減りも気になるのだ",
+  "score": 0.867,
+  "kana": "チュウコワ'、デ'ンチノ/ヘリ'モ/キニ'/ナ'ル/ノダ'"
  },
  {
   "index": 84,
-  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\ecfa76c79592140f9815.wav",
-  "text": "iPhoneはどうなのだ？",
-  "heard": "iPhoneはどうなのだ?",
-  "score": 1.0,
-  "kana": "アイフォ'ンワ/ド'オナ/ノダ'？"
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\6fd0afe4ff37ce47c15a.wav",
+  "text": "iPhoneの在庫で、電池が85%以上ある割合を調べたよ。",
+  "heard": "iPhoneの在庫で、レンチが85%以上ある割合を調べたよ",
+  "score": 0.909,
+  "kana": "アイフォ'ンノ/ザイコデ'、デ'ンチガ/ハチジュウゴパアセ'ント/イ'ジョオ/ア'ル/ワリアイオ'/シラベ'タヨ"
  },
  {
   "index": 85,
-  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\95ab48d34d4a520d7fec.wav",
-  "text": "SE第3世代が49%、12が32%、13は21%だよ。",
-  "heard": "SE第3世代が49%、12が32%、13は21%だよ",
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\93482abf730400313189.wav",
+  "text": "SE第3世代が49%、12が32%、13は21%なの。",
+  "heard": "SE第3世代が49%、12が32%、13は21%なの",
   "score": 1.0,
-  "kana": "エ'スイイ/ダイサンセ'ダイガ/ヨンジュウキュウパアセ'ント、ジュウニ'ガ/サンジュウニパアセ'ント、ジュウサンワ'/ニジュウイ_チパアセ'ントダヨ"
+  "kana": "エ'スイイ/ダイサンセ'ダイガ/ヨンジュウキュウパアセ'ント、ジュウニ'ガ/サンジュウニパアセ'ント、ジュウサンワ'/ニジュウイ_チパアセ'ントナノ"
  },
  {
   "index": 86,
@@ -697,14 +697,30 @@
  },
  {
   "index": 88,
-  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\7f8e9764d0868f80f907.wav",
-  "text": "電池の割合が書かれていない店もあるから、買う前に確かめるのが安心なんだ。",
-  "heard": "レンチの割合が書かれていないニセもあるから、顔前に確かめるのが安心なんだ",
-  "score": 0.841,
-  "kana": "デ'ンチノ/ワリアイガ'/カ'カレテ/イナイ'/ミセ'モ/ア'ルカラ、カウ'/マ'エニ/タ_シカメ'ル/ノガ'/アンシンナ'/ン'ダ"
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\ad5d0f2eda129cee5a53.wav",
+  "text": "Pixelはどうなのだ？",
+  "heard": "リクセルはどうなのだ?",
+  "score": 0.571,
+  "kana": "ピ'_クセルワ/ド'オナ/ノダ'？"
  },
  {
   "index": 89,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\fbab05ad701b0e5def1a.wav",
+  "text": "Pixel 8は、電池の数字が書かれている在庫が2割もなくて、比べられなかったんだ。",
+  "heard": "ピクセル8は、レンチの数字が書かれている在庫が2割もなくて、比べられなかったんだ",
+  "score": 0.816,
+  "kana": "ピ'_クセル/ハチワ'、デ'ンチノ/スウジガ'/カ'カレテ/イル'/ザイコガ'/ニ'ワリモ/ナ'_クテ、クラベラレナカッタ'/ン'ダ"
+ },
+ {
+  "index": 90,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\bbbcdb509f705990ce4b.wav",
+  "text": "書かれていないときは、お店の保証の長さを確かめてね。",
+  "heard": "書かれていない時はお店の保証の長さを確かめてね",
+  "score": 0.936,
+  "kana": "カ'カレテ/イナイ'/ト'キワ、オミセノ'/ホショオノ'/ナガ'サオ/タ_シカメ'テネ"
+ },
+ {
+  "index": 91,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\2da2f49a65d4e15a1e19.wav",
   "text": "みんなは、値段の安さと電池の元気さ、どっちを優先するのだ？",
   "heard": "みんなは値段の安さと電池の元気さ どっちを優先するのだ?",
@@ -712,7 +728,7 @@
   "kana": "ミンナ'ワ、ネダンノ'/ヤス'サト/デ'ンチノ/ゲンキ'サ、ド'ッチオ/ユウセンスル'/ノダ'？"
  },
  {
-  "index": 90,
+  "index": 92,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\9245feab15abdf7e6bf2.wav",
   "text": "でもぼく、今はiPhoneなのだ。Androidに替えて大丈夫なのだ？",
   "heard": "でも僕今はiPhoneなのだ アンドロイドに変えて大丈夫なのだ",
@@ -720,7 +736,7 @@
   "kana": "デ'モ/ボ'ク、イ'マワ/アイフォ'ン/ナ'/ノダ'、アンドロ'イドニ/カエテ'/ダイジョ'オブナ/ノダ'？"
  },
  {
-  "index": 91,
+  "index": 93,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\460b1a98dcc11dd37929.wav",
   "text": "替える前に3つ知っておいてね。1つ目、写真や連絡先は移せるよ。",
   "heard": "帰る前に3つ知っておいてね1つ目写真や連絡先は写せるよ",
@@ -728,7 +744,7 @@
   "kana": "カエル'/マ'エニ/ミッツ'/シッテ'/オ'イテネ、_ヒトツ'メ、シャシンヤ'/レンラ_クサキワ'/ウ_ツセ'ルヨ"
  },
  {
-  "index": 92,
+  "index": 94,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\c23a40a123972e2b40cd.wav",
   "text": "ただ、iPhone同士のクイックスタートほど簡単ではないの。",
   "heard": "ただ、iPhone同士のクイックスタートほど簡単ではないの",
@@ -736,7 +752,7 @@
   "kana": "タ'ダ、アイフォ'ン/ド'オシノ/クイッ_クスタアトホド'/カンタンデ'ワナイノ"
  },
  {
-  "index": 93,
+  "index": 95,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\bfb2f1462a186dd1b161.wav",
   "text": "ちょっと手間なのだ。",
   "heard": "ちょっと手間なのだ",
@@ -744,7 +760,7 @@
   "kana": "チョ'ット/テマ'ナ/ノダ'"
  },
  {
-  "index": 94,
+  "index": 96,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\a79c8f7937956cc4b44a.wav",
   "text": "2つ目、iPhoneで買った有料アプリは、Androidで買い直しになるよ。",
   "heard": "2つ目、iPhoneで買った有料アプリはAndroidで買い直しになるよ",
@@ -752,7 +768,7 @@
   "kana": "_フタツ'メ、アイフォ'ンデ/カッタ'/ユウリョオア'プリワ、アンドロ'イドデ/カイナオシニ'/ナ'ルヨ"
  },
  {
-  "index": 95,
+  "index": 97,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\78e3a7d923eb48f0df35.wav",
   "text": "それは痛いのだ。3つ目は？",
   "heard": "それは痛いのだ!三つ目は",
@@ -760,7 +776,7 @@
   "kana": "ソレワ'/イタ'イ/ノダ'、ミッツ'メワ？"
  },
  {
-  "index": 96,
+  "index": 98,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\cbc541fded2e7a4805c5.wav",
   "text": "3つ目はLINE。トーク履歴を移すなら、替える前に引き継ぎの準備をしておいてね。",
   "heard": "3つ目はライン トーク履歴を移すなら帰る前に引き継ぎの準備をしておいてね",
@@ -768,7 +784,7 @@
   "kana": "ミッツ'メワ/ライン'、トオクリ'レキオ/ウツ'スナラ、カエル'/マ'エニ/_ヒキツギノ'/ジュ'ンビオ_シテ/オ'イテネ"
  },
  {
-  "index": 97,
+  "index": 99,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\66fac9265e6f87a1feae.wav",
   "text": "手間を考えると、iPhoneのままがいい人もいるのだ。",
   "heard": "手間を考えると、iPhoneのままがいい人もいるのだ",
@@ -776,7 +792,7 @@
   "kana": "テマ'オ/カンガ'エルト、アイフォ'ンノ/ママ'ガ/イ'イ/_ヒトモ'/イル'/ノダ'"
  },
  {
-  "index": 98,
+  "index": 100,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\42d0f28818beb2ad8fae.wav",
   "text": "いよいよ決勝なのだ！",
   "heard": "いよいよ決勝なのだ",
@@ -784,7 +800,7 @@
   "kana": "イヨ'イヨ/ケッショオナ'/ノダ'"
  },
  {
-  "index": 99,
+  "index": 101,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\c3ebd2efccec4fb22b03.wav",
   "text": "最初に言った、Pixel 8より安いiPhoneがこれ。SE第3世代だよ。",
   "heard": "最初に、たー、ピクセイ8より安いiPhoneだこれSE第三世代だよ",
@@ -792,7 +808,7 @@
   "kana": "サイショニ'/イッタ'、ピ'_クセル/ハチ'ヨリ/ヤス'イ/アイフォ'ンガ/コレ'、エ'スイイ/ダイサンセ'ダイダヨ"
  },
  {
-  "index": 100,
+  "index": 102,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\d9c61ea8fd0e1701fa5d.wav",
   "text": "ええっ！？いちばん古い見た目なのに、1年あたりいちばん安いのだ！？",
   "heard": "え、一番古い見た目なのに、一年あたり一番安いのだ?",
@@ -800,7 +816,7 @@
   "kana": "エ'エッ？、イチ'バン/フル'イ/ミタメナ'ノニ、イチネンア'タリ/イチ'バン/ヤス'イ/ノダ'？"
  },
  {
-  "index": 101,
+  "index": 103,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\f900444748293d98ae49.wav",
   "text": "1年あたりは、SE第3世代が約1.2万円、Pixel 8が約1.3万円。",
   "heard": "1年あたりは、SE第三世代が約1.2万円、PIXE8が約1.3万円",
@@ -808,7 +824,7 @@
   "kana": "イチネンア'タリワ、エ'スイイ/ダイサンセ'ダイガ/ヤ'ク/イッテンニマン'エン、ピ'_クセル/ハチ'ガ/ヤ'ク/イッテンサンマン'エン"
  },
  {
-  "index": 102,
+  "index": 104,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\4ffd14d598b6a109839c.wav",
   "text": "SE第3世代の優勝なのだ？",
   "heard": "SE第三世代の優勝なのだ",
@@ -816,23 +832,23 @@
   "kana": "エ'スイイ/ダイサンセ'ダイノ/ユウショオナ'/ノダ'？"
  },
  {
-  "index": 103,
-  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\4817bfc840242de47a39.wav",
-  "text": "ただしSE第3世代の電池85%以上は、在庫の約半分なの。",
-  "heard": "ただCSE第3世代の電池85%以上は 財庫の約半分なの",
-  "score": 0.923,
-  "kana": "タ'ダシ/エ'スイイ/ダイサンセ'ダイノ/デ'ン_チ/ハチジュウゴパアセ'ント/イ'ジョオワ、ザイコノ'/ヤ'_ク/ハンブ'ンナノ"
- },
- {
-  "index": 104,
-  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\a826b3fe25ce4499aab0.wav",
-  "text": "電池が弱い個体を引いて交換すると、約1.6万円になって逆転するよ。",
-  "heard": "電池が弱い個体を引いて交換すると約1.6万円になって逆転するよ",
-  "score": 1.0,
-  "kana": "デ'ンチガ/ヨワ'イ/コタイオ'/ヒイテ'/コオカン'/スルト'、ヤ'ク/イッテンロクマン'エンニ/ナ'ッテ/ギャ_クテン'/スルヨ'"
- },
- {
   "index": 105,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\31cd61fc426be7d9c1a6.wav",
+  "text": "安さではね。でも今日の勝負は、どっちが長く使えるか。",
+  "heard": "やっさではね、でも今日の勝負はどっちが長く使えるか",
+  "score": 0.936,
+  "kana": "ヤス'サデワネ、デ'モ/キョ'オノ/ショ'オブワ、ド'ッチガ/ナガ'_クツカエルカ"
+ },
+ {
+  "index": 106,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\18ab49e302c35af50ec9.wav",
+  "text": "SE第3世代は見込みで約2.8年、Pixel 8は約3.8年あるの。",
+  "heard": "SE第三世代は見込みで約2.8年GIXEL8は約3.8年あるの",
+  "score": 0.931,
+  "kana": "エ'スイイ/ダイサンセ'ダイワ/ミコミデ'/ヤ'ク/ニ'イテン/ハチ'ネン、ピ'_クセル/ハチワ'/ヤ'_ク/サンテンハチ'ネン/ア'ルノ"
+ },
+ {
+  "index": 107,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\a4f93825d5df853e1a18.wav",
   "text": "しかも、Pixel 8の年数は公式の保証なのだ。",
   "heard": "しかも、ピクセル8の年数は公式の保証なのだ",
@@ -840,7 +856,7 @@
   "kana": "_シカ'モ、ピ'_クセル/ハチ'/ノ'/ネンス'ウワ/コオ_シキノ'/ホショオナ'/ノダ'"
  },
  {
-  "index": 106,
+  "index": 108,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\2d0c3bc1854f2c68630c.wav",
   "text": "そう。長く使える優勝は、Pixel 8だね。",
   "heard": "そう、長く使える優勝は、キクセ8だね",
@@ -848,7 +864,7 @@
   "kana": "ソオ'、ナガ'_クツカエル/ユウショオワ'、ピ'_クセル/ハチ'ダネ"
  },
  {
-  "index": 107,
+  "index": 109,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\6b9cca620b7688de5c0e.wav",
   "text": "小さいiPhoneでいい人は、電池85%以上のSE第3世代が安いのだ！",
   "heard": "小さいiPhoneでいい人は、電池85%以上のSE第三世代が安いのだ",
@@ -856,7 +872,7 @@
   "kana": "チイサ'イ/アイフォ'ンデ/イ'イ/_ヒトワ'、デ'ン_チ/ハチジュウゴパアセ'ント/イ'ジョオノ/エ'スイイ/ダイサンセ'ダイガ/ヤス'イ/ノダ'"
  },
  {
-  "index": 108,
+  "index": 110,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\149d632a844310cf6318.wav",
   "text": "実は見てくれている人の9割以上が、まだチャンネル登録していないんだ。",
   "heard": "実は見てくれている人の9割以上がまだチャンネル登録していないんだ",
@@ -864,7 +880,7 @@
   "kana": "ジツ'ワ/ミ'テ/クレテ'/イル'/_ヒトノ'/キュウ'ワリ/イ'ジョオガ、マ'ダ/チャンネルト'オロク_シテ/イナイ'/ン'ダ"
  },
  {
-  "index": 109,
+  "index": 111,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\5e904d9e0ee421044f3c.wav",
   "text": "こんなに役に立つのに、なのだ！？ここで登録していってほしいのだ！",
   "heard": "こんなに役に立つのに、なのだ!ここで登録していってほしいのだ!",
@@ -872,7 +888,7 @@
   "kana": "コンナニ'/ヤ'クニタツノニ、ナ'/ノダ'？、ココデ'/トオロク_シテ'/イッテホシイ'/ノダ'"
  },
  {
-  "index": 110,
+  "index": 112,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\2afcfeddaf48c5df6395.wav",
   "text": "今日の勝ち抜き戦を見て、ぼくはこれに決めたのだ！",
   "heard": "今日の勝ち抜き戦を見て、僕はこれに決めたのだ",
@@ -880,7 +896,7 @@
   "kana": "キョ'オノ/カチヌキ'センオ/ミ'テ、ボ'クワ/コレニ'/キメタ'/ノダ'"
  },
  {
-  "index": 111,
+  "index": 113,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\12e43dab69d57d3f6f85.wav",
   "text": "どれにするの？",
   "heard": "どれにするの?",
@@ -888,7 +904,7 @@
   "kana": "ド'レニ/スル'ノ？"
  },
  {
-  "index": 112,
+  "index": 114,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\1369b13d05cb2ed80c34.wav",
   "text": "Pixel 8にするのだ！2030年まで使えるのが決め手なのだ！",
   "heard": "ピクセル8にするのが、2030年まで使えるのが決めてなのだ",
@@ -896,7 +912,7 @@
   "kana": "ピ'_クセル/ハチ'ニスル/ノダ'、ニセンサンジュウ'ネンマデ/_ツカエ'ル/ノガ'/キメテナ'/ノダ'"
  },
  {
-  "index": 113,
+  "index": 115,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\ac573b5cb42017e89a03.wav",
   "text": "iPhoneのままなら、13かSE第3世代を、電池85%以上で選んでね。",
   "heard": "iPhoneのままなら13回水位第3世代を電池85%以上で選んでね",
@@ -904,7 +920,7 @@
   "kana": "アイフォ'ンノ/ママ'ナラ、ジュウサンカ'/エ'スイイ/ダイサンセ'ダイオ、デ'ン_チ/ハチジュウゴパアセ'ント/イ'ジョオデ/エラ'ンデネ"
  },
  {
-  "index": 114,
+  "index": 116,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\1608b36878701c8418d2.wav",
   "text": "電池の割合や店ごとの値段は、概要欄のサイトで見られるよ。",
   "heard": "レンチの割合や見せ事の値段は、概要欄のサイトで見られるよ",
@@ -912,7 +928,7 @@
   "kana": "デ'ンチノ/ワリアイヤ'/ミセゴトノ'/ネダンワ'、ガイヨオ'ランノ/サイトデ'/ミラレ'ルヨ"
  },
  {
-  "index": 115,
+  "index": 117,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\506d9771369b76618d5d.wav",
   "text": "みんなの今のスマホの機種名と、何年使っているかをコメントしてほしいのだ！",
   "heard": "みんなの今のスマホの機種名と何年使っているかをコメントしてほしいのだ",
@@ -920,7 +936,7 @@
   "kana": "ミンナ'ノ/イ'マノ/スマホノ'/_キシュ'メエト、ナン'ネン/_ツカッテ'/イル'カオ/コメント'/_シテホシイ'/ノダ'"
  },
  {
-  "index": 116,
+  "index": 118,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\37b3dbe043796d9ad849.wav",
   "text": "参考になったら高評価もよろしく。",
   "heard": "参考になったら高評価もよろしく",
@@ -928,7 +944,7 @@
   "kana": "サンコオニ'/ナ'ッタラ/コオヒョ'オカモ/ヨロ_シク'"
  },
  {
-  "index": 117,
+  "index": 119,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\39ea2c06f1d865e5537f.wav",
   "text": "Androidに決めた人は、「安い中古Android、買っていい4台」も見てね。",
   "heard": "アンドロイドに着ねた人は、安い中古アンドロイド、勝手にイオンラインも見てね!",
@@ -936,7 +952,7 @@
   "kana": "アンドロ'イドニ/キメタ'/_ヒトワ'、ヤス'イ/チュウコアンドロ'イド、カッテイイ'/ヨン'ダイ、モ'/ミ'テネ"
  },
  {
-  "index": 118,
+  "index": 120,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\f5f39e77fc3a17329345.wav",
   "text": "チャンネル登録も待ってるよ。",
   "heard": "チャンネル登録も待ってるよ",
@@ -944,7 +960,7 @@
   "kana": "チャンネルト'オロクモ/マッテ'ルヨ"
  },
  {
-  "index": 119,
+  "index": 121,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\4c172d1341f07c73fa9f.wav",
   "text": "最後に、今日の一句なのだ！",
   "heard": "最後に今日のイッグなのだ",
@@ -952,7 +968,7 @@
   "kana": "サ'イゴニ、キョ'オノ/イ'ックナ/ノダ'"
  },
  {
-  "index": 120,
+  "index": 122,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\bd95fcee2fb6a4b4122f.wav",
   "text": "値札より……、あと何年かで……、割ってみよ！",
   "heard": "寝ふだより、あと何年かで割ってみよう",
@@ -960,7 +976,7 @@
   "kana": "ネフダヨ'リ、ア'ト/ナン'ネンカデ、ワッテ'/ミ'ヨ"
  },
  {
-  "index": 121,
+  "index": 123,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\f41925457c58999080a8.wav",
   "text": "割り算は、アーシに任せてね！",
   "heard": "アリさんはアーシに任せてね",
