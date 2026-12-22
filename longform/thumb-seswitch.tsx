@@ -150,7 +150,7 @@ const s3 = (
 const s4 = (
   <Frame bg={DARK}>
     <Layer name="s4" />
-    <RightArrow x={882} y={288} w={156} h={104} />
+    <RightArrow x={882} y={335} w={156} h={104} />
     <T x={EDGE + 6} y={56}><SmoothOutline text="SE2, 3 乗り換え先は？" size={104} color={WHITE} edge={BLACK} w={9} spacing={-8} shadow="0px 0px 18px rgba(255,255,255,0.58), 0px 4px 14px rgba(255,255,255,0.45)" /></T>
     <T x={EDGE + 6} y={188}><SmoothOutline text="ボタンなし" size={146} color={YELLOW} edge={BLACK} w={10} spacing={-11} shadow="0px 0px 18px rgba(255,255,255,0.58), 0px 4px 14px rgba(255,255,255,0.45)" /></T>
     <T x={EDGE + 8} y={356}><SmoothOutline text="困る3つ" size={162} color={YELLOW} edge={BLACK} w={10} spacing={-10} shadow="0px 0px 18px rgba(255,255,255,0.58), 0px 4px 14px rgba(255,255,255,0.45)" /></T>
