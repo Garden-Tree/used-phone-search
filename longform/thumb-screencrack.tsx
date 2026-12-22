@@ -2,7 +2,7 @@
  * 横動画 2026-12-23-iphone-screen-crack のサムネ3案（要素1点だけ変える A/B）。
  *   SC1: 数字比較（白 12の画面修理／黄 4.6万円／白札に赤 本体は3.6万円）
  *   SC2: 問い（白 iPhone12／黄 直す？買い替え？／白札に赤 修理4.6万円）
- *   SC3: 結論（白 12は売って／黄 13に乗り換え／白札に赤 差 約2,300円）
+ *   SC3: 結論（白 12は売って／黄 13に乗り換え／白札に赤 差 約600円）
  *   実行: NODE_PATH=$(pwd)/node_modules npx tsx --tsconfig .claude/tsconfig.longform.json longform/thumb-screencrack.tsx [--check <dir>]
  * 写真: iPhone 12 背面（Thai Nguyen / Unsplash License）。assets/12buy-layers/12b-big.png を再利用（assets/stock-photo/SOURCES.md 参照）。
  */
@@ -79,7 +79,7 @@ const sc3 = (
     {P}
     <T x={EDGE + 6} y={50}><Outlined text="12は売って" size={140} color={WHITE} w={7} spacing={-5} /></T>
     <T x={EDGE + 8} y={215}><Outlined text="13に乗り換え" size={160} color={YELLOW} w={10} spacing={-9} /></T>
-    <Tag x={EDGE} y={450} text="差 約2,300円" size={120} color={RED} pad={24} spacing={-6} />
+    <Tag x={EDGE} y={450} text="差 約600円" size={120} color={RED} pad={24} spacing={-6} />
   </Frame>
 );
 

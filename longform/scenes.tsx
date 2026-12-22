@@ -1138,6 +1138,31 @@ function Versus({ s, t, reveal }: { s: VersusScene; t: number; reveal: Record<st
     const img = c.src ? loadImage(c.src) : null;
     const imgH = img ? Math.round(areaH * 0.22) : 0;
     const imgW = img ? Math.round((img.w * imgH) / img.h) : 0;
+    if (c.art && img) {
+      // 絵と札（12/22 ユーザー「文字を減らして、バッジや図で」）
+      const ah = Math.round((areaH - 36) * 0.72), aw = Math.round((img.w * ah) / img.h);
+      const bw = cardW - aw - 90;
+      // 札の文字の大きさは、いちばん長い札に合わせてそろえる
+      const fs = Math.min(...(c.details ?? []).map((d) => fit(typeof d === "string" ? d : d.text, bw - 60, cap(46), MIN_FONT + 4, "絵の札")));
+      return (
+        <div style={{ ...col, width: cardW, height: areaH - 36, alignItems: "center", justifyContent: "center", background: C.rowAlt, border: `4px solid ${C.line}`, borderRadius: 28, opacity: p, ...bump(s, `item:${i}`) }}>
+          <div style={{ display: "flex", fontSize: fit(c.title, cardW - 60, cap(56), MIN_FONT, "2択の題"), fontWeight: 900, color: C.ink, whiteSpace: "nowrap" }}>{c.title}</div>
+          <div style={{ ...row, marginTop: 14, alignItems: "center" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+            <img src={img.src} width={aw} height={ah} style={{ width: aw, height: ah }} />
+            <div style={{ ...col, width: bw, marginLeft: 30, gap: 22, alignItems: "flex-start" }}>
+              {c.sub ? <div style={{ display: "flex", fontSize: cap(40), fontWeight: 700, color: C.sub }}>{c.sub}</div> : null}
+              {(c.details ?? []).map((d, k) => {
+                const item: Exclude<typeof d, string> = typeof d === "string" ? { text: d } : d;
+                const dKey = `detail:${side}:${k}`;
+                const bg = item.red ? C.red : item.ok ? SITE.safe : C.bar;
+                return <div key={k} style={{ display: "flex", padding: "10px 24px", borderRadius: 16, background: bg, color: C.white, fontSize: fs, fontWeight: 900, whiteSpace: "nowrap", opacity: item.cue ? shown(reveal, dKey, t) : 1, ...bump(s, dKey) }}>{item.text}</div>;
+              })}
+            </div>
+          </div>
+        </div>
+      );
+    }
     return (
       <div style={{ ...col, position: "relative", width: cardW, height: areaH - 36, alignItems: "center", justifyContent: "center", paddingTop: c.crosses?.length ? 10 : 56, background: won ? "#FFF5F5" : C.rowAlt, border: `4px solid ${won ? C.red : C.line}`, boxShadow: won ? `0 0 0 6px ${C.red}` : "none", borderRadius: 28, opacity: p * (lost ? 0.55 : 1), ...bump(s, `item:${i}`) }}>
         {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
