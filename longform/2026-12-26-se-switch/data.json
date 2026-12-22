@@ -197,32 +197,28 @@
           "title": "iPhone 12",
           "value": "縦向きのみ",
           "sub": "マスクはOK",
-          "cue": "12からは",
-          "crosses": [
-            {
-              "text": "横向き顔認証",
-              "cue": "横向きでも顔で"
-            }
-          ],
           "details": [
             {
               "text": "寝転がると縦に持ち直し",
               "cue": "縦に持ち直す",
               "red": true
             }
-          ]
+          ],
+          "valueCue": "横向きでも顔で",
+          "valueHide": "横向きは？"
         },
         "right": {
           "title": "13 以降",
           "value": "横向きもOK",
           "sub": "マスクもOK",
-          "cue": "13から",
           "details": [
             {
               "text": "布団で横向きでも開く",
               "cue": "横向きでも顔で"
             }
-          ]
+          ],
+          "valueCue": "横向きでも顔で",
+          "valueHide": "横向きは？"
         },
         "win": {
           "side": "right",
@@ -682,7 +678,7 @@
           },
           {
             "text": "指紋（Touch ID）は戻らない点に注意",
-            "accent": "指紋は戻らない",
+            "accent": "戻らない",
             "cue": "それは戻らない",
             "color": "red",
             "dur": 5.5

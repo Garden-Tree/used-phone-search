@@ -1277,11 +1277,13 @@ function Lineup({ s, t, reveal }: { s: LineupScene; t: number; reveal: Record<st
 /** 要点コールアウト札（12/22〜・ポジティブクライム流）: 現在表示中の callout の添字（なければ -1） */
 export function calloutAt(ch: TimelineChapter, local: number): number {
   const list = ch.scene.callouts;
+  // 書き出し（instant）の reveal は ±1000 に置き換わっている。消える時刻の計算には元の秒（revealRaw）を使う
+  const at = (ch.scene as { revealRaw?: Record<string, number> }).revealRaw ?? ch.scene.reveal;
   if (!list?.length) return -1;
   for (let k = 0; k < list.length; k++) {
-    const t0 = ch.scene.reveal[`callout:${k}`];
+    const t0 = at[`callout:${k}`];
     if (t0 === undefined) continue;
-    const nextT0 = k + 1 < list.length ? ch.scene.reveal[`callout:${k + 1}`] : undefined;
+    const nextT0 = k + 1 < list.length ? at[`callout:${k + 1}`] : undefined;
     const t1 = Math.min(nextT0 !== undefined && nextT0 > t0 ? nextT0 : Infinity, t0 + (list[k].dur ?? 5.0));
     if (local >= t0 - 0.002 && local < t1) return k;
   }
