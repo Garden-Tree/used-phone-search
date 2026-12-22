@@ -266,6 +266,16 @@ function resolveReveal(scene: SceneData, lines: TimelineLine[], chStart: number,
   // problems は say（台詞の中の言葉）があれば、その位置まで遅らせる＝同じ台詞に2項目あっても上から順に出る（12/9）
   if (scene.type === "problems") scene.items.forEach((it, i) => { const sy = (it as { say?: string }).say; if (sy) words[`item:${i}`] = sy; find(`item:${i}`, it.cue); });
   if (scene.type === "years") { scene.rows.forEach((r, i) => find(`item:${i}`, r.cue)); words.sweep = scene.sweep ?? null; find("sweep", scene.sweep); if (scene.divider?.cue) find("divider", scene.divider.cue); }
+  if (scene.type === "overlap") scene.others.forEach((o, i) => {
+    find(`item:${i}`, o.cue);
+    if (o.screenCue) find(`screen:${i}`, o.screenCue);
+    o.lines.forEach((l, k) => find(`line:${i}:${k}`, l.cue ?? o.cue));
+  });
+  if (scene.type === "until") {
+    scene.rows.forEach((r, i) => { find(`item:${i}`, r.cue); if (r.chip) find(`chip:${i}`, r.chipCue ?? r.cue); });
+    if (scene.gain) { words.gain = scene.gain.say ?? null; find("gain", scene.gain.cue); }
+    if (scene.same) find("same", scene.same.cue);
+  }
   if (scene.type === "costs") { scene.items.forEach((it, i) => find(`item:${i}`, it.cue)); if (scene.diff) { words.diff = scene.diff.cue ?? null; find("diff", scene.diff.cue); } }
   if (scene.type === "checklist") scene.items.forEach((it, i) => { if (it.checkCue) { words[`check:${i}`] = null; find(`check:${i}`, it.checkCue); } });
   // 横棒の差の札（12/17・それまで at を手で入れていた）

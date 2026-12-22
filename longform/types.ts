@@ -230,7 +230,31 @@ export type LineupScene = {
   style?: "plain" | "tab" | "steps" | "rows";
   note?: string;
 };
-export type SceneData = (BigNumberScene | BarsScene | PairsScene | TableScene | ChecklistScene | PhotoScene | EndScreenScene | GaugesScene | ScreenScene | VersusScene | LineupScene | TrendScene | FlowScene | ProblemsScene | CostsScene | YearsScene) & SceneExtras;
+/** 大きさを重ねる（12/22〜）: 下と左をそろえて base（灰色の本体）に other の輪郭を実物の比率で重ねる。cue で横から滑り込む。寸法は mm */
+export type OverlapPhone = { label: string; w: number; h: number; screen: { w: number; h: number }; home?: boolean };
+export type OverlapScene = {
+  type: "overlap";
+  heading: string;
+  base: OverlapPhone & { sub?: string };
+  others: (OverlapPhone & { cue?: string; /** 画面の範囲を塗る台詞 */ screenCue?: string; lines: { text: string; cue?: string }[] })[];
+  note?: string;
+};
+/** いつまで使えるかの年表（12/22〜）: 発売から今日までの濃い帯は最初から出し、cue で見込みの年まで薄い帯が伸びる。open は終わりの年を言わない（右端で薄れる） */
+export type UntilScene = {
+  type: "until";
+  heading: string;
+  start: number;
+  end: number;
+  today: number;
+  rows: { label: string; chip?: string; chipCue?: string; from: number; to: number; open?: boolean; text: string; cue?: string; pick?: boolean }[];
+  /** 行の右に「あと何年延びるか」の矢印 */
+  gain?: { row: number; to: number; label: string; cue?: string; say?: string };
+  /** 続いた2行の終わりをくくる札（同じ） */
+  same?: { from: number; to: number; label: string; cue?: string };
+  note?: string;
+};
+
+export type SceneData = (BigNumberScene | BarsScene | PairsScene | TableScene | ChecklistScene | PhotoScene | EndScreenScene | GaugesScene | ScreenScene | VersusScene | LineupScene | TrendScene | FlowScene | ProblemsScene | CostsScene | YearsScene | OverlapScene | UntilScene) & SceneExtras;
 
 export type LongData = {
   date: string;

@@ -32,13 +32,13 @@
       "credit": "BGM: パステルハウス by かずち（OpenTracks）"
     },
     {
-      "from": 8,
+      "from": 9,
       "file": "longform/assets/sound/nichiyou-no-gogo.mp3",
       "vol": 0.091,
       "credit": "BGM: 日曜の午後 by KK（OpenTracks）"
     },
     {
-      "from": 14,
+      "from": 15,
       "file": "longform/assets/sound/morning-loop.mp3",
       "vol": 0.046,
       "credit": "BGM: Morning by しゃろう（OpenTracks）"
@@ -204,53 +204,107 @@
       }
     },
     {
-      "title": "大きさ：13 miniはSEより小さい",
+      "title": "Apple PayとSuica：お店と改札",
       "scene": {
         "type": "table",
-        "heading": "大きさと重さ",
+        "heading": "お店と改札では？",
         "columns": [
-          "機種",
-          "画面",
-          "高さ×幅 mm",
-          "重さ"
+          "場面",
+          "SE",
+          "ボタンなし"
         ],
         "large": true,
         "rows": [
           {
             "cells": [
-              "SE2・SE3",
-              "4.7型",
-              "138.4×67.3",
-              "148・144g"
+              "Apple Pay",
+              "指を当てる",
+              "横を2回押して顔"
             ],
-            "cue": "大きさは、どのくらい"
+            "cue": "お店で払うとき"
           },
           {
             "cells": [
-              "13 mini",
-              "5.4型",
-              "131.5×64.2",
-              "140g"
+              "Suica",
+              "かざすだけ",
+              "かざすだけ"
             ],
-            "cue": "13 miniは、SEより"
+            "cue": "エクスプレスカード"
+          }
+        ],
+        "emphasis": [
+          2
+        ]
+      }
+    },
+    {
+      "title": "大きさ：13 miniはSEより小さい",
+      "scene": {
+        "type": "overlap",
+        "heading": "SEに重ねて比較・実物の比率",
+        "base": {
+          "label": "SE2・SE3",
+          "sub": "4.7型",
+          "w": 67.3,
+          "h": 138.4,
+          "screen": {
+            "w": 58.5,
+            "h": 104.0
+          },
+          "home": true
+        },
+        "others": [
+          {
+            "label": "13 mini",
+            "w": 64.2,
+            "h": 131.5,
+            "screen": {
+              "w": 57.7,
+              "h": 125.0
+            },
+            "cue": "13 miniは、SEより",
+            "screenCue": "ホームボタンの場所まで",
+            "lines": [
+              {
+                "text": "高さ −7mm"
+              },
+              {
+                "text": "幅 −3mm"
+              },
+              {
+                "text": "画面 5.4型",
+                "cue": "小さいのに、画面は"
+              },
+              {
+                "text": "重さ −4〜8g",
+                "cue": "重さも25グラム"
+              }
+            ]
           },
           {
-            "cells": [
-              "13",
-              "6.1型",
-              "146.7×71.5",
-              "173g"
-            ],
-            "cue": "SEより1センチ"
-          },
-          {
-            "cells": [
-              "15",
-              "6.1型",
-              "147.6×71.6",
-              "171g"
-            ],
-            "cue": "SEより1センチ"
+            "label": "13・15",
+            "w": 71.5,
+            "h": 146.7,
+            "screen": {
+              "w": 64.6,
+              "h": 139.7
+            },
+            "cue": "SEより1センチ",
+            "lines": [
+              {
+                "text": "高さ ＋8〜9mm"
+              },
+              {
+                "text": "幅 ＋4mm"
+              },
+              {
+                "text": "画面 6.1型"
+              },
+              {
+                "text": "重さ ＋約25g",
+                "cue": "重さも25グラム"
+              }
+            ]
           }
         ]
       }
@@ -458,51 +512,61 @@
     {
       "title": "SE第3世代の人が、13だともったいない理由",
       "scene": {
-        "type": "table",
+        "type": "until",
         "heading": "iOSはいつまで？ 過去実績からの見込み",
-        "columns": [
-          "機種",
-          "チップ",
-          "見込み"
-        ],
-        "large": true,
+        "start": 2020,
+        "end": 2032,
+        "today": 2026.97,
         "rows": [
           {
-            "cells": [
-              "SE3",
-              "A15",
-              "2029年ごろ"
-            ],
-            "cue": "中のチップが同じ"
-          },
-          {
-            "cells": [
-              "13・13 mini",
-              "A15",
-              "2029年ごろ"
-            ],
-            "cue": "中のチップが同じ"
-          },
-          {
-            "cells": [
-              "15",
-              "A16",
-              "もっと先"
-            ],
-            "cue": "15のほうが合う"
-          },
-          {
-            "cells": [
-              "SE2",
-              "A13",
-              "2027年ごろ"
-            ],
+            "label": "SE2",
+            "chip": "A13",
+            "from": 2020.3,
+            "to": 2027.7,
+            "text": "2027年ごろまで",
             "cue": "第2世代はA13"
+          },
+          {
+            "label": "SE3",
+            "chip": "A15",
+            "chipCue": "中のチップが同じ",
+            "from": 2022.2,
+            "to": 2029.7,
+            "text": "2029年ごろまで",
+            "cue": "新しいiOSが来なくなる"
+          },
+          {
+            "label": "13・mini",
+            "chip": "A15",
+            "chipCue": "中のチップが同じ",
+            "from": 2021.7,
+            "to": 2029.7,
+            "text": "2029年ごろまで",
+            "cue": "新しいiOSが来なくなる"
+          },
+          {
+            "label": "15",
+            "chip": "A16",
+            "from": 2023.7,
+            "to": 2032,
+            "open": true,
+            "text": "もっと先",
+            "cue": "15のほうが合う"
           }
         ],
-        "emphasis": [
-          2
-        ]
+        "gain": {
+          "row": 0,
+          "to": 2029.7,
+          "label": "13で＋2年",
+          "cue": "第2世代はA13",
+          "say": "2年くらい延びる"
+        },
+        "same": {
+          "from": 1,
+          "to": 2,
+          "label": "同じ",
+          "cue": "使える年数は延びない"
+        }
       }
     },
     {

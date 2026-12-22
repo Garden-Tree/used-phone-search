@@ -16,7 +16,7 @@ import { ON_DARK, SITE } from "@/lib/brandColors";
 import { CHAPTER_LEAD, type Who } from "./script";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import type { BarsScene, BigNumberScene, ChecklistScene, EndScreenScene, GaugesScene, LineupScene, PairsScene, PhotoScene, ScreenScene, TableScene, VersusScene, TrendScene, FlowScene, ProblemsScene, CostsScene, YearsScene, Timeline, TimelineChapter } from "./types";
+import type { BarsScene, BigNumberScene, ChecklistScene, EndScreenScene, GaugesScene, LineupScene, PairsScene, PhotoScene, ScreenScene, TableScene, VersusScene, TrendScene, FlowScene, ProblemsScene, CostsScene, YearsScene, OverlapScene, UntilScene, Timeline, TimelineChapter } from "./types";
 
 export const W = 1920;
 export const H = 1080;
@@ -404,7 +404,7 @@ export function growPoints(tl: Timeline): number[] {
       for (let k = 0; k <= 200; k++) out.push(start + k * 0.1);
       continue;
     }
-    if (ch.scene.type !== "bars" && ch.scene.type !== "table" && ch.scene.type !== "gauges" && ch.scene.type !== "costs") continue;
+    if (ch.scene.type !== "bars" && ch.scene.type !== "table" && ch.scene.type !== "gauges" && ch.scene.type !== "costs" && ch.scene.type !== "overlap" && ch.scene.type !== "until") continue;
     for (const [k, r] of Object.entries(ch.scene.reveal)) {
       if (!k.startsWith("item:")) continue;
       const base = r > 0 ? ch.start + r : chapterShownAt(ch);
@@ -445,7 +445,7 @@ export function animAt(tl: Timeline, t: number): { items: Record<string, number>
     }
   }
   const grow: Record<string, number> = {};
-  if (ch.scene.type === "bars" || ch.scene.type === "pairs" || ch.scene.type === "table" || ch.scene.type === "gauges" || ch.scene.type === "costs") {
+  if (ch.scene.type === "bars" || ch.scene.type === "pairs" || ch.scene.type === "table" || ch.scene.type === "gauges" || ch.scene.type === "costs" || ch.scene.type === "overlap" || ch.scene.type === "until") {
     for (const [k, r] of Object.entries(ch.scene.reveal)) {
       if (!k.startsWith("item:")) continue;
       const base = r > 0 ? ch.start + r : chapterShownAt(ch);
@@ -745,7 +745,7 @@ function Table({ s, t, reveal }: { s: TableScene; t: number; reveal: Record<stri
   }
   const cellFont = Math.max(MIN_FONT, Math.min(s.large ? cap(64) : cap(44), need, Math.floor(rowH / 1.2)));
   const firstFont = s.large ? Math.max(cellFont, Math.min(cap(76), Math.floor((widths[0] - PADX * 2) / Math.max(...s.rows.map((r) => textEm(r.cells[0] || "　")))))) : cellFont;
-  const headFont = Math.min(...s.columns.map((c, j) => fit(c || "　", widths[j] - PADX * 2, cap(36), MIN_FONT, "表の見出し行")));
+  const headFont = Math.min(...s.columns.map((c, j) => fit(c || "　", widths[j] - PADX * 2, s.large ? Math.max(cap(36), Math.min(cellFont, Math.floor(rowH * 0.6))) : cap(36), MIN_FONT, "表の見出し行")));
   if (cellFont * 1.2 > rowH) report(`表の行が低すぎる（${s.rows.length}行・1行 ${rowH}px に ${cellFont}px の文字。行を減らす）`);
   return (
     <div style={{ ...col, width: INNER_W, height: "100%" }}>
@@ -1689,6 +1689,130 @@ function Years({ s, t, reveal }: { s: YearsScene; t: number; reveal: Record<stri
 }
 
 
+/** 大きさを重ねる（12/22〜）: 灰色の本体（base）に、色の輪郭（other）を下と左をそろえて重ねる。はみ出た分・足りない分が見える */
+const OVERLAP_COLORS = [C.red, C.barFill];
+const OVERLAP_FILLS = ["rgba(200,30,30,0.16)", "rgba(79,70,229,0.16)"];
+function Overlap({ s, t, reveal }: { s: OverlapScene; t: number; reveal: Record<string, number> }) {
+  const areaH = bodyH(s.heading, s.note);
+  const n = s.others.length, GAP = 40;
+  const panelW = Math.floor((INNER_W - GAP * (n - 1)) / n);
+  const all = [s.base, ...s.others];
+  const k = (areaH - 12) / Math.max(...all.map((p) => p.h)); // px / mm（全部の機種で同じ）
+  const maxW = Math.ceil(Math.max(...all.map((p) => p.w)) * k);
+  const LEFT = 8, textX = LEFT + maxW + 48, textW = panelW - textX;
+  const B = s.base;
+  const bw = Math.round(B.w * k), bh = Math.round(B.h * k), sw = Math.round(B.screen.w * k), sh = Math.round(B.screen.h * k);
+  const homeD = Math.round(11 * k), chin = (bh - sh) / 2;
+  const grow = (s as { grow?: Record<string, number> }).grow;
+  return (
+    <div style={{ ...col, width: INNER_W, height: "100%" }}>
+      <Heading text={s.heading} />
+      <div style={{ ...row, width: INNER_W, height: areaH, alignItems: "flex-start" }}>
+        {s.others.map((o, i) => {
+          const p = shown(reveal, `item:${i}`, t);
+          const g = grow?.[`item:${i}`] ?? 1;
+          const ow = Math.round(o.w * k), oh = Math.round(o.h * k);
+          const osw = Math.round(o.screen.w * k), osh = Math.round(o.screen.h * k);
+          const color = OVERLAP_COLORS[i % 2];
+          return (
+            <div key={i} style={{ display: "flex", position: "relative", width: panelW, height: areaH, marginLeft: i ? GAP : 0 }}>
+              <div style={{ display: "flex", position: "absolute", left: LEFT, top: areaH - 4 - bh, width: bw, height: bh, borderRadius: Math.round(10 * k), background: "#B6BFCC" }}>
+                <div style={{ ...col, position: "absolute", left: Math.round((bw - sw) / 2), top: Math.round(chin), width: sw, height: sh, background: "#EEF1F5", alignItems: "center", justifyContent: "center" }}>
+                  <div style={{ display: "flex", fontSize: Math.min(60, Math.floor((sw - 24) / textEm(B.label))), fontWeight: 900, color: C.sub, whiteSpace: "nowrap" }}>{B.label}</div>
+                  {B.sub ? <div style={{ display: "flex", fontSize: 44, fontWeight: 700, color: C.sub, whiteSpace: "nowrap" }}>{B.sub}</div> : null}
+                </div>
+                {B.home ? <div style={{ display: "flex", position: "absolute", left: Math.round((bw - homeD) / 2), top: Math.round(bh - chin / 2 - homeD / 2), width: homeD, height: homeD, borderRadius: 999, border: "5px solid #EEF1F5" }} /> : null}
+              </div>
+              {p > 0 ? (
+                <div style={{ display: "flex", position: "absolute", left: LEFT + Math.round((1 - g) * 260), top: areaH - 4 - oh, width: ow, height: oh, borderRadius: Math.round(11 * k), border: `8px solid ${color}`, opacity: p }}>
+                  {o.screenCue && shown(reveal, `screen:${i}`, t) > 0 ? <div style={{ display: "flex", position: "absolute", left: Math.round((ow - osw) / 2) - 8, top: Math.round((oh - osh) / 2) - 8, width: osw, height: osh, borderRadius: Math.round(8 * k), background: OVERLAP_FILLS[i % 2] }} /> : null}
+                </div>
+              ) : null}
+              <div style={{ ...col, position: "absolute", left: textX, top: 0, width: textW, height: areaH, justifyContent: "center" }}>
+                <div style={{ display: "flex", marginBottom: 20, fontSize: fit(o.label, textW, 104, MIN_FONT, "重ねる機種名"), fontWeight: 900, color, lineHeight: 1.2, whiteSpace: "nowrap", opacity: p }}>{o.label}</div>
+                {o.lines.map((l, j) => (
+                  <div key={j} style={{ display: "flex", marginBottom: 14, fontSize: fit(l.text, textW, 68, MIN_FONT, "重ねる機種の行"), fontWeight: 900, color: C.ink, lineHeight: 1.25, whiteSpace: "nowrap", opacity: shown(reveal, `line:${i}:${j}`, t), ...bump(s, `line:${i}:${j}`) }}>{l.text}</div>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <Note text={s.note} />
+    </div>
+  );
+}
+
+/** いつまで使えるかの年表（12/22〜） */
+function Until({ s, t, reveal }: { s: UntilScene; t: number; reveal: Record<string, number> }) {
+  const areaH = bodyH(s.heading, s.note);
+  const LABEL = 420, TOP = 58, AXIS = 60;
+  const chartW = INNER_W - LABEL;
+  const rowH = Math.floor((areaH - TOP - AXIS) / s.rows.length);
+  const barH = Math.round(rowH * 0.62);
+  const xOf = (y: number) => Math.round(LABEL + (chartW * (y - s.start)) / (s.end - s.start));
+  const years = Array.from({ length: Math.floor(s.end - s.start) }, (_, i) => Math.ceil(s.start) + i);
+  const yearW = chartW / (s.end - s.start);
+  const grow = (s as { grow?: Record<string, number> }).grow;
+  const xNow = xOf(s.today);
+  const barTop = (i: number) => TOP + i * rowH + Math.round((rowH - barH) / 2);
+  const inFont = Math.min(56, ...s.rows.map((r) => Math.floor((xNow - xOf(r.from) - 36) / textEm(r.text))));
+  if (inFont < MIN_FONT) report(`年表の帯の文字が ${inFont}px になる（最小 ${MIN_FONT}px）`);
+  const gainP = s.gain ? shown(reveal, "gain", t) : 0, sameP = s.same ? shown(reveal, "same", t) : 0;
+  return (
+    <div style={{ ...col, width: INNER_W, height: "100%" }}>
+      <Heading text={s.heading} />
+      <div style={{ display: "flex", position: "relative", width: INNER_W, height: areaH }}>
+        {years.map((y, i) => (
+          <div key={y} style={{ display: "flex", position: "absolute", left: xOf(y), top: TOP, width: Math.ceil(yearW), height: areaH - TOP - AXIS, background: i % 2 ? C.white : C.rowAlt }} />
+        ))}
+        {years.map((y) => (
+          <div key={`l${y}`} style={{ display: "flex", position: "absolute", left: xOf(y), top: areaH - AXIS + 4, width: Math.round(yearW), justifyContent: "center", fontSize: MIN_FONT, fontWeight: 700, color: C.sub }}>{String(y)}</div>
+        ))}
+        {s.rows.map((r, i) => {
+          const p = shown(reveal, `item:${i}`, t);
+          const g = p > 0 ? grow?.[`item:${i}`] ?? 1 : 0;
+          const x0 = xOf(r.from), x1 = r.open ? INNER_W : xOf(r.to);
+          const main = r.pick ? C.red : C.barFill;
+          return (
+            <div key={i} style={{ display: "flex", position: "absolute", left: 0, top: 0, width: INNER_W, height: areaH }}>
+              <div style={{ ...col, position: "absolute", left: 0, top: TOP + i * rowH, width: LABEL - 16, height: rowH, justifyContent: "center" }}>
+                <div style={{ ...row }}>
+                  <div style={{ display: "flex", fontSize: fit(r.label, r.chip ? LABEL - 146 : LABEL - 20, 72, MIN_FONT, "年表の機種名"), fontWeight: 900, color: C.ink, whiteSpace: "nowrap", lineHeight: 1.15 }}>{r.label}</div>
+                  {r.chip ? <div style={{ display: "flex", marginLeft: 14, padding: "4px 16px", borderRadius: 12, background: C.bar, color: C.white, fontSize: 40, fontWeight: 900, whiteSpace: "nowrap", opacity: shown(reveal, `chip:${i}`, t), ...bump(s, `chip:${i}`) }}>{r.chip}</div> : null}
+                </div>
+              </div>
+              {g > 0 ? <div style={{ display: "flex", position: "absolute", left: xNow - 2, top: barTop(i), width: Math.max(4, Math.round((x1 - xNow) * g)), height: barH, borderRadius: r.open ? 0 : "0 12px 12px 0", background: r.open ? "linear-gradient(90deg, #A5B4FC 0%, #A5B4FC 55%, rgba(165,180,252,0) 100%)" : r.pick ? "#FCA5A5" : "#A5B4FC" }} /> : null}
+              <div style={{ display: "flex", position: "absolute", left: x0, top: barTop(i), width: xNow - x0, height: barH, borderRadius: "12px 0 0 12px", background: main, alignItems: "center", justifyContent: "flex-end", paddingRight: 18, fontSize: inFont, fontWeight: 900, color: C.white, whiteSpace: "nowrap" }}>{p > 0 ? r.text : ""}</div>
+            </div>
+          );
+        })}
+        <div style={{ display: "flex", position: "absolute", left: xNow - 4, top: TOP - 8, width: 8, height: areaH - TOP - AXIS + 8, background: "#F4B400" }} />
+        <div style={{ display: "flex", position: "absolute", left: xNow - 50, top: 0, width: 100, height: 52, alignItems: "center", justifyContent: "center", borderRadius: 999, background: "#F4B400", color: C.ink, fontSize: 36, fontWeight: 900 }}>今</div>
+        {s.gain && gainP > 0 ? (() => {
+          const xa = xOf(s.rows[s.gain.row].to) + 6, w = xOf(s.gain.to) - xa, y = barTop(s.gain.row);
+          return (
+            <div style={{ display: "flex", position: "absolute", left: xa, top: y, width: INNER_W - xa, height: barH, alignItems: "center", opacity: gainP, ...bump(s, "gain") }}>
+              <div style={{ display: "flex", width: w, height: barH, border: `6px dashed ${C.red}`, borderRadius: 12 }} />
+              <div style={{ display: "flex", marginLeft: 16, fontSize: Math.min(64, Math.floor((INNER_W - xa - w - 20) / textEm(s.gain.label))), fontWeight: 900, color: C.red, whiteSpace: "nowrap" }}>{s.gain.label}</div>
+            </div>
+          );
+        })() : null}
+        {s.same && sameP > 0 ? (() => {
+          const x = xOf(s.rows[s.same.from].to) + 14, y = barTop(s.same.from), h = barTop(s.same.to) + barH - y;
+          return (
+            <div style={{ ...row, position: "absolute", left: x, top: y, width: INNER_W - x, height: h, opacity: sameP, ...bump(s, "same") }}>
+              <div style={{ display: "flex", width: 24, height: h, borderTop: `8px solid ${C.red}`, borderRight: `8px solid ${C.red}`, borderBottom: `8px solid ${C.red}` }} />
+              <div style={{ display: "flex", marginLeft: 16, fontSize: Math.min(64, Math.floor((INNER_W - x - 44) / textEm(s.same.label))), fontWeight: 900, color: C.red, whiteSpace: "nowrap" }}>{s.same.label}</div>
+            </div>
+          );
+        })() : null}
+      </div>
+      <Note text={s.note} />
+    </div>
+  );
+}
+
 /* ---------- 11/28 デザインの案（積み上げ・並べる） ---------- */
 const costNet = (it: CostsScene["items"][number]) => it.parts.reduce((a, p) => a + (p.minus ? -p.value : p.value), 0);
 const costGross = (it: CostsScene["items"][number]) => it.parts.filter((p) => !p.minus).reduce((a, p) => a + p.value, 0);
@@ -2097,6 +2221,10 @@ function SceneBody({ ch, t }: { ch: TimelineChapter; t: number }) {
       return s.style === "net" ? <CostsNet s={s} t={t} reveal={reveal} /> : s.style === "rows" ? <CostsRows s={s} t={t} reveal={reveal} /> : s.style === "cards" ? <CostsCards s={s} t={t} reveal={reveal} /> : s.style === "stack" ? <Costs s={s} t={t} reveal={reveal} /> : <CostsRows s={s} t={t} reveal={reveal} />;
     case "years":
       return <Years s={s} t={t} reveal={reveal} />;
+    case "overlap":
+      return <Overlap s={s} t={t} reveal={reveal} />;
+    case "until":
+      return <Until s={s} t={t} reveal={reveal} />;
   }
 }
 
