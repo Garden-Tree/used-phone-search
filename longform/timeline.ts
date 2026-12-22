@@ -250,6 +250,7 @@ function resolveReveal(scene: SceneData, lines: TimelineLine[], chStart: number,
   if (scene.source) { words.source = scene.source.cue ?? null; find("source", scene.source.cue); }
   if (scene.think) { words.think = scene.think.cue ?? null; find("think", scene.think.cue); }
   if (scene.stamp) { words.stamp = scene.stamp.cue ?? null; find("stamp", scene.stamp.cue); }
+  (scene.callouts ?? []).forEach((c, k) => { words[`callout:${k}`] = null; find(`callout:${k}`, c.cue); });
   if (scene.type === "versus") {
     find("item:0", scene.left.cue);
     find("item:1", scene.right.cue);

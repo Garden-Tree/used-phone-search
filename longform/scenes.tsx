@@ -1274,20 +1274,72 @@ function Lineup({ s, t, reveal }: { s: LineupScene; t: number; reveal: Record<st
   );
 }
 
-/** カードの上に重ねるもの（11/27〜）: 出典カード（右下）・はんこ（右上に斜め） */
+/** 要点コールアウト札（12/22〜・ポジティブクライム流）: 現在表示中の callout の添字（なければ -1） */
+export function calloutAt(ch: TimelineChapter, local: number): number {
+  const list = ch.scene.callouts;
+  if (!list?.length) return -1;
+  for (let k = 0; k < list.length; k++) {
+    const t0 = ch.scene.reveal[`callout:${k}`];
+    if (t0 === undefined) continue;
+    const nextT0 = k + 1 < list.length ? ch.scene.reveal[`callout:${k + 1}`] : undefined;
+    const t1 = Math.min(nextT0 !== undefined && nextT0 > t0 ? nextT0 : Infinity, t0 + (list[k].dur ?? 5.0));
+    if (local >= t0 - 0.002 && local < t1) return k;
+  }
+  return -1;
+}
+
+/** 一時漫画風リアクション札（12/22〜・xsEbMZH9d_g 流）: 驚き・重要ツッコミの台詞の頭 REACT_SEC 秒だけ出す */
+export const REACT_SEC = 1.1;
+export function reactAt(ch: TimelineChapter, local: number): { who: Who; text: string } | null {
+  for (const l of ch.lines) {
+    const dt = local - (l.start - ch.start);
+    if (dt < -0.002 || dt >= REACT_SEC) continue;
+    if (l.text.includes("！？")) return { who: l.who, text: "！？" };
+    if (/(逆転|もったいない|高いのだ！|小さいのに|延びない|同じなのだ|答えが逆)/.test(l.text)) return { who: l.who, text: "ドン！" };
+  }
+  return null;
+}
+
+/** カードの上に重ねるもの（11/27〜）: 出典カード（右下）・はんこ（右上に斜め）・要点コールアウト札（下部中央） */
 function Overlays({ ch, t }: { ch: TimelineChapter; t: number }) {
   const s = ch.scene as typeof ch.scene & { pulse?: Record<string, number> };
   const r = s.reveal;
   const src = s.source && r.source !== undefined && t >= r.source ? s.source : null;
   const stp = s.stamp && r.stamp !== undefined && t >= r.stamp ? s.stamp : null;
+  const coIdx = calloutAt(ch, t);
+  const co = coIdx >= 0 ? s.callouts![coIdx] : null;
   const sk = s.pulse?.stamp;
   // はんこ: 大きく出て 0.27 秒で押される（2.2 倍 → 1 倍）
   const stampScale = sk === undefined ? 1 : 2.2 - 1.2 * easeOut(Math.min(1, sk / 8));
   const srcK = s.pulse?.source;
   const srcDy = srcK === undefined ? 0 : Math.round(40 * (1 - easeOut(Math.min(1, srcK / 8))));
-  if (!src && !stp) return null;
+  const coK = coIdx >= 0 ? s.pulse?.[`callout:${coIdx}`] : undefined;
+  const coScale = coK === undefined ? 1 : 0.88 + 0.12 * easeOut(Math.min(1, coK / 6));
+  if (!src && !stp && !co) return null;
+  const coBorder = co?.color === "cyan" ? "#38BDF8" : co?.color === "red" ? "#EF4444" : "#F59E0B";
+  const coAccent = co?.color === "cyan" ? "#7DD3FC" : co?.color === "red" ? "#FCA5A5" : "#FDE047";
   return (
     <div style={{ display: "flex", position: "absolute", left: 0, top: 0, width: CARD.w, height: CARD.h }}>
+      {co ? (() => {
+        const idx = co.accent ? co.text.indexOf(co.accent) : -1;
+        const parts = idx >= 0 && co.accent
+          ? [
+              { s: co.text.slice(0, idx), hi: false },
+              { s: co.accent, hi: true },
+              { s: co.text.slice(idx + co.accent.length), hi: false },
+            ].filter((x) => x.s)
+          : [{ s: co.text, hi: false }];
+        const isTop = co.pos === "top" || (!co.pos && ch.scene.type === "until");
+        return (
+          <div style={{ display: "flex", position: "absolute", left: 0, ...(isTop ? { top: 14, paddingLeft: 28, justifyContent: "flex-start" } : { bottom: 8, justifyContent: "center" }), width: CARD.w }}>
+            <div style={{ display: "flex", alignItems: "center", padding: "10px 30px", borderRadius: 999, background: "rgba(15,23,42,0.93)", border: `4px solid ${coBorder}`, boxShadow: "0 10px 28px rgba(15,23,42,0.38)", fontSize: 36, fontWeight: 900, lineHeight: 1.1, whiteSpace: "nowrap", transform: `scale(${coScale})` }}>
+              {parts.map((pt, k) => (
+                <div key={k} style={{ display: "flex", color: pt.hi ? coAccent : "#FFFFFF" }}>{pt.s}</div>
+              ))}
+            </div>
+          </div>
+        );
+      })() : null}
       {src ? (
         <div style={{ ...col, position: "absolute", left: src.x !== undefined ? Math.round(CARD.w * src.x) : CARD.w - Math.round(CARD.w * 0.42) - 30, top: src.y !== undefined ? Math.round(CARD.h * src.y) : CARD.h - 150, width: Math.round(CARD.w * 0.42), padding: "14px 24px", background: C.white, border: `4px solid ${C.bar}`, borderRadius: 18, boxShadow: "0 10px 26px rgba(0,0,0,0.22)", transform: `translateY(${srcDy}px)` }}>
           <div style={{ display: "flex", fontSize: MIN_FONT, fontWeight: 900, color: C.ink, lineHeight: 1.25 }}>{src.text}</div>
@@ -2431,8 +2483,9 @@ export function speakerSprite(who: Who, art: NonNullable<CharaArt[Who]>, mouthOp
   // 母音の口（表情がないときだけ。表情のときは開く・閉じるの2つ）
   const vm = !expr && vowel && vowel !== "_" ? art.mouth?.[vowel] : undefined;
   const a = vm ? { closed: vm } : (expr && art.expr?.[expr]) || art;
+  const pop = expr === "surprised" && dy < -1;
   return (
-    <div style={{ display: "flex", position: "relative", width: R.w, height: R.h }}>
+    <div style={{ display: "flex", position: "relative", width: R.w, height: R.h, ...(pop ? { transform: "scale(1.05)", transformOrigin: "center bottom" } : {}) }}>
       <SpeakerArt x={who === "ずんだもん" ? SLOT.left : SLOT.right} active art={a} mouthOpen={mouthOpen} dy={dy} ox={R.x} oy={R.y} />
     </div>
   );
@@ -2499,7 +2552,13 @@ export function frameAt(tl: Timeline, t: number, opts: FrameOpts = {}): ReactEle
     <div style={{ display: "flex", position: "relative", width: W, height: H, background: C.bg, fontFamily: "Noto Sans JP" }}>
       {/* 左上: カードの見出し（12/6〜。章の帯の代わり。bigNumber・終了画面は自分の中に大きな見出しを持つので出さない） */}
       {HEAD_IN_BAR && (ch.scene.type !== "bigNumber" || ch.scene.change) && ch.scene.type !== "endScreen" && ch.scene.heading ? (
-        <div style={{ display: "flex", position: "absolute", left: CARD.x + 8, top: HEADER.y - 4, height: HEADER.h, alignItems: "center", fontSize: fit(ch.scene.heading, W - CARD.x * 2 - 420, cap(52), MIN_FONT, "見出し"), fontWeight: 900, color: C.white }}>{ch.scene.heading}</div>
+        <div style={{ display: "flex", position: "absolute", left: CARD.x + 8, top: HEADER.y - 4, height: HEADER.h, alignItems: "center", fontSize: fit(ch.scene.heading, W - CARD.x * 2 - 540, cap(52), MIN_FONT, "見出し"), fontWeight: 900, color: C.white }}>{ch.scene.heading}</div>
+      ) : null}
+      {ch.scene.type !== "endScreen" ? (
+        <div style={{ ...row, position: "absolute", right: (L.headerX ?? 40) + 336, top: HEADER.y + 12, padding: "4px 16px 4px 6px", borderRadius: 999, background: "rgba(255,255,255,0.12)", border: "2px solid rgba(255,255,255,0.28)", alignItems: "center", gap: 8 }}>
+          <div style={{ display: "flex", width: 38, height: 38, borderRadius: 999, background: "#F59E0B", color: "#0F172A", fontSize: 26, fontWeight: 900, alignItems: "center", justifyContent: "center" }}>{ch.index}</div>
+          <div style={{ display: "flex", fontSize: 26, fontWeight: 900, color: C.white }}>{`/ ${Math.max(1, tl.chapters.length - 1)}`}</div>
+        </div>
       ) : null}
       <div style={{ display: "flex", position: "absolute", right: (L.headerX ?? 40) + 8, top: HEADER.y + 16, fontSize: MIN_FONT, fontWeight: 900, color: C.url }}>used.gadelog.com</div>
       <div style={{ ...col, position: "absolute", left: CARD.x, top: CARD.y, width: CARD.w, height: CARD.h, padding: CARD.pad, background: C.white, borderRadius: 24, ...(opts.camera ? { overflow: "hidden" } : {}), ...(() => { const f = slideFrame(ch, t); return f === undefined ? {} : { transform: `translateX(${Math.round(SLIDE_PX * (1 - easeOut(f / SLIDE_F)))}px)`, opacity: blankStart ? 1 : 0.35 + 0.65 * easeOut(f / SLIDE_F) }; })() }}>
@@ -2518,6 +2577,16 @@ export function frameAt(tl: Timeline, t: number, opts: FrameOpts = {}): ReactEle
       </div>
       {ch.scene.type === "endScreen" ? <EndScreenSlots s={ch.scene} t={local} /> : null}
       <ThinkBubble ch={ch} t={local} />
+      {(() => {
+        const rx = reactAt(ch, local);
+        if (!rx) return null;
+        const left = rx.who === "ずんだもん";
+        const fg = rx.text === "！？" ? "#FACC15" : "#EF4444";
+        const stroke = "-4px -4px 0 #FFFFFF, 4px -4px 0 #FFFFFF, -4px 4px 0 #FFFFFF, 4px 4px 0 #FFFFFF, 0 -4px 0 #FFFFFF, 0 4px 0 #FFFFFF, -4px 0 0 #FFFFFF, 4px 0 0 #FFFFFF, 0 6px 14px rgba(0,0,0,0.45)";
+        return (
+          <div style={{ display: "flex", position: "absolute", ...(left ? { left: 28 } : { right: 28 }), top: L.art.y - 84, fontSize: 54, fontWeight: 900, color: fg, textShadow: stroke, transform: `rotate(${left ? -8 : 8}deg)` }}>{rx.text}</div>
+        );
+      })()}
       {/* 立ち絵はカードの上に描く（d2 では立ち絵がカードの下の角に少し重なる） */}
       <SpeakerSlot who="ずんだもん" x={SLOT.left} active={who === "ずんだもん"} art={opts.art?.ずんだもん} mouthOpen={opts.mouthOpen} plate={plateOpacity(t)} dy={who === "ずんだもん" ? spkDy : 0} hideArt={base0 && who === "ずんだもん"} />
       <SpeakerSlot who="つむぎ" x={SLOT.right} active={who === "つむぎ"} art={opts.art?.つむぎ} mouthOpen={opts.mouthOpen} plate={plateOpacity(t)} dy={who === "つむぎ" ? spkDy : 0} hideArt={base0 && who === "つむぎ"} />

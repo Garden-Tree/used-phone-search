@@ -29,7 +29,7 @@ import { modelPagePath } from "@/lib/catalog";
 import { longFonts } from "./fonts";
 import { loadCharaArt } from "./art";
 import { visemesOf } from "../shorts/voice";
-import { ANIM_STEPS, END_SCREEN, FPS, H, LAYOUT_NAME, MIN_FONT, W, animAt, animEvents, chapterShownAt, emptySprite, growPoints, ringPx, ringSprite, speakerDy, speakerSprite, spriteRegion, subDy, subProgress, plateOpacity, plateFadePoints, fontProblems, endScreenWindow, frameAt, localAt, revealedAt, stateAt, tailOf, lineExpr, burstOn, BURST_SEC, markedKeys, slideFrame, SLIDE_F, ZOOM_F, noteZoom, thinkOn, LINEUP_BIG, LINEUP_SLIDE, TREND_SEC, YEARS_SEC, YEARS_EXT_SEC, type CharaArt, type Expr } from "./scenes";
+import { ANIM_STEPS, END_SCREEN, FPS, H, LAYOUT_NAME, MIN_FONT, W, animAt, animEvents, calloutAt, chapterShownAt, emptySprite, growPoints, ringPx, ringSprite, speakerDy, speakerSprite, spriteRegion, subDy, subProgress, plateOpacity, plateFadePoints, fontProblems, endScreenWindow, frameAt, localAt, reactAt, REACT_SEC, revealedAt, stateAt, tailOf, lineExpr, burstOn, BURST_SEC, markedKeys, slideFrame, SLIDE_F, ZOOM_F, noteZoom, thinkOn, LINEUP_BIG, LINEUP_SLIDE, TREND_SEC, YEARS_SEC, YEARS_EXT_SEC, type CharaArt, type Expr } from "./scenes";
 import type { Who } from "./script";
 import type { LongData, ThumbnailData, Timeline } from "./types";
 
@@ -124,7 +124,7 @@ function seAuto(tl: Timeline): SeEv[] {
       else if (k === "stamp" || k === "win") raw.push({ at: ch.start + r, kind: "dodon" });
       else if (/^item:/.test(k) && ch.scene.type === "photo" && pts && BAD.test(pts[Number(k.slice(5))]?.text ?? "")) raw.push({ at: ch.start + r, kind: "buzzer" });
       else if (/^item:/.test(k) && ch.scene.type === "problems") raw.push({ at: ch.start + r, kind: "buzzer" });
-      else if (/^(item|img|chk|detail):/.test(k)) raw.push({ at: ch.start + r, kind: "pop" });
+      else if (/^(item|img|chk|detail|callout):/.test(k)) raw.push({ at: ch.start + r, kind: "pop" });
     }
     for (const ts of Object.values(ch.scene.mention ?? {})) if (ts.length) raw.push({ at: ch.start + ts[0], kind: "shake" });
     for (const rs of Object.values(ch.scene.marks ?? {})) for (const [a] of rs) raw.push({ at: ch.start + a + 0.05, kind: "mark" });
@@ -320,9 +320,19 @@ function plan(tl: Timeline, art: CharaArt, levels: number[] = [], vis: Map<strin
     if (ch.scene.type === "trend") { const d0 = ch.start + (ch.scene.reveal.draw ?? 0); for (let j = 1; j <= Math.round(TREND_SEC * FPS); j++) points.add(Math.round((d0 + j / FPS) * 1000) / 1000); }
     // 集中線が消える秒
     if (ch.scene.reveal.burst !== undefined) points.add(ch.start + ch.scene.reveal.burst + BURST_SEC);
+    // 要点コールアウト札の開始・終了秒
+    (ch.scene.callouts ?? []).forEach((co, k) => {
+      const r = ch.scene.reveal[`callout:${k}`];
+      if (r === undefined) return;
+      const nextR = k + 1 < (ch.scene.callouts?.length ?? 0) ? ch.scene.reveal[`callout:${k + 1}`] : undefined;
+      const t1 = Math.min(nextR !== undefined && nextR > r ? nextR : Infinity, r + (co.dur ?? 5.0));
+      points.add(Math.round((ch.start + r) * 1000) / 1000);
+      points.add(Math.round((ch.start + t1) * 1000) / 1000);
+    });
     for (const l of ch.lines) {
       points.add(l.start);
       points.add(l.end);
+      if (reactAt(ch, l.start - ch.start + 0.01)) points.add(Math.round((l.start + REACT_SEC) * 1000) / 1000);
       for (const p of l.pages) points.add(p.start);
     }
   }
@@ -373,7 +383,7 @@ function plan(tl: Timeline, art: CharaArt, levels: number[] = [], vis: Map<strin
     const open = vowel !== undefined ? vowel !== "_" : !!(a?.talk && st.talking && (levels.length ? level >= 0.5 : !moving && Math.floor((frame - lineFrame) / step) % 2 === 0));
     // 土台: 話している人の立ち絵・縁の線・声の大きさ・口を含めない
     const { spk: _spk, ...animBase } = anim;
-    const key = JSON.stringify([st.ch.index, st.li, st.pi, revealedAt(st.ch.scene.reveal, localAt(st.ch, t)).sort(), animBase, plateOpacity(t), burstOn(st.ch.scene.reveal, localAt(st.ch, t)), markedKeys(st.ch.scene, localAt(st.ch, t)), slideFrame(st.ch, t) ?? -1, zoomKey(st.ch, localAt(st.ch, t)), thinkOn(st.ch, localAt(st.ch, t)), lineupBig(st.ch, localAt(st.ch, t)), lineupSlideKey(st.ch, localAt(st.ch, t)), st.ch.scene.type === "trend" ? Math.min(Math.round(TREND_SEC * FPS), Math.max(-1, Math.floor((localAt(st.ch, t) - (st.ch.scene.reveal.draw ?? 0)) * FPS))) : -1, st.ch.scene.type === "years" && st.ch.scene.reveal.sweep !== undefined ? Math.min(Math.round((YEARS_SEC + YEARS_EXT_SEC) * FPS), Math.max(-1, Math.floor((localAt(st.ch, t) - st.ch.scene.reveal.sweep) * FPS))) : -1, st.ch.scene.type === "endScreen" ? Math.floor((((Math.max(0, localAt(st.ch, t))) % 1.2) / 1.2) * 12) : -1]);
+    const key = JSON.stringify([st.ch.index, st.li, st.pi, revealedAt(st.ch.scene.reveal, localAt(st.ch, t)).sort(), animBase, plateOpacity(t), burstOn(st.ch.scene.reveal, localAt(st.ch, t)), markedKeys(st.ch.scene, localAt(st.ch, t)), slideFrame(st.ch, t) ?? -1, zoomKey(st.ch, localAt(st.ch, t)), thinkOn(st.ch, localAt(st.ch, t)), calloutAt(st.ch, localAt(st.ch, t)), reactAt(st.ch, localAt(st.ch, t))?.text ?? "", lineupBig(st.ch, localAt(st.ch, t)), lineupSlideKey(st.ch, localAt(st.ch, t)), st.ch.scene.type === "trend" ? Math.min(Math.round(TREND_SEC * FPS), Math.max(-1, Math.floor((localAt(st.ch, t) - (st.ch.scene.reveal.draw ?? 0)) * FPS))) : -1, st.ch.scene.type === "years" && st.ch.scene.reveal.sweep !== undefined ? Math.min(Math.round((YEARS_SEC + YEARS_EXT_SEC) * FPS), Math.max(-1, Math.floor((localAt(st.ch, t) - st.ch.scene.reveal.sweep) * FPS))) : -1, st.ch.scene.type === "endScreen" ? Math.floor((((Math.max(0, localAt(st.ch, t))) % 1.2) / 1.2) * 12) : -1]);
     const plate = t <= 10;
     push("base", frame, { f: `c-${sha(["layers1", code, chHash.get(st.ch.index), key, plate, artKeys])}`, k: "base", t, level });
     for (const side of ["ずんだもん", "つむぎ"] as const) {
@@ -875,6 +885,30 @@ async function check(dir: string, tl: Timeline) {
     const loc = is.ch ? `章${is.ch}${is.line ? `-${is.line}` : ""}` : "全体";
     console.log(`  [${is.level.toUpperCase()}] ${loc} (${is.code}): ${is.message}`);
   }
+  // D. 8秒静止チェッカー（12/22〜）: endScreen 以外の各章で、カード内／リアクション変化の最大間隔を計測
+  const staticWarns: { ch: number; gap: number }[] = [];
+  let maxStatic = 0;
+  for (const ch of tl.chapters) {
+    if (ch.scene.type === "endScreen") continue;
+    const dur = ch.end - ch.start;
+    const evs: number[] = [0, dur];
+    for (const v of Object.values(ch.scene.reveal)) if (typeof v === "number" && v >= 0 && v <= dur) evs.push(v);
+    (ch.scene.callouts ?? []).forEach((co, k) => {
+      const r = ch.scene.reveal[`callout:${k}`];
+      if (r === undefined) return;
+      const nextR = k + 1 < (ch.scene.callouts?.length ?? 0) ? ch.scene.reveal[`callout:${k + 1}`] : undefined;
+      const t1 = Math.min(nextR !== undefined && nextR > r ? nextR : Infinity, r + (co.dur ?? 5.0), dur);
+      evs.push(t1);
+    });
+    for (const l of ch.lines) if (reactAt(ch, l.start - ch.start + 0.01)) evs.push(l.start - ch.start);
+    evs.sort((a, b) => a - b);
+    let gap = 0;
+    for (let i = 1; i < evs.length; i++) gap = Math.max(gap, evs[i] - evs[i - 1]);
+    if (gap > maxStatic) maxStatic = gap;
+    if (gap > 8.0) staticWarns.push({ ch: ch.index, gap });
+  }
+  console.log(`静止検査: 最大無変化 ${maxStatic.toFixed(1)} 秒（8秒超え: ${staticWarns.length} 章）`);
+  for (const sw of staticWarns) console.log(`  [WARN] 章${sw.ch} (static-gap): 最大 ${sw.gap.toFixed(1)} 秒変化なし`);
 }
 
 // ───────── 本体 ─────────

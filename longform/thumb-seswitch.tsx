@@ -69,7 +69,7 @@ const s2 = (
   </Frame>
 );
 const Bar = ({ y, bg, label, value, valColor }: { y: number; bg: string; label: string; value: string; valColor: string }) => (
-  <div style={{ position: "absolute", left: EDGE, top: y, width: 880, height: 196, display: "flex", alignItems: "center", paddingLeft: 28, paddingRight: 26, background: CHECK ? "#000000" : bg, borderRadius: 22, ...(CHECK ? {} : { boxShadow: "6px 6px 0 rgba(0,0,0,0.45)" }) }}>
+  <div style={{ position: "absolute", left: EDGE, top: y, width: 820, height: 196, display: "flex", alignItems: "center", paddingLeft: 32, paddingRight: 36, background: CHECK ? "#000000" : bg, borderRadius: 22, ...(CHECK ? {} : { boxShadow: "6px 6px 0 rgba(0,0,0,0.45)" }) }}>
     <div style={{ display: "flex", flexShrink: 0 }}><Plain text={label} size={104} color={CHECK ? WHITE : BLACK} spacing={-7} /></div>
     <div style={{ display: "flex", flexGrow: 1, justifyContent: "flex-end" }}><Plain text={value} size={144} color={valColor} spacing={-10} /></div>
   </div>

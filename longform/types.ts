@@ -143,6 +143,8 @@ export type SceneExtras = {
   think?: { text: string; cue?: string; who?: "ずんだもん" | "つむぎ" };
   /** はんこ（11/27〜）: cue で赤い丸はんこが斜めに押される（結論・逆転） */
   stamp?: { text: string; cue?: string; /** 置き場所（カードの幅・高さに対する割合・左上）と大きさ px。なければ右上・250 */ x?: number; y?: number; size?: number; /** circle（丸・既定）・square（角はんこ）・ribbon（赤い札） */ style?: "circle" | "square" | "ribbon" };
+  /** 要点コールアウト札（12/22〜）: 長い静止区間にポンッと出して数秒後に消える一言結論・数字のピル */
+  callouts?: { text: string; accent?: string; cue: string; dur?: number; color?: "gold" | "cyan" | "red"; pos?: "top" | "bottom" }[];
 };
 
 /** 線グラフが左から描かれる（11/27〜）。points は [日付の札, 値]。draw の cue で描き始める。callout は描き終わりに出す札 */
