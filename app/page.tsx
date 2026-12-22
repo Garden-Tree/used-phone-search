@@ -36,7 +36,7 @@ import { BUILD_TIME } from "@/lib/buildTime";
 import { OFFICIAL_ACCOUNTS, SITE_NAME, SITE_URL } from "@/lib/site";
 
 // ショップごとの在庫数を出す。ビルドのたびに作る
-export const dynamic = "force-static"; // 静的書き出し: ビルド時に1回だけ作る（作り直しは1日4回のビルド）
+export const dynamic = "force-static"; // 静的書き出し: ビルド時に1回だけ作る（作り直しは1日3回のビルド）
 
 /** ショップごとの在庫数。DB に届かないときもトップページは出す */
 async function shopCounts(): Promise<Map<string, number>> {

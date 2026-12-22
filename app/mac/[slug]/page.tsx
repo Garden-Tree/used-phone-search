@@ -5,7 +5,7 @@ import { modelToSlug } from "@/lib/catalog";
 // Mac デスクトップ（Mac mini・iMac・Mac Studio。2026-11-15〜）も同じ /mac/<slug>（MacBook と同じくメモリ／SSD の表）
 export { default, generateMetadata } from "@/app/iphone/[slug]/page";
 
-export const dynamic = "force-static"; // 静的書き出し: ビルド時に1回だけ作る（作り直しは1日4回のビルド）
+export const dynamic = "force-static"; // 静的書き出し: ビルド時に1回だけ作る（作り直しは1日3回のビルド）
 export const dynamicParams = false;
 
 export function generateStaticParams() {

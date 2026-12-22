@@ -12,8 +12,8 @@ import { jaMonth, updateUntil } from "@/lib/pixelCatalog";
 import { SITE_NAME, SITE_URL, OG_BASE } from "@/lib/site";
 import { yen } from "@/lib/format";
 
-// 静的に生成して CDN から配信する（検索ページと違い、休止明けでも待たされない）。在庫はビルド（1日4回）のたびに更新
-export const dynamic = "force-static"; // 静的書き出し: ビルド時に1回だけ作る（作り直しは1日4回のビルド）
+// 静的に生成して CDN から配信する（検索ページと違い、休止明けでも待たされない）。在庫はビルド（1日3回）のたびに更新
+export const dynamic = "force-static"; // 静的書き出し: ビルド時に1回だけ作る（作り直しは1日3回のビルド）
 export const dynamicParams = false;
 
 export function generateStaticParams() {

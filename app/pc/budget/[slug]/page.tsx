@@ -16,7 +16,7 @@ import {
   PC_BUDGETS, PC_BUDGET_MIN_INDEX_ITEMS, pcShopLabels, type PcItem,
 } from "@/lib/pcInventory";
 
-// 予算別の中古ノートパソコン（/pc/budget/under-30000 など・2026-10-27〜）。在庫はビルド（1日4回）のたびに更新
+// 予算別の中古ノートパソコン（/pc/budget/under-30000 など・2026-10-27〜）。在庫はビルド（1日3回）のたびに更新
 export const dynamic = "force-static";
 export const dynamicParams = false;
 

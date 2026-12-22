@@ -14,7 +14,7 @@ import { shopLabels, type Shop } from "@/lib/shops";
 import { activeGalaxyWatchShops, activePixelWatchShops } from "@/lib/activeShops";
 
 /**
- * 中古Galaxy Watch（/galaxy-watch）・中古Pixel Watch（/pixel-watch）の機種一覧（2026-11-13〜）。在庫はビルド（1日4回）のたびに更新。
+ * 中古Galaxy Watch（/galaxy-watch）・中古Pixel Watch（/pixel-watch）の機種一覧（2026-11-13〜）。在庫はビルド（1日3回）のたびに更新。
  * 形は中古Apple Watch の一覧（app/watch/page.tsx）と同じ（機種名・ケースのサイズ・相場・最安値・件数）。
  * サイズ・通信方式は公式で確かめた値だけ（lib/galaxyWatchCatalog.ts・pixelWatchCatalog.ts）。発売年月・更新の期限は確かめられていないので載せない
  */

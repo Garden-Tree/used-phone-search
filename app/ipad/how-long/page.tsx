@@ -13,7 +13,7 @@ import { SITE_NAME, SITE_URL, OG_BASE } from "@/lib/site";
 import VideoEmbed from "@/app/components/VideoEmbed";
 import { VIDEOS } from "@/lib/videos";
 
-// 機種ページと同じくビルドのたびに作る（1日4回）
+// 機種ページと同じくビルドのたびに作る（1日3回）
 export const dynamic = "force-static";
 
 /**

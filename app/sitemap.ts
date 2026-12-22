@@ -17,7 +17,7 @@ import { rethrowDuringBuild } from "@/lib/buildGuard";
 import { KAITORI_MIN_SHOPS, kaitoriModels, kaitoriPath } from "@/lib/kaitoriModel";
 
 // ビルドのたびに作る（lastmod を在庫の更新に合わせるため）
-export const dynamic = "force-static"; // 静的書き出し: ビルド時に1回だけ作る（作り直しは1日4回のビルド）
+export const dynamic = "force-static"; // 静的書き出し: ビルド時に1回だけ作る（作り直しは1日3回のビルド）
 
 /**
  * 在庫を最後に取り込んだ時刻。在庫から作るページはどれも、この時刻に中身が変わる。

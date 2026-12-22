@@ -11,7 +11,7 @@ import { SITE } from "@/lib/brandColors";
 import { OG_HEADER_TEXT, OgHeader } from "@/lib/ogHeader";
 
 // モデル別ページと同じくビルドのたびに作る（最安値が変わるため）。iPad・Mac・Watch・Android の機種ページもこの画像を使う
-export const dynamic = "force-static"; // 静的書き出し: ビルド時に1回だけ作る（作り直しは1日4回のビルド）
+export const dynamic = "force-static"; // 静的書き出し: ビルド時に1回だけ作る（作り直しは1日3回のビルド）
 export const dynamicParams = false;
 
 // alt は静的な文字列でなければならないので数字は入れない

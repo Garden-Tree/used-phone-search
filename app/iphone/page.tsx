@@ -18,7 +18,7 @@ import { storageLabel, yen } from "@/lib/format";
 import { monthJa, reportMonths } from "@/lib/monthlyReport";
 
 // 機種ページと同じくビルドのたびに作る（在庫の取り込みは6時間ごと）
-export const dynamic = "force-static"; // 静的書き出し: ビルド時に1回だけ作る（作り直しは1日4回のビルド）
+export const dynamic = "force-static"; // 静的書き出し: ビルド時に1回だけ作る（作り直しは1日3回のビルド）
 
 // 検索は「iphone 中古 相場 一覧」「iphone 中古相場」が多い（10/17 の GSC）。AI の根拠の問いは「iphone 中古 価格 一覧」が6割（11/23 の Bing AI Performance）→「価格・相場一覧」に
 const TITLE = "中古iPhone 価格・相場一覧【全機種・毎日更新】中古価格と最安値";
@@ -161,7 +161,7 @@ export default async function IphoneIndexPage() {
 
         <h1 className="text-2xl md:text-3xl font-bold mb-1.5">中古iPhoneの価格・相場一覧</h1>
         <p className="text-sm text-ink-sub mb-1.5">
-          {shopNum}社・<strong>{total.toLocaleString()}件</strong>（6時間ごと更新）
+          {shopNum}社・<strong>{total.toLocaleString()}件</strong>（1日3回更新）
         </p>
         {summary && <p className="text-xs text-ink-mute mb-2 leading-relaxed">{summary}</p>}
         <AdDisclosure compact />
@@ -221,7 +221,7 @@ export default async function IphoneIndexPage() {
         <section className="mt-8 pt-6 border-t border-line-soft space-y-3 text-xs text-ink-mute leading-relaxed">
           <p>
             大手中古ショップ{shopNum}社の中古iPhone <strong>{total.toLocaleString()}件</strong>から、機種ごとの中古価格（相場＝中央値と最安値）を一覧にまとめています。
-            在庫は6時間ごとに更新しています。
+            在庫は1日3回更新しています。
           </p>
           <details className="rounded-xl bg-ground p-4 text-sm text-ink-sub">
             <summary className="font-bold text-ink-sub cursor-pointer">「相場」の出し方</summary>

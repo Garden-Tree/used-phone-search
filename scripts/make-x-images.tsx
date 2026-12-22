@@ -49,7 +49,7 @@ const active = await activeShops();
 const SHOPS = [...active.slice(0, 7).map((s) => s.label), "ほか"];
 const shopTitle = `${active.length}ショップ横断で比較`;
 // 1. 告知
-const t1 = ["中古iPhone・iPadを", shopTitle, total, "件の在庫", "容量・状態ランク・バッテリー最大容量で絞り込み", "6時間ごとに更新", "中古スマホ一括検索", "used.gadelog.com", `機種ごとの最安値（${day}）`, "円〜", ...SHOPS, ...examples.map(([n, p]) => n + p.toLocaleString())].join("");
+const t1 = ["中古iPhone・iPadを", shopTitle, total, "件の在庫", "容量・状態ランク・バッテリー最大容量で絞り込み", "1日3回更新", "中古スマホ一括検索", "used.gadelog.com", `機種ごとの最安値（${day}）`, "円〜", ...SHOPS, ...examples.map(([n, p]) => n + p.toLocaleString())].join("");
 await save("x-promo-1.png", (
   <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", padding: "0 64px", background: "linear-gradient(135deg, #eff6ff 0%, #ffffff 60%)", fontFamily: "Noto Sans JP", color: "#0f172a" }}>
     <div style={{ display: "flex", flexDirection: "column", width: 600 }}>
@@ -61,7 +61,7 @@ await save("x-promo-1.png", (
         <span style={{ fontSize: 84, fontWeight: 900, color: "#dc2626", letterSpacing: -3 }}>{total}</span>
         <span style={{ fontSize: 32, fontWeight: 900, marginLeft: 10 }}>件の在庫</span>
       </div>
-      <div style={{ fontSize: 22, fontWeight: 500, color: "#64748b" }}>6時間ごとに更新</div>
+      <div style={{ fontSize: 22, fontWeight: 500, color: "#64748b" }}>1日3回更新</div>
       <div style={{ display: "flex", flexWrap: "wrap", marginTop: 16 }}>
         {SHOPS.map((s) => (
           <div key={s} style={{ fontSize: 20, fontWeight: 500, color: "#334155", background: "#f1f5f9", border: "2px solid #e2e8f0", borderRadius: 999, padding: "4px 16px", margin: "5px 10px 5px 0" }}>{s}</div>

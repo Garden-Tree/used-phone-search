@@ -19,8 +19,8 @@ import { activeShops } from "@/lib/activeShops";
 import { IPAD_BUDGETS, budgetLabel, budgetPath } from "@/lib/budgets";
 import { IPAD_PICKS, pickPath } from "@/lib/picks";
 
-// iPad の機種一覧。在庫はビルド（1日4回）のたびに更新
-export const dynamic = "force-static"; // 静的書き出し: ビルド時に1回だけ作る（作り直しは1日4回のビルド）
+// iPad の機種一覧。在庫はビルド（1日3回）のたびに更新
+export const dynamic = "force-static"; // 静的書き出し: ビルド時に1回だけ作る（作り直しは1日3回のビルド）
 
 // AI の根拠の問い「ipad 中古 価格」の Share が 15%（/iphone は「価格・相場一覧」で 63%。12/15 の Bing AI Performance）→ /iphone と同じ「価格・相場一覧」に
 const TITLE = "中古iPad 価格・相場一覧【全機種・毎日更新】中古価格と最安値";

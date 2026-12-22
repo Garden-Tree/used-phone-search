@@ -18,7 +18,7 @@ import {
 } from "@/lib/monthlyReport";
 import { SITE_NAME, SITE_URL, OG_BASE } from "@/lib/site";
 
-// 機種ページと同じくビルドのたびに作る（1日4回）。終わった月の数字は変わらない
+// 機種ページと同じくビルドのたびに作る（1日3回）。終わった月の数字は変わらない
 export const dynamic = "force-static";
 
 // 一覧（/iphone/report）と、終わった月のレポート（/iphone/report/2026-10）だけ。月の途中の月・ほかの URL は404

@@ -12,7 +12,7 @@ import { factorTiles, getPriceFactors } from "@/lib/priceFactors";
 import { LAUNCH_PRICES, LAUNCH_PRICES_CHECKED } from "@/lib/launchPrices";
 import { SITE_NAME, SITE_URL, OG_BASE } from "@/lib/site";
 
-// 機種ページと同じくビルドのたびに作る（1日4回）
+// 機種ページと同じくビルドのたびに作る（1日3回）
 export const dynamic = "force-static";
 
 /**

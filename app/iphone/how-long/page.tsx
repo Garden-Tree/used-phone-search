@@ -13,7 +13,7 @@ import { APPLE_VINTAGE_CHECKED, APPLE_VINTAGE_SOURCE, REPAIR_STATUS_LABEL, repai
 import { VIDEOS } from "@/lib/videos";
 import { SITE_NAME, SITE_URL, OG_BASE } from "@/lib/site";
 
-// 機種ページと同じくビルドのたびに作る（1日4回）
+// 機種ページと同じくビルドのたびに作る（1日3回）
 export const dynamic = "force-static";
 
 /**

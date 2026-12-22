@@ -20,8 +20,8 @@ import { medianLabel, yen } from "@/lib/format";
 import { shopLabels, type Shop } from "@/lib/shops";
 import { activeSurfaceShops } from "@/lib/activeShops";
 
-// 中古Microsoft Surface（Pro / Laptop / Laptop Go / Go）の機種一覧（2026-12-02〜）。在庫はビルド（1日4回）のたびに更新
-export const dynamic = "force-static"; // 静的書き出し: ビルド時に1回だけ作る（作り直しは1日4回のビルド）
+// 中古Microsoft Surface（Pro / Laptop / Laptop Go / Go）の機種一覧（2026-12-02〜）。在庫はビルド（1日3回）のたびに更新
+export const dynamic = "force-static"; // 静的書き出し: ビルド時に1回だけ作る（作り直しは1日3回のビルド）
 
 const TITLE = "中古Surfaceの相場・最安値を機種別に比較（Pro・Laptop・Go）【毎日更新】";
 

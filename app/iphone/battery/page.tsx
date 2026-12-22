@@ -15,7 +15,7 @@ import { storageLabel, yen } from "@/lib/format";
 import { VIDEOS } from "@/lib/videos";
 import { SITE_NAME, SITE_URL, OG_BASE } from "@/lib/site";
 
-// 機種ページと同じくビルドのたびに作る（相場は1日4回・買取価格は週1回）
+// 機種ページと同じくビルドのたびに作る（相場は1日3回・買取価格は週1回）
 export const dynamic = "force-static";
 
 /**
@@ -104,7 +104,7 @@ export default async function BatteryPage() {
           <BatteryCalc models={models} targets={targets} paths={paths} aisapoHref={aisapo.href} appleHref={APPLE_REPAIR_SOURCE.battery} defaultSlug={models.find((m) => m.model === DEFAULT_MODEL)?.slug ?? models[0].slug} />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={aisapo.imgSrc} width={1} height={1} alt="" className="absolute" />
-          <p className="text-[11px] text-ink-mute leading-relaxed">中古＝同じ容量の中央値（1日4回更新）・売る＝3店の買取の上限・使い終わった後に売る額は入れていません</p>
+          <p className="text-[11px] text-ink-mute leading-relaxed">中古＝同じ容量の中央値（1日3回更新）・売る＝3店の買取の上限・使い終わった後に売る額は入れていません</p>
         </section>
 
         <section className="flex flex-col gap-2">

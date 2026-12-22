@@ -18,8 +18,8 @@ import { medianLabel, yen } from "@/lib/format";
 import { shopLabels, type Shop } from "@/lib/shops";
 import { activeAirpodsShops } from "@/lib/activeShops";
 
-// 中古Apple AirPods（Pro / 無印 / Max）の機種一覧（2026-12-03〜）。在庫はビルド（1日4回）のたびに更新
-export const dynamic = "force-static"; // 静的書き出し: ビルド時に1回だけ作る（作り直しは1日4回のビルド）
+// 中古Apple AirPods（Pro / 無印 / Max）の機種一覧（2026-12-03〜）。在庫はビルド（1日3回）のたびに更新
+export const dynamic = "force-static"; // 静的書き出し: ビルド時に1回だけ作る（作り直しは1日3回のビルド）
 
 const TITLE = "中古AirPodsの相場・最安値を世代別に比較（Pro・Max・第2〜5世代）【毎日更新】";
 

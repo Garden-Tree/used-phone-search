@@ -5,7 +5,7 @@ import { rethrowDuringBuild } from "@/lib/buildGuard";
 import { SITE } from "@/lib/brandColors";
 import { OG_HEADER_TEXT, OgHeader } from "@/lib/ogHeader";
 
-export const dynamic = "force-static"; // 静的書き出し: ビルド時に1回だけ作る（1日4回の書き出しで数字が新しくなる）
+export const dynamic = "force-static"; // 静的書き出し: ビルド時に1回だけ作る（1日3回の書き出しで数字が新しくなる）
 
 // トップページ・検索ページなど、個別の画像を持たないページの共通 OGP 画像。
 // 人気の中古 iPhone 4機種の最安値を 2×2 の大きなタイルで（10/23〜。X などでは小さく表示されるので文字は大きく・少なく。

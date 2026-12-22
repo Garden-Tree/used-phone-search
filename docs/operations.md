@@ -7,11 +7,12 @@
    楽天商品検索 API → 公開ディレクトリ配下の推測されにくいパスに <shopCode>.json.gz（config.php の output_dir）
    └→ 全店完了後、workflow_dispatch で GitHub Actions を起動
                                    ↓
-[GitHub Actions scraper.yaml]  上記の起動がメイン（定期 0/6/12/18 UTC は予備・gate ジョブで制御）
+[GitHub Actions scraper.yaml]  上記の起動がメイン（定期 0/6/12 UTC は予備・gate ジョブで制御）
  1. スクレイピング（にこスマ・エムモバ）→ Neon（ショップごとに洗い替え）
  2. 楽天 json.gz を取得（Secrets RAKUTEN_DATA_URL）→ scripts/ingest-rakuten.ts。Yahoo・Amazon も取り込み
  3. iPad 機種名正規化 → 公式店とモール店の名寄せ（link-duplicate-shops.ts）→ 価格推移記録 → check-health.ts
  4. next build（output: "export"）→ scripts/ci-deploy.sh deploy（wrangler pages deploy）
+    ※ 2:40 の回（JST 2〜5時台）は 4 を飛ばす（12/6〜・Neon 転送量対策）。本番の更新は1日3回・10時／16時／22時ごろ
                                    ↓
               Cloudflare Pages（used.gadelog.com・プロジェクト used-phone-search）。全ページ静的・/health.json
                                    ↑
@@ -55,7 +56,7 @@
 | スケジュール | 実行場所 | 処理内容 | ログ |
 | --- | --- | --- | --- |
 | 2:40/8:40/14:40/20:40 | サーバー cron | 楽天データ取得 → Actions 起動 | `~/rakuten-sync/fetch.log`（`saved:`・`dispatch: HTTP 204`） |
-| 上記の直後（定期は予備） | GitHub Actions | 取得・取り込み・ビルド・デプロイ | 失敗時は GitHub からメール通知 |
+| 上記の直後（定期は予備） | GitHub Actions | 取得・取り込み・ビルド・デプロイ（2:40 の回は取り込みと監視だけ） | 失敗時は GitHub からメール通知 |
 | UTC 0〜5時の回（日本9時台） | GitHub Actions | IndexNow 送信 | `IndexNow: HTTP 200` |
 | 毎日 10:00 | サーバー cron | `healthcheck.php` | 異常時のみメール通知 |
 | 毎日 7:56 | サーバー cron（ブログ用） | WP キャッシュ削除 | 出力なし |
@@ -86,7 +87,7 @@
   - テスト実行: `npx tsx scripts/check-health.ts --report <health.json> [--previous <health.json>]`
 - 取得が12時間超止まったスクレイパー店舗は在庫を `isSoldOut` に切り替える（`hide_stale_inventory`）。取得が復旧すれば自動で再表示される。
 - **イオシス公式は取得しない**（403 のため。別 IP での回避はしない）。`iosis_limit` と `run_all_scrapers.py` の既定値は 0。再開確認は `gh workflow run iosis-probe.yaml` を使う。休止中は楽天市場店をイオシスとして掲載する。
-- **ダイワン公式はリニューアル休止中**（12月中旬予定）。`daiwan_limit` と既定値は 0。再開後は一覧 URL を確認して 100 に戻す。
+- **ダイワン公式はリニューアル休止中**（10/21〜。告知は「12月中旬予定」のままで、12/23 も休止の表示）。`daiwan_limit` と既定値は 0。再開後は一覧 URL を確認して 100 に戻す。
 - イオシスは3ページごとに1秒間隔で取得する。カテゴリの最初の3ページが全滅、または3ページ失敗が2回連続したら中断する。
 
 ### 在庫数が急減したとき
@@ -95,7 +96,7 @@
 ### サイトを今すぐ更新したいとき
 - `gh workflow run scraper.yaml --ref main`（約16分）。コードやデザイン変更だけなら `-f site_only=true`（約6〜7分）。
 - **手動実行は1日1回まで**（1回あたり Neon から約45MB 読み込む）。同時実行せず1本ずつ回す。
-- 定期実行（0/6/12/18 UTC）は予備扱い。直近5時間以内に `workflow_dispatch` の実行があれば `gate` ジョブで停止する（二重実行すると Neon 転送量と Yahoo の 429 が倍増するため）。
+- 定期実行（0/6/12 UTC）は予備扱い。直近5時間以内に `workflow_dispatch` の実行があれば `gate` ジョブで停止する（二重実行すると Neon 転送量と Yahoo の 429 が倍増するため）。
 
 ## データソースごとのメモ
 

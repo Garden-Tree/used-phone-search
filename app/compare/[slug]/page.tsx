@@ -21,7 +21,7 @@ import { isCompareIndexable } from "@/lib/compareStock";
 import { buildCompareFaq, choiceSentence, priceReadingSentence, specDiffBrief, specDiffSentence, specDiffs } from "@/lib/compareText";
 
 // モデル別ページと同じくビルドのたびに作る
-export const dynamic = "force-static"; // 静的書き出し: ビルド時に1回だけ作る（作り直しは1日4回のビルド）
+export const dynamic = "force-static"; // 静的書き出し: ビルド時に1回だけ作る（作り直しは1日3回のビルド）
 export const dynamicParams = false;
 
 export function generateStaticParams() {

@@ -14,7 +14,7 @@ import { getMacMatrix, MAC_GROUP_ORDER } from "@/lib/pcMac";
 import { hubWebPage } from "@/lib/hubSummary";
 import { PC_SHOP_INFO } from "@/lib/pcShops";
 
-// 中古パソコン（Windows のノート・デスクトップ）の最安値・相場（2026-10-27〜）。在庫はビルド（1日4回）のたびに更新
+// 中古パソコン（Windows のノート・デスクトップ）の最安値・相場（2026-10-27〜）。在庫はビルド（1日3回）のたびに更新
 export const dynamic = "force-static";
 
 const nowJst = new Date(Date.now() + 9 * 3600_000);

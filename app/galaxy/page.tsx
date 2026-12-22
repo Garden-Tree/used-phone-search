@@ -19,8 +19,8 @@ import { medianLabel, yen } from "@/lib/format";
 import { GALAXY_SHOPS, shopLabels, type Shop } from "@/lib/shops";
 import { activeShops } from "@/lib/activeShops";
 
-// Samsung Galaxy の機種一覧（2026-09-30〜）。在庫はビルド（1日4回）のたびに更新
-export const dynamic = "force-static"; // 静的書き出し: ビルド時に1回だけ作る（作り直しは1日4回のビルド）
+// Samsung Galaxy の機種一覧（2026-09-30〜）。在庫はビルド（1日3回）のたびに更新
+export const dynamic = "force-static"; // 静的書き出し: ビルド時に1回だけ作る（作り直しは1日3回のビルド）
 
 const TITLE = "中古Galaxyの相場・最安値を機種別に比較【毎日更新】";
 // 店の数・店名は、いま在庫がある店だけ（lib/activeShops.ts）

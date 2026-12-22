@@ -95,7 +95,7 @@ const LEGACY_LAYOUT_MODELS = new Set<string>();
 /** 選び方ガイド（/<種類>/guide）がある種類と、その呼び名 */
 const GUIDE_KINDS: Partial<Record<string, string>> = { iphone: "iPhone", ipad: "iPad", mac: "Mac", watch: "Apple Watch", galaxy: "Galaxy", pixel: "Pixel" };
 
-export const dynamic = "force-static"; // 静的書き出し: ビルド時に1回だけ作る（作り直しは1日4回のビルド）
+export const dynamic = "force-static"; // 静的書き出し: ビルド時に1回だけ作る（作り直しは1日3回のビルド）
 
 // カタログ外のslugは404
 export const dynamicParams = false;
@@ -128,7 +128,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const nv = stats.count === 0 ? [] : deviceOf(model) === "iphone" ? newVsUsed(model, stats.byStorage) : newVsUsedOfficial(model, stats.byStorage);
   const nvMin = nv[0];
   const tail = !nvMin ? "相場" : H1_PRICE_MODELS.has(model) ? `新品は${yen(nvMin.newPrice)}` : nvMin.diff > 0 ? `新品より${yen(nvMin.diff)}安い` : `新品${yen(nvMin.newPrice)}と比較`;
-  // 末尾は年月（11/10〜。ChatGPT が引用した相場サイトは題に【2026年11月】。毎日更新は1日4回のビルドで月が変わればそのまま変わる）
+  // 末尾は年月（11/10〜。ChatGPT が引用した相場サイトは題に【2026年11月】。毎日更新は1日3回のビルドで月が変わればそのまま変わる）
   const ym = new Date().toLocaleString("ja-JP", { timeZone: "Asia/Tokyo", year: "numeric", month: "long" }).replace(/\s/g, "");
   const title = stats.minPrice !== null ? `${model} 中古の最安値 ${yen(stats.minPrice)}〜｜${tail}【${ym}】` : `${model} 中古の相場・最安値【${ym}】`;
   let description = modelDescription(model, stats);
@@ -475,7 +475,7 @@ export default async function ModelPage({ params }: Props) {
   const same = hasStock && stats.medianPrice !== null && !sPeers ? await sameBudgetModels(model, stats.medianPrice) : [];
   const peerDay = buildDay();
   const guideSources: SourceItem[] = [
-    { label: "在庫", text: `${stats.shopCount}店・${stats.count.toLocaleString()}件・1日4回` },
+    { label: "在庫", text: `${stats.shopCount}店・${stats.count.toLocaleString()}件・1日3回` },
     { label: "推移", text: "毎日記録" },
     ...(newSource && newRows.length > 0 ? [{ label: "新品価格", text: `${newSource.name}・税込・${newCheckedJa}`, href: newSource.url }] : []),
     ...(spec ? [{ label: "スペック", text: specSourceName(spec, model), href: specUrl(spec) }] : []),
@@ -777,7 +777,7 @@ export default async function ModelPage({ params }: Props) {
           {!hasStock ? (
             <div className={`${CARD} text-center py-14 px-4 min-[1360px]:col-span-2`}>
               <p className="text-ink-sub text-base">現在、{model}の在庫はありません。</p>
-              <p className="text-xs text-ink-mute mt-2">在庫は6時間ごとに更新されます。同じシリーズの他モデルもチェックしてみてください。</p>
+              <p className="text-xs text-ink-mute mt-2">在庫は1日3回更新されます。同じシリーズの他モデルもチェックしてみてください。</p>
             </div>
           ) : (
             <>
