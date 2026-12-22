@@ -12,7 +12,7 @@
         "text": "修理4.6万円"
       },
       {
-        "text": "12は買い替え",
+        "text": "5機種は買い替え",
         "red": true
       }
     ],
@@ -51,7 +51,7 @@
         "type": "problems",
         "heading": "画面が割れたiPhone、そのまま直す？",
         "who": "iPhone 12・画面割れ",
-        "img": "longform/assets/irasutoya/old-smartphone.png",
+        "img": "longform/assets/stock-photo/cracked-screen-scene.png",
         "items": [
           {
             "text": "画面にヒビ、タッチは使える",
@@ -216,10 +216,10 @@
       }
     },
     {
-      "title": "買い替えが得な5機種：12・12 mini・12 Pro・SE2・11",
+      "title": "買い替えがオトクな5機種：12・12 mini・12 Pro・SE2・11",
       "scene": {
         "type": "pairs",
-        "heading": "画面修理 vs 割れを売って同じ機種の中古へ",
+        "heading": "買い替えがオトクな5機種",
         "unit": "円",
         "legend": [
           "画面修理",
@@ -234,31 +234,36 @@
             "label": "iPhone 12",
             "a": 45800,
             "b": 31580,
-            "cue": "修理は約4.6万円"
+            "cue": "修理は約4.6万円",
+            "diffLabel": "14,200円オトク"
           },
           {
             "label": "12 mini",
             "a": 37800,
             "b": 30853,
-            "cue": "12 miniは約6,900円"
+            "cue": "12 miniは約6,900円",
+            "diffLabel": "6,900円オトク"
           },
           {
             "label": "12 Pro",
             "a": 45800,
             "b": 39780,
-            "cue": "12 Proは約6,000円"
+            "cue": "12 Proは約6,000円",
+            "diffLabel": "6,000円オトク"
           },
           {
             "label": "SE2",
             "a": 20800,
             "b": 17678,
-            "cue": "SE第2世代は約3,100円"
+            "cue": "SE第2世代は約3,100円",
+            "diffLabel": "3,100円オトク"
           },
           {
             "label": "iPhone 11",
             "a": 30800,
             "b": 28980,
-            "cue": "11は約1,800円"
+            "cue": "11は約1,800円",
+            "diffLabel": "1,800円オトク"
           }
         ],
         "fx": [
@@ -362,47 +367,54 @@
       }
     },
     {
-      "title": "直したほうが得な機種：SE3・13 mini・14・Pro",
+      "title": "直したほうがオトクな機種：SE3・13 mini・14・Pro",
       "scene": {
-        "type": "bars",
-        "heading": "修理のほうがいくら安い？",
+        "type": "pairs",
+        "heading": "修理がオトクな5機種",
         "unit": "円",
+        "legend": [
+          "画面修理",
+          "買い替え"
+        ],
+        "colors": [
+          "price",
+          "brand600"
+        ],
+        "focus": true,
         "rows": [
           {
             "label": "SE3",
-            "sub": "修理 20,800円",
-            "median": 6600,
-            "say": "SE第3世代",
+            "a": 20800,
+            "b": 27380,
+            "diffLabel": "6,600円オトク",
             "cue": "SE第3世代は修理"
           },
           {
             "label": "13 mini",
-            "sub": "修理 37,800円",
-            "median": 5000,
-            "say": "13 mini",
+            "a": 37800,
+            "b": 42800,
+            "diffLabel": "5,000円オトク",
             "cue": "13 miniは約5,000円"
           },
           {
             "label": "iPhone 14",
-            "sub": "修理 45,800円",
-            "median": 6500,
-            "say": "14",
+            "a": 45800,
+            "b": 52300,
+            "diffLabel": "6,500円オトク",
             "cue": "14は約6,500円"
           },
           {
             "label": "13 Pro",
-            "sub": "修理 45,800円",
-            "median": 8600,
-            "say": "13 Pro",
+            "a": 45800,
+            "b": 54380,
+            "diffLabel": "8,600円オトク",
             "cue": "13 Proは約8,600円"
           },
           {
             "label": "iPhone 15",
-            "sub": "修理 45,800円",
-            "median": 28400,
-            "pick": true,
-            "pickLabel": "修理◎",
-            "say": "15",
+            "a": 45800,
+            "b": 74154,
+            "diffLabel": "28,400円オトク",
             "cue": "15は修理"
           }
         ]
@@ -483,25 +495,29 @@
             "label": "iPhone 13",
             "a": 66800,
             "b": 50859,
-            "cue": "13は約6.7万円"
+            "cue": "13は約6.7万円",
+            "diffLabel": "修理が1.6万円高い"
           },
           {
             "label": "13 Pro",
             "a": 83800,
             "b": 65780,
-            "cue": "13 Proは約8.4万円"
+            "cue": "13 Proは約8.4万円",
+            "diffLabel": "修理が1.8万円高い"
           },
           {
             "label": "14 Pro",
             "a": 92800,
             "b": 82280,
-            "cue": "14 Proは約9.3万円"
+            "cue": "14 Proは約9.3万円",
+            "diffLabel": "修理が1.1万円高い"
           },
           {
             "label": "iPhone 14",
             "a": 27800,
             "b": 64300,
-            "cue": "無印の14から先"
+            "cue": "無印の14から先",
+            "diffLabel": "修理が3.7万円安い"
           }
         ],
         "fx": [
@@ -537,7 +553,6 @@
           "value": "",
           "art": true,
           "src": "longform/assets/ai/phone-ng.png",
-          "sub": "こんなことも",
           "cue": "純正ではない画面",
           "details": [
             {
@@ -579,9 +594,9 @@
           },
           {
             "text": "バックアップを取る",
-            "sub": "タッチが効くうちに",
+            "sub": "パソコンでも画面の操作が必要",
             "cue": "3つ目は",
-            "checkCue": "そのまま移せる"
+            "checkCue": "済ませておいて"
           }
         ]
       }

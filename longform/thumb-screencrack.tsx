@@ -1,10 +1,11 @@
 /**
- * 横動画 2026-12-23-iphone-screen-crack のサムネ3案（要素1点だけ変える A/B）。
- *   SC1: 数字比較（白 12の画面修理／黄 4.6万円／白札に赤 本体は3.6万円）
- *   SC2: 問い（白 iPhone12／黄 直す？買い替え？／白札に赤 修理4.6万円）
- *   SC3: 結論（白 12は売って／黄 13に乗り換え／白札に赤 差 約600円）
+ * 横動画 2026-12-23-iphone-screen-crack のサムネ案（12/22 作り直し。機種を12に絞らず「iPhone 画面修理」で見せる・写真は割れた画面）。
+ *   SC4: 問い（iPhone画面修理／直す？買い替え？／修理4.6万円）
+ *   SC5: 発見（iPhone画面割れ／直すと損／5機種ある）
+ *   SC6: 2択（iPhone画面割れ／修理 or 買い替え）
+ *   SC7: 金額（iPhone画面修理／4.6万円／買い替えがオトク？）
  *   実行: NODE_PATH=$(pwd)/node_modules npx tsx --tsconfig .claude/tsconfig.longform.json longform/thumb-screencrack.tsx [--check <dir>]
- * 写真: iPhone 12 背面（Thai Nguyen / Unsplash License）。assets/12buy-layers/12b-big.png を再利用（assets/stock-photo/SOURCES.md 参照）。
+ * 写真: 割れた画面（Fotografia Lui Vlad / Unsplash License）。切り抜きと層は thumb-screencrack-prep.py
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -13,7 +14,7 @@ import { ImageResponse } from "next/og";
 import { notoSansJp } from "@/lib/ogFont";
 
 const W = 1280, H = 720, EDGE = 60;
-const RED = "#E11D1D", YELLOW = "#FFE100", BLACK = "#0B0B0F", WHITE = "#FFFFFF", GREEN = "#0F766E";
+const RED = "#E11D1D", YELLOW = "#FFE100", BLACK = "#0B0B0F", WHITE = "#FFFFFF";
 const ARGV = process.argv.slice(2);
 const CHECK = ARGV[0] === "--check";
 const DIR = "2026-12-23-iphone-screen-crack";
@@ -22,7 +23,7 @@ const DARK = "radial-gradient(circle at 74% 100%, #3A4260 0%, #161B2C 42%, #0607
 
 function Layer({ name }: { name: string }) {
   if (CHECK) return null;
-  const buf = readFileSync(join(__dirname, "assets", "12buy-layers", `${name}.png`));
+  const buf = readFileSync(join(__dirname, "assets", "screencrack-layers", `${name}.png`));
   // eslint-disable-next-line @next/next/no-img-element
   return <img src={`data:image/png;base64,${buf.toString("base64")}`} width={W} height={H} alt="" style={{ position: "absolute", left: 0, top: 0 }} />;
 }
@@ -51,41 +52,52 @@ const Frame = ({ bg, children }: { bg: string; children: ReactNode }) => (
   <div style={{ width: W, height: H, display: "flex", position: "relative", background: CHECK ? "#000000" : bg, fontFamily: "Noto Sans JP", overflow: "hidden" }}>{children}</div>
 );
 
-const P = <Layer name="12b-big" />;
+const BIG = <Layer name="sc-big" />;
 const dark = DARK;
+const Box = ({ x, y, text, size, bg, color, w }: { x: number; y: number; text: string; size: number; bg: string; color: string; w?: number }) => (
+  <div style={{ position: "absolute", left: x, top: y, display: "flex", alignItems: "center", justifyContent: "center", height: Math.round(size * 1.24), ...(w ? { width: w } : { padding: "0 24px" }), background: CHECK ? "#000000" : bg }}>
+    <Plain text={text} size={size} color={color} spacing={-6} />
+  </div>
+);
 
-// SC1: 数字比較
-const sc1 = (
+const sc4 = (
   <Frame bg={dark}>
-    {P}
-    <T x={EDGE + 6} y={50}><Outlined text="12の画面修理" size={124} color={WHITE} w={7} spacing={-5} /></T>
-    <T x={EDGE + 6} y={190}><Outlined text="4.6万円" size={230} color={YELLOW} w={11} spacing={-10} /></T>
-    <Tag x={EDGE} y={470} text="本体は3.6万円" size={118} color={RED} pad={24} spacing={-6} />
+    {BIG}
+    <T x={EDGE + 6} y={56}><Outlined text="iPhone画面修理" size={112} color={WHITE} w={8} spacing={-6} /></T>
+    <T x={EDGE + 8} y={186}><Outlined text="直す？" size={156} color={YELLOW} w={11} spacing={-8} /></T>
+    <T x={EDGE + 8} y={340}><Outlined text="買い替え？" size={156} color={YELLOW} w={11} spacing={-10} /></T>
+    <Tag x={EDGE} y={520} text="修理4.6万円" size={106} color={RED} pad={24} spacing={-6} />
   </Frame>
 );
-// SC2: 問い
-const sc2 = (
+const sc5 = (
   <Frame bg={dark}>
-    {P}
-    <T x={EDGE + 6} y={40}><Outlined text="iPhone12" size={116} color={WHITE} w={7} spacing={-4} /></T>
-    <T x={EDGE + 8} y={165}><Outlined text="直す？" size={168} color={YELLOW} w={10} spacing={-8} /></T>
-    <T x={EDGE + 8} y={335}><Outlined text="買い替え？" size={168} color={YELLOW} w={10} spacing={-10} /></T>
-    <Tag x={EDGE} y={508} text="修理4.6万円" size={112} color={RED} pad={24} spacing={-6} />
+    {BIG}
+    <T x={EDGE + 6} y={60}><Outlined text="iPhone画面割れ" size={112} color={WHITE} w={8} spacing={-6} /></T>
+    <T x={EDGE + 4} y={214}><Outlined text="直すと損" size={216} color={YELLOW} w={12} spacing={-12} /></T>
+    <Tag x={EDGE} y={494} text="5機種ある" size={128} color={RED} pad={28} spacing={-6} />
   </Frame>
 );
-// SC3: 結論
-const sc3 = (
+const sc6 = (
   <Frame bg={dark}>
-    {P}
-    <T x={EDGE + 6} y={50}><Outlined text="12は売って" size={140} color={WHITE} w={7} spacing={-5} /></T>
-    <T x={EDGE + 8} y={215}><Outlined text="13に乗り換え" size={160} color={YELLOW} w={10} spacing={-9} /></T>
-    <Tag x={EDGE} y={450} text="差 約600円" size={120} color={RED} pad={24} spacing={-6} />
+    {BIG}
+    <T x={EDGE + 6} y={60}><Outlined text="iPhone画面割れ" size={112} color={WHITE} w={8} spacing={-6} /></T>
+    <Box x={EDGE} y={214} text="修理" size={168} bg={WHITE} color={BLACK} w={420} />
+    <T x={EDGE + 450} y={260}><Outlined text="or" size={112} color={WHITE} w={8} spacing={-4} /></T>
+    <Box x={EDGE} y={444} text="買い替え" size={168} bg={RED} color={WHITE} w={720} />
+  </Frame>
+);
+const sc7 = (
+  <Frame bg={dark}>
+    {BIG}
+    <T x={EDGE + 6} y={60}><Outlined text="iPhone画面修理" size={112} color={WHITE} w={8} spacing={-6} /></T>
+    <T x={EDGE + 4} y={206}><Outlined text="4.6万円" size={228} color={YELLOW} w={12} spacing={-12} /></T>
+    <Tag x={EDGE} y={500} text="買い替えがオトク？" size={104} color={RED} pad={22} spacing={-10} />
   </Frame>
 );
 
 (async () => {
   const fonts = await notoSansJp(readFileSync(__filename, "utf8"));
-  const plans: [string, ReactNode][] = [["SC1", sc1], ["SC2", sc2], ["SC3", sc3]];
+  const plans: [string, ReactNode][] = [["SC4", sc4], ["SC5", sc5], ["SC6", sc6], ["SC7", sc7]];
   const checkDir = CHECK ? ARGV[1] : "";
   if (CHECK) mkdirSync(checkDir, { recursive: true });
   for (const [name, node] of plans) {

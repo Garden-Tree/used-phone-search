@@ -22,6 +22,7 @@ type LintChapter = {
 };
 export type LintTimeline = { total: number; chapters: LintChapter[] };
 
+// 「お得」は表記の統一のため（「オトク」と書けば使ってよい・12/22）
 const NG_WORDS = ["結論から", "仕様に載っていない", "最安", "必ず", "絶対", "お得"];
 const PRICE_TOKEN_RE = /(?:(\d+)万\s*(\d[\d,]*)?|\d[\d,]*)円/g;
 
