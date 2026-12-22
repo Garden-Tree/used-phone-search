@@ -3,12 +3,14 @@ import type { Metadata } from "next";
 import SiteHeader from "@/app/components/SiteHeader";
 import SiteFooter from "@/app/components/SiteFooter";
 import BuybackPrices from "@/app/components/BuybackPrices";
+import VideoEmbed from "@/app/components/VideoEmbed";
 import { IPHONE_CATALOG, LEGACY_SERIES, modelToSlug } from "@/lib/catalog";
 import { storageLabel, yen } from "@/lib/format";
 import { BUYBACK_PROGRAMS } from "@/lib/buyback";
 import { BUYBACK_SHOPS, getBuybackList, type BuybackCell } from "@/lib/buybackPrices";
 import { SITE_NAME, SITE_URL, OG_BASE } from "@/lib/site";
 import { kaitoriPath } from "@/lib/kaitoriModel";
+import { VIDEOS } from "@/lib/videos";
 
 // 機種ページと同じくビルドのたびに作る（買取価格の取得は週1回）
 export const dynamic = "force-static";
@@ -169,6 +171,8 @@ export default async function KaitoriPage() {
             <img key={`${p.name}-imp`} src={p.imgSrc} width={1} height={1} alt="" className="absolute" />
           ))}
         </section>
+
+        <VideoEmbed video={VIDEOS.screenCrack} heading={VIDEOS.screenCrack.heading} />
 
         <section className="flex flex-col gap-3">
           <h2 className="text-lg md:text-xl font-bold">よくある質問</h2>

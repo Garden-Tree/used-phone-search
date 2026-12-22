@@ -176,5 +176,5 @@
 | 2026-12-19 | ipad-judge | 中古iPad、買っていい4台・やめとけ4台｜2万円台〜9万円台の正解と最低ライン【2026年12月】 | 中古iPadの相場一覧（毎日更新）: https://used.gadelog.com/ipad?utm_source=youtube&utm_medium=social&utm_ |  |  |
 | 2026-12-19 | parent-iphone | 親に中古iPhoneを買うならどれ？画面・電池・見守りで選ぶ正解3台と、安いけど避けたい2台【2026年12月】 | 保証1年の店で探す: https://used.gadelog.com/search?warranty=1&utm_source=youtube&utm_medium=social |  |  |
 | 2026-12-21 | galaxy-judge | 型落ち中古Galaxy、買っていい3台・やめとけ3台｜S24・Z Flip6・S22を1年あたりで判定【2026年12月】 | 中古Galaxyの相場一覧（毎日更新）: https://used.gadelog.com/galaxy?utm_source=youtube&utm_medium=social& |  |  |
-| 2026-12-23 | iphone-screen-crack | iPhone画面修理はいくら？直す？買い替える？5機種は買い替えがオトク｜修理代と中古相場で判定【2026年12月】 | 中古iPhoneの相場一覧: https://used.gadelog.com/iphone?utm_source=youtube&utm_medium=social&utm_ca |  |  |
+| 2026-12-23 | iphone-screen-crack | iPhone画面修理はいくら？直す？買い替える？5機種は買い替えがオトク｜修理代と中古相場で判定【2026年12月】 | iPhoneの買取価格3店比較: https://used.gadelog.com/iphone/kaitori?utm_source=youtube&utm_medium=soc |  |  |
 | 2026-12-25 | under50k-iphone-android | 予算5万円の中古スマホ、iPhoneとAndroidどっちが長く使える？6台勝ち抜き戦｜1年あたりで決着【2026年12月】 | 大手中古ショップ18店・約7万件の在庫の相場から、いま買うならどの中古iPhoneがいいかを予算別に選びました。 |  |  |

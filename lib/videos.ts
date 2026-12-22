@@ -84,6 +84,8 @@ export const VIDEOS = {
   ipadJudge: { id: "iIDRDmFspPo", title: "中古iPad、買っていい4台・やめとけ4台｜2万円台〜9万円台の正解と最低ライン【2026年12月】", minutes: 9, asOf: "2026-12-17", heading: "買っていい4台・やめとけ4台を動画で見る" },
   // 12/21 12:00 公開（型落ち中古Galaxy 買っていい3台・やめとけ3台。Galaxy のスマホは期限の回より先に）
   galaxyJudge: { id: "_hi69lHtnd0", title: "型落ち中古Galaxy、買っていい3台・やめとけ3台｜S24・Z Flip6・S22を1年あたりで判定【2026年12月】", minutes: 8, asOf: "2026-12-20", heading: "買っていい3台・やめとけ3台を動画で見る" },
+  // 12/22 公開（画面割れ: 直すか、割れたまま売って買い替えるか。買取価格を使う回なので /iphone/kaitori に）
+  screenCrack: { id: "YUI1IPMdPN4", title: "iPhone画面修理はいくら？直す？買い替える？5機種は買い替えがオトク｜修理代と中古相場で判定【2026年12月】", minutes: 9, asOf: "2026-12-22", heading: "画面が割れたら直すか・売って買い替えるかを動画で見る" },
 } satisfies Record<string, Video>;
 
 /**
