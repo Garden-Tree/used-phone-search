@@ -222,6 +222,8 @@ https://used.gadelog.com/iphone?utm_source=youtube&utm_medium=video&utm_campaign
 ※ Pixel は Google の保証期限、AQUOS sense9 はシャープのセキュリティ更新の期限。
 ※ 1年あたりは当チャンネルの計算です。電池交換込みは iPhone 12＝Apple 15,600円、Pixel 7a＝iCracked 15,180円で計算。
 
+画像：Google Pixel 8 Rose rear — IXTA9839 / CC BY-SA 4.0 / Wikimedia Commons（サムネ）
+
 ## 出典
 - Pixel の更新保証: https://support.google.com/pixelphone/answer/4457705
 - AQUOS sense9 のセキュリティ更新期限: https://k-tai.sharp.co.jp/business/aer_models.html
