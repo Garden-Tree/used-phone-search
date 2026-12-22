@@ -1774,7 +1774,8 @@ function Overlap({ s, t, reveal }: { s: OverlapScene; t: number; reveal: Record<
   const all = [s.base, ...s.others];
   const k = (areaH - 12) / Math.max(...all.map((p) => p.h)); // px / mm（全部の機種で同じ）
   const maxW = Math.ceil(Math.max(...all.map((p) => p.w)) * k);
-  const LEFT = 8, textX = LEFT + maxW + 48, textW = panelW - textX;
+  const LEFT = 8, textX = LEFT + maxW + 48, textW = panelW - textX - 16;
+  const lineFs = Math.min(...s.others.flatMap((o) => o.lines.map((l) => fit(`${l.text}　`, textW, 68, MIN_FONT, "重ねる機種の行"))));
   const B = s.base;
   const bw = Math.round(B.w * k), bh = Math.round(B.h * k), sw = Math.round(B.screen.w * k), sh = Math.round(B.screen.h * k);
   const homeD = Math.round(11 * k), chin = (bh - sh) / 2;
@@ -1805,9 +1806,16 @@ function Overlap({ s, t, reveal }: { s: OverlapScene; t: number; reveal: Record<
               ) : null}
               <div style={{ ...col, position: "absolute", left: textX, top: 0, width: textW, height: areaH, justifyContent: "center" }}>
                 <div style={{ display: "flex", marginBottom: 20, fontSize: fit(o.label, textW, 104, MIN_FONT, "重ねる機種名"), fontWeight: 900, color, lineHeight: 1.2, whiteSpace: "nowrap", opacity: p }}>{o.label}</div>
-                {o.lines.map((l, j) => (
-                  <div key={j} style={{ display: "flex", marginBottom: 14, fontSize: fit(l.text, textW, 68, MIN_FONT, "重ねる機種の行"), fontWeight: 900, color: C.ink, lineHeight: 1.25, whiteSpace: "nowrap", opacity: shown(reveal, `line:${i}:${j}`, t), ...bump(s, `line:${i}:${j}`) }}>{l.text}</div>
-                ))}
+                {o.lines.map((l, j) => {
+                  // 「高さ −7mm」は最初の空白で分け、項目は左・値は右にそろえる（12/22 ユーザー）
+                  const sp = l.text.indexOf(" ");
+                  const cells = sp > 0 ? [l.text.slice(0, sp), l.text.slice(sp + 1)] : [l.text];
+                  return (
+                    <div key={j} style={{ ...row, width: textW, justifyContent: "space-between", marginBottom: 14, fontSize: lineFs, fontWeight: 900, color: C.ink, lineHeight: 1.25, whiteSpace: "nowrap", opacity: shown(reveal, `line:${i}:${j}`, t), ...bump(s, `line:${i}:${j}`) }}>
+                      {cells.map((c, m) => <div key={m} style={{ display: "flex" }}>{c}</div>)}
+                    </div>
+                  );
+                })}
               </div>
             </div>
           );
@@ -1852,7 +1860,7 @@ function Until({ s, t, reveal }: { s: UntilScene; t: number; reveal: Record<stri
           return (
             <div key={i} style={{ display: "flex", position: "absolute", left: 0, top: 0, width: INNER_W, height: areaH }}>
               <div style={{ ...col, position: "absolute", left: 0, top: TOP + i * rowH, width: LABEL - 16, height: rowH, justifyContent: "center" }}>
-                <div style={{ ...row }}>
+                <div style={{ ...row, width: LABEL - 32, justifyContent: "space-between" }}>
                   <div style={{ display: "flex", fontSize: fit(r.label, r.chip ? LABEL - 146 : LABEL - 20, 72, MIN_FONT, "年表の機種名"), fontWeight: 900, color: C.ink, whiteSpace: "nowrap", lineHeight: 1.15 }}>{r.label}</div>
                   {r.chip ? <div style={{ display: "flex", marginLeft: 14, padding: "4px 16px", borderRadius: 12, background: C.bar, color: C.white, fontSize: 40, fontWeight: 900, whiteSpace: "nowrap", opacity: shown(reveal, `chip:${i}`, t), ...bump(s, `chip:${i}`) }}>{r.chip}</div> : null}
                 </div>

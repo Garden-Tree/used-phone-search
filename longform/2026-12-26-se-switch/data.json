@@ -245,7 +245,7 @@
       "title": "大きさ：13 miniはSEより小さい",
       "scene": {
         "type": "overlap",
-        "heading": "SEに重ねて比較・実物の比率",
+        "heading": "SEに重ねてサイズ比較",
         "base": {
           "label": "SE2・SE3",
           "sub": "4.7型",
@@ -712,8 +712,8 @@
         "stamp": {
           "text": "これに／決めた",
           "cue": "13 miniなのだ！小さい",
-          "x": 0.02,
-          "y": 0.05,
+          "x": 0.056,
+          "y": 0.235,
           "size": 215
         },
         "callouts": [
