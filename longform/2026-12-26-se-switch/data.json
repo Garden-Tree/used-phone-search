@@ -1,0 +1,603 @@
+{
+  "date": "2026-12-22",
+  "shops": 18,
+  "source": "script.md（data-query.log・集計 2026-12-22 17:55 JST・18店）。公開の前日に取り直す",
+  "thumbnail": {
+    "lines": [
+      "iPhone SEから",
+      "替えると？"
+    ],
+    "badge": [
+      {
+        "text": "ホームボタン"
+      },
+      {
+        "text": "なしで困る3つ",
+        "red": true
+      }
+    ],
+    "footer": "13 mini・13・15【2026年12月】"
+  },
+  "bgm": [
+    {
+      "from": 1,
+      "file": "longform/assets/sound/nandeshou.mp3",
+      "vol": 0.094,
+      "credit": "BGM: なんでしょう？ by KK（OpenTracks https://opentracks.com/bgm/detail/710）"
+    },
+    {
+      "from": 2,
+      "file": "longform/assets/sound/pastel-house.mp3",
+      "vol": 0.038,
+      "credit": "BGM: パステルハウス by かずち（OpenTracks）"
+    },
+    {
+      "from": 7,
+      "file": "longform/assets/sound/nichiyou-no-gogo.mp3",
+      "vol": 0.091,
+      "credit": "BGM: 日曜の午後 by KK（OpenTracks）"
+    },
+    {
+      "from": 13,
+      "file": "longform/assets/sound/morning-loop.mp3",
+      "vol": 0.046,
+      "credit": "BGM: Morning by しゃろう（OpenTracks）"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "ホームボタンがないのだ！",
+      "scene": {
+        "type": "problems",
+        "heading": "iPhone SEから替えようとしたら…",
+        "who": "iPhone SE（7年目）",
+        "img": "longform/assets/irasutoya/touch-id-fingerprint.png",
+        "items": [
+          {
+            "text": "ホーム画面に戻れない",
+            "cue": "もう戻れなくなった"
+          },
+          {
+            "text": "指紋で開かない",
+            "cue": "どこに当てても開かない"
+          },
+          {
+            "text": "大きくて指が届かない",
+            "cue": "親指が届かない"
+          }
+        ],
+        "fx": [
+          {
+            "cue": "ホームボタンがない",
+            "off": -0.5,
+            "se": "dodon",
+            "zoom": {
+              "x": 0.06,
+              "y": 0.88,
+              "s": 2.4
+            },
+            "cut": true,
+            "shake": 0.6,
+            "overlay": "longform/assets/fx/burst-zunda.png"
+          },
+          {
+            "cue": "一生SEでいい",
+            "after": true,
+            "off": 0.05,
+            "se": "sad"
+          }
+        ]
+      }
+    },
+    {
+      "title": "答え：替え先は何を残したいかで決まる",
+      "scene": {
+        "type": "flow",
+        "heading": "iPhone SEから替えるなら",
+        "q": "何を優先する？",
+        "keepAll": true,
+        "branches": [
+          {
+            "label": "小さいまま",
+            "answer": "13 mini",
+            "sub": "SEより小さい",
+            "cue": "小さいままがいいなら",
+            "say": "小さいままがいいなら"
+          },
+          {
+            "label": "安く大画面",
+            "answer": "13",
+            "sub": "6.1インチ",
+            "cue": "安く大きい画面にするなら",
+            "say": "安く大きい画面"
+          },
+          {
+            "label": "長く使う",
+            "answer": "15",
+            "sub": "USB-C",
+            "cue": "安く大きい画面にするなら",
+            "say": "長く使うなら15"
+          }
+        ]
+      }
+    },
+    {
+      "title": "戻る・切り替える：ホームボタンの代わり",
+      "scene": {
+        "type": "table",
+        "heading": "ホームボタンの代わり",
+        "columns": [
+          "やりたいこと",
+          "SE",
+          "ボタンなし"
+        ],
+        "large": true,
+        "rows": [
+          {
+            "cells": [
+              "ホームに戻る",
+              "押す",
+              "下から上へなぞる"
+            ],
+            "cue": "画面のいちばん下から"
+          },
+          {
+            "cells": [
+              "アプリ切り替え",
+              "2回押す",
+              "上へなぞって止める"
+            ],
+            "cue": "アプリを切り替える"
+          },
+          {
+            "cells": [
+              "明るさなど",
+              "下から上へ",
+              "右上から下へ"
+            ],
+            "cue": "明るさや機内モード"
+          },
+          {
+            "cells": [
+              "画面を撮る",
+              "横＋ホーム",
+              "横＋音量を上げる"
+            ],
+            "cue": "画面を撮るとき"
+          }
+        ],
+        "emphasis": [
+          2
+        ],
+        "focus": true
+      }
+    },
+    {
+      "title": "指紋から顔へ：マスクと寝転がったとき",
+      "scene": {
+        "type": "table",
+        "heading": "顔で開く？ Face ID",
+        "columns": [
+          "場面",
+          "12",
+          "13以降"
+        ],
+        "large": true,
+        "rows": [
+          {
+            "cells": [
+              "マスクをしたまま",
+              "○",
+              "○"
+            ],
+            "cue": "12からは"
+          },
+          {
+            "cells": [
+              "横向きのまま",
+              "×",
+              "○"
+            ],
+            "cue": "横向きでも顔で"
+          }
+        ]
+      }
+    },
+    {
+      "title": "大きさ：13 miniはSEより小さい",
+      "scene": {
+        "type": "table",
+        "heading": "大きさと重さ",
+        "columns": [
+          "機種",
+          "画面",
+          "高さ×幅 mm",
+          "重さ"
+        ],
+        "large": true,
+        "rows": [
+          {
+            "cells": [
+              "SE3",
+              "4.7型",
+              "138.4×67.3",
+              "144g"
+            ],
+            "cue": "大きさは、どのくらい"
+          },
+          {
+            "cells": [
+              "13 mini",
+              "5.4型",
+              "131.5×64.2",
+              "140g"
+            ],
+            "cue": "13 miniは、SEより"
+          },
+          {
+            "cells": [
+              "13",
+              "6.1型",
+              "146.7×71.5",
+              "173g"
+            ],
+            "cue": "SEより1センチ"
+          },
+          {
+            "cells": [
+              "15",
+              "6.1型",
+              "147.6×71.6",
+              "171g"
+            ],
+            "cue": "SEより1センチ"
+          }
+        ]
+      }
+    },
+    {
+      "title": "いいことも増える：電池とカメラ",
+      "scene": {
+        "type": "gauges",
+        "heading": "ビデオ再生の最大時間",
+        "unit": "時間",
+        "max": 24,
+        "items": [
+          {
+            "label": "SE2",
+            "value": 13,
+            "cue": "電池が長くなるよ",
+            "say": "第2世代"
+          },
+          {
+            "label": "SE3",
+            "value": 15,
+            "cue": "電池が長くなるよ",
+            "say": "SE第3世代"
+          },
+          {
+            "label": "13 mini",
+            "value": 17,
+            "cue": "小さい13 mini",
+            "say": "13 mini"
+          },
+          {
+            "label": "13",
+            "value": 19,
+            "cue": "電池が長くなるよ",
+            "say": "13は19",
+            "pick": true
+          },
+          {
+            "label": "15",
+            "value": 20,
+            "cue": "小さい13 mini",
+            "say": "15"
+          }
+        ]
+      }
+    },
+    {
+      "title": "替え先① 13 mini：最後の小さいiPhone",
+      "scene": {
+        "type": "photo",
+        "heading": "13 mini 小さいまま替える",
+        "src": "longform/assets/commons/iphone13mini-display-chinofutaba-up.jpg",
+        "credit": "iPhone 13 mini display — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
+        "crop": {
+          "x": 0.18,
+          "y": 0.08,
+          "w": 0.62,
+          "h": 0.82
+        },
+        "points": [
+          {
+            "text": "相場 47,800円",
+            "sub": "128GB",
+            "cue": "相場は約4.8万円"
+          },
+          {
+            "text": "SE2から +40,800円",
+            "sub": "SE3からは +29,800円",
+            "cue": "第3世代を売るなら"
+          },
+          {
+            "text": "5.4インチ・140g",
+            "sub": "最後のmini",
+            "cue": "このサイズのiPhone"
+          },
+          {
+            "text": "電池85%以上 19%",
+            "sub": "中古の在庫",
+            "cue": "最大容量が85%以上"
+          }
+        ]
+      }
+    },
+    {
+      "title": "替え先② 13：安く大きい画面に",
+      "scene": {
+        "type": "photo",
+        "heading": "13 安く大きい画面に",
+        "src": "longform/assets/commons/iphone13-front-meidoriyo.jpg",
+        "credit": "iPhone 13 front — メイド理世 / CC BY-SA 4.0 / Wikimedia Commons",
+        "crop": {
+          "x": 0.08,
+          "y": 0.12,
+          "w": 0.84,
+          "h": 0.68
+        },
+        "points": [
+          {
+            "text": "相場 50,859円",
+            "sub": "128GB",
+            "cue": "相場は約5.1万円"
+          },
+          {
+            "text": "6.1インチ 有機EL",
+            "sub": "ビデオ再生 19時間",
+            "cue": "有機ELの6.1"
+          },
+          {
+            "text": "SE2から +43,859円",
+            "sub": "SE3からは +32,859円",
+            "cue": "約4.4万円"
+          },
+          {
+            "text": "Lightning",
+            "sub": "ケーブルそのまま",
+            "cue": "充電はLightning"
+          },
+          {
+            "text": "電池85%以上 22%",
+            "sub": "中古の在庫",
+            "cue": "電池85%以上が約2割"
+          }
+        ]
+      }
+    },
+    {
+      "title": "替え先③ 15：USB-Cで長く使う",
+      "scene": {
+        "type": "photo",
+        "heading": "15 USB-Cで長く使う",
+        "src": "longform/assets/commons/iphone15-back-blue-meidoriyo.jpg",
+        "credit": "Back view of iPhone 15 Blue — メイド理世 / CC BY-SA 4.0 / Wikimedia Commons",
+        "crop": {
+          "x": 0.15,
+          "y": 0.12,
+          "w": 0.72,
+          "h": 0.86
+        },
+        "points": [
+          {
+            "text": "相場 89,654円",
+            "sub": "128GB",
+            "cue": "相場は約9万円"
+          },
+          {
+            "text": "SE3から +71,654円",
+            "sub": "SE2からは +82,654円",
+            "cue": "相場は約9万円"
+          },
+          {
+            "text": "USB-C",
+            "sub": "ケーブルを共通に",
+            "cue": "充電がUSB-C"
+          },
+          {
+            "text": "48MPカメラ",
+            "sub": "SEは12MP",
+            "cue": "カメラも48MP"
+          },
+          {
+            "text": "電池85%以上 65%",
+            "sub": "中古の在庫",
+            "cue": "6割を超えて"
+          }
+        ],
+        "images": [
+          {
+            "src": "longform/assets/commons/iphone15-usbc-port-kyu3.jpg",
+            "credit": "USB-C port of iPhone 15 — Kyu3 / CC BY-SA 4.0 / Wikimedia Commons",
+            "cue": "充電がUSB-C"
+          },
+          {
+            "src": "longform/assets/commons/iphone15-back-blue-meidoriyo.jpg",
+            "credit": "Back view of iPhone 15 Blue — メイド理世 / CC BY-SA 4.0 / Wikimedia Commons",
+            "cue": "カメラも48MP",
+            "crop": {
+              "x": 0.15,
+              "y": 0.12,
+              "w": 0.72,
+              "h": 0.86
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "SE第3世代の人が、13だともったいない理由",
+      "scene": {
+        "type": "table",
+        "heading": "iOSはいつまで？ 過去実績からの見込み",
+        "columns": [
+          "機種",
+          "チップ",
+          "見込み"
+        ],
+        "large": true,
+        "rows": [
+          {
+            "cells": [
+              "SE3",
+              "A15",
+              "2029年ごろ"
+            ],
+            "cue": "中のチップが同じ"
+          },
+          {
+            "cells": [
+              "13・13 mini",
+              "A15",
+              "2029年ごろ"
+            ],
+            "cue": "中のチップが同じ"
+          },
+          {
+            "cells": [
+              "15",
+              "A16",
+              "もっと先"
+            ],
+            "cue": "15のほうが合う"
+          },
+          {
+            "cells": [
+              "SE2",
+              "A13",
+              "2027年ごろ"
+            ],
+            "cue": "第2世代はA13"
+          }
+        ],
+        "emphasis": [
+          2
+        ]
+      }
+    },
+    {
+      "title": "消えたホームボタンを、画面に出す方法",
+      "scene": {
+        "type": "screen",
+        "heading": "設定の画面はこんなイメージ",
+        "title": "アクセシビリティ → タッチ",
+        "rows": [
+          {
+            "label": "AssistiveTouch",
+            "value": "オン"
+          },
+          {
+            "label": "丸いボタンを押す",
+            "value": "メニュー"
+          },
+          {
+            "label": "メニューで選ぶ",
+            "value": "ホーム"
+          }
+        ],
+        "points": [
+          {
+            "row": 0,
+            "text": "ここをオン",
+            "sub": "丸いボタンが出る",
+            "cue": "その中のAssistiveTouch"
+          },
+          {
+            "row": 2,
+            "text": "ホームを選ぶ",
+            "sub": "押すだけで戻れる",
+            "cue": "押すとメニュー"
+          }
+        ]
+      }
+    },
+    {
+      "title": "替える前にやること3つ",
+      "scene": {
+        "type": "checklist",
+        "heading": "替える前にやること",
+        "items": [
+          {
+            "text": "2台を近くに置いて移す",
+            "sub": "クイックスタート",
+            "cue": "1つ目、2台",
+            "checkCue": "近くに置くだけ"
+          },
+          {
+            "text": "LINEはバックアップ",
+            "sub": "トークの履歴",
+            "cue": "2つ目、LINE",
+            "checkCue": "3つ目は？"
+          },
+          {
+            "text": "確かめてから売る",
+            "sub": "写真・アプリ・LINE",
+            "cue": "古いSEは"
+          }
+        ]
+      }
+    },
+    {
+      "title": "まとめ：ぼくはこれにするのだ",
+      "scene": {
+        "type": "flow",
+        "heading": "iPhone SEから替えるなら",
+        "q": "どれにする？",
+        "keepAll": true,
+        "branches": [
+          {
+            "label": "小さいまま",
+            "answer": "13 mini",
+            "sub": "SE2から +40,800円",
+            "pick": true
+          },
+          {
+            "label": "安く大画面",
+            "answer": "13",
+            "sub": "SE2から +43,859円"
+          },
+          {
+            "label": "長く使う",
+            "answer": "15",
+            "sub": "SE2から +82,654円"
+          }
+        ],
+        "stamp": {
+          "text": "これに／決めた",
+          "cue": "13 miniなのだ！小さい",
+          "x": 0.02,
+          "y": 0.05,
+          "size": 215
+        }
+      }
+    },
+    {
+      "title": "次におすすめの動画",
+      "scene": {
+        "type": "endScreen",
+        "heading": "次はこちらの動画がおすすめ",
+        "videos": [
+          {
+            "id": "oKXwnypRDVs",
+            "title": "iPhone SE（第3世代）、まだ使う？"
+          },
+          {
+            "id": "_ees-4OS8j4",
+            "title": "iPhone 13・SE 3・12・11、あと何年使える？"
+          }
+        ]
+      }
+    }
+  ]
+}
