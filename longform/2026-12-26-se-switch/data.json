@@ -32,13 +32,13 @@
       "credit": "BGM: パステルハウス by かずち（OpenTracks）"
     },
     {
-      "from": 9,
+      "from": 8,
       "file": "longform/assets/sound/nichiyou-no-gogo.mp3",
       "vol": 0.091,
       "credit": "BGM: 日曜の午後 by KK（OpenTracks）"
     },
     {
-      "from": 15,
+      "from": 14,
       "file": "longform/assets/sound/morning-loop.mp3",
       "vol": 0.046,
       "credit": "BGM: Morning by しゃろう（OpenTracks）"
@@ -189,83 +189,54 @@
       }
     },
     {
-      "title": "指紋から顔へ：マスクと寝転がったとき",
-      "scene": {
-        "type": "versus",
-        "heading": "顔で開く？ Face ID",
-        "left": {
-          "title": "iPhone 12",
-          "value": "縦向きのみ",
-          "sub": "マスクはOK",
-          "details": [
-            {
-              "text": "寝転がると縦に持ち直し",
-              "cue": "縦に持ち直す",
-              "red": true
-            }
-          ],
-          "valueCue": "横向きでも顔で",
-          "valueHide": "横向きは？"
-        },
-        "right": {
-          "title": "13 以降",
-          "value": "横向きもOK",
-          "sub": "マスクもOK",
-          "details": [
-            {
-              "text": "布団で横向きでも開く",
-              "cue": "横向きでも顔で"
-            }
-          ],
-          "valueCue": "横向きでも顔で",
-          "valueHide": "横向きは？"
-        },
-        "win": {
-          "side": "right",
-          "label": "だから13以降",
-          "cue": "12は入れなかった"
-        }
-      }
-    },
-    {
-      "title": "Apple PayとSuica：お店と改札",
+      "title": "指紋から顔へ：マスク・横向き・お店と改札",
       "scene": {
         "type": "table",
-        "heading": "お店と改札では？",
+        "heading": "指紋の代わりは Face ID",
         "columns": [
-          "場面",
-          "SE",
-          "ボタンなし"
+          "こんなとき",
+          "ボタンなしのiPhone"
         ],
         "large": true,
+        "focus": true,
+        "emphasis": [
+          1
+        ],
         "rows": [
           {
             "cells": [
-              "Apple Pay",
-              "指を当てる",
-              "横を2回押して顔"
+              "ふだん",
+              "見て上へなぞる"
             ],
-            "cue": "お店で払うとき"
+            "cue": "代わりに、顔で"
           },
           {
             "cells": [
-              "Suica",
-              "かざすだけ",
+              "マスクのまま",
+              "開く（12から）"
+            ],
+            "cue": "12からは"
+          },
+          {
+            "cells": [
+              "横向きのまま",
+              "開く（13から）"
+            ],
+            "cue": "横向きでも顔で"
+          },
+          {
+            "cells": [
+              "お店で払う",
+              "横を2回押して顔"
+            ],
+            "cue": "横のボタンを2回"
+          },
+          {
+            "cells": [
+              "改札のSuica",
               "かざすだけ"
             ],
             "cue": "エクスプレスカード"
-          }
-        ],
-        "emphasis": [
-          2
-        ],
-        "callouts": [
-          {
-            "text": "朝の改札もかざすだけ",
-            "accent": "かざすだけ",
-            "cue": "にらめっこ",
-            "color": "cyan",
-            "dur": 5.5
           }
         ]
       }

@@ -20,7 +20,7 @@ description: >-
 5. **`data.json` 作成**: 章ごとの `scene` を定義する。`cue` には台詞内の一致フレーズを指定する。
 6. **音声生成と読みチェック**: VOICEVOX を起動 → `npx tsx longform/voice-draft.ts <dir>` → **毎回必ず `python longform/transcribe-check.py <dir>` を実行**（読み修正の方法は `longform/README.md`「音声と読み上げ調整」を参照）。
 7. **静止画プレビュー確認**: `npx tsx longform/timeline.ts <dir>` → `npx tsx longform/render.ts <dir> stills`（`contact.png` で文字のはみ出し・重なりを目視確認）。
-8. **動画書き出しとレビュー**: `npx tsx longform/video.tsx <dir>` → `npx tsx longform/video.tsx <dir> check` → レビュー画面 `longform/review` で確認（`longform/README.md`「4.」参照）。
+8. **動画書き出しとレビュー**: `bash longform/finish.sh <dir>`（書き出し・リミッター・検査・ちらつきまで一括） → レビュー画面 `longform/review` で確認（`longform/README.md`「4.」参照）。
 9. **公開前日のデータ再取得**: 手順2を再実行し、価格が大きく変わっていれば台本・`data.json`・概要欄を修正して再書き出しする。
 10. **サムネイル制作**: スキル `youtube-thumbnail` に従って作成する。
 11. **YouTube Studio へのアップロード**: `video.mp4` を `upload-<日付>-<名前>.mp4` にコピー → ブラウザで YouTube Studio を開く（Claude Code は専用 Chrome プロファイル「used」＝`list_connected_browsers` の Windows の Chrome のうち、Studio のチャンネル名が「中古スマホ一括検索」のもの。番号は変わる（12/21 は Browser 3、12/22 は Browser 2）、Antigravity は `browser` サブエージェントを使用）。チャンネルが「中古スマホ一括検索」であることを確認し、エクスプローラーで動画ファイルを開いて**ユーザーにドラッグ＆ドロップしてもらう**（10MB 超のファイルはブラウザのファイル送信機能でアップロードできないため）。アップロード完了後、動画尺が正しいか確認する。

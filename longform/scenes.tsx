@@ -743,8 +743,8 @@ function Table({ s, t, reveal }: { s: TableScene; t: number; reveal: Record<stri
     const longest = s.columns.map((_, j) => s.rows.map((r) => r.cells[j] ?? "").reduce((a, b) => (textEm(b) > textEm(a) ? b : a), ""));
     report(`表の文字が ${need}px になる（最小 ${MIN_FONT}px）。列のいちばん長い文字の合計 ${sum.toFixed(1)}em、${s.columns.length}列なら ${(textW / MIN_FONT).toFixed(1)}em まで。長い順: ${longest.map((c, j) => `「${c || s.columns[j]}」${ems[j].toFixed(1)}em`).join("・")}`);
   }
-  const cellFont = Math.max(MIN_FONT, Math.min(s.large ? cap(64) : cap(44), need, Math.floor(rowH / 1.2)));
-  const firstFont = s.large ? Math.max(cellFont, Math.min(cap(76), Math.floor((widths[0] - PADX * 2) / Math.max(...s.rows.map((r) => textEm(r.cells[0] || "　")))))) : cellFont;
+  const cellFont = Math.max(MIN_FONT, Math.min(s.large ? cap(64) : cap(44), need, Math.floor(s.large ? rowH * 0.74 : rowH / 1.2)));
+  const firstFont = s.large ? Math.max(cellFont, Math.min(cap(76), Math.floor(rowH * 0.74), Math.floor((widths[0] - PADX * 2) / Math.max(...s.rows.map((r) => textEm(r.cells[0] || "　")))))) : cellFont;
   const headFont = Math.min(...s.columns.map((c, j) => fit(c || "　", widths[j] - PADX * 2, s.large ? Math.max(cap(36), Math.min(cellFont, Math.floor(rowH * 0.6))) : cap(36), MIN_FONT, "表の見出し行")));
   if (cellFont * 1.2 > rowH) report(`表の行が低すぎる（${s.rows.length}行・1行 ${rowH}px に ${cellFont}px の文字。行を減らす）`);
   return (
@@ -1275,6 +1275,9 @@ function Lineup({ s, t, reveal }: { s: LineupScene; t: number; reveal: Record<st
 }
 
 /** 要点コールアウト札（12/22〜・ポジティブクライム流）: 現在表示中の callout の添字（なければ -1） */
+/** 札の文字（12/22 ユーザー「もうちょっと大きく」・36→56）。下に出す章は、札の分だけ中身を縮めて重ならないようにする（calloutShrink） */
+const CALLOUT_FONT = 56;
+const calloutShrink = (ch: TimelineChapter) => ch.scene.type !== "until" && (ch.scene.callouts ?? []).some((c) => c.pos !== "top");
 export function calloutAt(ch: TimelineChapter, local: number): number {
   const list = ch.scene.callouts;
   // 書き出し（instant）の reveal は ±1000 に置き換わっている。消える時刻の計算には元の秒（revealRaw）を使う
@@ -1288,18 +1291,6 @@ export function calloutAt(ch: TimelineChapter, local: number): number {
     if (local >= t0 - 0.002 && local < t1) return k;
   }
   return -1;
-}
-
-/** 一時漫画風リアクション札（12/22〜・xsEbMZH9d_g 流）: 驚き・重要ツッコミの台詞の頭 REACT_SEC 秒だけ出す */
-export const REACT_SEC = 1.1;
-export function reactAt(ch: TimelineChapter, local: number): { who: Who; text: string } | null {
-  for (const l of ch.lines) {
-    const dt = local - (l.start - ch.start);
-    if (dt < -0.002 || dt >= REACT_SEC) continue;
-    if (l.text.includes("！？")) return { who: l.who, text: "！？" };
-    if (/(逆転|もったいない|高いのだ！|小さいのに|延びない|同じなのだ|答えが逆)/.test(l.text)) return { who: l.who, text: "ドン！" };
-  }
-  return null;
 }
 
 /** カードの上に重ねるもの（11/27〜）: 出典カード（右下）・はんこ（右上に斜め）・要点コールアウト札（下部中央） */
@@ -1334,7 +1325,7 @@ function Overlays({ ch, t }: { ch: TimelineChapter; t: number }) {
         const isTop = co.pos === "top" || (!co.pos && ch.scene.type === "until");
         return (
           <div style={{ display: "flex", position: "absolute", left: 0, ...(isTop ? { top: 14, paddingLeft: 28, justifyContent: "flex-start" } : { bottom: 8, justifyContent: "center" }), width: CARD.w }}>
-            <div style={{ display: "flex", alignItems: "center", padding: "10px 30px", borderRadius: 999, background: "rgba(15,23,42,0.93)", border: `4px solid ${coBorder}`, boxShadow: "0 10px 28px rgba(15,23,42,0.38)", fontSize: 36, fontWeight: 900, lineHeight: 1.1, whiteSpace: "nowrap", transform: `scale(${coScale})` }}>
+            <div style={{ display: "flex", alignItems: "center", padding: "10px 30px", borderRadius: 999, background: "rgba(15,23,42,0.93)", border: `4px solid ${coBorder}`, boxShadow: "0 10px 28px rgba(15,23,42,0.38)", fontSize: Math.min(CALLOUT_FONT, Math.floor((CARD.w - 140) / textEm(co.text))), fontWeight: 900, lineHeight: 1.1, whiteSpace: "nowrap", transform: `scale(${coScale})` }}>
               {parts.map((pt, k) => (
                 <div key={k} style={{ display: "flex", color: pt.hi ? coAccent : "#FFFFFF" }}>{pt.s}</div>
               ))}
@@ -2554,18 +2545,16 @@ export function frameAt(tl: Timeline, t: number, opts: FrameOpts = {}): ReactEle
     <div style={{ display: "flex", position: "relative", width: W, height: H, background: C.bg, fontFamily: "Noto Sans JP" }}>
       {/* 左上: カードの見出し（12/6〜。章の帯の代わり。bigNumber・終了画面は自分の中に大きな見出しを持つので出さない） */}
       {HEAD_IN_BAR && (ch.scene.type !== "bigNumber" || ch.scene.change) && ch.scene.type !== "endScreen" && ch.scene.heading ? (
-        <div style={{ display: "flex", position: "absolute", left: CARD.x + 8, top: HEADER.y - 4, height: HEADER.h, alignItems: "center", fontSize: fit(ch.scene.heading, W - CARD.x * 2 - 540, cap(52), MIN_FONT, "見出し"), fontWeight: 900, color: C.white }}>{ch.scene.heading}</div>
-      ) : null}
-      {ch.scene.type !== "endScreen" ? (
-        <div style={{ ...row, position: "absolute", right: (L.headerX ?? 40) + 336, top: HEADER.y + 12, padding: "4px 16px 4px 6px", borderRadius: 999, background: "rgba(255,255,255,0.12)", border: "2px solid rgba(255,255,255,0.28)", alignItems: "center", gap: 8 }}>
-          <div style={{ display: "flex", width: 38, height: 38, borderRadius: 999, background: "#F59E0B", color: "#0F172A", fontSize: 26, fontWeight: 900, alignItems: "center", justifyContent: "center" }}>{ch.index}</div>
-          <div style={{ display: "flex", fontSize: 26, fontWeight: 900, color: C.white }}>{`/ ${Math.max(1, tl.chapters.length - 1)}`}</div>
-        </div>
+        <div style={{ display: "flex", position: "absolute", left: CARD.x + 8, top: HEADER.y - 4, height: HEADER.h, alignItems: "center", fontSize: fit(ch.scene.heading, W - CARD.x * 2 - 420, cap(52), MIN_FONT, "見出し"), fontWeight: 900, color: C.white }}>{ch.scene.heading}</div>
       ) : null}
       <div style={{ display: "flex", position: "absolute", right: (L.headerX ?? 40) + 8, top: HEADER.y + 16, fontSize: MIN_FONT, fontWeight: 900, color: C.url }}>used.gadelog.com</div>
       <div style={{ ...col, position: "absolute", left: CARD.x, top: CARD.y, width: CARD.w, height: CARD.h, padding: CARD.pad, background: C.white, borderRadius: 24, ...(opts.camera ? { overflow: "hidden" } : {}), ...(() => { const f = slideFrame(ch, t); return f === undefined ? {} : { transform: `translateX(${Math.round(SLIDE_PX * (1 - easeOut(f / SLIDE_F)))}px)`, opacity: blankStart ? 1 : 0.35 + 0.65 * easeOut(f / SLIDE_F) }; })() }}>
         {opts.camera ? (
           <div style={{ ...col, width: "100%", height: "100%", transform: `translate(${opts.camera.x}px, ${opts.camera.y}px) scale(${opts.camera.scale})`, transformOrigin: "center center" }}>
+            <SceneBody ch={scene} t={local} />
+          </div>
+        ) : calloutShrink(ch) ? (
+          <div style={{ ...col, width: "100%", height: "100%", transform: `scale(${ch.scene.type === "photo" ? 0.87 : 0.92})`, transformOrigin: "center top" }}>
             <SceneBody ch={scene} t={local} />
           </div>
         ) : (
@@ -2579,16 +2568,6 @@ export function frameAt(tl: Timeline, t: number, opts: FrameOpts = {}): ReactEle
       </div>
       {ch.scene.type === "endScreen" ? <EndScreenSlots s={ch.scene} t={local} /> : null}
       <ThinkBubble ch={ch} t={local} />
-      {(() => {
-        const rx = reactAt(ch, local);
-        if (!rx) return null;
-        const left = rx.who === "ずんだもん";
-        const fg = rx.text === "！？" ? "#FACC15" : "#EF4444";
-        const stroke = "-4px -4px 0 #FFFFFF, 4px -4px 0 #FFFFFF, -4px 4px 0 #FFFFFF, 4px 4px 0 #FFFFFF, 0 -4px 0 #FFFFFF, 0 4px 0 #FFFFFF, -4px 0 0 #FFFFFF, 4px 0 0 #FFFFFF, 0 6px 14px rgba(0,0,0,0.45)";
-        return (
-          <div style={{ display: "flex", position: "absolute", ...(left ? { left: 28 } : { right: 28 }), top: L.art.y - 84, fontSize: 54, fontWeight: 900, color: fg, textShadow: stroke, transform: `rotate(${left ? -8 : 8}deg)` }}>{rx.text}</div>
-        );
-      })()}
       {/* 立ち絵はカードの上に描く（d2 では立ち絵がカードの下の角に少し重なる） */}
       <SpeakerSlot who="ずんだもん" x={SLOT.left} active={who === "ずんだもん"} art={opts.art?.ずんだもん} mouthOpen={opts.mouthOpen} plate={plateOpacity(t)} dy={who === "ずんだもん" ? spkDy : 0} hideArt={base0 && who === "ずんだもん"} />
       <SpeakerSlot who="つむぎ" x={SLOT.right} active={who === "つむぎ"} art={opts.art?.つむぎ} mouthOpen={opts.mouthOpen} plate={plateOpacity(t)} dy={who === "つむぎ" ? spkDy : 0} hideArt={base0 && who === "つむぎ"} />
