@@ -1168,7 +1168,7 @@ function Versus({ s, t, reveal }: { s: VersusScene; t: number; reveal: Record<st
         {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
         {img ? <img src={img.src} width={imgW} height={imgH} style={{ width: imgW, height: imgH, borderRadius: 12, marginBottom: 10 }} /> : null}
         <div style={{ display: "flex", fontSize: fit(c.title, cardW - 60, cap(52), MIN_FONT, "2択の題"), fontWeight: 900, color: C.ink }}>{c.title}</div>
-        <div style={{ display: "flex", marginTop: 10, fontSize: fit(c.value, cardW - 60, cap(c.details?.length ? 92 : 110), MIN_FONT, "2択の値"), fontWeight: 900, color: won ? C.red : C.ink, lineHeight: 1 }}>{c.value}</div>
+        <div style={{ display: "flex", marginTop: 10, fontSize: fit(c.value, cardW - 60, cap(c.details?.length ? 92 : 110), MIN_FONT, "2択の値"), fontWeight: 900, color: won ? C.red : C.ink, lineHeight: 1, ...bump(s, `value:${side}`) }}>{c.valueCue && t < (reveal[`value:${side}`] ?? 0) ? c.valueHide ?? "？" : c.value}</div>
         {c.sub ? <div style={{ display: "flex", marginTop: 10, fontSize: fit(c.sub, cardW - 60, cap(42), MIN_FONT + 4, "2択の補足"), fontWeight: 700, color: C.sub }}>{c.sub}</div> : null}
         {c.details?.length ? (
           <div style={{ ...col, marginTop: 14, gap: 8, alignItems: "center" }}>

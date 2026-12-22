@@ -253,6 +253,7 @@ function resolveReveal(scene: SceneData, lines: TimelineLine[], chStart: number,
   if (scene.type === "versus") {
     find("item:0", scene.left.cue);
     find("item:1", scene.right.cue);
+    for (const side of ["left", "right"] as const) { const vc = scene[side].valueCue; if (vc) { words[`value:${side}`] = null; find(`value:${side}`, vc); } }
     (scene.left.details ?? []).forEach((d, k) => { if (typeof d === "object" && d.cue) { words[`detail:left:${k}`] = null; find(`detail:left:${k}`, d.cue); } });
     (scene.right.details ?? []).forEach((d, k) => { if (typeof d === "object" && d.cue) { words[`detail:right:${k}`] = null; find(`detail:right:${k}`, d.cue); } });
     (scene.left.crosses ?? []).forEach((c, k) => find(`cross:left:${k}`, c.cue));

@@ -298,7 +298,6 @@
           "title": "iPhone 12",
           "value": "年 2.1万円",
           "sub": "本体 3.6万円",
-          "cue": "12が約2.1万円",
           "details": [
             {
               "text": "2028年秋見込み",
@@ -308,13 +307,14 @@
               "text": "64GB中心",
               "cue": "64GBが中心で"
             }
-          ]
+          ],
+          "valueCue": "12が約2.1万円",
+          "valueHide": "年 ？"
         },
         "right": {
           "title": "AQUOS sense9",
           "value": "年 1.5万円",
           "sub": "本体 4.4万円",
-          "cue": "12が約2.1万円",
           "details": [
             {
               "text": "2029/10まで",
@@ -324,7 +324,9 @@
               "text": "128GB",
               "cue": "64GBが中心で"
             }
-          ]
+          ],
+          "valueCue": "12が約2.1万円",
+          "valueHide": "年 ？"
         },
         "win": {
           "side": "right",

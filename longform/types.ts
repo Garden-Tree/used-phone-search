@@ -215,8 +215,8 @@ export type VersusDetail = string | { text: string; cue?: string; red?: boolean;
 export type VersusScene = {
   type: "versus";
   heading: string;
-  left: { title: string; value: string; sub?: string; src?: string; /** 絵を大きく左に、details を札にして右に並べる（12/22〜・value は使わない） */ art?: boolean; details?: VersusDetail[]; cue?: string; /** ない機能: 言葉の上に赤い ✕（cue で出る・11/27〜） */ crosses?: { text: string; cue?: string }[] };
-  right: { title: string; value: string; sub?: string; src?: string; /** 絵を大きく左に、details を札にして右に並べる（12/22〜・value は使わない） */ art?: boolean; details?: VersusDetail[]; cue?: string; crosses?: { text: string; cue?: string }[] };
+  left: { title: string; value: string; /** 値だけ後から出す（12/22〜）。それまでは valueHide を出す（カードは最初から見せる） */ valueCue?: string; valueHide?: string; sub?: string; src?: string; /** 絵を大きく左に、details を札にして右に並べる（12/22〜・value は使わない） */ art?: boolean; details?: VersusDetail[]; cue?: string; /** ない機能: 言葉の上に赤い ✕（cue で出る・11/27〜） */ crosses?: { text: string; cue?: string }[] };
+  right: { title: string; value: string; /** 値だけ後から出す（12/22〜）。それまでは valueHide を出す（カードは最初から見せる） */ valueCue?: string; valueHide?: string; sub?: string; src?: string; /** 絵を大きく左に、details を札にして右に並べる（12/22〜・value は使わない） */ art?: boolean; details?: VersusDetail[]; cue?: string; crosses?: { text: string; cue?: string }[] };
   win?: { side: "left" | "right"; label: string; cue?: string };
   note?: string;
 };
