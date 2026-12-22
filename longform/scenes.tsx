@@ -467,7 +467,7 @@ export function animEvents(tl: Timeline): number[] {
   return out;
 }
 
-const money = (v: number, unit: BarsScene["unit"]) => (unit === "万円" ? `${v.toFixed(1)}万円` : `${Math.round(v).toLocaleString("ja-JP")}${unit}`);
+const money = (v: number, unit: BarsScene["unit"]) => (unit === "万円" ? `${v.toFixed(1)}万円` : unit === "年" && !Number.isInteger(v) ? `${v.toFixed(1)}年` : `${Math.round(v).toLocaleString("ja-JP")}${unit}`);
 const signed = (v: number, unit: BarsScene["unit"]) => `${v >= 0 ? "+" : "−"}${money(Math.abs(v), unit)}`;
 
 /** 棒の目盛りの上限（いちばん大きい値の 1.1 倍を、上2桁で切り上げ） */
