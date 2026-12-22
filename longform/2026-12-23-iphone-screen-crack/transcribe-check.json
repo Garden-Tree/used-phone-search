@@ -57,11 +57,11 @@
  },
  {
   "index": 8,
-  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\1d180b49ea41ebb92989.wav",
-  "text": "じゃあ、割れたiPhoneは直すのと買い替えるの、どっちが得なのだ？",
-  "heard": "じゃあ、割れたiPhoneは直すのとかいかえるの、どっちが得なのだ?",
-  "score": 0.935,
-  "kana": "ジャ'ア、ワレタ'/アイフォ'ンワ/ナオ'ス/ノト'/カイカエ'ルノ、ド'ッチガ/トクナ'/ノダ'？"
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\35f479b81411a0c577d0.wav",
+  "text": "じゃあ、割れたiPhoneは直すのと買い替えるの、どっちがオトクなのだ？",
+  "heard": "じゃあ、割れたiPhoneは直すのとかいかえるの、どっちがお得なのだ?",
+  "score": 0.892,
+  "kana": "ジャ'ア、ワレタ'/アイフォ'ンワ/ナオ'ス/ノト'/カイカエ'ルノ、ド'ッチガ/オト'クナ/ノダ'？"
  },
  {
   "index": 9,
@@ -137,11 +137,11 @@
  },
  {
   "index": 18,
-  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\d77f4faa78a93df3e392.wav",
-  "text": "SE第3世代、13 mini、14から先は、直して使うほうが得だね。",
-  "heard": "SE第三世代13ミニ14から先は直して使う方が得だね",
-  "score": 0.8,
-  "kana": "エ'スイイ/ダイサンセ'ダイ、ジュウサン'/ミ'ニ、ジュウヨ'ンカラ/サキワ'、ナオシ'テ/_ツカウ'/ホ'オガ/トクダネ'"
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\1e93ba959e6679cc58cb.wav",
+  "text": "SE第3世代、13 mini、14から先は、直して使うほうがオトクだね。",
+  "heard": "SE第三世代13ミニ14から先は直して使う方がお得だね",
+  "score": 0.759,
+  "kana": "エ'スイイ/ダイサンセ'ダイ、ジュウサン'/ミ'ニ、ジュウヨ'ンカラ/サキワ'、ナオシ'テ/_ツカウ'/ホ'オガ/オト'クダネ"
  },
  {
   "index": 19,
@@ -313,11 +313,11 @@
  },
  {
   "index": 40,
-  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\968d54cd9015c695e4e5.wav",
-  "text": "買い替えが得な5機種、どれくらい違うのだ？",
-  "heard": "開会が得なぼき種、どれくらい違うのだ?",
-  "score": 0.722,
-  "kana": "カイカエガ'/トクナ'/ゴ'_キシュ、ドレク'ライ/チガウ'/ノダ'？"
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\a0343a6d72926bf249bb.wav",
+  "text": "買い替えがオトクな5機種、どれくらい違うのだ？",
+  "heard": "開会がお得なご機種、どれくらい違うのだ?",
+  "score": 0.718,
+  "kana": "カイカエガ'/オト'クナ/ゴ'_キシュ、ドレク'ライ/チガウ'/ノダ'？"
  },
  {
   "index": 41,
@@ -377,19 +377,19 @@
  },
  {
   "index": 48,
-  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\e0a6fae421bd57859bf9.wav",
-  "text": "しかも中古に替えれば、画面もきれいになるのだ！",
-  "heard": "しかも中古に帰れば画面も綺麗になるのだ",
-  "score": 0.8,
-  "kana": "_シカ'モ/チュウコニ'/カエレ'バ、ガメンモ'/キ'レイニ/ナ'ル/ノダ'"
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\8d7a9cdb1526862fec9c.wav",
+  "text": "しかも、バッテリーも今より元気になるかもなのだ！",
+  "heard": "しかもバッテリーも今より元気になるかもなのだ",
+  "score": 1.0,
+  "kana": "_シカ'モ、バ'ッテリイモ/イ'マヨリ/ゲ'ンキニ/ナ'ル/カ'モナ/ノダ'"
  },
  {
   "index": 49,
-  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\b6c39673d9328827625b.wav",
-  "text": "ただ中古は電池が減っていることもあるから、選び方はあとで話すね。",
-  "heard": "ただ中高は電池が減っていることもあるから選び方は後で話すね",
-  "score": 0.915,
-  "kana": "タ'ダ/チュウコワ'/デ'ンチガ/ヘッテ'/イル'/コト'モ/ア'ルカラ、エラビカタワ'/ア'トデ/ハナ'スネ"
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\559fdc638569cd45e7b9.wav",
+  "text": "そこは個体しだいなの。電池の選び方はあとで話すね。",
+  "heard": "そこは個体次第なのレンチの選び方は後で話すね",
+  "score": 0.711,
+  "kana": "ソコワ'/コタイシ'ダイナノ、デ'ンチノ/エラビカタワ'/ア'トデ/ハナ'スネ"
  },
  {
   "index": 50,
@@ -441,11 +441,11 @@
  },
  {
   "index": 56,
-  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\aef1e472ba91de94e71a.wav",
-  "text": "12 miniやSE第2世代も、乗り換えられるのだ？",
-  "heard": "週二ミニアイスイイ大二世代も 乗り換えられるのだ",
-  "score": 0.522,
-  "kana": "ジュウニ'/ミ'ニヤ/エ'スイイ/ダイニセ'ダイモ、ノリカエラレ'ル/ノダ'？"
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\e804fda7900b08d17c9b.wav",
+  "text": "ほかの機種も、乗り換えのほうがオトクなのだ？",
+  "heard": "他の騎士も乗り換えの方がお得なのだ",
+  "score": 0.649,
+  "kana": "ホカノ'/キ'シュモ、ノリカエノ'/ホ'オガ/オト'クナ/ノダ'？"
  },
  {
   "index": 57,
@@ -553,11 +553,11 @@
  },
  {
   "index": 70,
-  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\77639db2b4797dffe420.wav",
-  "text": "新しい機種ほど中古が高いから、直すのが得なのだ！",
-  "heard": "新しい機種ほど中古が高いから直すのが得なのだ",
-  "score": 1.0,
-  "kana": "アタラシ'イ/_キシュホド'/チュウコガ'/タカ'イカラ、ナオ'ス/ノガ'/トクナ'/ノダ'"
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\95bb20fec31b2b3c5b49.wav",
+  "text": "新しい機種ほど中古が高いから、直すのがオトクなのだ！",
+  "heard": "新しい機種ほど中古が高いから直すのがお得なのだ",
+  "score": 0.936,
+  "kana": "アタラシ'イ/_キシュホド'/チュウコガ'/タカ'イカラ、ナオ'ス/ノガ'/オト'クナ/ノダ'"
  },
  {
   "index": 71,
@@ -785,11 +785,11 @@
  },
  {
   "index": 99,
-  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\01fa5d29c848eb1af995.wav",
-  "text": "入っていれば、画面も背面も全機種3,700円で直せるから、直す一択だね。",
-  "heard": "入っていれば画面も背面も前期所3700円で直せるから直す一応だね",
-  "score": 0.875,
-  "kana": "ハ'イッテ/イレ'バ、ガメンモ'/ハイメンモ'/ゼン'_キシュ/サンゼンナナヒャク'エンデ/ナオセ'ルカラ、ナオ'ス/イチ'/ヨダネ'"
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\40667e20d58cf314102a.wav",
+  "text": "入っていれば、画面も背面も全機種3,700円で直せるから、なおすいったくだね。",
+  "heard": "入っていれば、画面も配面も前期し3700円で直せるから、直すいったくだね",
+  "score": 0.841,
+  "kana": "ハ'イッテ/イレ'バ、ガメンモ'/ハイメンモ'/ゼン'_キシュ/サンゼンナナヒャク'エンデ/ナオセ'ルカラ、ナ'オ/スイ'ッタクダネ"
  },
  {
   "index": 100,
@@ -857,6 +857,30 @@
  },
  {
   "index": 108,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\205f34343243fce12312.wav",
+  "text": "タッチが効かなくなっても、パソコンにつなげば取れるのだ？",
+  "heard": "タッチが効かなくなっても、パソコンにつなげば取れるのだ",
+  "score": 1.0,
+  "kana": "タ'ッチガ/_キカナク'/ナ'ッテモ、パソコンニ'/ツナゲ'バ/トレ'ル/ノダ'？"
+ },
+ {
+  "index": 109,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\df05dd34d2f5ab865d33.wav",
+  "text": "パソコンでも、iPhoneの画面でパスコードを入れないとバックアップできないの。",
+  "heard": "パソコンでもiPhoneの画面でパスコードを入れないとバックアップできないの",
+  "score": 1.0,
+  "kana": "パソコンデモ'、アイフォ'ンノ/ガメンデ'/パ_スコ'オドオ/イレナイト'/バックア'ップ/デキ'ナイノ"
+ },
+ {
+  "index": 110,
+  "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\84b006b7521dac65464a.wav",
+  "text": "だから、画面が動くうちに済ませておいてね。",
+  "heard": "だから、画面の動くうちに済ませておいてね",
+  "score": 0.947,
+  "kana": "ダ'カラ、ガメンガ'/ウゴ'ク/ウチニ'/スマセ'テ/オ'イテネ"
+ },
+ {
+  "index": 111,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\8ebf78fc94eb9b0b0180.wav",
   "text": "みんなは割れたiPhone、直して使う？それとも売って買い替えるのだ？",
   "heard": "みんなは割れたiPhone 直して使う?それともって買い替えるのだ",
@@ -864,7 +888,7 @@
   "kana": "ミンナ'ワ/ワレタ'/アイフォ'ン、ナオシ'テ/_ツカウ'？、ソレト'モ/ウッテ'/カイカエ'ル/ノダ'？"
  },
  {
-  "index": 109,
+  "index": 112,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\c29c538b6902d506963c.wav",
   "text": "今日の話を聞いて、12のぼくが決めたのはこれなのだ！",
   "heard": "今日の話を聞いて中二の僕が決めたのはこれなのだ",
@@ -872,7 +896,7 @@
   "kana": "キョ'オノ/ハナシ'オ/キイテ'、ジュウニ'ノ/ボ'クガ/キメタ'/ノワ'/コレナ'/ノダ'"
  },
  {
-  "index": 110,
+  "index": 113,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\82020d62c996f9ca7ea3.wav",
   "text": "どうするの？",
   "heard": "どうするの?",
@@ -880,7 +904,7 @@
   "kana": "ド'オ/スル'ノ？"
  },
  {
-  "index": 111,
+  "index": 114,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\06dacecb45a9f283740f.wav",
   "text": "割れた12を売って、中古の13に乗り換えるのだ！",
   "heard": "割れた12を売って、中古の13に乗り換えるのだ",
@@ -888,7 +912,7 @@
   "kana": "ワレタ'/ジュウニ'オ/ウッテ'、チュウコノ'/ジュウサンニ'/ノリカ'エル/ノダ'"
  },
  {
-  "index": 112,
+  "index": 115,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\48dae42dfb416bd691d0.wav",
   "text": "修理代に約600円足すだけで、1年新しくなるもんね。",
   "heard": "修理台に約600円たすだけで1年新しくなるもんね",
@@ -896,7 +920,7 @@
   "kana": "シュウリ'ダイニ/ヤ'ク/ロッピャク'エン/タスダケデ'、イチ'ネン/アタラシ'クナル/モ'ンネ"
  },
  {
-  "index": 113,
+  "index": 116,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\3cca5536744beca86ab9.wav",
   "text": "乗り換え先の相場は、概要欄のサイトで毎日見られるよ。",
   "heard": "乗り返先の相場は、概要欄のサイトで毎日見られるよ",
@@ -904,7 +928,7 @@
   "kana": "ノリカエサキノ'/ソオバワ'、ガイヨオ'ランノ/サイトデ'/マ'イニチ/ミラレ'ルヨ"
  },
  {
-  "index": 114,
+  "index": 117,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\fb713aa47af0e787094d.wav",
   "text": "みんなの機種名と、割れたのは画面か背面か、コメントで教えてほしいのだ！",
   "heard": "みんなの機種名と、割れたのは画面か背面かコメントで教えてほしいのだ",
@@ -912,7 +936,7 @@
   "kana": "ミンナ'ノ/_キシュ'メエト、ワレタ'/ノワ'/ガメンカ'/ハイメンカ'、コメントデ'/オシエテホシイ'/ノダ'"
  },
  {
-  "index": 115,
+  "index": 118,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\37b3dbe043796d9ad849.wav",
   "text": "参考になったら高評価もよろしく。",
   "heard": "参考になったら高評価もよろしく",
@@ -920,7 +944,7 @@
   "kana": "サンコオニ'/ナ'ッタラ/コオヒョ'オカモ/ヨロ_シク'"
  },
  {
-  "index": 116,
+  "index": 119,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\4525c3b29b6b6ccf66da.wav",
   "text": "電池も弱っている人は、「電池交換、全機種いくら？」も見てね。",
   "heard": "電池も弱っている人は電池交換!先期シークラーも見てね!",
@@ -928,7 +952,7 @@
   "kana": "デ'ンチモ/ヨワ'ッテ/イル'/_ヒトワ'、デン_チコ'オカン、ゼン_キシュイ'クラ？、モ'/ミ'テネ"
  },
  {
-  "index": 117,
+  "index": 120,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\f5f39e77fc3a17329345.wav",
   "text": "チャンネル登録も待ってるよ。",
   "heard": "チャンネル登録も待ってるよ",
@@ -936,7 +960,7 @@
   "kana": "チャンネルト'オロクモ/マッテ'ルヨ"
  },
  {
-  "index": 118,
+  "index": 121,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\4c172d1341f07c73fa9f.wav",
   "text": "最後に、今日の一句なのだ！",
   "heard": "最後に今日のイッグなのだ",
@@ -944,7 +968,7 @@
   "kana": "サ'イゴニ、キョ'オノ/イ'ックナ/ノダ'"
  },
  {
-  "index": 119,
+  "index": 122,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\9206d0f76cc74d0e5023.wav",
   "text": "割れ画面……、直すその前……、売値見よ！",
   "heard": "我がめん、直すその前、売り寝みよう",
@@ -952,7 +976,7 @@
   "kana": "ワレ'/ガメン'、ナオ'ス/ソノ'/マ'エ、ウリネ'/ミ'ヨ"
  },
  {
-  "index": 120,
+  "index": 123,
   "wav": "D:\\git_data\\used-phone-search\\shorts\\out\\voice-cache\\8bdb212ef8d9f166ef91.wav",
   "text": "落とす前に、ケースもつけておこうね！",
   "heard": "落とす前にケースもつけておこうね",

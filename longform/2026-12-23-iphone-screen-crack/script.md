@@ -207,8 +207,7 @@
 ## 概要欄（下書き）
 
 ```
-iPhoneの買取価格3店比較（毎日更新）
-https://used.gadelog.com/iphone/kaitori?utm_source=youtube&utm_medium=social&utm_campaign=long_20261223
+iPhoneの買取価格3店比較: https://used.gadelog.com/iphone/kaitori?utm_source=youtube&utm_medium=social&utm_campaign=long_20261223
 中古iPhoneの相場一覧: https://used.gadelog.com/iphone?utm_source=youtube&utm_medium=social&utm_campaign=long_20261223
 
 Apple公式の画面・背面ガラス修理代（保証対象外）と、にこスマの買取価格（良品・本体割れ）、大手中古ショップ18店の相場（2026年12月22日時点）から、画面が割れたiPhoneを直すか、売って中古に買い替えるかを機種ごとに整理しました。
