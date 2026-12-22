@@ -12,7 +12,7 @@
 | [docs/operations.md](./docs/operations.md) | システム構成・秘密情報の管理場所・定期処理・障害対応 |
 | [docs/measurement.md](./docs/measurement.md) | GA4・Search Console の設定と計測ルール |
 | [docs/design.md](./docs/design.md) | デザインガイドライン |
-| [docs/changes.md](./docs/changes.md) | 変更履歴と「やらない」判断の記録 |
+| [docs/changes.md](./docs/changes.md) | 変更履歴と「やらない」判断の記録（10〜11月は [docs/changes-2026-11.md](./docs/changes-2026-11.md)） |
 | [docs/retired.md](./docs/retired.md) | 廃止・見送りした施策 |
 | [ideas/](./ideas/) | 日付ごとの経緯・分析メモ |
 

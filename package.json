@@ -24,6 +24,7 @@
     "test:airpods": "tsx scripts/test-airpods.ts",
     "test:galaxy-tab": "tsx scripts/test-galaxy-tab.ts",
     "test:url-shorten": "tsx scripts/test-url-shorten.ts",
+    "test:rakuten-pc": "tsx scripts/test-rakuten-pc.ts",
     "x:images": "tsx scripts/make-x-images.tsx",
     "x:market": "tsx scripts/make-x-market-images.tsx",
     "report:monthly": "tsx scripts/make-monthly-report.ts"

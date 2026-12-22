@@ -114,3 +114,21 @@ longform/**/*.mp4
 
 # ビルド用ローカルキャッシュ（scripts/export-build-cache.ts）
 /.next-cache/
+
+# 横動画・ショートの制作の途中でできるもの（12/23〜。台本・data.json・data-query.log・youtube.txt などは残す）
+/longform/2*/*.png
+/longform/2*/*.log
+!/longform/2*/data-query*.log
+/longform/2*/*.m4a
+/longform/2*/transcribe-check.*
+/longform/2*/review.json
+/longform/2*/motion-frames/
+/longform/2*/thumb-check/
+/longform/fx-*/
+/longform/bf-draft/
+
+# エージェントの作業場（見本・ログ・一時ファイル）。共有する設定とスキルだけ残す
+/.claude/*
+!/.claude/skills/
+!/.claude/launch.json
+!/.claude/tsconfig.longform.json
