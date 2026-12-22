@@ -38,6 +38,8 @@ export function forVoice(text: string): string {
     [/一択/g, "イッタク"],
     // 「1年あたり」が「あなり」に聞こえる（イチネンア'タリと1語にまとまる）→ 2語に分ける（5万円の回・12/22 ユーザー指摘）
     [/1年あたり/g, "いち年当たり"],
+    // 「右上」を「ミギジョオ」と読む（SE の回・12/22 ユーザー指摘）
+    [/右上/g, "みぎうえ"], [/左上/g, "ひだりうえ"],
     [/危うく/g, "あやうく"],
     // 「293g」を「ジー」と読む → グラム（重さ比べ・12/17）。GB・5G などの大文字は対象外
     [/(\d)g(?![A-Za-z])/g, "$1グラム"],
@@ -121,27 +123,34 @@ function kanjiNum(n: number): string {
   return out + (n ? d[n] : "");
 }
 
-export type ScriptItem = { chapter?: string; who?: Who; text?: string };
+/** 「（間 0.7）」だけの行: 次の台詞の前の間を 0.7 秒にする（12/22〜。やってみせる・ためる所） */
+const GAP_LINE = /^（間 (\d+(?:\.\d+)?)）$/;
+
+export type ScriptItem = { chapter?: string; who?: Who; text?: string; gap?: number };
 
 /** 本文を章・台詞の並びにする（voice-draft.ts の読み方そのまま） */
 export function scriptItems(md: string): ScriptItem[] {
   const body = md.split(/^---$/m)[1] ?? md;
   const items: ScriptItem[] = [];
+  let gap: number | undefined;
   for (const line of body.split(/\r?\n/)) {
     const ch = line.match(/^## (\d+:\d+) (.+)$/);
     if (ch) items.push({ chapter: ch[2] });
     const m = line.match(/^(つむぎ|ずんだもん): (.+)$/);
-    if (m) items.push({ who: m[1] as Who, text: m[2] });
+    const g = line.match(GAP_LINE);
+    if (g) gap = Number(g[1]);
+    if (m) { items.push({ who: m[1] as Who, text: m[2], gap }); gap = undefined; }
   }
   return items;
 }
 
-export type ScriptChapter = { title: string; cues: string[]; lines: { who: Who; text: string }[] };
+export type ScriptChapter = { title: string; cues: string[]; lines: { who: Who; text: string; gap?: number }[] };
 
 /** 章ごとにまとめる（【画面】の指示も持つ） */
 export function scriptChapters(md: string): ScriptChapter[] {
   const body = md.split(/^---$/m)[1] ?? md;
   const out: ScriptChapter[] = [];
+  let gap: number | undefined;
   for (const line of body.split(/\r?\n/)) {
     const ch = line.match(/^## (\d+:\d+) (.+)$/);
     if (ch) out.push({ title: ch[2], cues: [], lines: [] });
@@ -150,7 +159,9 @@ export function scriptChapters(md: string): ScriptChapter[] {
     const cue = line.match(/^【画面】\s*(.+)$/);
     if (cue) cur.cues.push(cue[1]);
     const m = line.match(/^(つむぎ|ずんだもん): (.+)$/);
-    if (m) cur.lines.push({ who: m[1] as Who, text: m[2] });
+    const g = line.match(GAP_LINE);
+    if (g) gap = Number(g[1]);
+    if (m) { cur.lines.push({ who: m[1] as Who, text: m[2], gap }); gap = undefined; }
   }
   return out;
 }

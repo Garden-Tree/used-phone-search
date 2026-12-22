@@ -32,13 +32,13 @@
       "credit": "BGM: パステルハウス by かずち（OpenTracks）"
     },
     {
-      "from": 7,
+      "from": 8,
       "file": "longform/assets/sound/nichiyou-no-gogo.mp3",
       "vol": 0.091,
       "credit": "BGM: 日曜の午後 by KK（OpenTracks）"
     },
     {
-      "from": 13,
+      "from": 14,
       "file": "longform/assets/sound/morning-loop.mp3",
       "vol": 0.046,
       "credit": "BGM: Morning by しゃろう（OpenTracks）"
@@ -50,7 +50,7 @@
       "scene": {
         "type": "problems",
         "heading": "iPhone SEから替えようとしたら…",
-        "who": "iPhone SE（7年目）",
+        "who": "SE2・7年目",
         "img": "longform/assets/irasutoya/touch-id-fingerprint.png",
         "items": [
           {
@@ -218,10 +218,10 @@
         "rows": [
           {
             "cells": [
-              "SE3",
+              "SE2・SE3",
               "4.7型",
               "138.4×67.3",
-              "144g"
+              "148・144g"
             ],
             "cue": "大きさは、どのくらい"
           },
@@ -256,7 +256,7 @@
       }
     },
     {
-      "title": "いいことも増える：電池とカメラ",
+      "title": "いいこと①：電池が長くなる",
       "scene": {
         "type": "gauges",
         "heading": "ビデオ再生の最大時間",
@@ -267,7 +267,7 @@
             "label": "SE2",
             "value": 13,
             "cue": "電池が長くなるよ",
-            "say": "第2世代"
+            "say": "SE2が13"
           },
           {
             "label": "SE3",
@@ -298,18 +298,55 @@
       }
     },
     {
+      "title": "いいこと②：カメラが2つになる",
+      "scene": {
+        "type": "photo",
+        "heading": "背面を見比べると",
+        "src": "longform/2026-12-26-se-switch/img/se2-back.jpg",
+        "credit": "iPhone SE (第2世代) と iPhone 8 の比較 — A13Bionic / CC BY-SA 4.0 / Wikimedia Commons",
+        "points": [
+          {
+            "text": "SE2はレンズ1つ",
+            "sub": "広角だけ",
+            "cue": "レンズが1つだけ"
+          },
+          {
+            "text": "3台はレンズ2つ",
+            "sub": "13 mini・13・15",
+            "cue": "2つあるのだ"
+          },
+          {
+            "text": "超広角",
+            "sub": "狭い部屋でも全員入る",
+            "cue": "広く撮れる超広角"
+          },
+          {
+            "text": "ナイトモード",
+            "sub": "暗い所で撮る",
+            "cue": "ナイトモードも増える"
+          }
+        ],
+        "images": [
+          {
+            "src": "longform/2026-12-26-se-switch/img/13-back.jpg",
+            "credit": "iPhone 13 for Tora — Tatsuo Yamashita / CC BY 2.0 / Wikimedia Commons",
+            "cue": "2つあるのだ"
+          },
+          {
+            "src": "longform/2026-12-26-se-switch/img/15-back.jpg",
+            "credit": "Back view of iPhone 15 Blue — メイド理世 / CC BY-SA 4.0 / Wikimedia Commons",
+            "cue": "3台ともついて"
+          }
+        ]
+      }
+    },
+    {
       "title": "替え先① 13 mini：最後の小さいiPhone",
       "scene": {
         "type": "photo",
         "heading": "13 mini 小さいまま替える",
-        "src": "longform/assets/commons/iphone13mini-display-chinofutaba-up.jpg",
+        "src": "longform/2026-12-26-se-switch/img/13mini-front.jpg",
         "credit": "iPhone 13 mini display — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
-        "crop": {
-          "x": 0.18,
-          "y": 0.08,
-          "w": 0.62,
-          "h": 0.82
-        },
         "points": [
           {
             "text": "相場 47,800円",
@@ -319,7 +356,7 @@
           {
             "text": "SE2から +40,800円",
             "sub": "SE3からは +29,800円",
-            "cue": "第3世代を売るなら"
+            "cue": "約4.1万円だね"
           },
           {
             "text": "5.4インチ・140g",
@@ -339,14 +376,8 @@
       "scene": {
         "type": "photo",
         "heading": "13 安く大きい画面に",
-        "src": "longform/assets/commons/iphone13-front-meidoriyo.jpg",
+        "src": "longform/2026-12-26-se-switch/img/13-front.jpg",
         "credit": "iPhone 13 front — メイド理世 / CC BY-SA 4.0 / Wikimedia Commons",
-        "crop": {
-          "x": 0.08,
-          "y": 0.12,
-          "w": 0.84,
-          "h": 0.68
-        },
         "points": [
           {
             "text": "相場 50,859円",
@@ -381,14 +412,8 @@
       "scene": {
         "type": "photo",
         "heading": "15 USB-Cで長く使う",
-        "src": "longform/assets/commons/iphone15-back-blue-meidoriyo.jpg",
+        "src": "longform/2026-12-26-se-switch/img/15-back.jpg",
         "credit": "Back view of iPhone 15 Blue — メイド理世 / CC BY-SA 4.0 / Wikimedia Commons",
-        "crop": {
-          "x": 0.15,
-          "y": 0.12,
-          "w": 0.72,
-          "h": 0.86
-        },
         "points": [
           {
             "text": "相場 89,654円",
@@ -396,8 +421,8 @@
             "cue": "相場は約9万円"
           },
           {
-            "text": "SE3から +71,654円",
-            "sub": "SE2からは +82,654円",
+            "text": "SE2から +82,654円",
+            "sub": "SE3からは +71,654円",
             "cue": "相場は約9万円"
           },
           {
@@ -418,20 +443,14 @@
         ],
         "images": [
           {
-            "src": "longform/assets/commons/iphone15-usbc-port-kyu3.jpg",
+            "src": "longform/2026-12-26-se-switch/img/15-usbc.jpg",
             "credit": "USB-C port of iPhone 15 — Kyu3 / CC BY-SA 4.0 / Wikimedia Commons",
             "cue": "充電がUSB-C"
           },
           {
-            "src": "longform/assets/commons/iphone15-back-blue-meidoriyo.jpg",
+            "src": "longform/2026-12-26-se-switch/img/15-back.jpg",
             "credit": "Back view of iPhone 15 Blue — メイド理世 / CC BY-SA 4.0 / Wikimedia Commons",
-            "cue": "カメラも48MP",
-            "crop": {
-              "x": 0.15,
-              "y": 0.12,
-              "w": 0.72,
-              "h": 0.86
-            }
+            "cue": "カメラも48MP"
           }
         ]
       }
@@ -543,7 +562,8 @@
           {
             "text": "確かめてから売る",
             "sub": "写真・アプリ・LINE",
-            "cue": "古いSEは"
+            "cue": "古いSEは",
+            "checkCue": "SIMカードは、買い直し"
           }
         ]
       }

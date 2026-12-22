@@ -342,7 +342,7 @@ export async function buildTimeline(dir: string, speed = DEFAULT_LONG_SPEED): Pr
     const chStart = t;
     const lines: TimelineLine[] = [];
     for (const [li, l] of ch.lines.entries()) {
-      if (li > 0) t += LINE_GAP;
+      if (li > 0) t += l.gap ?? LINE_GAP;
       const spoken = forVoice(l.text);
       const fresh = await synthesize(spoken, { speaker: SPEAKERS[l.who], speedScale: speed, pauseLengthScale: LONG_PAUSE }, false);
       const staleFile = fresh ? undefined : stale.get(`${SPEAKERS[l.who]}|${speed}|${spoken}`);

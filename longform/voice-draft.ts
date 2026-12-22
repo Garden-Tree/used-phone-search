@@ -49,8 +49,8 @@ const arg = (name: string) => {
       continue;
     }
     if (parts.length) {
-      const gap = pendingGap || LINE_GAP;
-      parts.push(gap === CHAPTER_GAP ? sil.chapter : sil.line);
+      const gap = pendingGap || (it.gap ?? LINE_GAP);
+      parts.push(gap === CHAPTER_GAP ? sil.chapter : gap === LINE_GAP ? sil.line : silence(gap));
       t += gap;
     }
     pendingGap = 0;
