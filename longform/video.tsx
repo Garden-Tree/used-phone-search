@@ -29,7 +29,7 @@ import { modelPagePath } from "@/lib/catalog";
 import { longFonts } from "./fonts";
 import { loadCharaArt } from "./art";
 import { visemesOf } from "../shorts/voice";
-import { ANIM_STEPS, END_SCREEN, FPS, H, LAYOUT_NAME, MIN_FONT, W, animAt, animEvents, calloutAt, chapterShownAt, emptySprite, growPoints, ringPx, ringSprite, speakerDy, speakerSprite, spriteRegion, subDy, subProgress, plateOpacity, plateFadePoints, fontProblems, endScreenWindow, frameAt, localAt, revealedAt, stateAt, tailOf, lineExpr, burstOn, BURST_SEC, markedKeys, slideFrame, SLIDE_F, ZOOM_F, noteZoom, thinkOn, LINEUP_BIG, LINEUP_SLIDE, TREND_SEC, YEARS_SEC, YEARS_EXT_SEC, type CharaArt, type Expr } from "./scenes";
+import { ANIM_STEPS, END_SCREEN, FPS, H, LAYOUT_NAME, MIN_FONT, W, animAt, animEvents, calloutAt, calloutOut, CALLOUT_OUT, chapterShownAt, emptySprite, growPoints, ringPx, ringSprite, speakerDy, speakerSprite, spriteRegion, subDy, subProgress, plateOpacity, plateFadePoints, fontProblems, endScreenWindow, frameAt, localAt, revealedAt, stateAt, tailOf, lineExpr, burstOn, BURST_SEC, markedKeys, slideFrame, SLIDE_F, ZOOM_F, noteZoom, thinkOn, LINEUP_BIG, LINEUP_SLIDE, TREND_SEC, YEARS_SEC, YEARS_EXT_SEC, type CharaArt, type Expr } from "./scenes";
 import type { Who } from "./script";
 import type { LongData, ThumbnailData, Timeline } from "./types";
 
@@ -328,6 +328,8 @@ function plan(tl: Timeline, art: CharaArt, levels: number[] = [], vis: Map<strin
       const t1 = Math.min(nextR !== undefined && nextR > r ? nextR : Infinity, r + (co.dur ?? 5.0));
       points.add(Math.round((ch.start + r) * 1000) / 1000);
       points.add(Math.round((ch.start + t1) * 1000) / 1000);
+      const f1 = Math.ceil((ch.start + t1) * FPS - 1e-6);
+      for (let j = 0; j <= CALLOUT_OUT + 1; j++) points.add((f1 - j) / FPS);
     });
     for (const l of ch.lines) {
       points.add(l.start);
@@ -382,7 +384,7 @@ function plan(tl: Timeline, art: CharaArt, levels: number[] = [], vis: Map<strin
     const open = vowel !== undefined ? vowel !== "_" : !!(a?.talk && st.talking && (levels.length ? level >= 0.5 : !moving && Math.floor((frame - lineFrame) / step) % 2 === 0));
     // 土台: 話している人の立ち絵・縁の線・声の大きさ・口を含めない
     const { spk: _spk, ...animBase } = anim;
-    const key = JSON.stringify([st.ch.index, st.li, st.pi, revealedAt(st.ch.scene.reveal, localAt(st.ch, t)).sort(), animBase, plateOpacity(t), burstOn(st.ch.scene.reveal, localAt(st.ch, t)), markedKeys(st.ch.scene, localAt(st.ch, t)), slideFrame(st.ch, t) ?? -1, zoomKey(st.ch, localAt(st.ch, t)), thinkOn(st.ch, localAt(st.ch, t)), calloutAt(st.ch, localAt(st.ch, t)), lineupBig(st.ch, localAt(st.ch, t)), lineupSlideKey(st.ch, localAt(st.ch, t)), st.ch.scene.type === "trend" ? Math.min(Math.round(TREND_SEC * FPS), Math.max(-1, Math.floor((localAt(st.ch, t) - (st.ch.scene.reveal.draw ?? 0)) * FPS))) : -1, st.ch.scene.type === "years" && st.ch.scene.reveal.sweep !== undefined ? Math.min(Math.round((YEARS_SEC + YEARS_EXT_SEC) * FPS), Math.max(-1, Math.floor((localAt(st.ch, t) - st.ch.scene.reveal.sweep) * FPS))) : -1, st.ch.scene.type === "endScreen" ? Math.floor((((Math.max(0, localAt(st.ch, t))) % 1.2) / 1.2) * 12) : -1]);
+    const key = JSON.stringify([st.ch.index, st.li, st.pi, revealedAt(st.ch.scene.reveal, localAt(st.ch, t)).sort(), animBase, plateOpacity(t), burstOn(st.ch.scene.reveal, localAt(st.ch, t)), markedKeys(st.ch.scene, localAt(st.ch, t)), slideFrame(st.ch, t) ?? -1, zoomKey(st.ch, localAt(st.ch, t)), thinkOn(st.ch, localAt(st.ch, t)), calloutAt(st.ch, localAt(st.ch, t)), calloutOut(st.ch, localAt(st.ch, t)), lineupBig(st.ch, localAt(st.ch, t)), lineupSlideKey(st.ch, localAt(st.ch, t)), st.ch.scene.type === "trend" ? Math.min(Math.round(TREND_SEC * FPS), Math.max(-1, Math.floor((localAt(st.ch, t) - (st.ch.scene.reveal.draw ?? 0)) * FPS))) : -1, st.ch.scene.type === "years" && st.ch.scene.reveal.sweep !== undefined ? Math.min(Math.round((YEARS_SEC + YEARS_EXT_SEC) * FPS), Math.max(-1, Math.floor((localAt(st.ch, t) - st.ch.scene.reveal.sweep) * FPS))) : -1, st.ch.scene.type === "endScreen" ? Math.floor((((Math.max(0, localAt(st.ch, t))) % 1.2) / 1.2) * 12) : -1]);
     const plate = t <= 10;
     push("base", frame, { f: `c-${sha(["layers1", code, chHash.get(st.ch.index), key, plate, artKeys])}`, k: "base", t, level });
     for (const side of ["ずんだもん", "つむぎ"] as const) {

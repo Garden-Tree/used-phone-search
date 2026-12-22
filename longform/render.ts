@@ -4,6 +4,7 @@
  *   npx tsx longform/render.ts longform/2026-10-21-iphone-dore stills       # 章ごとに1枚（stills/ch01.png〜）と一覧（stills/contact.png）
  *   npx tsx longform/render.ts longform/2026-10-21-iphone-dore frame 95.5   # その秒の1枚（stills/at-95.5.png）
  *
+ * - --video で書き出し（video.tsx）と同じ描画。動きの途中のコマはこれで見る（12/22: 普通の静止画には出るのに書き出しで消える不具合があった）
  * - 立ち絵（longform/assets/chara/）があれば描く。frame は「--open」で話している人の口を開けた絵
  * - 先に timeline.ts で timeline.json を作る（なければここで作る）
  * - 本文が最小（scenes.tsx の MIN_FONT）に届かない所があれば、どの章のどの文字かを出して止まる（縮めずに data.json を短くする）
@@ -43,7 +44,7 @@ async function loadTimeline(dir: string): Promise<Timeline> {
   const out = join(dir, "stills");
   mkdirSync(out, { recursive: true });
   const save = async (t: number, file: string) => {
-    const res = new ImageResponse(frameAt(tl, t, { art, mouthOpen }), { width: W, height: H, fonts });
+    const res = new ImageResponse(frameAt(tl, t, { art, mouthOpen, instant: process.argv.includes("--video") }), { width: W, height: H, fonts });
     writeFileSync(file, Buffer.from(await res.arrayBuffer()));
     console.log("saved", file);
   };

@@ -290,6 +290,8 @@ const focusOpacity = (on: boolean | undefined, n: number, reveal: Record<string,
   let last = -1;
   for (let j = 0; j < n; j++) if (shown(reveal, `item:${j}`, t) > 0) last = j;
   if (last <= i) return 1;
+  // 1つ前より古い行は、もう薄いまま（新しい行が出るたびに濃く戻さない）
+  for (let j = i + 1; j < last; j++) if (shown(reveal, `item:${j}`, t) > 0) return 0.4;
   return 1 - 0.6 * shown(reveal, `item:${last}`, t);
 };
 /** 集中線（11/27〜）: burst の秒から BURST_SEC 秒だけ出す */
@@ -390,7 +392,7 @@ export const ANIM_STEPS = [1, 2, 3, 4, 5, 6, 7, 8]; // 毎コマ（ガクガク�
 const easeOut = (x: number) => 1 - Math.pow(1 - x, 3);
 /** 出来事から k コマ目の位置（px）。a から 0 へ ease-out で戻る */
 const settle = (k: number, a: number) => Math.round(a * (1 - easeOut(Math.min(1, k / BURST))) * 10) / 10;
-const ITEM_Y = 6;
+const ITEM_Y = 22; // 12/22: 6→22（ふわっと下から）
 const SUB_Y = 3;
 const SPK_UP = -6;
 /** 横棒が左から伸びる長さ（コマ。約 0.6 秒・ease-out。値の数字も 0 から数え上がる。11/23） */
@@ -404,7 +406,7 @@ export function growPoints(tl: Timeline): number[] {
       for (let k = 0; k <= 200; k++) out.push(start + k * 0.1);
       continue;
     }
-    if (ch.scene.type !== "bars" && ch.scene.type !== "table" && ch.scene.type !== "gauges" && ch.scene.type !== "costs" && ch.scene.type !== "overlap" && ch.scene.type !== "until") continue;
+    if (ch.scene.type !== "bars" && ch.scene.type !== "table" && ch.scene.type !== "gauges" && ch.scene.type !== "costs" && ch.scene.type !== "overlap" && ch.scene.type !== "until" && ch.scene.type !== "flow") continue;
     for (const [k, r] of Object.entries(ch.scene.reveal)) {
       if (!k.startsWith("item:")) continue;
       const base = r > 0 ? ch.start + r : chapterShownAt(ch);
@@ -445,7 +447,7 @@ export function animAt(tl: Timeline, t: number): { items: Record<string, number>
     }
   }
   const grow: Record<string, number> = {};
-  if (ch.scene.type === "bars" || ch.scene.type === "pairs" || ch.scene.type === "table" || ch.scene.type === "gauges" || ch.scene.type === "costs" || ch.scene.type === "overlap" || ch.scene.type === "until") {
+  if (ch.scene.type === "bars" || ch.scene.type === "pairs" || ch.scene.type === "table" || ch.scene.type === "gauges" || ch.scene.type === "costs" || ch.scene.type === "overlap" || ch.scene.type === "until" || ch.scene.type === "flow") {
     for (const [k, r] of Object.entries(ch.scene.reveal)) {
       if (!k.startsWith("item:")) continue;
       const base = r > 0 ? ch.start + r : chapterShownAt(ch);
@@ -907,6 +909,14 @@ function Photo({ s, t, reveal }: { s: PhotoScene; t: number; reveal: Record<stri
   // 画像の割合 → 枠の中の px
   const toBox = (fx: number, fy: number) => ({ x: (fx - cr.x) * img.w * k, y: (fy - cr.y) * img.h * k });
   const notesOn = (s.notes ?? []).map((n, i) => ({ n, i })).filter(({ n, i }) => (n.img ?? 0) === cur && reveal[`note:${i}`] !== undefined && t >= reveal[`note:${i}`]);
+  // 入れ替わりは BURST コマで重ねて切り替える（12/22）: 前の写真が薄れ、次の写真が浮かぶ
+  const swapK = cur > 0 ? (s as { pulse?: Record<string, number> }).pulse?.[`img:${cur - 1}`] : undefined;
+  const swapP = swapK === undefined ? 1 : easeOut((swapK + 1) / (BURST + 1));
+  const prev = swapP < 1 ? (() => {
+    const sl = slides[cur - 1], im = loadImage(sl.src), c0 = sl.crop ?? { x: 0, y: 0, w: 1, h: 1 };
+    const kk = Math.min(boxW / (im.w * c0.w), boxH / (im.h * c0.h));
+    return { im, c0, kk, w: Math.round(im.w * c0.w * kk), h: Math.round(im.h * c0.h * kk) };
+  })() : null;
   const textW = INNER_W - boxW - GAP;
   const rowH = points.length ? Math.min(cap(170), Math.floor(boxH / points.length)) : 0;
   return (
@@ -914,9 +924,15 @@ function Photo({ s, t, reveal }: { s: PhotoScene; t: number; reveal: Record<stri
       <Heading text={s.heading} />
       <div style={{ ...row, width: INNER_W, alignItems: "flex-start" }}>
         <div style={{ ...col, position: "relative", width: boxW, marginTop: -14, alignItems: "center" }}>
-          <div style={{ display: "flex", width: boxW, height: boxH, alignItems: "center", justifyContent: "center" }}>
+          <div style={{ display: "flex", position: "relative", width: boxW, height: boxH, alignItems: "center", justifyContent: "center" }}>
+            {prev ? (
+              <div style={{ display: "flex", position: "absolute", left: Math.round((boxW - prev.w) / 2), top: Math.round((boxH - prev.h) / 2), width: prev.w, height: prev.h, overflow: "hidden", borderRadius: 12, opacity: 1 - swapP }}>
+                {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+                <img src={prev.im.src} width={Math.round(prev.im.w * prev.kk)} height={Math.round(prev.im.h * prev.kk)} style={{ position: "absolute", left: -Math.round(prev.c0.x * prev.im.w * prev.kk), top: -Math.round(prev.c0.y * prev.im.h * prev.kk), width: Math.round(prev.im.w * prev.kk), height: Math.round(prev.im.h * prev.kk) }} />
+              </div>
+            ) : null}
             {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
-            <div style={{ display: "flex", position: "relative", width: w, height: h, overflow: "hidden", borderRadius: 12 }}>
+            <div style={{ display: "flex", position: "relative", width: w, height: h, overflow: "hidden", borderRadius: 12, opacity: swapP }}>
               <img src={img.src} width={Math.round(img.w * k)} height={Math.round(img.h * k)} style={{ position: "absolute", left: -Math.round(cr.x * img.w * k), top: -Math.round(cr.y * img.h * k), width: Math.round(img.w * k), height: Math.round(img.h * k) }} />
               {notesOn.map(({ n, i }) => {
                 const c = toBox(n.x, n.y);
@@ -1278,19 +1294,27 @@ function Lineup({ s, t, reveal }: { s: LineupScene; t: number; reveal: Record<st
 /** 札の文字（12/22 ユーザー「もうちょっと大きく」・36→56）。下に出す章は、札の分だけ中身を縮めて重ならないようにする（calloutShrink） */
 const CALLOUT_FONT = 56;
 const calloutShrink = (ch: TimelineChapter) => ch.scene.type !== "until" && (ch.scene.callouts ?? []).some((c) => c.pos !== "top");
-export function calloutAt(ch: TimelineChapter, local: number): number {
+/** いま出ている札と、消える秒（章の頭から） */
+function calloutNow(ch: TimelineChapter, local: number): { k: number; end: number } | null {
   const list = ch.scene.callouts;
+  if (!list?.length) return null;
   // 書き出し（instant）の reveal は ±1000 に置き換わっている。消える時刻の計算には元の秒（revealRaw）を使う
   const at = (ch.scene as { revealRaw?: Record<string, number> }).revealRaw ?? ch.scene.reveal;
-  if (!list?.length) return -1;
   for (let k = 0; k < list.length; k++) {
     const t0 = at[`callout:${k}`];
     if (t0 === undefined) continue;
-    const nextT0 = k + 1 < list.length ? at[`callout:${k + 1}`] : undefined;
-    const t1 = Math.min(nextT0 !== undefined && nextT0 > t0 ? nextT0 : Infinity, t0 + (list[k].dur ?? 5.0));
-    if (local >= t0 - 0.002 && local < t1) return k;
+    const next = k + 1 < list.length ? at[`callout:${k + 1}`] : undefined;
+    const end = Math.min(next !== undefined && next > t0 ? next : Infinity, t0 + (list[k].dur ?? 5.0), ch.end - ch.start);
+    if (local >= t0 - 0.002 && local < end) return { k, end };
   }
-  return -1;
+  return null;
+}
+export const calloutAt = (ch: TimelineChapter, local: number): number => calloutNow(ch, local)?.k ?? -1;
+/** 札が消える動き（12/22 ユーザー）: 終わりの CALLOUT_OUT コマで、縮みながら画面の端へずれて薄れる。0＝まだ・1…＝何コマ目か */
+export const CALLOUT_OUT = 10;
+export function calloutOut(ch: TimelineChapter, local: number): number {
+  const c = calloutNow(ch, local);
+  return c ? Math.max(0, CALLOUT_OUT - Math.floor((c.end - local) * FPS + 1e-3)) : 0;
 }
 
 /** カードの上に重ねるもの（11/27〜）: 出典カード（右下）・はんこ（右上に斜め）・要点コールアウト札（下部中央） */
@@ -1307,7 +1331,8 @@ function Overlays({ ch, t }: { ch: TimelineChapter; t: number }) {
   const srcK = s.pulse?.source;
   const srcDy = srcK === undefined ? 0 : Math.round(40 * (1 - easeOut(Math.min(1, srcK / 8))));
   const coK = coIdx >= 0 ? s.pulse?.[`callout:${coIdx}`] : undefined;
-  const coScale = coK === undefined ? 1 : 0.88 + 0.12 * easeOut(Math.min(1, coK / 6));
+  const coOut = Math.pow(Math.min(1, calloutOut(ch, t) / CALLOUT_OUT), 2);
+  const coScale = (coK === undefined ? 1 : 0.88 + 0.12 * easeOut(Math.min(1, coK / 6))) * (1 - 0.15 * coOut);
   if (!src && !stp && !co) return null;
   const coBorder = co?.color === "cyan" ? "#38BDF8" : co?.color === "red" ? "#EF4444" : "#F59E0B";
   const coAccent = co?.color === "cyan" ? "#7DD3FC" : co?.color === "red" ? "#FCA5A5" : "#FDE047";
@@ -1325,7 +1350,7 @@ function Overlays({ ch, t }: { ch: TimelineChapter; t: number }) {
         const isTop = co.pos === "top" || (!co.pos && ch.scene.type === "until");
         return (
           <div style={{ display: "flex", position: "absolute", left: 0, ...(isTop ? { top: 14, paddingLeft: 28, justifyContent: "flex-start" } : { bottom: 8, justifyContent: "center" }), width: CARD.w }}>
-            <div style={{ display: "flex", alignItems: "center", padding: "10px 30px", borderRadius: 999, background: "rgba(15,23,42,0.93)", border: `4px solid ${coBorder}`, boxShadow: "0 10px 28px rgba(15,23,42,0.38)", fontSize: Math.min(CALLOUT_FONT, Math.floor((CARD.w - 140) / textEm(co.text))), fontWeight: 900, lineHeight: 1.1, whiteSpace: "nowrap", transform: `scale(${coScale})` }}>
+            <div style={{ display: "flex", alignItems: "center", padding: "10px 30px", borderRadius: 999, background: "rgba(15,23,42,0.93)", border: `4px solid ${coBorder}`, boxShadow: "0 10px 28px rgba(15,23,42,0.38)", fontSize: Math.min(CALLOUT_FONT, Math.floor((CARD.w - 140) / textEm(co.text))), fontWeight: 900, lineHeight: 1.1, whiteSpace: "nowrap", opacity: (1 - coOut) * (coK === undefined ? 1 : Math.min(1, (coK + 1) / 5)), transform: `translateY(${Math.round((isTop ? -30 : 30) * coOut)}px) scale(${coScale})` }}>
               {parts.map((pt, k) => (
                 <div key={k} style={{ display: "flex", color: pt.hi ? coAccent : "#FFFFFF" }}>{pt.s}</div>
               ))}
@@ -1515,22 +1540,27 @@ function Flow({ s, t, reveal }: { s: FlowScene; t: number; reveal: Record<string
           const p = shown(reveal, `item:${i}`, t);
           const bx = i * (bW + GAP);
           const cx = bx + bW / 2;
+          // 矢印が問いから答えへ伸び（前半）、着いたら札とカードが出る（後半）。最初から出ている枝は動かさない（12/22）
+          const rawAt = ((s as { revealRaw?: Record<string, number> }).revealRaw ?? reveal)[`item:${i}`] ?? 0;
+          const u = rawAt > 0 ? clamp01(((t - rawAt) * FPS + 1) / GROW) : 1;
+          const arrowP = Math.max(0.08, easeOut(clamp01(u / 0.55))), cardP = easeOut(clamp01((u - 0.35) / 0.65));
+          const later = s.keepAll ? 0 : Math.max(0, ...s.branches.map((_, j) => (j > i ? shown(reveal, `item:${j}`, t) : 0)));
           // 問いの箱の下から答えの箱の上へ、斜めの線（SVG）
           const x1 = qX + qW / 2 + (i - (n - 1) / 2) * 60, y1 = qH;
           const x2 = cx, y2 = bY - 4;
           const minX = Math.min(x1, x2) - 30, wS = Math.abs(x2 - x1) + 60, hS = y2 - y1;
           const len = Math.hypot(x2 - x1, hS);
           const ang = Math.atan2(hS, x2 - x1);
-          const ex = x2 - minX, ey = hS;
+          const ex = x1 + (x2 - x1) * arrowP - minX, ey = hS * arrowP;
           const ah = 30;
           const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${wS}" height="${hS}" viewBox="0 0 ${wS} ${hS}"><line x1="${x1 - minX}" y1="0" x2="${ex - Math.cos(ang) * ah * 0.8}" y2="${ey - Math.sin(ang) * ah * 0.8}" stroke="${C.red}" stroke-width="10" stroke-linecap="round"/><path d="M${ex},${ey} L${ex - Math.cos(ang - 0.45) * ah},${ey - Math.sin(ang - 0.45) * ah} L${ex - Math.cos(ang + 0.45) * ah},${ey - Math.sin(ang + 0.45) * ah} Z" fill="${C.red}"/></svg>`;
           void len;
           return (
-            <div key={i} style={{ display: "flex", position: "absolute", left: 0, top: 0, width: INNER_W, height: areaH, opacity: p * (s.branches.some((_, j) => j > i && shown(reveal, `item:${j}`, t) > 0) && !s.keepAll ? 0.35 : 1) }}>
+            <div key={i} style={{ display: "flex", position: "absolute", left: 0, top: 0, width: INNER_W, height: areaH, opacity: (p > 0 ? 1 : 0) * (1 - 0.65 * later) }}>
               {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
               <img src={`data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`} width={wS} height={hS} style={{ position: "absolute", left: Math.round(minX), top: y1, width: wS, height: hS }} />
-              <div style={{ display: "flex", position: "absolute", left: Math.round(x1 + (x2 - x1) * 0.8 - pillW(b.label) / 2), top: Math.round(y1 + (y2 - y1) * 0.8 - 44), width: pillW(b.label), height: 72, borderRadius: 999, background: C.white, border: `4px solid ${C.red}`, color: C.red, alignItems: "center", justifyContent: "center", fontSize: PILL_FONT, fontWeight: 900 }}>{b.label}</div>
-              <div style={{ ...col, position: "absolute", left: bx, top: bY, width: bW, height: bH, borderRadius: 24, border: `6px solid ${b.pick ? C.red : C.line}`, background: b.pick ? "#FFF5F5" : C.rowAlt, alignItems: "center", justifyContent: "center", ...bump(s, `item:${i}`) }}>
+              <div style={{ display: "flex", position: "absolute", left: Math.round(x1 + (x2 - x1) * 0.8 - pillW(b.label) / 2), top: Math.round(y1 + (y2 - y1) * 0.8 - 44), width: pillW(b.label), height: 72, opacity: cardP, borderRadius: 999, background: C.white, border: `4px solid ${C.red}`, color: C.red, alignItems: "center", justifyContent: "center", fontSize: PILL_FONT, fontWeight: 900 }}>{b.label}</div>
+              <div style={{ ...col, position: "absolute", left: bx, top: bY, width: bW, height: bH, borderRadius: 24, border: `6px solid ${b.pick ? C.red : C.line}`, background: b.pick ? "#FFF5F5" : C.rowAlt, alignItems: "center", justifyContent: "center", opacity: cardP, transform: `translateY(${Math.round((1 - cardP) * ITEM_Y)}px)`, ...((s as { shake?: Record<string, number> }).shake?.[`item:${i}`] === undefined ? {} : bump(s, `item:${i}`)) }}>
                 <div style={{ display: "flex", fontSize: ansFs, fontWeight: 900, color: b.pick ? C.red : C.ink }}>{b.answer}</div>
                 {b.sub ? <div style={{ display: "flex", marginTop: 10, fontSize: subFs, fontWeight: 500, color: C.sub }}>{b.sub}</div> : null}
               </div>
@@ -2534,7 +2564,12 @@ export function frameAt(tl: Timeline, t: number, opts: FrameOpts = {}): ReactEle
   // instant: 出た項目はずっと前に、まだの項目はずっと後に出ることにする（shown が 1 か 0 になる）
   const shownSet = opts.instant ? new Set(revealedAt(ch.scene.reveal, local)) : null;
   const anim = animAt(tl, t);
-  const base = shownSet ? { ...ch, scene: { ...ch.scene, reveal: Object.fromEntries(Object.keys(ch.scene.reveal).map((k) => [k, shownSet.has(k) ? -1000 : 1000])) } } : ch;
+  const base = shownSet ? { ...ch, scene: { ...ch.scene, reveal: Object.fromEntries(Object.keys(ch.scene.reveal).map((k) => {
+    if (!shownSet.has(k)) return [k, 1000];
+    // 出てから BURST コマのあいだは「いま出ている途中」の秒にして、shown() が 0→1 になめらかに進むようにする（12/22 ユーザー「全体的にイージング」）。横棒は伸びる動きがあるので除く
+    const j = anim.items[k];
+    return [k, j === undefined || ch.scene.type === "bars" ? -1000 : local - (0.4 * (j + 1)) / BURST];
+  })) } } : ch;
   const scene = { ...base, scene: { ...base.scene, pulse: anim.items, shake: anim.shake, grow: anim.grow, revealRaw: ch.scene.reveal } };
   const spkDy = speakerDy(anim.spk, opts.level ?? 0);
   // 土台（layer: "base"）では、話している人の立ち絵（立ち絵があるとき）と縁の線を描かない
