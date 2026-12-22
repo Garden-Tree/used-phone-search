@@ -37,6 +37,70 @@ function Outlined({ text, size, color, w, spacing = -4, edge = BLACK }: { text: 
     </div>
   );
 }
+function SmoothOutline({
+  text,
+  size,
+  color,
+  edge,
+  w,
+  spacing = -4,
+  shadow = "0px 10px 20px rgba(0,0,0,0.72)",
+}: {
+  text: string;
+  size: number;
+  color: string;
+  edge: string;
+  w: number;
+  spacing?: number;
+  shadow?: string;
+}) {
+  const base = { display: "flex", fontSize: size, fontWeight: 900, letterSpacing: spacing, lineHeight: 1, whiteSpace: "nowrap" } as const;
+  return (
+    <div style={{ display: "flex", position: "relative" }}>
+      {/* 一番外側は縁取りではなく柔らかいドロップシャドー（縁取り外周8方向から外へ滲ませる） */}
+      {!CHECK && Array.from({ length: 8 }, (_, i) => {
+        const a = (i / 8) * Math.PI * 2;
+        const dx = Math.round(Math.cos(a) * w * 10) / 10;
+        const dy = Math.round(Math.sin(a) * w * 10) / 10;
+        return (
+          <div
+            key={`s${i}`}
+            style={{
+              ...base,
+              position: "absolute",
+              left: dx,
+              top: dy,
+              color: OUTC(edge),
+              textShadow: shadow,
+            }}
+          >
+            {text}
+          </div>
+        );
+      })}
+      {/* 36点サンプリングでジャギーを抑えた滑らかな縁取り */}
+      {Array.from({ length: 36 }, (_, i) => {
+        const a = (i / 36) * Math.PI * 2;
+        const dx = Math.round(Math.cos(a) * w * 10) / 10;
+        const dy = Math.round(Math.sin(a) * w * 10) / 10;
+        return <div key={i} style={{ ...base, position: "absolute", left: dx, top: dy, color: OUTC(edge) }}>{text}</div>;
+      })}
+      <div style={{ ...base, position: "relative", color }}>{text}</div>
+    </div>
+  );
+}
+function RightArrow({ x, y, w = 156, h = 104 }: { x: number; y: number; w?: number; h?: number }) {
+  const d = "M 14 40 L 102 40 L 102 14 L 166 60 L 102 106 L 102 80 L 14 80 Z";
+  return (
+    <div style={{ position: "absolute", left: x, top: y, width: w, height: h, display: "flex" }}>
+      <svg width={w} height={h} viewBox="0 0 180 120" fill="none">
+        {!CHECK && <path d={d} fill="rgba(0,0,0,0.48)" transform="translate(5, 8)" />}
+        <path d={d} fill={OUTC(WHITE)} stroke={OUTC(WHITE)} strokeWidth="14" strokeLinejoin="round" />
+        <path d={d} fill={RED} />
+      </svg>
+    </div>
+  );
+}
 const T = ({ x, y, children }: { x: number; y: number; children: ReactNode }) => <div style={{ position: "absolute", left: x, top: y, display: "flex" }}>{children}</div>;
 const Plain = ({ text, size, color, spacing = -3 }: { text: string; size: number; color: string; spacing?: number }) => (
   <div style={{ display: "flex", fontSize: size, fontWeight: 900, color, letterSpacing: spacing, lineHeight: 1, whiteSpace: "nowrap" }}>{text}</div>
@@ -82,10 +146,47 @@ const s3 = (
     <Bar y={438} bg={YELLOW} label="SE3なら" value="待って" valColor={RED} />
   </Frame>
 );
+// 12/22 競合調査反映の新3案（S4〜S6）＋ →矢印・滑らかな36点縁取り＋外シャドー
+const s4 = (
+  <Frame bg={DARK}>
+    <Layer name="s4" />
+    <RightArrow x={882} y={288} w={156} h={104} />
+    <T x={EDGE + 6} y={56}><SmoothOutline text="SE2, 3 乗り換え先は？" size={104} color={WHITE} edge={BLACK} w={9} spacing={-8} shadow="0px 0px 18px rgba(255,255,255,0.58), 0px 4px 14px rgba(255,255,255,0.45)" /></T>
+    <T x={EDGE + 6} y={188}><SmoothOutline text="ボタンなし" size={146} color={YELLOW} edge={BLACK} w={10} spacing={-11} shadow="0px 0px 18px rgba(255,255,255,0.58), 0px 4px 14px rgba(255,255,255,0.45)" /></T>
+    <T x={EDGE + 8} y={356}><SmoothOutline text="困る3つ" size={162} color={YELLOW} edge={BLACK} w={10} spacing={-10} shadow="0px 0px 18px rgba(255,255,255,0.58), 0px 4px 14px rgba(255,255,255,0.45)" /></T>
+    <Tag x={EDGE} y={544} text="ボタン復活も" size={108} color={RED} pad={22} spacing={-8} />
+  </Frame>
+);
+const JudgeBar = ({ y, bg, border, label, mark, value, valColor }: { y: number; bg: string; border: string; label: string; mark: string; value: string; valColor: string }) => (
+  <div style={{ position: "absolute", left: EDGE, top: y, width: 784, height: 196, display: "flex", alignItems: "center", paddingLeft: 20, paddingRight: 22, background: CHECK ? "#000000" : bg, border: `8px solid ${CHECK ? "#000000" : border}`, borderRadius: 24, ...(CHECK ? {} : { boxShadow: "0 10px 22px rgba(15,23,42,0.18)" }) }}>
+    <div style={{ display: "flex", flexShrink: 0 }}><Plain text={label} size={104} color={CHECK ? WHITE : BLACK} spacing={-11} /></div>
+    <div style={{ display: "flex", flexGrow: 1, justifyContent: "flex-end", alignItems: "center", gap: 2 }}>
+      <Plain text={mark} size={104} color={valColor} spacing={0} />
+      <Plain text={value} size={104} color={valColor} spacing={-11} />
+    </div>
+  </div>
+);
+const s5 = (
+  <Frame bg="#F8FAFC">
+    <Layer name="s5" />
+    <T x={EDGE + 4} y={56}><SmoothOutline text="SE2, 3 乗り換え先は？" size={104} color="#0F172A" edge={WHITE} w={7} spacing={-8} shadow="0px 4px 10px rgba(15,23,42,0.18)" /></T>
+    <JudgeBar y={214} bg="#ECFDF5" border="#059669" label="SE2なら" mark="○" value="アリ" valColor="#047857" />
+    <JudgeBar y={438} bg="#FEF2F2" border="#DC2626" label="SE3なら" mark="×" value="待って" valColor="#DC2626" />
+  </Frame>
+);
+const s6 = (
+  <Frame bg={YELLOW}>
+    <Layer name="s6" />
+    <T x={EDGE + 6} y={54}><SmoothOutline text="SE2, 3 乗り換え先は？" size={104} color={BLACK} edge={WHITE} w={8} spacing={-8} shadow="0px 0px 12px rgba(0,0,0,0.28), 0px 6px 14px rgba(0,0,0,0.28)" /></T>
+    <T x={EDGE + 6} y={196}><SmoothOutline text="ホームボタン" size={138} color={RED} edge={WHITE} w={10} spacing={-10} shadow="0px 0px 12px rgba(0,0,0,0.28), 0px 6px 14px rgba(0,0,0,0.28)" /></T>
+    <T x={EDGE + 6} y={356}><SmoothOutline text="消えて困る？" size={150} color={RED} edge={WHITE} w={10} spacing={-10} shadow="0px 0px 12px rgba(0,0,0,0.28), 0px 6px 14px rgba(0,0,0,0.28)" /></T>
+    <Tag x={EDGE} y={544} text="解決策と3台" size={112} color={YELLOW} bg={BLACK} pad={24} spacing={-7} />
+  </Frame>
+);
 
 (async () => {
   const fonts = await notoSansJp(readFileSync(__filename, "utf8"));
-  const plans: [string, ReactNode][] = [["S1", s1], ["S2", s2], ["S3", s3]];
+  const plans: [string, ReactNode][] = [["S1", s1], ["S2", s2], ["S3", s3], ["S4", s4], ["S5", s5], ["S6", s6]];
   const checkDir = CHECK ? ARGV[1] : "";
   if (CHECK) mkdirSync(checkDir, { recursive: true });
   for (const [name, node] of plans) {
