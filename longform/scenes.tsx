@@ -393,7 +393,7 @@ const easeOut = (x: number) => 1 - Math.pow(1 - x, 3);
 /** 出来事から k コマ目の位置（px）。a から 0 へ ease-out で戻る */
 const settle = (k: number, a: number) => Math.round(a * (1 - easeOut(Math.min(1, k / BURST))) * 10) / 10;
 const ITEM_Y = 22; // 12/22: 6→22（ふわっと下から）
-const SUB_Y = 3;
+const SUB_Y = 6; // 字幕は文字だけ動かす。白い帯と上辺の線は動かさない（12/22 ユーザー）
 const SPK_UP = -6;
 /** 横棒が左から伸びる長さ（コマ。約 0.6 秒・ease-out。値の数字も 0 から数え上がる。11/23） */
 const GROW = 18;
@@ -2435,7 +2435,7 @@ function Subtitle({ who, text, dy = 0 }: { who: Who | null; text: string; dy?: n
   const edgeLine = `14px solid ${C.white}`;
   const tag = SUB.tag === "always";
   return (
-    <div style={{ ...row, position: "absolute", left: SUB.x, top: SUB.y + dy, width: SUB.w, height: SUB.h, background: C.white, borderRadius: 20, borderLeft: right ? "none" : edgeLine, borderRight: right ? edgeLine : "none" }}>
+    <div style={{ ...row, position: "absolute", left: SUB.x, top: SUB.y, width: SUB.w, height: SUB.h, background: C.white, borderRadius: 20, borderLeft: right ? "none" : edgeLine, borderRight: right ? edgeLine : "none" }}>
       {tag ? (
         <div style={{ ...row, width: SUB.tagW, justifyContent: "center", marginLeft: SUB.padX - 14 }}>
           {who ? (
@@ -2443,7 +2443,7 @@ function Subtitle({ who, text, dy = 0 }: { who: Who | null; text: string; dy?: n
           ) : null}
         </div>
       ) : null}
-      <div style={{ ...col, width: SUB_TEXT_W, marginLeft: tag ? SUB.gap : right ? SUB.padX : SUB.padX - 14 }}>
+      <div style={{ ...col, width: SUB_TEXT_W, marginLeft: tag ? SUB.gap : right ? SUB.padX : SUB.padX - 14, transform: `translateY(${dy}px)` }}>
         {wrapSubtitle(text).map((l, i) => (
           <SubLine key={i} text={l} who={who} />
         ))}
@@ -2607,7 +2607,7 @@ export function frameAt(tl: Timeline, t: number, opts: FrameOpts = {}): ReactEle
       <SpeakerSlot who="ずんだもん" x={SLOT.left} active={who === "ずんだもん"} art={opts.art?.ずんだもん} mouthOpen={opts.mouthOpen} plate={plateOpacity(t)} dy={who === "ずんだもん" ? spkDy : 0} hideArt={base0 && who === "ずんだもん"} />
       <SpeakerSlot who="つむぎ" x={SLOT.right} active={who === "つむぎ"} art={opts.art?.つむぎ} mouthOpen={opts.mouthOpen} plate={plateOpacity(t)} dy={who === "つむぎ" ? spkDy : 0} hideArt={base0 && who === "つむぎ"} />
       <Subtitle who={who} text={page?.text ?? ""} dy={subDy(anim.sub)} />
-      {base0 ? null : <SubRing who={who} prog={subProgress(tl, t)} dy={subDy(anim.sub)} />}
+      {base0 ? null : <SubRing who={who} prog={subProgress(tl, t)} dy={0} />}
       {FOOT_Y === null ? null : <div style={{ display: "flex", position: "absolute", left: SUB.x + 8, top: FOOT_Y, fontSize: 26, fontWeight: 500, color: C.onDarkSub }}>{`${date} 時点・大手中古ショップ${tl.shops}店の在庫から`}</div>}
     </div>
   );

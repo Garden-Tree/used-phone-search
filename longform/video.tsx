@@ -29,7 +29,7 @@ import { modelPagePath } from "@/lib/catalog";
 import { longFonts } from "./fonts";
 import { loadCharaArt } from "./art";
 import { visemesOf } from "../shorts/voice";
-import { ANIM_STEPS, END_SCREEN, FPS, H, LAYOUT_NAME, MIN_FONT, W, animAt, animEvents, calloutAt, calloutOut, CALLOUT_OUT, chapterShownAt, emptySprite, growPoints, ringPx, ringSprite, speakerDy, speakerSprite, spriteRegion, subDy, subProgress, plateOpacity, plateFadePoints, fontProblems, endScreenWindow, frameAt, localAt, revealedAt, stateAt, tailOf, lineExpr, burstOn, BURST_SEC, markedKeys, slideFrame, SLIDE_F, ZOOM_F, noteZoom, thinkOn, LINEUP_BIG, LINEUP_SLIDE, TREND_SEC, YEARS_SEC, YEARS_EXT_SEC, type CharaArt, type Expr } from "./scenes";
+import { ANIM_STEPS, END_SCREEN, FPS, H, LAYOUT_NAME, MIN_FONT, W, animAt, animEvents, calloutAt, calloutOut, CALLOUT_OUT, chapterShownAt, emptySprite, growPoints, ringPx, ringSprite, speakerDy, speakerSprite, spriteRegion, subProgress, plateOpacity, plateFadePoints, fontProblems, endScreenWindow, frameAt, localAt, revealedAt, stateAt, tailOf, lineExpr, burstOn, BURST_SEC, markedKeys, slideFrame, SLIDE_F, ZOOM_F, noteZoom, thinkOn, LINEUP_BIG, LINEUP_SLIDE, TREND_SEC, YEARS_SEC, YEARS_EXT_SEC, type CharaArt, type Expr } from "./scenes";
 import type { Who } from "./script";
 import type { LongData, ThumbnailData, Timeline } from "./types";
 
@@ -396,7 +396,7 @@ function plan(tl: Timeline, art: CharaArt, levels: number[] = [], vis: Map<strin
     }
     const px = ringPx(who, subProgress(tl, t));
     if (who && px) {
-      const dy = subDy(anim.sub);
+      const dy = 0; // 帯と上辺の線は動かさない（12/22。動くのは字幕の文字だけ）
       push("ring", frame, { f: `s-${sha(["ring", code, who, px, dy])}`, k: "ring", who, px, dy });
     } else push("ring", frame, none("ring"));
   }
