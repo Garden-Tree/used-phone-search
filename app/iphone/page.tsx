@@ -22,14 +22,23 @@ export const dynamic = "force-static"; // 静的書き出し: ビルド時に1�
 
 // 検索は「iphone 中古 相場 一覧」「iphone 中古相場」が多い（10/17 の GSC）。AI の根拠の問いは「iphone 中古 価格 一覧」が6割（11/23 の Bing AI Performance）→「価格・相場一覧」に
 const TITLE = "中古iPhone 価格・相場一覧【全機種・毎日更新】中古価格と最安値";
-// 店の数は、いま在庫がある店だけ（lib/activeShops.ts）
-const describe = (shopNum: number) =>
-  `中古iPhoneの相場（中央値）と最安値を全機種まとめて比較。大手中古ショップ${shopNum}社の在庫から毎日更新。相場が安い順のランキングも。`;
+// 店の数は、いま在庫がある店だけ（lib/activeShops.ts）。
+// 金額と年月は 12/23〜（それまでは金額がなく66字だけで、Bing の30日が 500表示・10クリックだった）。数字は冒頭の1文と同じ
+const DESCRIBE_MODELS = ["iPhone 13", "iPhone 14", "iPhone 15", "iPhone 16"];
+const describe = (shopNum: number, stats: Map<string, ModelMarket>) => {
+  const prices = DESCRIBE_MODELS.filter((m) => (stats.get(m)?.count ?? 0) >= 5).map((m) => {
+    const s = stats.get(m)!;
+    return `${m.replace(/^iPhone\s+/, "")}が${man(s.medianPrice)}`;
+  });
+  const month = new Date().toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo", year: "numeric", month: "long" });
+  return `${month}の中古iPhoneの相場は、${prices.length > 0 ? `${prices.join("、")}（中央値）。` : ""}SEから最新機種まで、全機種の相場と最安値を一覧で比較。大手中古ショップ${shopNum}社の在庫から毎日更新。`;
+};
 
 export async function generateMetadata(): Promise<Metadata> {
   // タイトルの頭に、いちばん安い値段と機種（10/28〜・lib/hubSummary.ts の hubTitle）
-  const title = hubTitle("iPhone", ALL_PAGE_MODELS, await getModelMarket([...ALL_PAGE_MODELS]), TITLE, ALL_CATALOG_MODELS, "中古iPhone 価格・相場一覧");
-  const description = describe((await activeShops()).length);
+  const stats = await getModelMarket([...ALL_PAGE_MODELS]);
+  const title = hubTitle("iPhone", ALL_PAGE_MODELS, stats, TITLE, ALL_CATALOG_MODELS, "中古iPhone 価格・相場一覧");
+  const description = describe((await activeShops()).length, stats);
   return {
     title,
     description,
@@ -38,6 +47,9 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: { ...OG_BASE, title: `${title} | ${SITE_NAME}`, description, url: "/iphone" },
   };
 }
+
+/** 13.0 → 「約13.0万円」 */
+const man = (n: number) => `約${(Math.round(n / 1000) / 10).toFixed(1)}万円`;
 
 type Row = { model: string; market?: ModelMarket };
 
@@ -116,7 +128,6 @@ export default async function IphoneIndexPage() {
   // 冒頭の1文（AI の概要が「13 は約5.1万円、14 は約6.6万円…」の形で答えるので、同じ形で引用できるように。10/23〜）。
   // 代表の機種は在庫5件以上のものだけ。相場は在庫がいちばん多い容量の中央値（表と同じ数字）
   const today = new Date().toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo", year: "numeric", month: "numeric", day: "numeric" });
-  const man = (n: number) => `約${(Math.round(n / 1000) / 10).toFixed(1)}万円`;
   const picks = SUMMARY_MODELS.map(rowOf).filter((r): r is Required<Row> => !!r.market && r.market.count >= 5);
   const summary = picks.length > 0
     ? `${today}時点の中古iPhoneの相場は、${picks.map((r) => `${r.model.replace(/^iPhone\s+/, "")}${r.market.medianStorage ? `（${storageLabel(r.market.medianStorage, r.model)}）` : ""}${man(r.market.medianPrice)}`).join("、")}です（大手中古ショップ${shopNum}社の在庫から、在庫がいちばん多い容量の中央値）。`
