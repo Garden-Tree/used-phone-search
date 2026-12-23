@@ -64,7 +64,8 @@ const A8_PROGRAMS: Record<string, string> = {
 /**
  * 商品ページへのリンク先。A8 提携ショップは A8 経由、楽天API で取得した商品は楽天アフィリエイト経由、
  * Yahoo!ショッピングAPI で取得した商品は ValueCommerce 経由（未提携のあいだはもしも経由）、
- * それ以外は商品ページそのもの。楽天の商品は規約上、楽天市場（楽天アフィリエイト）以外へはリンクしない
+ * それ以外は商品ページそのもの。楽天の商品は楽天市場（楽天アフィリエイト）だけにリンクする。
+ * 例外はゲオ: 同じ1台の Yahoo!店のボタンを DeviceCard.tsx が並べる（2026-12-23 ユーザー決定。lib/geoYahoo.ts）
  */
 export function affiliateUrl(shopName: string, url: string): string {
   if (RAKUTEN_SHOP_NAMES.has(shopName)) return rakutenAffiliateUrl(url);

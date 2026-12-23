@@ -3,6 +3,10 @@ import { SHOPS } from "@/lib/shops";
 // Amazon の店を有効にしたとき（lib/shops.ts）だけ、Amazon の表記を出す
 const HAS_AMAZON = SHOPS.some((s) => s.marketplace === "amazon");
 
+const YAHOO_ATTRIBUTION = `<!-- Begin Yahoo! JAPAN Web Services Attribution Snippet -->
+<span style="margin:15px 15px 15px 15px"><a href="https://developer.yahoo.co.jp/sitemap/">Webサービス by Yahoo! JAPAN</a></span>
+<!-- End Yahoo! JAPAN Web Services Attribution Snippet -->`;
+
 // ステマ規制（景品表示法・2023年10月施行）対応の広告表記
 export default function AdDisclosure({ compact = false }: { compact?: boolean }) {
   if (compact) {
@@ -32,6 +36,9 @@ export default function AdDisclosure({ compact = false }: { compact?: boolean })
       <a href="https://webservice.rakuten.co.jp/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-brand-800">
         Supported by Rakuten Developers
       </a>
+      <br />
+      {/* Yahoo!デベロッパーネットワークのクレジット（指定の HTML をそのまま使う。色・大きさを変えない。https://developer.yahoo.co.jp/attribution/） */}
+      <span dangerouslySetInnerHTML={{ __html: YAHOO_ATTRIBUTION }} />
     </p>
   );
 }

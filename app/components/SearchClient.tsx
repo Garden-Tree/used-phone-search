@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { SlidersHorizontal, X } from 'lucide-react';
 import DeviceCard, { DeviceList, type Device } from '@/app/components/DeviceCard';
+import { unpackAltUrl } from '@/lib/geoYahoo';
 import PickPair from '@/app/components/PickPair';
 import SortSelect from '@/app/components/SortSelect';
 import FilterPanel, { useUpdateParams } from '@/app/components/FilterPanel';
@@ -122,7 +123,7 @@ function toDevices(key: string, file: InventoryFile): Device[] {
     url: r[10],
     isSoldOut: false,
     altPrice: r[11] ?? null,
-    altUrl: r[12] ?? null,
+    altUrl: unpackAltUrl(r[10], r[12]),
     memoryGB: r[13] ?? null,
   }));
 }

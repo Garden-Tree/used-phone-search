@@ -210,6 +210,15 @@ jobs:
           npx tsx scripts/ingest-rakuten.ts yahoo-data --family yahoo $shrink || failed=1
           exit "$failed"
 
+      # ゲオの Yahoo!店の価格（楽天市場店のカードに添える。2026-12-23〜）。約13分かかるので、裏で動かしたまま Amazon・楽天の取り込みへ進む
+      # （Yahoo の回数制限が重ならないよう、上の7店が終わってから始める）。書き出しのない夜の回は取らない
+      - name: ゲオ Yahoo!店の価格の取得を裏で始める
+        if: ${{ !cancelled() && env.YAHOO_APP_ID != '' && inputs.site_only != 'true' && needs.gate.outputs.build == 'true' }}
+        continue-on-error: true
+        run: |
+          mkdir -p yahoo-geo
+          nohup bash -c 'YAHOO_OUT_DIR=yahoo-geo npx tsx scripts/fetch-yahoo.ts --geo-prices > yahoo-geo/fetch.log 2>&1; touch yahoo-geo/done' > /dev/null 2>&1 &
+
       # Amazon.co.jp の整備済み品（lib/amazonShops.ts）: Creators API を直接呼んで取り込む（1秒1回・最大約12分）。Yahoo と同じ扱い（失敗しても書き出しは続け、ジョブは失敗として通知）。
       # 取得に失敗した回は amazon-data/amazon.json.gz が書かれず、取り込みが Amazon の在庫を隠す（価格は24時間を超えて出せない）
       - name: Amazon 整備済み品を取り込む
@@ -310,6 +319,17 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: npx tsx scripts/snapshot-pc-prices.ts
+
+      # ゲオの楽天市場店の行に、同じ1台の Yahoo!店の価格・リンクを添える。取得が終わるまで最長8分待つ。失敗しても楽天だけの表示で書き出しは続ける
+      - name: ゲオ Yahoo!店の価格を添える
+        if: ${{ !cancelled() && env.YAHOO_APP_ID != '' && inputs.site_only != 'true' && needs.gate.outputs.build == 'true' }}
+        continue-on-error: true
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          for _ in $(seq 48); do [ -f yahoo-geo/done ] && break; sleep 10; done
+          tail -n 40 yahoo-geo/fetch.log || true
+          npx tsx scripts/link-geo-yahoo.ts yahoo-geo/geoshopping-prices.json.gz
 
       # 監視: 取り込みが止まっていないか（問題があっても書き出しは続け、最後にジョブを失敗にして通知する）。
       # 1回きりの取得の失敗は警告（::warning::）だけ。最終更新が13時間超・8時間超が2店以上・「0件」が2回続いた、などで失敗（scripts/check-health.ts）

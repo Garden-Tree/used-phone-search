@@ -67,6 +67,7 @@ rakuten-sync/*.log
 rakuten-sync/sample.json
 /rakuten-data/
 /yahoo-data/
+/yahoo-geo/
 /.wrangler/
 /amazon-data/
 

@@ -1,6 +1,7 @@
 import { Prisma } from "@prisma/client";
 import { RAKUTEN_SHOPS } from "@/lib/rakutenShops";
 import { YAHOO_SHOPS } from "@/lib/yahooShops";
+import { GEO_YAHOO_SELLER } from "@/lib/geoYahoo";
 
 /**
  * 検索用 JSON を書き出すときの、DB から読む url の短縮（Neon の転送量。url の列だけで 76,000 行 約 7.5MB。12/1）。
@@ -17,7 +18,7 @@ let rakutenTail = "";
 // 楽天・Yahoo の店ごとの頭（`https://item.rakuten.co.jp/<店>/`、`https://store.shopping.yahoo.co.jp/<店>/`）。
 // 店の一覧は lib/rakutenShops.ts・lib/yahooShops.ts のキーから作る。店の頭に当たらない url は共通の頭の規則で短くなる
 const RAKUTEN_SHOP_HEADS = Object.keys(RAKUTEN_SHOPS).map((code) => `${RAKUTEN_HEAD}${code}/`);
-const YAHOO_SHOP_HEADS = Object.keys(YAHOO_SHOPS).map((code) => `${YAHOO_HEAD}${code}/`);
+const YAHOO_SHOP_HEADS = [...Object.keys(YAHOO_SHOPS), GEO_YAHOO_SELLER].map((code) => `${YAHOO_HEAD}${code}/`);
 
 type Rule = { head: string; tail: string };
 // 先に書いたものが優先（コード = 添字 + 1。0 は短縮なし）。頭が同じなら末尾ありを先に。末尾が空の規則は「末尾なし」と同じ（害はない）。

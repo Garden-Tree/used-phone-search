@@ -6,7 +6,7 @@
 | --- | --- |
 | `app/layout.tsx` の `verification.google` | GSC 所有権 |
 | ゲオ公式 EC のスクレイピング | Akamai が拒否。**回避策は取らない**（楽天 API のみ） |
-| 楽天 API 商品のリンク先 | 規約上、楽天アフィリエイトのみ |
+| 楽天 API 商品のリンク先 | 楽天アフィリエイトのみ。例外はゲオのYahoo!店ボタン（12/23ユーザー決定） |
 | `rakuten-sync/config.php`（dispatch トークン） | 秘密情報 |
 | 在庫の全件取得（`findMany`） | Neon 転送量対策。`export-build-cache.ts` の事前一括書き出しのみ許可 |
 | ID・IP・メール | 公開禁止（`docs/private.local.md` のみ） |
@@ -22,7 +22,7 @@
 - **店・電池情報**: `lib/shops.ts`一元管理。表示店数は在庫ありのみ
 - **公式値**: スペック・保証・発売日・修理代・Pencil・新品は公式確認値のみ（毎月1日見直し）
 - **楽天ショップ**: 9店（`lib/shops.ts`）。同社の別売場は公式統合（イオシス・エムモバ）
-- **Yahoo! 7店・Amazon**: VC（2025875）。Amazon 11/22復活
+- **Yahoo! 7店・Amazon**: VC（2025875）
 - **収益枠**: 回線（`ModelSimCalc`・`SimTile`・`/sim`）、買取（`/kaitori`）、`RepairOrReplace.tsx`
 - **買取価格**: ネットオフ・にこスマ週1回（`/iphone/kaitori`）。14日停止で自動除外（モバステはPHP）
 - **特集**: `/iphone/report/<月>`（1日）、`/how-long`、`/<種>/guide`、`/resale-value`、`/iphone/battery`
@@ -52,7 +52,7 @@
 
 ## 外部条件・期限
 
-- 審査中: VC 3件・A8 イオシス（12/23再申請。JUNKWORLD 12/20未提携）
+- 審査中: VC 3件・A8 イオシス（12/23再申請）
 - 有効期限: `docs/operations.md`（最短 2027/09/26 楽天アプリ）
 
 ## 次の優先タスク

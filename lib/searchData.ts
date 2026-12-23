@@ -1,3 +1,4 @@
+import { packAltUrl } from "@/lib/geoYahoo";
 import { Prisma } from "@prisma/client";
 import prisma, { retryRead } from "@/lib/prisma";
 import { getModelNameCounts } from "@/lib/modelNames";
@@ -27,9 +28,9 @@ export type InventoryRow = [
   shop: number, // InventoryFile.shops の添字
   price: number,
   url: string,
-  // 同じ商品の楽天市場店の価格・URL（イオシス公式の行だけ。ないときは要素ごと省いてファイルを小さくする）
+  // 同じ商品の別の売り場の価格・URL（イオシス公式・エムモバ・ゲオの行だけ。ないときは要素ごと省いてファイルを小さくする）
   altPrice?: number | null,
-  altUrl?: string | null,
+  altUrl?: string | 1 | null, // 1 = ゲオの Yahoo!店（lib/geoYahoo.ts の unpackAltUrl で url から組み立てる）
   // メモリ(GB)。MacBook の行だけ（storage は SSD の容量）。alt が無い行は null で埋める。iPhone など他の行には付けない（2026-10-15〜）
   memoryGB?: number | null,
 ];
@@ -104,8 +105,8 @@ function toInventoryFile(
         i.modelName, i.storage, i.color, i.conditionRank, i.batteryHealth, i.networkStatus,
         i.simUnlocked ? 1 : 0, i.carrier, shops.indexOf(i.shopName), i.price, i.url,
       ];
-      if (mem !== null) row.push(i.altPrice && i.altUrl ? i.altPrice : null, i.altPrice && i.altUrl ? i.altUrl : null, mem);
-      else if (i.altPrice && i.altUrl) row.push(i.altPrice, i.altUrl);
+      if (mem !== null) row.push(i.altPrice && i.altUrl ? i.altPrice : null, i.altPrice && i.altUrl ? packAltUrl(i.url, i.altUrl) : null, mem);
+      else if (i.altPrice && i.altUrl) row.push(i.altPrice, packAltUrl(i.url, i.altUrl));
       return row;
     }),
   };

@@ -129,7 +129,9 @@
 - `scripts/fetch-yahoo.ts`（API v3・2秒間隔）→ `yahoo-data/` → `ingest-rakuten.ts yahoo-data --family yahoo`
 - ショップ追加: `lib/yahooShops.ts` に登録。商品名サンプルは `store.shopping.yahoo.co.jp/<ストアID>/search.html?p=iPhone+中古&b=1` から集めて `scripts/test-normalizers.ts` の `CORPUS` に追加する。保証は各店の `guide.html` で確認。
 - リンクは ValueCommerce 経由のみ（`lib/affiliate.ts`）。生レスポンス確認: `npx tsx scripts/fetch-yahoo.ts --debug --shop <ストアID>`。
-- 未対応: Yahoo! のクレジット表記（`AdDisclosure.tsx`）。
+- クレジット表記は `AdDisclosure.tsx`（必須。指定の HTML のまま、色・大きさを変えない）。
+- ゲオの Yahoo!店（`geoshopping`・12/23〜）は在庫として取り込まず、`fetch-yahoo.ts --geo-prices`（約13分・裏で実行）→ `link-geo-yahoo.ts` が商品番号でゲオ楽天市場店の行に価格とリンクを添える。取れなかった回は楽天だけの表示になる。
+- API の回数制限は1分30回ほど（超えると 429）。
 
 ### Amazon 整備済み品（Creators API）
 - `scripts/fetch-amazon.ts` → `amazon-data/amazon.json.gz` → `ingest-rakuten.ts amazon-data --family amazon`

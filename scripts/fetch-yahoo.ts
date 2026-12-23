@@ -7,6 +7,8 @@
  *   環境変数: YAHOO_APP_ID（Client ID。必須）・YAHOO_OUT_DIR（出力先。既定 yahoo-data）
  *   --debug … 最初の1商品の生の応答を表示する（応答の形を確かめるとき）
  *   --shop  … 指定したストアだけ
+ *   --geo-prices … ゲオの Yahoo!店の価格だけを取り、geoshopping-prices.json.gz（{ complete, prices: [商品番号, 価格][] }）に書く。
+ *                 在庫としては取り込まず、scripts/link-geo-yahoo.ts が楽天市場店の行に添える（約13分）
  *
  * - API は 1 秒に 1 回までだが、連続で呼ぶと 30 回ほどで 429 になったので 2 秒あける。429 は 30 秒待って 3 回まで、5xx などは待って 2 回までやり直す
  * - 1回の検索で取れるのは先頭 1,000 件まで。それを超える検索は価格帯を半分ずつに割って取る（rakuten-sync/fetch.php の collectRange と同じ考え方）
@@ -18,16 +20,21 @@ import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import type { RakutenItem } from "@/lib/rakutenCommon";
 import { YAHOO_SHOPS } from "@/lib/yahooShops";
+import { GEO_YAHOO_SELLER, geoYahooSku } from "@/lib/geoYahoo";
 
 const ENDPOINT = "https://shopping.yahooapis.jp/ShoppingWebService/V3/itemSearch";
 const KEYWORDS = ["iPhone", "iPad", "Pixel", "Galaxy"];
+/** ゲオ（楽天市場店）で取り込んでいる種類 */
+const GEO_KEYWORDS = ["iPhone", "iPad", "Apple Watch", "Galaxy", "Pixel", "Xperia", "AQUOS", "OPPO", "Xiaomi"];
 /** 1ページの件数。API が 400 を返したら順に小さくする（上限が 100 でなかったときの保険） */
 const PAGE_SIZES = [100, 50, 20];
 const MAX_START = 1000; // start の上限＝1回の検索で取れる件数
 // 件数が上限に近い帯も割る（10/28: モバステの iPhone が約1,000件で、start=981 のページが 400 になった。
 // 取得の途中で件数が増えると上限を超えるため、100件の余裕を持たせる）
 const SPLIT_ABOVE = MAX_START - 100;
-const INTERVAL_MS = 2000;
+// 1分30回ほどで 429 になる。ゲオの Yahoo!店は約300回続けて呼ぶので 2.5 秒あける
+const geoPrices = process.argv.includes("--geo-prices");
+const INTERVAL_MS = geoPrices ? 2500 : 2000;
 const RATE_LIMIT_WAIT_MS = 30_000; // 429（回数制限）のあと待つ時間
 const MAX_REQUESTS = 3000; // 暴走防止（1ストアあたり）
 
@@ -234,8 +241,38 @@ async function fetchShop(sellerId: string): Promise<boolean> {
   return true;
 }
 
+/** ゲオの Yahoo!店: 商品番号と価格だけ。途中で失敗しても、取れた分は書く（1台ずつの価格なので、欠けても害がない） */
+async function fetchGeoPrices(): Promise<boolean> {
+  const items = new Map<string, RakutenItem>();
+  let complete = true;
+  for (const keyword of GEO_KEYWORDS) {
+    try {
+      await collectRange(GEO_YAHOO_SELLER, keyword, 1, 999999, items);
+    } catch (error) {
+      complete = false;
+      console.error(`${GEO_YAHOO_SELLER} ${keyword}: 取得に失敗 ${String(error)}`);
+      if (error instanceof ApiError && error.status === 429) break; // 回数の上限。続けて呼ばない
+    }
+  }
+  const prices = [...items.values()].flatMap((i): [string, number][] => {
+    const sku = geoYahooSku(i.url, i.code.slice(GEO_YAHOO_SELLER.length + 1));
+    return sku ? [[sku, i.price]] : [];
+  });
+  console.log(`${GEO_YAHOO_SELLER} prices: ${prices.length} / ${items.size} items, ${requestCount} requests, complete=${complete}`);
+  if (prices.length === 0) return false;
+  mkdirSync(outDir, { recursive: true });
+  const file = join(outDir, `${GEO_YAHOO_SELLER}-prices.json.gz`);
+  writeFileSync(`${file}.tmp`, gzipSync(JSON.stringify({ complete, prices })));
+  renameSync(`${file}.tmp`, file);
+  return complete;
+}
+
 async function main() {
   if (!appId) throw new Error("YAHOO_APP_ID（Client ID）がない");
+  if (geoPrices) {
+    if (!(await fetchGeoPrices())) process.exitCode = 1;
+    return;
+  }
   let failed = 0;
   for (const sellerId of Object.keys(YAHOO_SHOPS)) {
     if (onlyShop && sellerId !== onlyShop) continue;

@@ -314,3 +314,4 @@
 - 12/23 15:37 イオシス・ゲオ対応を実施（ユーザー承認）: ①`fetch-yahoo.ts` に `本体の状態【A】` ランク読取・`probe-yahoo.ts` に `headLine`/`description` 確認出力を追加（`geoshopping` の API 検証準備）、②公式確認済みの単一容量キャリア型番を追加（`lib/rakutenAndroid.ts` Xperia/AQUOS 15型番、`lib/rakutenIosys.ts`・`scraper/common.py` Galaxy 8型番＋回帰テスト）、③A8.net イオシス（`s00000004593001`・3%）を再申請完了（`審査中`）
 - 12/23 15:50 ゲオ Yahoo!店の API 応答を確認（run `51268669038`）: iPhone 先頭1件・Xperia 100件・MacBook 100件とも説明文・見出しが空で状態ランクなし。店の追加は未決（ideas/2026-12-23.md）。`probe-yahoo.ts` に種類別100件の集計を追加
 - 12/23 16:00 ゲオ Yahoo!店を楽天のランクで補う案を調査: SKU は1台ごと・無作為24台は両店で在庫も価格もランクも同じ。Yahoo! が安いのは少数（iPhone 17e の2台で 12,298円）。重複と楽天 API のリンク規約から見送りを提案（ユーザー判断待ち・ideas/2026-12-23.md）
+- 12/23 16:35 ゲオのカードに「楽天市場」「Yahoo!」のボタンを横に並べた（ユーザー決定。同じ商品番号の1台だけ・在庫は増やさない・`lib/geoYahoo.ts`・`fetch-yahoo.ts --geo-prices`・`link-geo-yahoo.ts`）。フッターの広告表記に Yahoo! のクレジットを追加。push 待ち

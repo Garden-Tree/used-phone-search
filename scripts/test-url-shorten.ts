@@ -9,6 +9,7 @@
  */
 import { RAKUTEN_SHOPS } from "@/lib/rakutenShops";
 import { YAHOO_SHOPS } from "@/lib/yahooShops";
+import { GEO_YAHOO_SELLER, geoYahooSku, geoYahooUrl, packAltUrl, unpackAltUrl } from "@/lib/geoYahoo";
 import { expandUrl, loadRakutenTail, shortUrlColumns, shortenUrl } from "@/lib/urlShorten";
 
 let fail = 0;
@@ -80,6 +81,20 @@ async function main() {
     if (expandUrl(0, url) !== url) ng(`pc=0 で url が変わる: ${url}`);
     if (expandUrl(999, url) !== url) ng(`表にないコードで url が変わる: ${url}`);
   }
+
+  // ゲオの Yahoo!店（楽天の行に添える altUrl。2026-12-23〜）
+  const geoRow = `https://item.rakuten.co.jp/geo-mobile/2301800101514${TAIL}`;
+  const geoAlt = geoYahooUrl("2301800101514");
+  if (geoAlt !== "https://store.shopping.yahoo.co.jp/geoshopping/2301800101514.html") ng(`ゲオ Yahoo!店の URL: ${geoAlt}`);
+  if (geoAlt.length - shortenUrl(geoAlt).u.length !== `https://store.shopping.yahoo.co.jp/${GEO_YAHOO_SELLER}/`.length) ng("ゲオ Yahoo!店の URL が短くならない");
+  if (packAltUrl(geoRow, geoAlt) !== 1) ng("ゲオの altUrl が 1 にならない");
+  for (const [url, alt] of [
+    [geoRow, geoAlt],
+    [geoRow, geoYahooUrl("2399999999999")], // 番号が違えば縮めない
+    ["https://ec.emcom.site/products/abc", "https://store.shopping.yahoo.co.jp/mcom2022/a.html"],
+  ]) if (unpackAltUrl(url, packAltUrl(url, alt)) !== alt) ng(`altUrl が元に戻らない: ${alt}`);
+  if (unpackAltUrl(geoRow, undefined) !== null) ng("altUrl なしが null でない");
+  if (geoYahooSku(geoAlt, undefined) !== "2301800101514" || geoYahooSku(undefined, "geoshopping_2301800101514") !== "2301800101514" || geoYahooSku("https://example.com/", "x") !== null) ng("geoYahooSku");
 
   // nullable な altUrl の扱い
   const nullShort = shortenUrl(null);

@@ -2,6 +2,7 @@ import React from 'react';
 import { affiliateLinkType, affiliateUrl, isAffiliateUrl, rakutenAffiliateUrl, yahooAffiliateUrl } from '@/lib/affiliate';
 import { findShop } from '@/lib/shops';
 import { YAHOO_MCOM } from '@/lib/yahooMcom';
+import { GEO_YAHOO_SHOP, isGeoYahooUrl } from '@/lib/geoYahoo';
 import { BUILD_TIME } from '@/lib/buildTime';
 import { storageLabel } from '@/lib/format';
 import { isSmartwatch, missingCharger } from '@/lib/watchCatalog';
@@ -142,6 +143,9 @@ export default function DeviceCard({ device, showModel = true }: { device: Devic
   // 同じ商品のモール店のリンク。売り場は URL のホストで見分ける（楽天: イオシス、Yahoo!ショッピング: エムモバ）。知らないホストは出さない
   const alt = device.altPrice && device.altUrl && !sold ? altChannel(device.shopName, device.altUrl) : null;
 
+  // ゲオは楽天市場店と Yahoo!店に同じ1台が出ているので、帯ではなく2つのボタンを並べる（2026-12-23〜）
+  const geo = alt?.shop === GEO_YAHOO_SHOP;
+
   // リンクの入れ子はできないので、本体のリンクと「でも販売」の帯は兄弟として並べる
   return (
     <div className={`border-b border-line-soft last:border-b-0 ${sold ? 'opacity-60' : ''}`}>
@@ -200,7 +204,7 @@ export default function DeviceCard({ device, showModel = true }: { device: Devic
             </span>
           )}
           <span className="flex justify-between gap-2 text-[11px] text-ink-mute">
-            <span className="min-w-0 break-words">{shopLabel(device.shopName)}</span>
+            <span className="min-w-0 break-words">{geo ? shop?.label ?? device.shopName : shopLabel(device.shopName)}</span>
             <span className="text-right shrink-0 max-w-[55%]">
               {tag.split('・').map((t, i) => {
                 const isYear = i === 0 && Boolean(shop?.yearWarranty);
@@ -219,7 +223,21 @@ export default function DeviceCard({ device, showModel = true }: { device: Devic
           {shop?.marketplace === 'amazon' && <span className="text-[11px] text-ink-mute">価格は {BUILD_TIME} 時点</span>}
         </span>
       </a>
-      {alt && (
+      {alt && geo && (
+        <div className="grid grid-cols-2 gap-2 -mt-1 mb-3 ml-[54px] mr-3.5">
+          <MallButton {...shopLinkProps(device)} mall="楽天市場" price={device.price} cheaper={device.price < device.altPrice!} />
+          <MallButton
+            {...shopLinkProps({ ...device, shopName: GEO_YAHOO_SHOP, price: device.altPrice! })}
+            href={alt.href}
+            rel="sponsored noopener noreferrer"
+            data-link-type={affiliateLinkType(alt.href)}
+            mall="Yahoo!"
+            price={device.altPrice!}
+            cheaper={device.altPrice! < device.price}
+          />
+        </div>
+      )}
+      {alt && !geo && (
         <a
           href={alt.href}
           target="_blank"
@@ -238,6 +256,22 @@ export default function DeviceCard({ device, showModel = true }: { device: Devic
         </a>
       )}
     </div>
+  );
+}
+
+/** 売り場ごとのボタン（ゲオの楽天市場店・Yahoo!店）。安いほうがあれば「安い」と書く（色だけに頼らない） */
+function MallButton({ mall, price, cheaper, ...link }: { mall: string; price: number; cheaper: boolean } & React.AnchorHTMLAttributes<HTMLAnchorElement>) {
+  return (
+    <a
+      {...link}
+      className="flex flex-wrap items-center justify-center gap-x-1.5 min-h-[44px] px-2 py-1.5 bg-white border border-line rounded-lg text-xs text-brand-600 hover:bg-ground focus-visible:bg-ground"
+    >
+      <span className="font-bold whitespace-nowrap">
+        {mall}
+        {cheaper && <span className="ml-1 text-safe">安い</span>}
+      </span>
+      <span className="font-bold text-price whitespace-nowrap">{price.toLocaleString()}円 ›</span>
+    </a>
   );
 }
 
@@ -261,6 +295,7 @@ function altChannel(shopName: string, altUrl: string): { href: string; label: st
     return { href: rakutenAffiliateUrl(altUrl), label: '楽天市場でも販売（ポイント付き）', shop: `${shopName}（楽天市場店）` };
   }
   if (host === 'store.shopping.yahoo.co.jp') {
+    if (isGeoYahooUrl(altUrl)) return { href: yahooAffiliateUrl(altUrl), label: 'Yahoo!ショッピングでも販売', shop: GEO_YAHOO_SHOP };
     return { href: yahooAffiliateUrl(altUrl), label: 'Yahoo!ショッピングでも販売（ポイント付き）', shop: YAHOO_MCOM };
   }
   return null;
