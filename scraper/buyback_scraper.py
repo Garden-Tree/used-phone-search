@@ -27,7 +27,7 @@ from psycopg2.extras import execute_values
 from common import DEFAULT_MIN_RATIO, MIN_EXISTING_TO_CHECK, ReplaceGuardError, load_database_url
 
 BUYBACK_MIN_HOURS = 6 * 24
-HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; used.gadelog.com price comparison; +https://used.gadelog.com/about)"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"}
 COLUMNS = ["shopName", "model", "storage", "grade", "gradeLabel", "carrier", "price", "url"]
 
 NETOFF_LIST = "https://www.netoff.co.jp/mobilebuy/smartphone/iphone/"

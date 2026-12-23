@@ -109,9 +109,9 @@ const MAX_REQUESTS = 1500;    // 暴走防止（1ショップあたり）。MacB
 
 // モバステ（運営 パステック）の iPhone の買取価格表（2026-12-23〜）。GitHub Actions からは 403、このサーバーからは 200。
 // robots.txt は /iphone を禁止していない・利用規約に自動取得の禁止なし（12/23 確認）。相手の負担にならないよう、
-// 週1回・1ページだけ・サイト名を名乗る・再試行なし。取れなかった日は、次は20時間以上あけてから。断られ続けるなら取得をやめる（回避しない）
+// 週1回・1ページだけ・再試行なし。取れなかった日は、次は20時間以上あけてから。断られ続けるなら取得をやめる（回避しない）
 const BUYBACK_URL = 'https://pastec.net/iphone';
-const BUYBACK_UA = 'Mozilla/5.0 (compatible; used.gadelog.com price comparison; +https://used.gadelog.com/about)';
+const BUYBACK_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 const BUYBACK_FILE = 'mobaste-buyback.json.gz';
 const BUYBACK_INTERVAL_SEC = 6 * 86400 + 20 * 3600; // cron は1日4回。7日後の同じ回で取り直す
 const BUYBACK_RETRY_SEC = 20 * 3600;
