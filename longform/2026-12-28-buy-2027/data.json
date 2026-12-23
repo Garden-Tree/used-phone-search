@@ -1,0 +1,650 @@
+{
+  "date": "2026-12-23",
+  "shops": 18,
+  "source": "script.md（data-query.log・集計 2026-12-23 23:33 JST・18店）。公開の前日に取り直す",
+  "thumbnail": {
+    "lines": [
+      "2027年",
+      "待つと下がる？"
+    ],
+    "badge": [
+      {
+        "text": "買っていい"
+      },
+      {
+        "text": "6台",
+        "red": true
+      }
+    ],
+    "footer": "中古iPhone【2027年1月】"
+  },
+  "bgm": [
+    {
+      "from": 1,
+      "file": "longform/assets/sound/nandeshou.mp3",
+      "vol": 0.094,
+      "credit": "BGM: なんでしょう？ by KK（OpenTracks https://opentracks.com/bgm/detail/710）"
+    },
+    {
+      "from": 2,
+      "file": "longform/assets/sound/pastel-house.mp3",
+      "vol": 0.038,
+      "credit": "BGM: パステルハウス by かずち（OpenTracks）"
+    },
+    {
+      "from": 9,
+      "file": "longform/assets/sound/nichiyou-no-gogo.mp3",
+      "vol": 0.091,
+      "credit": "BGM: 日曜の午後 by KK（OpenTracks）"
+    },
+    {
+      "from": 11,
+      "file": "longform/assets/sound/morning-loop.mp3",
+      "vol": 0.046,
+      "credit": "BGM: Morning by しゃろう（OpenTracks）"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "3か月待ったのに、下がらないのだ！",
+      "scene": {
+        "type": "problems",
+        "heading": "中古の13が安くなるのを待っていたら…",
+        "who": "iPhone 11・8年目",
+        "img": "longform/assets/irasutoya/old-smartphone.png",
+        "items": [
+          {
+            "text": "10月から待っている",
+            "cue": "10月から、中古の13"
+          },
+          {
+            "text": "値札が動かない",
+            "cue": "値札とにらめっこ"
+          },
+          {
+            "text": "置き物だと思われた",
+            "cue": "置き物だと"
+          }
+        ],
+        "fx": [
+          {
+            "cue": "下がらないのだ！！！",
+            "off": 0.05,
+            "se": "dodon",
+            "zoom": {
+              "x": 0.06,
+              "y": 0.88,
+              "s": 2.4
+            },
+            "cut": true,
+            "shake": 0.6,
+            "overlay": "longform/assets/fx/burst-zunda.png"
+          },
+          {
+            "cue": "2027年まで待つのだ",
+            "after": true,
+            "off": 0.05,
+            "se": "sad"
+          }
+        ]
+      }
+    },
+    {
+      "title": "答え：待っていい機種と、待つと損な機種",
+      "scene": {
+        "type": "flow",
+        "heading": "2027年に中古iPhoneを買うなら",
+        "q": "何を優先する？",
+        "keepAll": true,
+        "branches": [
+          {
+            "label": "安く替える",
+            "answer": "13・SE3",
+            "sub": "5万円くらいまで",
+            "cue": "5万円くらいまでの機種は",
+            "say": "5万円くらい"
+          },
+          {
+            "label": "画面とカメラ",
+            "answer": "急がない",
+            "sub": "Pro Maxなど",
+            "cue": "Pro Maxみたいな",
+            "say": "Pro Max"
+          },
+          {
+            "label": "長く使う",
+            "answer": "17e",
+            "sub": "2033年ごろ見込み",
+            "cue": "それなら17e",
+            "say": "17e"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "13と17e、1年あたりがほぼ同じ？ 後半で解説",
+            "accent": "ほぼ同じ",
+            "cue": "その2台は1年あたり",
+            "color": "gold",
+            "dur": 5.5
+          },
+          {
+            "text": "今日の値段は概要欄のサイトで毎日更新",
+            "accent": "毎日更新",
+            "cue": "今日の値段は、概要欄",
+            "color": "cyan",
+            "dur": 5.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "あと何年使える？数え方は2つだけ",
+      "scene": {
+        "type": "bars",
+        "heading": "iOSはあと何年？ 過去実績からの見込み",
+        "unit": "年",
+        "rows": [
+          {
+            "label": "11",
+            "sub": "2027年ごろまで",
+            "median": 0.7,
+            "say": "11",
+            "cue": "2027年ごろの見込み"
+          },
+          {
+            "label": "13・SE3",
+            "sub": "2029年ごろまで",
+            "median": 2.8,
+            "say": "13とSE第3世代",
+            "cue": "13とSE第3世代は"
+          },
+          {
+            "label": "16・16e",
+            "sub": "2032年ごろまで",
+            "median": 5.8,
+            "say": "16は",
+            "cue": "13とSE第3世代は"
+          },
+          {
+            "label": "17e・17",
+            "sub": "2033年ごろまで",
+            "median": 6.8,
+            "say": "17は",
+            "cue": "13とSE第3世代は"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "1年あたり＝相場 ÷ あと何年使えるか",
+            "accent": "相場 ÷ あと何年",
+            "cue": "中古の相場を、あと何年",
+            "color": "cyan",
+            "dur": 5.5
+          },
+          {
+            "text": "大手18店の相場を10月から毎日記録",
+            "accent": "毎日記録",
+            "cue": "大手18店の相場を",
+            "color": "gold",
+            "dur": 5.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "13は、待った3か月で損をした",
+      "scene": {
+        "type": "versus",
+        "heading": "iPhone 13（128GB）3か月待つと",
+        "left": {
+          "title": "10月1日",
+          "value": "年 約1.69万円",
+          "sub": "相場 50,800円",
+          "valueCue": "約1,600円高く",
+          "valueHide": "年 ？",
+          "details": [
+            {
+              "text": "あと約3年",
+              "cue": "使える時間は3か月"
+            }
+          ]
+        },
+        "right": {
+          "title": "今",
+          "value": "年 約1.85万円",
+          "sub": "相場 50,859円",
+          "valueCue": "約1,600円高く",
+          "valueHide": "年 ？",
+          "details": [
+            {
+              "text": "あと約2.8年",
+              "cue": "使える時間は3か月"
+            },
+            {
+              "text": "1年あたり ＋1,561円",
+              "cue": "値札は同じなのに",
+              "red": true
+            }
+          ]
+        },
+        "callouts": [
+          {
+            "text": "13 mini は値札も3か月で ＋3,000円",
+            "accent": "＋3,000円",
+            "cue": "13 miniは値札も",
+            "color": "red",
+            "dur": 5.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "逆に、3か月で1万円以上下がった6台",
+      "scene": {
+        "type": "bars",
+        "heading": "10月1日から下がった額（256GB）",
+        "unit": "円",
+        "focus": true,
+        "rows": [
+          {
+            "label": "17 Pro Max",
+            "median": 25200,
+            "say": "17 Pro Max",
+            "cue": "いちばん下がったのは",
+            "pick": true,
+            "pickLabel": "1位"
+          },
+          {
+            "label": "16 Pro Max",
+            "median": 22000,
+            "say": "16 Pro Max",
+            "cue": "次が16 Pro Max"
+          },
+          {
+            "label": "Air",
+            "median": 16100,
+            "say": "Air",
+            "cue": "その次がAir"
+          },
+          {
+            "label": "16 Pro",
+            "median": 14801,
+            "say": "16 Pro、",
+            "cue": "16 Pro、17 Pro、17も"
+          },
+          {
+            "label": "17 Pro",
+            "median": 12001,
+            "say": "17 Pro、",
+            "cue": "16 Pro、17 Pro、17も"
+          },
+          {
+            "label": "17",
+            "median": 12000,
+            "say": "17も",
+            "cue": "16 Pro、17 Pro、17も"
+          }
+        ],
+        "note": "256GBの相場の中央値。これからの値段は分からない"
+      }
+    },
+    {
+      "title": "急がない6台、今買っていいのはこんな人",
+      "scene": {
+        "type": "photo",
+        "heading": "今買っていいのはこんな人",
+        "src": "longform/2026-12-28-buy-2027/img/17promax-back.jpg",
+        "credit": "Cosmic Orange iPhone 17 Pro Max — Ahmad Ali Karim / CC0 / Wikimedia Commons",
+        "points": [
+          {
+            "text": "遠くを大きく撮る",
+            "sub": "Proの4台は望遠つき",
+            "cue": "離れた席からでも"
+          },
+          {
+            "text": "大きい画面を軽く",
+            "sub": "Air 6.5インチ・165g",
+            "cue": "Airは画面が"
+          },
+          {
+            "text": "動きがなめらか",
+            "sub": "17は最大120Hz",
+            "cue": "17は最大120Hz"
+          },
+          {
+            "text": "SIMカードは入らない",
+            "sub": "17シリーズ・AirはeSIMだけ",
+            "cue": "SIMカードが入らない"
+          }
+        ],
+        "images": [
+          {
+            "src": "longform/2026-12-28-buy-2027/img/air-back.jpg",
+            "credit": "Sky Blue iPhone Air — Ahmad Ali Karim / CC0 / Wikimedia Commons",
+            "cue": "Airは画面が"
+          },
+          {
+            "src": "longform/2026-12-28-buy-2027/img/17-back.jpg",
+            "credit": "iPhone 17 (Lavender) Backside — AzureSaturn / CC0 / Wikimedia Commons",
+            "cue": "17は最大120Hz"
+          }
+        ]
+      }
+    },
+    {
+      "title": "買っていい6台①：5万円くらいまでの3台",
+      "scene": {
+        "type": "table",
+        "heading": "買っていい① 5万円くらいまで",
+        "columns": [
+          "機種",
+          "相場",
+          "1年あたり",
+          "電池85%+"
+        ],
+        "large": true,
+        "focus": true,
+        "emphasis": [
+          2
+        ],
+        "rows": [
+          {
+            "cells": [
+              "SE3",
+              "3.1万円",
+              "約1.1万円",
+              "在庫59%"
+            ],
+            "cue": "まず、SE第3世代"
+          },
+          {
+            "cells": [
+              "13 mini",
+              "4.7万円",
+              "約1.7万円",
+              "在庫20%"
+            ],
+            "cue": "2台目は13 mini"
+          },
+          {
+            "cells": [
+              "13",
+              "5.1万円",
+              "約1.8万円",
+              "在庫23%"
+            ],
+            "cue": "3台目は、ぼくの13"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "1年2万円以下・あと2年以上・在庫が多い機種",
+            "accent": "1年2万円以下",
+            "cue": "決め方は、1年あたり",
+            "color": "cyan",
+            "dur": 5.5
+          },
+          {
+            "text": "相場はSE3が64GB、13 miniと13は128GB",
+            "accent": "64GB",
+            "cue": "電話とLINEが中心",
+            "color": "cyan",
+            "dur": 5.5
+          },
+          {
+            "text": "店ごとの電池の数字は概要欄のサイトで",
+            "accent": "概要欄のサイト",
+            "cue": "店ごとの電池の数字",
+            "color": "gold",
+            "dur": 5.5
+          }
+        ],
+        "note": "SE3は64GB、13 miniと13は128GB"
+      }
+    },
+    {
+      "title": "買っていい6台②：10万円台の3台",
+      "scene": {
+        "type": "table",
+        "heading": "買っていい② 10万円台",
+        "columns": [
+          "機種",
+          "相場",
+          "1年あたり",
+          "カメラ"
+        ],
+        "large": true,
+        "focus": true,
+        "emphasis": [
+          2
+        ],
+        "rows": [
+          {
+            "cells": [
+              "16e",
+              "104,280円",
+              "約1.8万円",
+              "1つ"
+            ],
+            "cue": "10万円台の16e"
+          },
+          {
+            "cells": [
+              "16",
+              "112,980円",
+              "約2万円",
+              "2つ"
+            ],
+            "cue": "10万円台の16e"
+          },
+          {
+            "cells": [
+              "17e",
+              "120,800円",
+              "約1.8万円",
+              "1つ"
+            ],
+            "cue": "10万円台の16e"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "相場は16eと16が128GB、17eは256GB",
+            "accent": "256GB",
+            "cue": "使える年数が倍以上",
+            "color": "cyan",
+            "dur": 5.5
+          },
+          {
+            "text": "ビデオ再生 16e・17e 26時間／11 17時間",
+            "accent": "26時間",
+            "cue": "電池が長くもつ",
+            "color": "cyan",
+            "dur": 5.5
+          },
+          {
+            "text": "MagSafe 16・17e ○／16e ✕",
+            "accent": "16e ✕",
+            "cue": "置くだけでくっつく",
+            "color": "red",
+            "dur": 5.5
+          },
+          {
+            "text": "17eの新品は124,800円 差は4,000円",
+            "accent": "差は4,000円",
+            "cue": "差は4,000円だけ",
+            "color": "gold",
+            "dur": 5.5
+          }
+        ],
+        "note": "16eと16は128GB、17eは256GB"
+      }
+    },
+    {
+      "title": "種明かし：5万円の13と、新品の17eが同じ？",
+      "scene": {
+        "type": "versus",
+        "heading": "1年あたりで比べると",
+        "left": {
+          "title": "中古の13",
+          "value": "年 18,494円",
+          "sub": "本体 50,859円",
+          "valueCue": "1年あたり、約1.8万円だよ",
+          "valueHide": "年 ？",
+          "details": [
+            {
+              "text": "あと約2.8年見込み",
+              "cue": "13は約5.1万円で"
+            },
+            {
+              "text": "電池交換込み 約2.4万円",
+              "cue": "どっちにも足すと"
+            }
+          ]
+        },
+        "right": {
+          "title": "新品の17e",
+          "value": "年 18,489円",
+          "sub": "本体 124,800円",
+          "valueCue": "こっちも、約1.8万円",
+          "valueHide": "年 ？",
+          "details": [
+            {
+              "text": "あと約6.8年見込み",
+              "cue": "見込みはあと約6.8年"
+            },
+            {
+              "text": "電池交換込み 約2.1万円",
+              "cue": "どっちにも足すと",
+              "red": true
+            }
+          ]
+        },
+        "win": {
+          "side": "right",
+          "label": "17e が逆転",
+          "cue": "逆転したのだ"
+        },
+        "note": "電池交換は1回ずつ（Apple 13＝15,600円・17e＝17,200円）",
+        "callouts": [
+          {
+            "text": "3年くらいで替えるなら13でOK",
+            "accent": "13でOK",
+            "cue": "3年くらいで替える人",
+            "color": "cyan",
+            "dur": 5.5
+          },
+          {
+            "text": "視聴者の9割以上がまだ未登録！",
+            "accent": "9割以上",
+            "cue": "9割以上が",
+            "color": "gold",
+            "dur": 5.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "今のiPhoneのままでいい人",
+      "scene": {
+        "type": "checklist",
+        "heading": "今のままでいいのはこんな人",
+        "items": [
+          {
+            "text": "13以降を使っている",
+            "sub": "2029年ごろまで見込み",
+            "cue": "13以降を使っていて",
+            "checkCue": "2029年ごろまで"
+          },
+          {
+            "text": "電池に困っていない",
+            "sub": "13の交換は15,600円",
+            "cue": "13以降を使っていて",
+            "checkCue": "Appleで1万5,600円"
+          },
+          {
+            "text": "容量が足りている",
+            "cue": "13以降を使っていて",
+            "checkCue": "5万円の買い替えより"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "11・SE2の人は2027年のうちに考えたい",
+            "accent": "2027年のうちに",
+            "cue": "逆に、11やSE",
+            "color": "red",
+            "dur": 5.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "まとめ：ぼくはこれにするのだ",
+      "scene": {
+        "type": "flow",
+        "heading": "2027年に中古iPhoneを買うなら",
+        "q": "どれにする？",
+        "keepAll": true,
+        "branches": [
+          {
+            "label": "安く替える",
+            "answer": "13・SE3",
+            "sub": "1年あたり安い"
+          },
+          {
+            "label": "画面とカメラ",
+            "answer": "急がない",
+            "sub": "3か月で1万円以上安"
+          },
+          {
+            "label": "長く使う",
+            "answer": "17e",
+            "sub": "新品で長く",
+            "pick": true
+          }
+        ],
+        "stamp": {
+          "text": "17eに／決定",
+          "cue": "新品の17eにするのだ",
+          "x": 0.02,
+          "y": 0.05,
+          "size": 215
+        },
+        "callouts": [
+          {
+            "text": "17eはeSIMだけ。回線を先に確認",
+            "accent": "eSIMだけ",
+            "cue": "ただ、17eはeSIM",
+            "color": "red",
+            "dur": 5.5
+          },
+          {
+            "text": "今の機種と替える時期をコメントで！",
+            "accent": "コメントで！",
+            "cue": "どのiPhoneを使って",
+            "color": "gold",
+            "dur": 6.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "次におすすめの動画",
+      "scene": {
+        "type": "endScreen",
+        "heading": "次はこちらの動画がおすすめ",
+        "videos": [
+          {
+            "id": "_ees-4OS8j4",
+            "title": "iPhone 13・SE 3・12・11、あと何年使える？"
+          },
+          {
+            "id": "n-JAkf_sLXQ",
+            "title": "予算5万円の6台、iPhoneとAndroid"
+          }
+        ]
+      }
+    }
+  ]
+}
