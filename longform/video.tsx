@@ -673,7 +673,7 @@ async function mux(dir: string, work: string, tl?: Timeline) {
   if (ats.length && existsSync(SUBSCRIBE_GB)) {
     // 映像は encode で重ね済み。ここではクリック音だけを本編の音に足す（映像はそのまま写す）
     const parts = ats.map((at, i) => { const ms = Math.round(at * 1000); return `[2:a]atrim=0:${SUBSCRIBE_SEC},aresample=48000,adelay=${ms}|${ms},volume=0.8[ca${i}]`; });
-    const fc = `[2:a]asplit=${ats.length}${ats.map((_, i) => `[sa${i}]`).join("")};` + parts.map((x, i) => x.replace("[2:a]", `[sa${i}]`)).join(";") + `;[1:a]${ats.map((_, i) => `[ca${i}]`).join("")}amix=inputs=${ats.length + 1}:duration=first:normalize=0[a]`;
+    const fc = `[2:a]asplit=${ats.length}${ats.map((_, i) => `[sa${i}]`).join("")};` + parts.map((x, i) => x.replace("[2:a]", `[sa${i}]`)).join(";") + `;[1:a]${ats.map((_, i) => `[ca${i}]`).join("")}amix=inputs=${ats.length + 1}:duration=first:normalize=0,alimiter=limit=0.84:level=false[a]`;
     await ffmpeg(["-y", "-i", join(work, "video-only.mp4"), "-i", join(work, "audio.m4a"), "-i", SUBSCRIBE_GB, "-filter_complex", fc, "-map", "0:v", "-map", "[a]",
       "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", join(dir, "video.mp4")], `映像と音をまとめる（チャンネル登録の音 ${ats.map((a) => a.toFixed(1)).join("・")} 秒）`);
     return;
