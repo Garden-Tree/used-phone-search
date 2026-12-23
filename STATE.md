@@ -24,7 +24,7 @@
 - **楽天ショップ**: 9店（`lib/shops.ts`）。同社の別売場は公式統合（イオシス・エムモバ）
 - **Yahoo! 7店・Amazon**: VC（2025875）。Amazon 11/22復活
 - **収益枠**: 回線（`ModelSimCalc`・`SimTile`・`/sim`）、買取（`/kaitori`）、`RepairOrReplace.tsx`
-- **買取価格**: ネットオフ・にこスマ・モバステ週1回（`/iphone/kaitori`）
+- **買取価格**: ネットオフ・にこスマ週1回（`/iphone/kaitori`）。モバステは403で10/28値のまま＝要修正
 - **特集**: `/iphone/report/<月>`（1日）、`/how-long`、`/<種>/guide`、`/resale-value`、`/iphone/battery`
 - **YouTube**: 予約は2日後まで
 - **X**: 下書きのみAI・投稿返信は手動。URLは自分リプに。表・回答7／隣村2／日常1・18時以降（`ideas/2026-12-17-x-yebisu.md`）
@@ -59,7 +59,7 @@
 
 ```
 1. 5万円6台の回 n-JAkf_sLXQ: 12/23 18:00 → 固定コメント・lib/videos.ts
-2. X の B3（画面割れ・`ideas/x-drafts-2026-12-22.md`）投稿（ユーザー）
+2. X の B3（`ideas/x-drafts-2026-12-22.md`）
 3. 切り抜き rtwCsd-PsBo: 関連動画に1
 4. SEの回: 12/25 18:00公開。12/24相場・再書出・予約
 5. 13から替える回: 台本済。1/1判断
