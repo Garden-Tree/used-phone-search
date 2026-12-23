@@ -312,3 +312,4 @@
 - 12/23 14:34 買取価格の取得の User-Agent を、在庫の取得と同じ一般的な Chrome のものに統一（ユーザー決定・分ける理由がない）。サーバーの `fetch.php` も差し替え済み。モバステの取り込み側とあわせて push
 - 12/23 15:15 イオシス・ゲオの正規取得ルートを網羅調査（VC管理画面・A8管理画面・Yahoo API v3プローブ `51261514720`・楽天 `pc-good` 点検・`ideas/2026-12-23.md`）。VC 商品API（全47件）・A8 商品フィードともゲオ・イオシスなし／ゲオ規約（VC・A8両方）に「クロール頻度が高い場合」の提携解除条件あり／ゲオ Yahoo!店 `geoshopping` は API v3 で中古在庫 iPhone 9,499件（全約3.4万件）・一部10%安・VC 税込2%上限なし・対象外なしを確認／イオシスは Yahoo! 直営なし・A8 3%（確定率92.38%）は再申請可能
 - 12/23 15:37 イオシス・ゲオ対応を実施（ユーザー承認）: ①`fetch-yahoo.ts` に `本体の状態【A】` ランク読取・`probe-yahoo.ts` に `headLine`/`description` 確認出力を追加（`geoshopping` の API 検証準備）、②公式確認済みの単一容量キャリア型番を追加（`lib/rakutenAndroid.ts` Xperia/AQUOS 15型番、`lib/rakutenIosys.ts`・`scraper/common.py` Galaxy 8型番＋回帰テスト）、③A8.net イオシス（`s00000004593001`・3%）を再申請完了（`審査中`）
+- 12/23 15:50 ゲオ Yahoo!店の API 応答を確認（run `51268669038`）: iPhone 先頭1件・Xperia 100件・MacBook 100件とも説明文・見出しが空で状態ランクなし。店の追加は未決（ideas/2026-12-23.md）。`probe-yahoo.ts` に種類別100件の集計を追加

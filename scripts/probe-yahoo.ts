@@ -44,6 +44,24 @@ for (const [label, p] of cases) {
   }
   await sleep(1500);
 }
+// 状態ランクがどの項目にあるか: 種類ごとに100件を数え、最初の1件は全項目を出す（画像は省く）
+let first = true;
+for (const query of ["iPhone", "iPad", "Galaxy", "Xperia", "MacBook"]) {
+  const params = new URLSearchParams({ appid: appId, results: "100", query, seller_id: seller, condition: "used", in_stock: "true" });
+  const res = await fetch(`${ENDPOINT}?${params}`, { signal: AbortSignal.timeout(30_000) });
+  if (res.status !== 200) {
+    console.log(`[${query} 100件] HTTP ${res.status}`);
+    break;
+  }
+  const hits = ((await res.json()) as { hits?: Hit[] }).hits ?? [];
+  const count = (f: (h: Hit) => boolean) => hits.filter(f).length;
+  console.log(`[${query} 100件] 受信=${hits.length} description=${count((h) => !!h.description?.trim())} headLine=${count((h) => !!h.headLine?.trim())} ランクらしい文字=${count((h) => /本体の状態|程度|ランク/.test(JSON.stringify(h)))}`);
+  if (first && hits[0]) {
+    first = false;
+    console.log(JSON.stringify({ ...hits[0], image: undefined, exImage: undefined }).slice(0, 2500));
+  }
+  await sleep(1500);
+}
 }
 
 main().catch((error) => {
