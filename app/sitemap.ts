@@ -76,7 +76,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/iphone/guide`, lastModified, changeFrequency: "daily", priority: 0.7 },
     { url: `${SITE_URL}/iphone/resale-value`, lastModified, changeFrequency: "daily", priority: 0.7 },
     { url: `${SITE_URL}/iphone/kaitori`, lastModified, changeFrequency: "weekly", priority: 0.7 },
-    // 機種ごとの買取価格（11/3〜）。3店そろう容量がない機種は noindex なので入れない
+    // 機種ごとの買取価格（11/3〜）。比べられる店が足りない機種は noindex なので入れない
     ...(await kaitoriModels()).filter((k) => k.shops >= KAITORI_MIN_SHOPS).map((k) => ({ url: `${SITE_URL}${kaitoriPath(k.model)}`, lastModified, changeFrequency: "weekly" as const, priority: 0.6 })),
     { url: `${SITE_URL}/iphone/battery`, lastModified, changeFrequency: "daily", priority: 0.7 },
     { url: `${SITE_URL}/ipad/how-long`, lastModified, changeFrequency: "daily", priority: 0.7 },

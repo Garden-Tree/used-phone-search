@@ -1,5 +1,6 @@
 import { cache } from "react";
 import prisma from "@/lib/prisma";
+import { freshBuybackShops } from "@/lib/buybackPrices";
 import { getMedianAt } from "@/lib/modelStats";
 import { LAUNCH_PRICES } from "@/lib/launchPrices";
 
@@ -26,14 +27,11 @@ export type ResaleRow = {
   retention: number;
   /** （発売時の値段 − いまの相場）÷ 発売からの月数（円・1円単位）。1年未満の機種は出さない */
   perMonth: number | null;
-  /** いま売ると: 3店のきれいな状態の買取価格のうち最高（同じ容量）。なければ null */
+  /** いま売ると: 比べる店（lib/buybackPrices.ts の freshBuybackShops）のきれいな状態の買取価格のうち最高（同じ容量）。なければ null */
   buyback: { price: number; shop: string; label: string } | null;
   /** 実質の負担（発売時の値段 − 買取の最高）÷ 発売からの月数。1年未満・買取なしは null */
   realPerMonth: number | null;
 };
-
-/** 店ごとの「きれいな状態」の区分（比べるときの基準。ネットオフ 美品・にこスマ 良品・モバステ 中古の上限） */
-export const BUYBACK_GOOD_GRADES: Record<string, string> = { "ネットオフ": "a", "にこスマ": "A", "モバステ": "used_max" };
 
 export type ResaleGroup = { label: string; min: number; max: number; rows: ResaleRow[]; avgRetention: number };
 
@@ -43,8 +41,9 @@ export const getResaleValue = cache(async (now: Date = new Date()): Promise<{ ro
   const entries = Object.entries(LAUNCH_PRICES);
   const medians = await Promise.all(entries.map(([model, l]) => getMedianAt(model, l.storage)));
   // 買取価格（表 BuybackPrice は iPhone × 容量 × 店の区分で約1,400行。必要な機種・区分だけ取る）
+  const { shops } = await freshBuybackShops();
   const bb = await prisma.buybackPrice.findMany({
-    where: { model: { in: entries.map(([m]) => m) }, OR: Object.entries(BUYBACK_GOOD_GRADES).map(([shopName, grade]) => ({ shopName, grade })) },
+    where: { model: { in: entries.map(([m]) => m) }, OR: shops.map((s) => ({ shopName: s.name, grade: s.good })) },
     select: { model: true, storage: true, shopName: true, gradeLabel: true, price: true },
   });
   const rows: ResaleRow[] = entries

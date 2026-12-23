@@ -9,6 +9,8 @@
  *          ／ 「〇〇 が0件」が前回の実行（公開中の /health.json）にもあった（2回続いた）
  *   警告 … 最終更新が WARN_HOURS より古い店が1店だけ ／ 「〇〇 が0件」が今回だけ
  *          ／ 在庫を全部隠した店（取得が12時間止まり scraper/common.py の hide_stale_inventory が隠した）の更新なし
+ *   買取価格（週1回・表 BuybackPrice）… BUYBACK_WARN_DAYS 日更新なしで失敗（BUYBACK_FRESH_DAYS 日で画面から外れる前に気づく）。
+ *          取得を断られていると分かっている店（BUYBACK_KNOWN_STOPPED）は警告だけ
  * Amazon は取得を1日2〜3回に間引くので、年齢の判定から外す（lib/health.ts の24時間判定だけ）。
  *   npx tsx scripts/check-health.ts [--previous <health.json のパスか URL>] [--report <health.json のパス>]
  *   --report … DB を読まずに、その結果で判定だけ試す（判定の確認用）
@@ -17,6 +19,7 @@ import "dotenv/config";
 import { readFileSync } from "node:fs";
 import { AMAZON_SHOP_NAMES } from "@/lib/amazonShops";
 import { checkHealth, type HealthReport } from "@/lib/health";
+import { BUYBACK_FRESH_DAYS, BUYBACK_SHOPS, buybackUpdatedAt } from "@/lib/buybackPrices";
 import prisma from "@/lib/prisma";
 
 // 楽天は6時間ごとに取り込む（取り込み直後〜6.5時間が普段の古さ）。1周期抜けると約12.5時間、2周期で約18.5時間。
@@ -28,6 +31,10 @@ const FAIL_HOURS = 13;
 const PC_SHOP_NAMES = new Set(["PC WRAP", "Qualit"]);
 const PC_WARN_HOURS = 18;
 const PC_FAIL_HOURS = 30;
+// 買取価格は週1回（前回から6日で取り直す）。1回抜けた時点で知らせる
+const BUYBACK_WARN_DAYS = 9;
+// 取得を断られている店（12/23 確認: pastec.net が 403。回避しない）。取得が戻ったら外す
+const BUYBACK_KNOWN_STOPPED = new Set(["モバステ"]);
 const PREVIOUS_URL = "https://used.gadelog.com/health.json";
 
 const isMissing = (p: string) => / が0件$/.test(p);
@@ -89,6 +96,23 @@ async function main() {
     if (s.ageHours! > FAIL_HOURS) failures.push(`${msg}（${FAIL_HOURS}時間超）`);
     else if (old.length >= 2) failures.push(`${msg}（${WARN_HOURS}時間超の店が${old.length}店）`);
     else warnings.push(`${msg}（1店だけ。${FAIL_HOURS}時間を超えたら失敗）`);
+  }
+
+  // 買取価格（別の表）。--report のときは DB を読まない
+  if (ri < 0) {
+    try {
+      const at = await buybackUpdatedAt();
+      for (const { name } of BUYBACK_SHOPS) {
+        const t = at.get(name);
+        const days = t ? Math.floor((Date.now() - t.getTime()) / 86_400_000) : null;
+        console.log(`買取 ${name}: ${days ?? "?"}日前`);
+        if (days !== null && days < BUYBACK_WARN_DAYS) continue;
+        const msg = `買取価格 ${name}: ${days ?? "?"}日更新なし（${BUYBACK_FRESH_DAYS}日を超えると比較から外れる）`;
+        (BUYBACK_KNOWN_STOPPED.has(name) ? warnings : failures).push(msg);
+      }
+    } catch (e) {
+      failures.push(`買取価格の更新日を読めない（${e instanceof Error ? e.message : e}）`);
+    }
   }
 
   for (const w of warnings) console.log(`::warning::データ更新: ${w}`);

@@ -11,6 +11,8 @@ export default function BuybackPrices({ rows, model, rowLabel }: {
   model: (key: string) => string;
   rowLabel: string;
 }) {
+  // 列は、行に値のある店だけ（更新が止まった店は lib/buybackPrices.ts で外れる）
+  const shops = BUYBACK_SHOPS.filter((s) => rows.some((r) => r.cells.some((c) => c.shop === s.name)));
   return (
     <div className="bg-white rounded-xl border border-line overflow-x-auto">
       <table className="w-full text-[12px] md:text-[13px] tabular-nums">
@@ -18,7 +20,7 @@ export default function BuybackPrices({ rows, model, rowLabel }: {
         <thead className="bg-ground text-[11px] text-ink-mute">
           <tr>
             <th scope="col" className="text-left font-normal pl-3 pr-1 py-2">{rowLabel}</th>
-            {BUYBACK_SHOPS.map((s) => (
+            {shops.map((s) => (
               <th key={s.name} scope="col" className="text-right font-normal px-1.5 py-2 last:pr-3 whitespace-nowrap">
                 {s.name}<span className="block text-[10px] underline-offset-2">{s.goodLabel}{s.a8Href ? "・PR" : ""}</span>
               </th>
@@ -32,7 +34,7 @@ export default function BuybackPrices({ rows, model, rowLabel }: {
                 {r.label}
                 {r.sub && <span className="block text-[10px] text-ink-mute">{r.sub}</span>}
               </th>
-              {BUYBACK_SHOPS.map((s) => {
+              {shops.map((s) => {
                 const c = r.cells.find((x) => x.shop === s.name);
                 const top = c && r.best && c.shop === r.best.shop && r.cells.length > 1;
                 return (

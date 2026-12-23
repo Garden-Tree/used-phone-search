@@ -1,4 +1,5 @@
 import { IPHONE_CATALOG, LEGACY_SERIES, modelPagePath } from "@/lib/catalog";
+import prisma from "@/lib/prisma";
 import { getBuybackList, getModelBuyback, type BuybackStorageRow } from "@/lib/buybackPrices";
 import { getModelMarket } from "@/lib/marketStats";
 import { getMedianAt } from "@/lib/modelStats";
@@ -12,13 +13,18 @@ export const KAITORI_MODELS = [...IPHONE_CATALOG.flatMap((s) => s.models), ...LE
 
 export const kaitoriPath = (model: string) => `${modelPagePath(model)}/kaitori`;
 
-/** 3店そろう容量が1つもない機種は検索に出さない（比較のページとして薄いので。ページは残す） */
-export const KAITORI_MIN_SHOPS = 3;
+/** 比べられる店が2店に満たない機種は検索に出さない（比較のページとして薄いので。ページは残す）。12/23 に 3→2（モバステの更新が止まり、比べる店が2店になった） */
+export const KAITORI_MIN_SHOPS = 2;
 
-/** 買取のデータがある機種（ページを作る機種）。一覧と同じ集計を使い回す */
+/** 買取のデータがある機種（ページを作る機種）と、比べられる店の数。店の更新が止まっても URL が消えないよう、機種は表の全部の店から拾う */
 export async function kaitoriModels(): Promise<{ model: string; shops: number }[]> {
-  const { rows } = await getBuybackList(KAITORI_MODELS);
-  return rows.map((r) => ({ model: r.model, shops: r.cells.length }));
+  const [{ rows }, all] = await Promise.all([
+    getBuybackList(KAITORI_MODELS),
+    prisma.buybackPrice.groupBy({ by: ["model"], where: { model: { in: KAITORI_MODELS } } }),
+  ]);
+  const shops = new Map(rows.map((r) => [r.model, r.cells.length]));
+  const has = new Set(all.map((x) => x.model));
+  return KAITORI_MODELS.filter((m) => has.has(m)).map((model) => ({ model, shops: shops.get(model) ?? 0 }));
 }
 
 /** 比べる容量: 載っている店がいちばん多い容量（同じなら小さい方）。一覧（getBuybackList）と同じ選び方 */

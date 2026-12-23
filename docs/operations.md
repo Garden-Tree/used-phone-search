@@ -137,7 +137,7 @@
 - 動作確認: `npx tsx scripts/fetch-amazon.ts --debug --dry`
 
 ### 買取価格（BuybackPrice・iPhone）
-- `scraper/buyback_scraper.py`（ネットオフ・にこスマ・モバステ）を週1回実行。既存件数の半分未満なら洗い替えを中止する。403・429 に対して回避策は取らない。
+- `scraper/buyback_scraper.py`（ネットオフ・にこスマ・モバステ）を週1回実行。既存件数の半分未満なら洗い替えを中止する。403・429 に対して回避策は取らない（別サーバーからの取得もしない）。14日より古い店は画面の比較から自動で外れ、取得が戻れば自動で戻る（`lib/buybackPrices.ts` の `BUYBACK_FRESH_DAYS`）。9日更新がないと `check-health.ts` が失敗で知らせる。モバステは 403 が続いているため警告のみ（`BUYBACK_KNOWN_STOPPED`。取得が戻ったら外す）。
 - 強制再取得は `FORCE_BUYBACK=1`、動作確認は `--dry`。利用箇所は `/iphone/resale-value`（`lib/resaleValue.ts`）。
 - 買取の A8 リンクは `lib/buyback.ts` の `BUYBACK_PROGRAMS`。A8 提供の URL・文言・画像は改変せず、PR 表記を明示する。
 

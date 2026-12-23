@@ -10,6 +10,7 @@ import { getBatteryData } from "@/lib/batteryDecision";
 import { perYear, pickTarget } from "@/lib/batteryCalc";
 import { REPAIR_PROGRAMS } from "@/lib/buyback";
 import { modelPagePath } from "@/lib/catalog";
+import { freshBuybackShops } from "@/lib/buybackPrices";
 import { kaitoriModels, kaitoriPath } from "@/lib/kaitoriModel";
 import { storageLabel, yen } from "@/lib/format";
 import { VIDEOS } from "@/lib/videos";
@@ -40,6 +41,7 @@ export default async function BatteryPage() {
   const { models, targets } = await getBatteryData();
   const paths = Object.fromEntries([...new Set(models.flatMap((m) => [m.model, m.next1, m.next2]).filter((x): x is string => !!x))].map((m) => [m, modelPagePath(m)]));
   const aisapo = REPAIR_PROGRAMS.find((p) => p.name === "アイサポ")!;
+  const { shops } = await freshBuybackShops();
   const kaitori = new Set((await kaitoriModels()).map((k) => k.model));
 
   // 表: 機種ごとに、買取のデータがある容量（128GB があればそれ）で1行
@@ -104,7 +106,7 @@ export default async function BatteryPage() {
           <BatteryCalc models={models} targets={targets} paths={paths} aisapoHref={aisapo.href} appleHref={APPLE_REPAIR_SOURCE.battery} defaultSlug={models.find((m) => m.model === DEFAULT_MODEL)?.slug ?? models[0].slug} />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={aisapo.imgSrc} width={1} height={1} alt="" className="absolute" />
-          <p className="text-[11px] text-ink-mute leading-relaxed">中古＝同じ容量の中央値（1日3回更新）・売る＝3店の買取の上限・使い終わった後に売る額は入れていません</p>
+          <p className="text-[11px] text-ink-mute leading-relaxed">中古＝同じ容量の中央値（1日3回更新）・売る＝比べた店の買取の上限・使い終わった後に売る額は入れていません</p>
         </section>
 
         <section className="flex flex-col gap-2">
@@ -163,7 +165,7 @@ export default async function BatteryPage() {
               <span className="text-[11px] text-ink-mute">PR ›</span>
             </a>
             <Link href="/iphone/kaitori" className="flex items-center justify-between gap-3 px-3.5 py-2.5 hover:bg-ground">
-              <span className="text-sm font-bold">いまの iPhone の買取価格を3店で比べる</span>
+              <span className="text-sm font-bold">いまの iPhone の買取価格を店ごとに比べる</span>
               <span className="text-[11px] text-ink-mute">›</span>
             </Link>
             <Link href="/iphone" className="flex items-center justify-between gap-3 px-3.5 py-2.5 hover:bg-ground">
@@ -200,7 +202,7 @@ export default async function BatteryPage() {
             <a href="https://support.apple.com/ja-jp/101575" target="_blank" rel="noopener" className={LINK}>iPhoneのバッテリーとパフォーマンス</a>・
             <a href="https://www.apple.com/jp/applecare/" target="_blank" rel="noopener" className={LINK}>AppleCare+</a>（Apple 公式）・
             <a href={AISAPO_SOURCE} target="_blank" rel="nofollow noopener" className={LINK}>アイサポのバッテリー交換の料金</a>・
-            中古の相場は大手中古ショップの販売中の在庫、買取価格はネットオフ・にこスマ・モバステの表示。
+            中古の相場は大手中古ショップの販売中の在庫、買取価格は{shops.map((s) => s.name).join("・")}の表示。
           </p>
           <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
             <Link href="/iphone/how-long" className="font-bold text-brand-600 hover:underline underline-offset-4 text-sm">中古iPhoneはいつまで使える？ &rarr;</Link>

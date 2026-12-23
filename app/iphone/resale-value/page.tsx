@@ -10,6 +10,7 @@ import { getPriceDrop } from "@/lib/priceDrop";
 import { LAUNCH_PRICES_CHECKED } from "@/lib/launchPrices";
 import { applePrice } from "@/lib/applePrices";
 import { BUYBACK_PROGRAMS } from "@/lib/buyback";
+import { freshBuybackShops } from "@/lib/buybackPrices";
 import { kaitoriModels, kaitoriPath } from "@/lib/kaitoriModel";
 import { SITE_NAME, SITE_URL, OG_BASE } from "@/lib/site";
 
@@ -42,6 +43,8 @@ export default async function ResaleValuePage() {
   const shopNum = (await activeShops()).length;
   const { rows, groups } = await getResaleValue();
   const drop = await getPriceDrop();
+  const { shops: buybackShops } = await freshBuybackShops();
+  const buybackNames = buybackShops.map((s) => s.name).join("・");
   const kaitori = new Set((await kaitoriModels()).map((k) => k.model));
   const pctText = (n: number) => `${n > 0 ? "+" : n < 0 ? "−" : "±"}${Math.abs(n).toFixed(1)}%`;
   const yenDiff = (n: number) => `${n > 0 ? "+" : n < 0 ? "−" : "±"}${Math.abs(n).toLocaleString()}円`;
@@ -78,12 +81,12 @@ export default async function ResaleValuePage() {
     ...(realCheap.length > 0
       ? [{
           q: "高い iPhone を買って売ると、実質いくらで使えた？",
-          a: `発表時の値段から、いま売った場合の買取価格（ネットオフ・にこスマ・モバステのきれいな状態のうちいちばん高い値）を引いて、発売からの月数で割ると、1か月あたりがいちばん小さいのは${realCheap.map((r) => `${r.model}（約${yen(r.realPerMonth ?? 0)}）`).join("・")}です。買取価格は店の表示の上限の目安で、実際の査定は状態で下がります。`,
+          a: `発表時の値段から、いま売った場合の買取価格（${buybackNames}のきれいな状態のうちいちばん高い値）を引いて、発売からの月数で割ると、1か月あたりがいちばん小さいのは${realCheap.map((r) => `${r.model}（約${yen(r.realPerMonth ?? 0)}）`).join("・")}です。買取価格は店の表示の上限の目安で、実際の査定は状態で下がります。`,
         }]
       : []),
     {
       q: "この「残っている割合」は買取価格ですか？",
-      a: "いいえ。中古ショップで売られている値段（販売価格）の中央値です。手放すときの値段は「いま売ると」の列（3店の買取価格のうちいちばん高い値）を見てください。",
+      a: "いいえ。中古ショップで売られている値段（販売価格）の中央値です。手放すときの値段は「いま売ると」の列（店の買取価格のうちいちばん高い値）を見てください。",
     },
   ];
 
@@ -170,7 +173,7 @@ export default async function ResaleValuePage() {
             </table>
           </div>
           <p className="text-[11px] text-ink-mute leading-relaxed">
-            「中古の相場」は店で売られている値段の中央値と、発売時の値段に対する割合。「いま売ると」はネットオフ（美品）・にこスマ（良品）・モバステ（中古の上限）の買取価格のうちいちばん高い値（店の表示・特典込みなどの条件は店ごと。実際の査定は状態で下がります）。「実質／月」は（発売時の値段 − いま売ると）÷ 発売からの月数で、発売から1年以上の機種だけ。中古の在庫が{RESALE_MIN_COUNT}件未満の機種は出していません。下線の金額を押すと、機種ごとの買取ページ（店ごとの比較）へ移ります。
+            「中古の相場」は店で売られている値段の中央値と、発売時の値段に対する割合。「いま売ると」は{buybackShops.map((s) => `${s.name}（${s.goodLabel}）`).join("・")}の買取価格のうちいちばん高い値（店の表示・特典込みなどの条件は店ごと。実際の査定は状態で下がります）。「実質／月」は（発売時の値段 − いま売ると）÷ 発売からの月数で、発売から1年以上の機種だけ。中古の在庫が{RESALE_MIN_COUNT}件未満の機種は出していません。下線の金額を押すと、機種ごとの買取ページ（店ごとの比較）へ移ります。
           </p>
         </section>
 
@@ -197,7 +200,7 @@ export default async function ResaleValuePage() {
         {/* 売るなら（買取の A8。機種ページの「今のスマホを売る」と同じリンク・計測） */}
         <section className="flex flex-col gap-2">
           <h2 className="text-lg md:text-xl font-bold">今の iPhone を売るなら</h2>
-          <p className="text-[13px] text-ink-sub leading-relaxed">同じ機種・容量・きれいな状態でも、買取価格は店で1万円近く違うことがあります。申し込む前に、2〜3社の査定を比べるのがおすすめです。機種ごとの買取価格は<Link href="/iphone/kaitori" className={LINK}>3店の比較の一覧</Link>にまとめています。</p>
+          <p className="text-[13px] text-ink-sub leading-relaxed">同じ機種・容量・きれいな状態でも、買取価格は店で1万円近く違うことがあります。申し込む前に、2〜3社の査定を比べるのがおすすめです。機種ごとの買取価格は<Link href="/iphone/kaitori" className={LINK}>店ごとの比較の一覧</Link>にまとめています。</p>
           <div className={`${CARD} divide-y divide-line-soft`}>
             {BUYBACK_PROGRAMS.map((p) => (
               <a key={p.name} href={p.href} target="_blank" rel="sponsored nofollow noopener" data-shop-click="" data-shop={`${p.name}（買取）`} data-model="resale-value" data-link-type="a8"
@@ -228,7 +231,7 @@ export default async function ResaleValuePage() {
           <p>
             発売時の値段: Apple Newsroom（日本）の各機種の発表（{slash(LAUNCH_PRICES_CHECKED)}確認・税込）。
             中古: 大手中古ショップ{shopNum}店の販売中の在庫（{dateText}時点・1日4回取得）。
-            買取: ネットオフ・にこスマ・モバステの買取価格の表示（週1回取得）。<Link href="/about#data" className={LINK}>集計の方法</Link>
+            買取: {buybackNames}の買取価格の表示（週1回取得）。<Link href="/about#data" className={LINK}>集計の方法</Link>
           </p>
           <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
             <Link href="/iphone" className="font-bold text-brand-600 hover:underline underline-offset-4 text-sm">中古iPhoneの相場一覧 &rarr;</Link>

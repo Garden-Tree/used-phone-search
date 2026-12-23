@@ -12,7 +12,7 @@ import { nextGeneration } from "@/lib/nextGeneration";
  * /iphone/battery（バッテリーは交換と買い替えどっちが得？・2026-10-31〜）の数字。ビルドのたびに作り、計算はブラウザで行う。
  * - 交換: Apple 公式（lib/appleRepairPrices.ts）とアイサポ（lib/aisapoPrices.ts）の料金
  * - 買い替え: 1つ上・2つ上の世代（lib/nextGeneration.ts）の中古の相場。最大容量 80%以上・85%以上で絞った中央値も
- * - 売る: いまの iPhone の買取価格（3店のきれいな状態のいちばん高い値・lib/buybackPrices.ts）
+ * - 売る: いまの iPhone の買取価格（比べる店のきれいな状態のいちばん高い値・lib/buybackPrices.ts）
  * 集計は DB 側（機種・容量ごとの件数と中央値の1件だけ）。在庫の行は取り出さない
  */
 

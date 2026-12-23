@@ -5,13 +5,13 @@ import SiteFooter from "@/app/components/SiteFooter";
 import { modelPagePath, modelToSlug, slugToModel } from "@/lib/catalog";
 import { storageLabel, yen } from "@/lib/format";
 import { BUYBACK_PROGRAMS } from "@/lib/buyback";
-import { BUYBACK_SHOPS, type BuybackCell } from "@/lib/buybackPrices";
+import { freshBuybackShops, type BuybackCell } from "@/lib/buybackPrices";
 import { KAITORI_MIN_SHOPS, getModelBuyback, kaitoriModels, kaitoriPath, mainStorage, rebuyMedian, swapRows } from "@/lib/kaitoriModel";
 import { SITE_NAME, SITE_URL, OG_BASE } from "@/lib/site";
 
 /**
  * 機種ごとの買取価格（/iphone/<slug>/kaitori・2026-11-03〜・ユーザーが案A＋Bを選んだ。ideas/2026-11-03.md）。
- * A: 3店の買取価格（きれいな状態）を高い順に・容量ごとの表。B: いちばん高い店で売って、次の世代の中古に買い替えたときの差額。
+ * A: 店ごとの買取価格（きれいな状態）を高い順に・容量ごとの表。B: いちばん高い店で売って、次の世代の中古に買い替えたときの差額。
  * 数字は lib/kaitoriModel.ts（買取は週1回・相場はビルドのたび）。一覧は /iphone/kaitori
  */
 export const dynamic = "force-static";
@@ -25,7 +25,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 const CARD = "bg-white rounded-xl border border-line";
 const LINK = "text-brand-600 underline underline-offset-2 hover:text-brand-800";
-const todayJa = () => new Date().toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo", year: "numeric", month: "numeric", day: "numeric" });
+const dateJa = (d: Date) => d.toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo", year: "numeric", month: "numeric", day: "numeric" });
 
 async function pageData(model: string) {
   const rows = await getModelBuyback(model);
@@ -45,10 +45,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const path = kaitoriPath(model);
   // 検索結果で答えが見えるよう、いちばん高い店と金額をタイトルに（予算別・機種ページと同じ考え方）
   const title = best && main
-    ? `${model}の買取価格は${best.shop}が${yen(best.price)}（${storageLabel(main.storage, model)}）｜${main.cells.length}店比較【毎週更新】`
+    ? `${model}の買取価格は${best.shop}が${yen(best.price)}（${storageLabel(main.storage, model)}）${main.cells.length >= 2 ? `｜${main.cells.length}店比較` : ""}【毎週更新】`
     : `${model}の買取価格を店ごとに比較【毎週更新】`;
   const description = best && main
-    ? `${model}（${storageLabel(main.storage, model)}・きれいな状態）の買取価格を${main.cells.map((c) => c.shop).join("・")}で比較。いちばん高いのは${best.shop}の${yen(best.price)}。売って新しいiPhoneに買い替えたときの差額も中古の相場で計算しています。`
+    ? `${model}（${storageLabel(main.storage, model)}・きれいな状態）${main.cells.length >= 2 ? `の買取価格を${main.cells.map((c) => c.shop).join("・")}で比較。いちばん高いのは${best.shop}の${yen(best.price)}。` : `の買取価格は${best.shop}で${yen(best.price)}。`}売って新しいiPhoneに買い替えたときの差額も中古の相場で計算しています。`
     : `${model}の買取価格を店ごとに比較。`;
   const shops = Math.max(0, ...rows.map((r) => r.cells.length));
   return {
@@ -76,19 +76,22 @@ export default async function KaitoriModelPage({ params }: Props) {
   const model = slugToModel(slug)!;
   const { rows, main, sorted, best, low, swaps, rebuy } = await pageData(model);
   const path = kaitoriPath(model);
-  const date = todayJa();
+  // 買取の日付は店の値を取れた日（相場はビルドの日）。今日の日付を買取に付けない（12/23）
+  const { shops, asOf } = await freshBuybackShops();
+  const today = dateJa(new Date());
+  const date = asOf ? dateJa(asOf) : today;
   const st = main ? storageLabel(main.storage, model) : "";
-  const shopsInTable = BUYBACK_SHOPS.filter((s) => rows.some((r) => r.cells.some((c) => c.shop === s.name)));
+  const shopsInTable = shops.filter((s) => rows.some((r) => r.cells.some((c) => c.shop === s.name)));
 
   // 冒頭の1文（機種ページ・予算別と同じ形: 日付・答え・数字。AI の引用向けに h1 の直後の最初の段落に1文だけ）
   const lead = best && main
-    ? `${date}時点、${model}（${st}・きれいな状態）の買取価格は${best.shop}の${yen(best.price)}がいちばん高く${low && low !== best && low.price < best.price ? `、いちばん安い${low.shop}より${yen(best.price - low.price)}高い` : ""}。${rebuy !== null ? `同じ容量の中古の販売相場は${yen(rebuy)}。` : ""}`
+    ? `${date}時点、${model}（${st}・きれいな状態）の買取価格は${low && low !== best ? (low.price < best.price ? `${best.shop}の${yen(best.price)}がいちばん高く、いちばん安い${low.shop}より${yen(best.price - low.price)}高い` : `${sorted.map((c) => c.shop).join("・")}とも${yen(best.price)}`) : `${best.shop}で${yen(best.price)}`}。${rebuy !== null ? `同じ容量の中古の販売相場は${yen(rebuy)}（${today}時点）。` : ""}`
     : `${model}の買取価格のデータはまだありません。`;
   const swapFirst = swaps[0];
 
   const faqs = [
-    ...(best && main ? [{ q: `${model}はいくらで売れる？`, a: `${st}のきれいな状態で、${sorted.map((c) => `${c.shop} ${yen(c.price)}`).join("・")}です（${date}時点・店が表示している上限）。いちばん高いのは${best.shop}です。` }] : []),
-    ...(best && swapFirst ? [{ q: `${model}を売って${swapFirst.model}に買い替えると、いくら足す？`, a: `${model}（${st}）を${best.shop}で${yen(best.price)}で売り、${swapFirst.model}を中古の相場（${swapFirst.storage !== null ? `${storageLabel(swapFirst.storage, swapFirst.model)}・` : ""}${yen(swapFirst.median)}）で買うと、差額は${yen(swapFirst.diff)}です（${date}時点）。` }] : []),
+    ...(best && main ? [{ q: `${model}はいくらで売れる？`, a: `${st}のきれいな状態で、${sorted.map((c) => `${c.shop} ${yen(c.price)}`).join("・")}です（${date}時点・店が表示している上限）。${sorted.length >= 2 ? `いちばん高いのは${best.shop}です。` : ""}` }] : []),
+    ...(best && swapFirst ? [{ q: `${model}を売って${swapFirst.model}に買い替えると、いくら足す？`, a: `${model}（${st}）を${best.shop}で${yen(best.price)}で売り、${swapFirst.model}を中古の相場（${swapFirst.storage !== null ? `${storageLabel(swapFirst.storage, swapFirst.model)}・` : ""}${yen(swapFirst.median)}）で買うと、差額は${yen(swapFirst.diff)}です（買取は${date}時点・相場は${today}時点）。` }] : []),
     { q: "表の値段で必ず売れる？", a: "いいえ。店が表示している上限の目安です。実際の査定は、傷・バッテリーの状態・付属品・ネットワーク利用制限などで下がります。ネットオフの値段は特典を含み、バッテリー最大容量85%以上が条件です。" },
     { q: "売る前にすることは？", a: "バックアップを取り、Apple Watch のペアリングを外し、「探す」をオフにしてサインアウトしてから、すべてのコンテンツと設定を消去します。「探す」がオンのまま（アクティベーションロック）だと買取できません。" },
   ];
@@ -121,15 +124,15 @@ export default async function KaitoriModelPage({ params }: Props) {
             <span className="mx-2">›</span>
             <span className="text-ink-sub">{model}</span>
           </nav>
-          <h1 className="text-2xl md:text-3xl font-bold">{model}の買取価格を{main ? `${main.cells.length}店で` : ""}比較</h1>
+          <h1 className="text-2xl md:text-3xl font-bold">{model}の買取価格{main && main.cells.length >= 2 ? `を${main.cells.length}店で比較` : ""}</h1>
           <p className="text-[13px] md:text-sm text-ink-sub leading-relaxed">{lead}</p>
           <p className="text-[11px] md:text-xs text-ink-mute">
             <span className="inline-block mr-1 px-1 py-px rounded border border-line font-bold">PR</span>
-            広告を含みます（ネットオフ・モバステのリンクは A8.net 経由）
+            広告を含みます（{[...shops.filter((s) => s.a8Href).map((s) => s.name), "「ほかの買取店」"].join("・")}のリンクは A8.net 経由）
           </p>
         </div>
 
-        {/* A: 比べる容量の3店を高い順に（いちばん高い店は赤） */}
+        {/* A: 比べる容量の店を高い順に（いちばん高い店は赤） */}
         {main && sorted.length > 0 && (
           <section className="flex flex-col gap-2">
             <h2 className="text-lg md:text-xl font-bold">{st}を売るなら（きれいな状態）</h2>
@@ -152,7 +155,7 @@ export default async function KaitoriModelPage({ params }: Props) {
         {best && swaps.length > 0 && (
           <section className="flex flex-col gap-2">
             <h2 className="text-lg md:text-xl font-bold">{model}（{st}）を売って買い替えると</h2>
-            <p className="text-[13px] text-ink-sub leading-relaxed">いちばん高い{best.shop}で売ると <b className="text-price">{yen(best.price)}</b>。中古の相場で買い替えたときに足す金額は：</p>
+            <p className="text-[13px] text-ink-sub leading-relaxed">{sorted.length >= 2 ? "いちばん高い" : ""}{best.shop}で売ると <b className="text-price">{yen(best.price)}</b>。中古の相場で買い替えたときに足す金額は：</p>
             <div className={`${CARD} px-3.5 divide-y divide-line-soft`}>
               {swaps.map((w) => (
                 <Link key={w.model} href={modelPagePath(w.model)} className="grid grid-cols-[1fr_auto] gap-x-3 py-2.5 hover:bg-ground">
@@ -182,7 +185,7 @@ export default async function KaitoriModelPage({ params }: Props) {
           </section>
         )}
 
-        {/* 容量ごとの表（スマホでもはみ出さないよう、値段は「円」を外して3店まで） */}
+        {/* 容量ごとの表（スマホでもはみ出さないよう、値段は「円」を外す） */}
         {rows.length > 0 && (
           <section className="flex flex-col gap-2">
             <h2 className="text-lg md:text-xl font-bold">容量ごとの買取価格</h2>
@@ -212,14 +215,14 @@ export default async function KaitoriModelPage({ params }: Props) {
                 </tbody>
               </table>
             </div>
-            <p className="text-[11px] text-ink-mute leading-relaxed">単位は円。店が表示している上限（{date}時点・週1回取得）。赤い値がその容量でいちばん高い店。区分はネットオフ「美品」・にこスマ「良品」・モバステ「中古の上限」。実際の査定は状態で下がります。</p>
+            <p className="text-[11px] text-ink-mute leading-relaxed">単位は円。店が表示している上限（{date}時点・週1回取得）。{shopsInTable.length >= 2 ? "赤い値がその容量でいちばん高い店。" : ""}区分は{shopsInTable.map((s) => `${s.name}「${s.goodLabel}」`).join("・")}。実際の査定は状態で下がります。</p>
           </section>
         )}
 
         <section className="flex flex-col gap-2">
           <h2 className="text-lg md:text-xl font-bold">ほかの買取店</h2>
           <div className={`${CARD} divide-y divide-line-soft`}>
-            {BUYBACK_PROGRAMS.filter((p) => !BUYBACK_SHOPS.some((s) => s.name === p.name)).map((p) => (
+            {BUYBACK_PROGRAMS.filter((p) => !shops.some((s) => s.name === p.name)).map((p) => (
               <a key={p.name} href={p.href} target="_blank" rel="sponsored nofollow noopener" data-shop-click="" data-shop={`${p.name}（買取）`} data-model={model} data-link-type="a8" data-placement="kaitori_model"
                 className="flex items-center justify-between gap-3 px-3.5 py-2.5 hover:bg-ground">
                 <span className="text-sm font-bold">{p.name}</span>
@@ -246,9 +249,9 @@ export default async function KaitoriModelPage({ params }: Props) {
         <section className="flex flex-col gap-1 text-[11px] text-ink-mute leading-relaxed">
           <h2 className="text-sm font-bold text-ink-sub">出典</h2>
           <p>
-            <a href="https://www.netoff.co.jp/mobilebuy/smartphone/iphone/" target="_blank" rel="nofollow noopener" className={LINK}>ネットオフ</a>・
-            <a href="https://www.nicosuma.com/sell" target="_blank" rel="nofollow noopener" className={LINK}>にこスマ買取</a>・
-            <a href="https://pastec.net/iphone" target="_blank" rel="nofollow noopener" className={LINK}>モバステ（パステック）</a>の買取価格の表示（{date}時点）。中古の相場は大手中古ショップの在庫の中央値。
+            {shopsInTable.map((s, i) => (
+              <span key={s.name}>{i > 0 && "・"}<a href={s.source.url} target="_blank" rel="nofollow noopener" className={LINK}>{s.source.label}</a></span>
+            ))}の買取価格の表示（{date}時点）。中古の相場は大手中古ショップの在庫の中央値。
           </p>
           <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
             <Link href={modelPagePath(model)} className="font-bold text-brand-600 hover:underline underline-offset-4 text-sm">{model}の中古の相場・最安値 &rarr;</Link>
