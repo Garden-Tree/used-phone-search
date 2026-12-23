@@ -121,6 +121,7 @@ function extract(text: string): Pick<RakutenItem, "rank" | "nw" | "batt" | "car"
   const t = text.replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ");
   const rank =
     t.match(/【程度】\s*([SABCJ])/)?.[1] ??
+    t.match(/本体の状態\s*【\s*([SABCJ])\s*】/)?.[1] ?? // ゲオ Yahoo!店（geoshopping）
     t.match(/〔商品ランク\s*([SABCJ])〕/)?.[1] ??
     t.match(/\[中古\s*([SABCJ])ランク\]/)?.[1] ??
     t.match(/【([SABCJ])ランク】/)?.[1] ??

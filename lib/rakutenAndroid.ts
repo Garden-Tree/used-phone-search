@@ -205,25 +205,27 @@ export function normalizeSofmapAndroid(shopName: string, item: Item): Row | null
 }
 
 /**
- * 容量が商品名にないイオシスの商品の容量（GB）。ドコモの製品仕様ページの内蔵メモリ（ROM）で確かめた型番だけ
- * （www.docomo.ne.jp/product/<型番>/spec.html・/support/product/<型番>/spec.html。2026-10-15）。
- * 「docomo版SIMフリー」の商品の型番はドコモと同じ SO-/SH- なので、その機種の ROM が容量。au・SoftBank・SIM フリーの型番は確かめていないので入れない
- * （入っていない型番の商品は行にしない）。複数の容量がある機種は入れない
+ * 容量が商品名にないイオシスの商品の容量（GB）。公式の仕様ページで内蔵メモリ（ROM）を確かめた型番だけ
+ * （ドコモ: docomo.ne.jp 2026-10-15、au/SoftBank/追加ドコモ: sony.jp・au.com・jp.sharp・softbank.jp 2026-12-23）。
+ * 複数容量のある型番（A501SO など）や未確認の型番（A303SH・SOG17 など）は入れない（決められなければ行にしない）
  */
-const DOCOMO_CODE_STORAGE: Record<string, number> = {
+const CARRIER_CODE_STORAGE: Record<string, number> = {
   "SO-51G": 256, "SO-51F": 256, "SO-51E": 256, "SO-51D": 256, "SO-51C": 256, "SO-51B": 256,
-  "SO-52D": 128, "SO-52E": 128, "SO-52C": 128, "SO-52B": 128,
+  "SO-52G": 128, "SO-52F": 128, "SO-52D": 128, "SO-52E": 128, "SO-52C": 128, "SO-52B": 128,
   "SO-53D": 128, "SO-53C": 64, "SO-53B": 128, "SO-54C": 128, "SO-41B": 64,
+  "SOG14": 128, "SOG15": 256, "SOG16": 128, "SOG18": 128, "A402SO": 128,
   "SH-51G": 256, "SH-51F": 256, "SH-51E": 256, "SH-51D": 256, "SH-51C": 64, "SH-51B": 128,
   "SH-52F": 64, "SH-52E": 64, "SH-52D": 256, "SH-52C": 256,
   "SH-53F": 128, "SH-53E": 128, "SH-53D": 64, "SH-53C": 128,
   "SH-54E": 512, "SH-54D": 128, "SH-54B": 64,
+  "SHG14": 128, "SHG13": 64, "SHG11": 128, "SHG10": 128, "SHG08": 64, "SHG07": 64,
+  "A405SH": 128, "A401SH": 256,
 };
-const DOCOMO_STORAGE_BY_KEY = new Map(Object.entries(DOCOMO_CODE_STORAGE).map(([code, gb]) => [codeKey(code), gb]));
+const CARRIER_STORAGE_BY_KEY = new Map(Object.entries(CARRIER_CODE_STORAGE).map(([code, gb]) => [codeKey(code), gb]));
 
-function storageFromDocomoCode(raw: string): number {
+function storageFromCarrierCode(raw: string): number {
   for (const t of codeTokens(raw)) {
-    const gb = DOCOMO_STORAGE_BY_KEY.get(codeKey(t));
+    const gb = CARRIER_STORAGE_BY_KEY.get(codeKey(t));
     if (gb) return gb;
   }
   return 0;
@@ -266,7 +268,7 @@ export function normalizeIosysAndroid(item: Item): Row | null {
 
   // 「12GB/256GB」（メモリ/容量）は後ろが容量
   const sm = raw.match(/\d+GB\/(\d+)(GB|TB)/) ?? raw.match(/(\d+)(GB|TB)/);
-  const storage = sm ? toStorage(sm[1], sm[2]) : storageFromDocomoCode(raw) || storageFromOppoCode(raw);
+  const storage = sm ? toStorage(sm[1], sm[2]) : storageFromCarrierCode(raw) || storageFromOppoCode(raw);
   if (!storage) return null;
 
   const carrier = parseCarrier(raw);

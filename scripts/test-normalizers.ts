@@ -342,6 +342,20 @@ for (const model of GALAXY_MODELS) {
 for (const model of pyGalaxy) {
   if (!GALAXY_MODELS.includes(model)) { failures++; console.log(`Galaxy: lib/galaxyCatalog.ts に「${model}」がない（scraper/common.py にはある）`); }
 }
+// イオシス楽天の容量補完（docomo/au 公式確認の Galaxy 単一容量型番。2026-12-23〜）
+const iosysGalaxyCases: [string, string, number, string][] = [
+  ["Galaxy S22 SCG13 ファントムブラック 【au版SIMフリー】 SAMSUNG 当社3ヶ月間保証 中古 イオシス", "Galaxy S22", 256, "au"],
+  ["Galaxy S22 Ultra SCG14 ファントムブラック 【au版SIMフリー】 SAMSUNG 当社3ヶ月間保証 中古 イオシス", "Galaxy S22 Ultra", 256, "au"],
+  ["Galaxy A53 5G SCG15 オーサムブルー 【au版SIMフリー】 SAMSUNG 当社3ヶ月間保証 中古 イオシス", "Galaxy A53 5G", 128, "au"],
+  ["Galaxy A54 5G SCG21 オーサムホワイト 【au版SIMフリー】 SAMSUNG 当社3ヶ月間保証 中古 イオシス", "Galaxy A54 5G", 128, "au"],
+];
+for (const [name, model, storage, carrier] of iosysGalaxyCases) {
+  const got = RAKUTEN_SHOPS["pc-good"].normalize({ code: "g", name, price: 1000, url: u, rank: "B", nw: null, car: null, batt: null });
+  if (!got || got.modelName !== model || got.storage !== storage || got.carrier !== carrier) {
+    failures++;
+    console.log(`Galaxy 容量補完: ${name.slice(0, 40)} → ${JSON.stringify(got)}`);
+  }
+}
 
 console.log(failures === 0 ? "OK: すべて期待どおり" : `NG: ${failures} 件`);
 process.exitCode = failures === 0 ? 0 : 1;

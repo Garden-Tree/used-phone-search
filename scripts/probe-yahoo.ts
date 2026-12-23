@@ -9,7 +9,7 @@ const appId = process.env.YAHOO_APP_ID ?? "";
 if (!appId) throw new Error("YAHOO_APP_ID がない");
 const seller = process.argv[2] ?? "mobilestation";
 
-type Hit = { name?: string; condition?: string; inStock?: boolean; seller?: { sellerId?: string; name?: string } };
+type Hit = { name?: string; headLine?: string; description?: string; condition?: string; inStock?: boolean; seller?: { sellerId?: string; name?: string } };
 
 const cases: [string, Record<string, string>][] = [
   ["いまの条件（query=iPhone・seller・used・in_stock）", { query: "iPhone", seller_id: seller, condition: "used", in_stock: "true" }],
@@ -36,6 +36,11 @@ for (const [label, p] of cases) {
     const hits = (data.hits ?? []).slice(0, 3).map((h) => `${h.seller?.sellerId}(${h.seller?.name}) ${h.condition} inStock=${h.inStock} ${String(h.name).slice(0, 40)}`);
     console.log(`[${label}] total=${data.totalResultsAvailable}`);
     for (const h of hits) console.log(`    ${h}`);
+    if (label.startsWith("いまの条件") && data.hits?.[0]) {
+      const strip = (s?: string) => (s ?? "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 240);
+      console.log(`    headLine: ${strip(data.hits[0].headLine)}`);
+      console.log(`    description: ${strip(data.hits[0].description)}`);
+    }
   }
   await sleep(1500);
 }

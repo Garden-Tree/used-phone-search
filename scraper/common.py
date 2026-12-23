@@ -117,9 +117,13 @@ GALAXY_CODE_STORAGE = {
     "SC-53F": 64, "SCG33": 64, "SM-A253C": 64, "SM-A253Z": 64,  # Galaxy A25 5G（docomo・au・楽天モバイル・Y!mobile/SoftBank）
     "SC-53E": 128,  # Galaxy A55 5G（docomo）
     "SC-54G": 128, "SM-A576Q": 128,  # Galaxy A57 5G（docomo・SIM フリー）
+    "SC-53D": 128, "SCG21": 128,  # Galaxy A54 5G（docomo・au・2026-12-23 公式確認）
+    "SC-53C": 128, "SCG15": 128,  # Galaxy A53 5G（docomo・au・2026-12-23 公式確認）
     "SCG18": 64,  # Galaxy A23 5G（au）
     "SCG30": 128,  # Galaxy S24 FE（au）
     "SM-S931Z": 256,  # Galaxy S25（SoftBank）
+    "SC-51C": 256, "SCG13": 256,  # Galaxy S22（docomo・au・2026-12-23 公式確認）
+    "SC-52C": 256, "SCG14": 256,  # Galaxy S22 Ultra（docomo・au・2026-12-23 公式確認）
     "SC-54C": 128,  # Galaxy Z Flip4（docomo）
     "SM-F766Z": 256,  # Galaxy Z Flip7（SoftBank）
     "SC-55C": 256, "SCG16": 256,  # Galaxy Z Fold4（docomo・au）
