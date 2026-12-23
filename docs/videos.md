@@ -113,7 +113,7 @@
 | 2026-11-24 | stockipad | 春日部つむぎ | 実写 | 中古でいちばん多いiPadはiPad（第9世代）！在庫2,534件ランキング |  |  |  |  |
 | 2026-11-25 | stockup | ずんだもん | AI | 先週から在庫がいちばん増えた中古iPhoneはAir！+53件ランキング |  |  |  |  |
 
-## 横動画（61本・台本だけの回を含む）
+## 横動画（63本・台本だけの回を含む）
 
 | 日付 | フォルダ | タイトル | 要約 | 視聴 | ID |
 |---|---|---|---|---|---|
@@ -177,4 +177,6 @@
 | 2026-12-19 | parent-iphone | 親に中古iPhoneを買うならどれ？画面・電池・見守りで選ぶ正解3台と、安いけど避けたい2台【2026年12月】 | 保証1年の店で探す: https://used.gadelog.com/search?warranty=1&utm_source=youtube&utm_medium=social |  |  |
 | 2026-12-21 | galaxy-judge | 型落ち中古Galaxy、買っていい3台・やめとけ3台｜S24・Z Flip6・S22を1年あたりで判定【2026年12月】 | 中古Galaxyの相場一覧（毎日更新）: https://used.gadelog.com/galaxy?utm_source=youtube&utm_medium=social& |  |  |
 | 2026-12-23 | iphone-screen-crack | iPhone画面修理はいくら？直す？買い替える？5機種は買い替えがオトク｜修理代と中古相場で判定【2026年12月】 | iPhoneの買取価格3店比較: https://used.gadelog.com/iphone/kaitori?utm_source=youtube&utm_medium=soc |  |  |
-| 2026-12-25 | under50k-iphone-android | 予算5万円の中古スマホ、iPhoneとAndroidどっちが長く使える？6台勝ち抜き戦｜1年あたりで決着【2026年12月】 | 大手中古ショップ18店・約7万件の在庫の相場から、いま買うならどの中古iPhoneがいいかを予算別に選びました。 |  |  |
+| 2026-12-25 | under50k-iphone-android | 予算5万円の中古スマホ、iPhoneとAndroidどっちが長く使える？6台勝ち抜き戦｜1年あたりで決着【2026年12月】 | 5万円くらいまでで買える中古スマホ6台（iPhone SE 第3世代・12・13、Pixel 7a・8、AQUOS sense9）を、大手中古ショップ18店の相場と「あと何年使える |  |  |
+| 2026-12-26 | se-switch | iPhone SEから替えると何が変わる？ホームボタンなしで困る3つ｜13 mini・13・15、SE2とSE3で答えは逆【2026年12月】 | 大手中古ショップ18店・約7万件の在庫の相場から、いま買うならどの中古iPhoneがいいかを予算別に選びました。 |  |  |
+| 2027-01-02 | iphone13-switch | （youtube.txt なし・台本／構成案のみ） | | | |

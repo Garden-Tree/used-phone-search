@@ -4,6 +4,8 @@ import SiteHeader from "@/app/components/SiteHeader";
 import SiteFooter from "@/app/components/SiteFooter";
 import AdDisclosure from "@/app/components/AdDisclosure";
 import SimTile from "@/app/components/SimTile";
+import VideoEmbed from "@/app/components/VideoEmbed";
+import { VIDEOS } from "@/lib/videos";
 import { modelPagePath } from "@/lib/catalog";
 import { BUDGET_NAMES, SUMAHO_BUDGETS, budgetLabel, budgetPath, budgetsOf, sumahoBudgetPath, type BudgetDevice } from "@/lib/budgets";
 import { SUMAHO_MIN_MODELS, getSumahoBudgetModels, type SumahoRow } from "@/lib/budgetStats";
@@ -136,6 +138,8 @@ export async function SumahoBudgetView({ max }: { max: number }) {
 
         {/* 回線のタイル（PR） */}
         {(main.length > 0 || sub.length > 0) && <SimTile className="mb-10 md:max-w-2xl" />}
+        {/* 5万円前後の iPhone・Android 6台を比べた横動画（12/23〜）。5万円のページだけ */}
+        {max === 50000 && <VideoEmbed video={VIDEOS.under50k} heading={VIDEOS.under50k.heading} className="mb-10" />}
 
         {sub.length > 0 && (
           <section className="mb-10">

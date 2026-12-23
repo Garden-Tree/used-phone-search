@@ -285,6 +285,7 @@ export async function BudgetView({ max, device }: { max: number; device: BudgetD
         {device !== "ipad" && (supported.length > 0 || picks.length > 0) && <SimTile className="mb-10 md:max-w-2xl" />}
         {/* 予算別の BEST5 の横動画（11月の回・11/2〜）。iPhone の予算別だけ */}
         {device === "iphone" && <VideoEmbed video={VIDEOS.monthly202612} heading={VIDEOS.monthly202612.heading} className="mb-10" />}
+        {device === "pixel" && max === 50000 && <VideoEmbed video={VIDEOS.under50k} heading={VIDEOS.under50k.heading} className="mb-10" />}
 
         {legacy.length > 0 && (
           <section className="mb-10">

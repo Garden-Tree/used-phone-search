@@ -86,6 +86,8 @@ export const VIDEOS = {
   galaxyJudge: { id: "_hi69lHtnd0", title: "型落ち中古Galaxy、買っていい3台・やめとけ3台｜S24・Z Flip6・S22を1年あたりで判定【2026年12月】", minutes: 8, asOf: "2026-12-20", heading: "買っていい3台・やめとけ3台を動画で見る" },
   // 12/22 公開（画面割れ: 直すか、割れたまま売って買い替えるか。買取価格を使う回なので /iphone/kaitori に）
   screenCrack: { id: "YUI1IPMdPN4", title: "iPhone画面修理はいくら？直す？買い替える？5機種は買い替えがオトク｜修理代と中古相場で判定【2026年12月】", minutes: 9, asOf: "2026-12-22", heading: "画面が割れたら直すか・売って買い替えるかを動画で見る" },
+  // 12/23 18:00 公開（5万円前後の6台: SE3・12・13・Pixel 7a・8・AQUOS sense9 を1年あたりで比べる。/sumaho/budget/under-50000・/pixel/budget/under-50000 に。機種ページは専用回・判定の回のまま）
+  under50k: { id: "n-JAkf_sLXQ", title: "予算5万円の中古スマホ、iPhoneとAndroidどっちが長く使える？6台勝ち抜き戦｜1年あたりで決着【2026年12月】", minutes: 9, asOf: "2026-12-22", heading: "5万円でiPhoneとAndroidのどっちが長く使えるかを動画で見る" },
 } satisfies Record<string, Video>;
 
 /**
