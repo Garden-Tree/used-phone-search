@@ -1,6 +1,7 @@
 import { RAKUTEN_SHOP_NAMES } from "@/lib/rakutenShops";
 import { YAHOO_SHOP_NAMES } from "@/lib/yahooShops";
 import { AMAZON_SHOP_NAMES } from "@/lib/amazonShops";
+import { isGeoYahooUrl } from "@/lib/geoYahoo";
 
 // 楽天アフィリエイトID（公開情報。楽天ウェブサービスのアプリ管理画面に表示される）
 const RAKUTEN_AFFILIATE_ID = "5356a96f.f87a73cf.5356a970.2f9f146a";
@@ -68,6 +69,7 @@ const A8_PROGRAMS: Record<string, string> = {
  * 例外はゲオ: 同じ1台の Yahoo!店のボタンを DeviceCard.tsx が並べる（2026-12-23 ユーザー決定。lib/geoYahoo.ts）
  */
 export function affiliateUrl(shopName: string, url: string): string {
+  if (isGeoYahooUrl(url)) return yahooAffiliateUrl(url); // ゲオの行で、Yahoo!店のほうが安い1台
   if (RAKUTEN_SHOP_NAMES.has(shopName)) return rakutenAffiliateUrl(url);
   if (YAHOO_SHOP_NAMES.has(shopName)) return yahooAffiliateUrl(url);
   // Amazon は Creators API が返す detailPageURL（アソシエイトのタグ付き）をそのまま使う。URL の加工は規約違反

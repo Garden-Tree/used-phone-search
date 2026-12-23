@@ -33,8 +33,8 @@ const PC_WARN_HOURS = 18;
 const PC_FAIL_HOURS = 30;
 // 買取価格は週1回（前回から6日で取り直す）。1回抜けた時点で知らせる
 const BUYBACK_WARN_DAYS = 9;
-// 取得を断られている店（12/23 確認: pastec.net が 403。回避しない）。取得が戻ったら外す
-const BUYBACK_KNOWN_STOPPED = new Set(["モバステ"]);
+// 取得を断られていて、止まっていると分かっている店の名前を入れる（警告だけにする）。モバステは 12/23 にレンタルサーバーからの取得で戻ったので外した
+const BUYBACK_KNOWN_STOPPED = new Set<string>([]);
 const PREVIOUS_URL = "https://used.gadelog.com/health.json";
 
 const isMissing = (p: string) => / が0件$/.test(p);

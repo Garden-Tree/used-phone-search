@@ -84,7 +84,7 @@ export function shopLinkProps(device: Device) {
     target: sold ? '_self' : '_blank',
     rel: isAffiliateUrl(href) ? 'sponsored noopener noreferrer' : 'noopener noreferrer',
     'data-shop-click': sold ? undefined : '',
-    'data-shop': device.shopName,
+    'data-shop': isGeoYahooUrl(device.url) ? GEO_YAHOO_SHOP : device.shopName,
     'data-model': device.modelName,
     'data-storage': device.storage,
     'data-rank': device.conditionRank,
@@ -144,7 +144,8 @@ export default function DeviceCard({ device, showModel = true }: { device: Devic
   const alt = device.altPrice && device.altUrl && !sold ? altChannel(device.shopName, device.altUrl) : null;
 
   // ゲオは楽天市場店と Yahoo!店に同じ1台が出ているので、帯ではなく2つのボタンを並べる（2026-12-23〜）
-  const geo = alt?.shop === GEO_YAHOO_SHOP;
+  // 安いほうが device.price・url（scripts/link-geo-yahoo.ts）。ボタンも安いほうを左に置く
+  const geo = Boolean(alt) && (isGeoYahooUrl(device.url) || isGeoYahooUrl(device.altUrl!));
 
   // リンクの入れ子はできないので、本体のリンクと「でも販売」の帯は兄弟として並べる
   return (
@@ -204,7 +205,7 @@ export default function DeviceCard({ device, showModel = true }: { device: Devic
             </span>
           )}
           <span className="flex justify-between gap-2 text-[11px] text-ink-mute">
-            <span className="min-w-0 break-words">{geo ? shop?.label ?? device.shopName : shopLabel(device.shopName)}</span>
+            <span className="min-w-0 break-words">{geo ? shop?.label ?? device.shopName : shopLabel(device.shopName, device.url)}</span>
             <span className="text-right shrink-0 max-w-[55%]">
               {tag.split('・').map((t, i) => {
                 const isYear = i === 0 && Boolean(shop?.yearWarranty);
@@ -225,16 +226,9 @@ export default function DeviceCard({ device, showModel = true }: { device: Devic
       </a>
       {alt && geo && (
         <div className="grid grid-cols-2 gap-2 -mt-1 mb-3 ml-[54px] mr-3.5">
-          <MallButton {...shopLinkProps(device)} mall="楽天市場" price={device.price} cheaper={device.price < device.altPrice!} />
-          <MallButton
-            {...shopLinkProps({ ...device, shopName: GEO_YAHOO_SHOP, price: device.altPrice! })}
-            href={alt.href}
-            rel="sponsored noopener noreferrer"
-            data-link-type={affiliateLinkType(alt.href)}
-            mall="Yahoo!"
-            price={device.altPrice!}
-            cheaper={device.altPrice! < device.price}
-          />
+          {[device, { ...device, price: device.altPrice!, url: device.altUrl! }].map((d, i) => (
+            <MallButton key={d.url} {...shopLinkProps(d)} mall={isGeoYahooUrl(d.url) ? 'Yahoo!' : '楽天市場'} price={d.price} cheaper={i === 0 && d.price < device.altPrice!} />
+          ))}
         </div>
       )}
       {alt && !geo && (
@@ -264,7 +258,7 @@ function MallButton({ mall, price, cheaper, ...link }: { mall: string; price: nu
   return (
     <a
       {...link}
-      className="flex flex-wrap items-center justify-center gap-x-1.5 min-h-[44px] px-2 py-1.5 bg-white border border-line rounded-lg text-xs text-brand-600 hover:bg-ground focus-visible:bg-ground"
+      className="flex flex-col items-center justify-center min-h-[44px] px-2 py-1.5 bg-white border border-line rounded-lg text-xs text-brand-600 hover:bg-ground focus-visible:bg-ground"
     >
       <span className="font-bold whitespace-nowrap">
         {mall}
@@ -277,10 +271,11 @@ function MallButton({ mall, price, cheaper, ...link }: { mall: string; price: nu
 
 /** 公式の行に添える、同じ商品のモール店のリンク。楽天（イオシス）・Yahoo!ショッピング（エムモバ→エムコム）。知らないホストは null */
 /** 行に出す店名。モール店は「モバステ（Yahoo!）」のように短くする（スマホで2行に折り返さないように） */
-export function shopLabel(shopName: string): string {
+/** url: ゲオは Yahoo!店のほうが安い1台があるので、売り場をリンク先で決める */
+export function shopLabel(shopName: string, url = ''): string {
   const s = findShop(shopName);
   if (!s || !s.note || s.marketplace === 'amazon') return s?.label ?? shopName;
-  const note = s.marketplace === 'rakuten' ? '楽天' : s.marketplace === 'yahoo' ? 'Yahoo!' : s.note;
+  const note = isGeoYahooUrl(url) ? 'Yahoo!' : s.marketplace === 'rakuten' ? '楽天' : s.marketplace === 'yahoo' ? 'Yahoo!' : s.note;
   return `${s.label}（${note}）`;
 }
 

@@ -5,6 +5,8 @@ import { useState } from 'react';
 import { AIRPODS_SHOPS, GALAXY_TAB_SHOPS, GALAXY_WATCH_SHOPS, MAC_SHOPS, PIXEL_WATCH_SHOPS, SHOPS, SURFACE_SHOPS, WATCH_SHOPS } from '@/lib/shops';
 import { WATCH_CARRIERS, WATCH_SIZE_OPTIONS } from '@/lib/watchCatalog';
 import { MAC_QUERY_RE } from '@/lib/macCatalog';
+import { RAKUTEN_GEO_SHOP } from '@/lib/rakutenGeo';
+import type { ColorOption } from '@/lib/colorFilter';
 import { SURFACE_QUERY_RE } from '@/lib/surfaceCatalog';
 import { AIRPODS_QUERY_RE } from '@/lib/airpodsCatalog';
 import { GALAXY_WATCH_CARRIERS, GALAXY_WATCH_SIZE_OPTIONS } from '@/lib/galaxyWatchCatalog';
@@ -25,7 +27,7 @@ export const SURFACE_MEMORY_OPTIONS = [4, 8, 16, 32];
 // 楽天市場店は「じゃんぱら（楽天）」のように短く出す
 const SHOP_OPTIONS = [
   { id: 'all', name: 'すべて' },
-  ...SHOPS.map((s) => ({ id: s.name, name: s.marketplace === "rakuten" ? `${s.label}（楽天）` : s.marketplace === "yahoo" ? `${s.label}（Yahoo!）` : s.label })),
+  ...SHOPS.map((s) => ({ id: s.name, name: s.name === RAKUTEN_GEO_SHOP ? `${s.label}（楽天・Yahoo!）` : s.marketplace === "rakuten" ? `${s.label}（楽天）` : s.marketplace === "yahoo" ? `${s.label}（Yahoo!）` : s.label })),
 ];
 
 /** 条件の URL パラメータ（model・sort・device は絞り込みの条件ではない） */
@@ -66,7 +68,7 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
  * 絞り込みの中身（ショップ・価格帯・容量・ランク・バッテリー）。常に開いた状態で出す。
  * PC では左の列に置き、スマホでは下から出る画面（SearchClient）の中に置く
  */
-export default function FilterPanel({ activeShopNames }: { activeShopNames?: string[] } = {}) {
+export default function FilterPanel({ activeShopNames, colors = [] }: { activeShopNames?: string[]; colors?: ColorOption[] } = {}) {
   const searchParams = useSearchParams();
   // 在庫がない店は出さない（ビルド時に渡される）。URL で選ばれている店は、解除できるよう残す。未指定なら全店
   const currentShop = searchParams.get('shop');
@@ -182,6 +184,23 @@ export default function FilterPanel({ activeShopNames }: { activeShopNames?: str
               return (
                 <button key={val} type="button" aria-pressed={isActive} onClick={() => toggleValue('memory', String(val))} className={chipClass(isActive)}>
                   {val}GB
+                </button>
+              );
+            })}
+          </div>
+        </Group>
+      )}
+
+      {/* 色（12/23〜）。1機種を見ているときだけ。店の書き方の違いは lib/colorFilter.ts でそろえる */}
+      {(colors.length > 1 || searchParams.get('color')) && (
+        <Group title="色">
+          <div className="flex flex-wrap gap-2">
+            {colors.map(({ name, count }) => {
+              const isActive = searchParams.get('color') === name;
+              return (
+                <button key={name} type="button" aria-pressed={isActive} onClick={() => toggleValue('color', name)} className={chipClass(isActive)}>
+                  {name}
+                  <span className={`ml-1 text-[11px] ${isActive ? 'text-white/80' : 'text-ink-mute'}`}>{count.toLocaleString()}</span>
                 </button>
               );
             })}

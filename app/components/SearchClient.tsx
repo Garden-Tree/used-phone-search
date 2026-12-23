@@ -24,6 +24,8 @@ import type { InventoryFile, InventoryIndex } from '@/lib/searchData';
 import { findShop, YEAR_WARRANTY_SHOPS } from '@/lib/shops';
 import { BUILD_TIME } from '@/lib/buildTime';
 import { ranksAtLeast } from '@/lib/rankFilter';
+import { colorKey, colorOptions } from '@/lib/colorFilter';
+import { RAKUTEN_GEO_SHOP } from '@/lib/rakutenGeo';
 
 /**
  * 検索ページの中身（静的書き出し版）。ビルド時に書き出した機種ごとの在庫 JSON（lib/searchData.ts）を読み込み、
@@ -175,7 +177,9 @@ export default function SearchClient({ activeShopNames }: { activeShopNames?: st
     [all, models],
   );
 
-  const devices = useMemo(() => {
+  // 色の絞り込みは1機種を見ているときだけ（機種が混ざると色の数が増えすぎる）。件数は、色以外の条件で絞った後の数
+  const color = params.get('color');
+  const beforeColor = useMemo(() => {
     if (!all) return [];
     const minPrice = toInt(params.get('minPrice'));
     const maxPrice = toInt(params.get('maxPrice'));
@@ -211,10 +215,14 @@ export default function SearchClient({ activeShopNames }: { activeShopNames?: st
     };
     return filtered.sort(cmp[currentSort] ?? byPrice);
   }, [all, params, models, hasShop, shopQuery, warrantyOnly, currentSort]);
+  const devices = useMemo(() => (color ? beforeColor.filter((d) => colorKey(d.color) === color) : beforeColor), [beforeColor, color]);
+  const colors = useMemo(() => (pageModel ? colorOptions(beforeColor.map((d) => d.color), color) : []), [beforeColor, color, pageModel]);
 
+  // ゲオは楽天市場店と Yahoo!店の両方を出すので、売り場の名前を付けない
+  const shopText = shopQuery === RAKUTEN_GEO_SHOP ? findShop(shopQuery)!.label : shopQuery ?? '';
   const heading = modelQuery
     ? `${modelQuery} の中古在庫`
-    : `中古${device.label}の在庫${hasShop ? `（${shopQuery}）` : ''}`;
+    : `中古${device.label}の在庫${hasShop ? `（${shopText}）` : ''}`;
 
   useEffect(() => {
     document.title = `${heading} | 中古スマホ一括検索`;
@@ -234,11 +242,12 @@ export default function SearchClient({ activeShopNames }: { activeShopNames?: st
   // 適用中の条件（チップ）。それぞれ URL のパラメータと対応していて、× でそのパラメータを外す
   // 「保証1年だけ」「バッテリー85%以上だけ」の 1 タップボタンが画面上にある条件はボタン自体が選択中を示すので、重複チップを出さない
   const chips: { label: string; clear: Record<string, null> }[] = [];
-  if (hasShop) chips.push({ label: shopQuery!, clear: { shop: null } });
+  if (hasShop) chips.push({ label: shopText, clear: { shop: null } });
   const storage = toInt(params.get('storage'));
   if (storage !== undefined) chips.push({ label: watchView ? `${storage}mm` : storage >= 1024 ? `${storage / 1024}TB` : `${storage}GB`, clear: { storage: null } });
   const carrierParam = params.get('carrier');
   if (carrierParam) chips.push({ label: carrierParam, clear: { carrier: null } });
+  if (color) chips.push({ label: color, clear: { color: null } });
   const memory = toInt(params.get('memory'));
   if (memory !== undefined) chips.push({ label: `メモリ${memory}GB`, clear: { memory: null } });
   if (params.get('rank')) chips.push({ label: `ランク${params.get('rank')}`, clear: { rank: null } });
@@ -253,7 +262,7 @@ export default function SearchClient({ activeShopNames }: { activeShopNames?: st
       : lo !== undefined ? `${lo.toLocaleString()}円〜` : `〜${hi!.toLocaleString()}円`;
     chips.push({ label, clear: { minPrice: null, maxPrice: null } });
   }
-  const clearAll = () => updateParams({ shop: null, warranty: null, storage: null, memory: null, carrier: null, rank: null, minRank: null, minBattery: null, minPrice: null, maxPrice: null });
+  const clearAll = () => updateParams({ shop: null, warranty: null, storage: null, memory: null, carrier: null, color: null, rank: null, minRank: null, minBattery: null, minPrice: null, maxPrice: null });
   const hasYearWarrantyStock = useMemo(
     () =>
       all
@@ -409,7 +418,7 @@ export default function SearchClient({ activeShopNames }: { activeShopNames?: st
         {/* PC: 絞り込みを左に常に表示 */}
         <aside className="hidden md:block bg-white border border-line rounded-xl p-4" aria-label="絞り込み">
           <h2 className="text-base font-bold mb-4">絞り込み</h2>
-          <FilterPanel key={filterKey} activeShopNames={activeShopNames} />
+          <FilterPanel key={filterKey} activeShopNames={activeShopNames} colors={colors} />
         </aside>
 
         <div className="min-w-0">
@@ -524,7 +533,7 @@ export default function SearchClient({ activeShopNames }: { activeShopNames?: st
                   </div>
                 </div>
               )}
-              <FilterPanel key={filterKey} activeShopNames={activeShopNames} />
+              <FilterPanel key={filterKey} activeShopNames={activeShopNames} colors={colors} />
             </div>
             <div className="shrink-0 px-4 pt-2.5 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-line grid grid-cols-[auto_1fr] gap-2">
               <button type="button" onClick={clearAll} className="h-12 px-4 rounded-xl border border-gray-300 text-[15px] font-bold text-ink">すべて解除</button>

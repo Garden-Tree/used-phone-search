@@ -306,6 +306,17 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: npx tsx scripts/ingest-pc-shops-mac.ts
 
+      # ゲオの楽天市場店の行に、同じ1台の Yahoo!店の価格・リンクを添える。安いほうを主にするので、価格推移の記録より前に行う。取得が終わるまで最長8分待つ。失敗しても楽天だけの表示で書き出しは続ける
+      - name: ゲオ Yahoo!店の価格を添える
+        if: ${{ !cancelled() && env.YAHOO_APP_ID != '' && inputs.site_only != 'true' && needs.gate.outputs.build == 'true' }}
+        continue-on-error: true
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          for _ in $(seq 48); do [ -f yahoo-geo/done ] && break; sleep 10; done
+          tail -n 40 yahoo-geo/fetch.log || true
+          npx tsx scripts/link-geo-yahoo.ts yahoo-geo/geoshopping-prices.json.gz
+
       - name: 価格推移の記録
         if: ${{ !cancelled() && inputs.site_only != 'true' }}
         env:
@@ -319,17 +330,6 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: npx tsx scripts/snapshot-pc-prices.ts
-
-      # ゲオの楽天市場店の行に、同じ1台の Yahoo!店の価格・リンクを添える。取得が終わるまで最長8分待つ。失敗しても楽天だけの表示で書き出しは続ける
-      - name: ゲオ Yahoo!店の価格を添える
-        if: ${{ !cancelled() && env.YAHOO_APP_ID != '' && inputs.site_only != 'true' && needs.gate.outputs.build == 'true' }}
-        continue-on-error: true
-        env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-        run: |
-          for _ in $(seq 48); do [ -f yahoo-geo/done ] && break; sleep 10; done
-          tail -n 40 yahoo-geo/fetch.log || true
-          npx tsx scripts/link-geo-yahoo.ts yahoo-geo/geoshopping-prices.json.gz
 
       # 監視: 取り込みが止まっていないか（問題があっても書き出しは続け、最後にジョブを失敗にして通知する）。
       # 1回きりの取得の失敗は警告（::warning::）だけ。最終更新が13時間超・8時間超が2店以上・「0件」が2回続いた、などで失敗（scripts/check-health.ts）

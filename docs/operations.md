@@ -130,7 +130,7 @@
 - ショップ追加: `lib/yahooShops.ts` に登録。商品名サンプルは `store.shopping.yahoo.co.jp/<ストアID>/search.html?p=iPhone+中古&b=1` から集めて `scripts/test-normalizers.ts` の `CORPUS` に追加する。保証は各店の `guide.html` で確認。
 - リンクは ValueCommerce 経由のみ（`lib/affiliate.ts`）。生レスポンス確認: `npx tsx scripts/fetch-yahoo.ts --debug --shop <ストアID>`。
 - クレジット表記は `AdDisclosure.tsx`（必須。指定の HTML のまま、色・大きさを変えない）。
-- ゲオの Yahoo!店（`geoshopping`・12/23〜）は在庫として取り込まず、`fetch-yahoo.ts --geo-prices`（約13分・裏で実行）→ `link-geo-yahoo.ts` が商品番号でゲオ楽天市場店の行に価格とリンクを添える。取れなかった回は楽天だけの表示になる。
+- ゲオの Yahoo!店（`geoshopping`・12/23〜）は在庫として取り込まず、`fetch-yahoo.ts --geo-prices`（約13分・裏で実行）→ `link-geo-yahoo.ts` が商品番号でゲオ楽天市場店の行に価格とリンクを添える。Yahoo! のほうが安い1台は `price`・`url` を Yahoo! にして楽天を `altPrice`・`altUrl` に回す（並び順・最安値・相場も安いほうになる。同額なら楽天のまま）。価格推移の記録より前に行う。取れなかった回は楽天だけの表示になる。
 - API の回数制限は1分30回ほど（超えると 429）。
 
 ### Amazon 整備済み品（Creators API）
@@ -139,7 +139,7 @@
 - 動作確認: `npx tsx scripts/fetch-amazon.ts --debug --dry`
 
 ### 買取価格（BuybackPrice・iPhone）
-- `scraper/buyback_scraper.py`（ネットオフ・にこスマ・モバステ）を週1回実行。既存件数の半分未満なら洗い替えを中止する。403・429 に対して回避策は取らない。14日より古い店は画面の比較から自動で外れ、取得が戻れば自動で戻る（`lib/buybackPrices.ts` の `BUYBACK_FRESH_DAYS`）。9日更新がないと `check-health.ts` が失敗で知らせる。モバステは初回の取り込みを確認するまで警告のみ（`BUYBACK_KNOWN_STOPPED`。確認したら外す）。
+- `scraper/buyback_scraper.py`（ネットオフ・にこスマ・モバステ）を週1回実行。既存件数の半分未満なら洗い替えを中止する。403・429 に対して回避策は取らない。14日より古い店は画面の比較から自動で外れ、取得が戻れば自動で戻る（`lib/buybackPrices.ts` の `BUYBACK_FRESH_DAYS`）。9日更新がないと `check-health.ts` が失敗で知らせる。止まっていると分かっている店は `BUYBACK_KNOWN_STOPPED` に入れると警告のみになる（モバステは 12/23 に取り込みを確認して外した）。
 - モバステ（12/23〜）: GitHub Actions からは 403、レンタルサーバーからは 200。`fetch.php` の `syncBuyback` が楽天の取得のあとに週1回・1ページだけ取り（User-Agent は在庫の取得と同じ・再試行なし・失敗したら20時間以上あける）、`mobaste-buyback.json.gz` を置く。`buyback_scraper.py` がそれを読み、更新日時はサーバーの取得時刻にする。サーバーからも断られるようになったら取得をやめる。ログは `fetch.log` の `buyback mobaste:`。単独で動かすときは `php fetch.php --buyback`。
 - 強制再取得は `FORCE_BUYBACK=1`、動作確認は `--dry`。利用箇所は `/iphone/resale-value`（`lib/resaleValue.ts`）。
 - 買取の A8 リンクは `lib/buyback.ts` の `BUYBACK_PROGRAMS`。A8 提供の URL・文言・画像は改変せず、PR 表記を明示する。

@@ -61,7 +61,7 @@ export default function PickPair({ good, year, showModel = false, baseline = nul
               </span>
               <span className="flex justify-between items-baseline gap-2 text-[11px] text-ink-mute">
                 <span className="min-w-0">
-                  {shopLabel(d.shopName)}
+                  {shopLabel(d.shopName, d.url)}
                   {shop && <> ・ <span className={shop.yearWarranty ? 'font-bold text-safe' : ''}>{shop.warrantyShort}</span></>}
                 </span>
                 <span className="text-xs font-bold text-brand-600 whitespace-nowrap">店へ ›</span>
