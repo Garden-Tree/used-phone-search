@@ -15,6 +15,8 @@
  *   php fetch.php --dry --pc janpara … 中古パソコンの検索語・除外語（PC_SHOP_KEYWORDS・PC_NG_KEYWORD）で dry。
  *                                 サーバーパネルの cron は日本語や引用符を受け付けないので、cron から試すときはこちら
  *
+ *   php fetch.php --buyback       … モバステの買取価格表だけ（週1回の間隔は守る。楽天の取得も Actions の起動もしない）
+ *
  * 秘密の値は同じディレクトリの config.php に置く（config.example.php を参照）。
  * 商品名の正規化は受け口（TypeScript）側で行い、ここでは取得と最小限の抽出だけを行う。
  */
@@ -104,6 +106,16 @@ const HITS = 30;              // 1ページの最大件数
 const MAX_PAGES = 100;        // API の上限（1検索あたり最大 3,000 件）
 const INTERVAL_US = 1100000;  // 登録した QPS=1 を守るため 1.1 秒間隔
 const MAX_REQUESTS = 1500;    // 暴走防止（1ショップあたり）。MacBook を足した 2026-10-15 に 1000 → 1500（イオシスの MacBook は約6,000件＝約200回）
+
+// モバステ（運営 パステック）の iPhone の買取価格表（2026-12-23〜）。GitHub Actions からは 403、このサーバーからは 200。
+// robots.txt は /iphone を禁止していない・利用規約に自動取得の禁止なし（12/23 確認）。相手の負担にならないよう、
+// 週1回・1ページだけ・サイト名を名乗る・再試行なし。取れなかった日は、次は20時間以上あけてから。断られ続けるなら取得をやめる（回避しない）
+const BUYBACK_URL = 'https://pastec.net/iphone';
+const BUYBACK_UA = 'Mozilla/5.0 (compatible; used.gadelog.com price comparison; +https://used.gadelog.com/about)';
+const BUYBACK_FILE = 'mobaste-buyback.json.gz';
+const BUYBACK_INTERVAL_SEC = 6 * 86400 + 20 * 3600; // cron は1日4回。7日後の同じ回で取り直す
+const BUYBACK_RETRY_SEC = 20 * 3600;
+const BUYBACK_MIN_ROWS = 60; // 12/23 は 133 行。これより少なければページの形が変わったとみて保存しない
 
 $requestCount = 0;
 
@@ -333,6 +345,54 @@ function syncShop(array $config, string $shopCode, bool $dryRun): bool
     return $status === 200;
 }
 
+/**
+ * モバステの買取価格表を取り、価格の行（<tr>）だけを取得日時と一緒に <output_dir>/mobaste-buyback.json.gz に置く。
+ * 読み取りは scraper/buyback_scraper.py。失敗してもログに残すだけ（楽天の取得と Actions の起動は止めない）
+ */
+function syncBuyback(array $config): void
+{
+    if (empty($config['output_dir'])) return;
+    $dir = rtrim($config['output_dir'], '/');
+    $file = "{$dir}/" . BUYBACK_FILE;
+    $attempt = __DIR__ . '/buyback-attempt';
+    clearstatcache();
+    if (is_file($file) && time() - filemtime($file) < BUYBACK_INTERVAL_SEC) return;
+    if (is_file($attempt) && time() - filemtime($attempt) < BUYBACK_RETRY_SEC) return;
+    // 間隔を記録できないなら取りに行かない（毎回取りに行くのを防ぐ）
+    if (!touch($attempt)) {
+        logLine('buyback mobaste: cannot write attempt file, skipped');
+        return;
+    }
+    $ch = curl_init(BUYBACK_URL);
+    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 30, CURLOPT_USERAGENT => BUYBACK_UA, CURLOPT_ENCODING => '']);
+    $body = curl_exec($ch);
+    $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    if ($status !== 200 || !is_string($body)) {
+        logLine("buyback mobaste: HTTP {$status}, not saved");
+        return;
+    }
+    $n = preg_match_all('#<tr\b[^>]*\bjs-targetStorage\b[^>]*>.*?</tr>#s', $body, $m);
+    if ($n === false || $n < BUYBACK_MIN_ROWS) {
+        logLine('buyback mobaste: rows=' . var_export($n, true) . ', not saved');
+        return;
+    }
+    $payload = gzencode(json_encode(['fetchedAt' => gmdate('Y-m-d\TH:i:s\Z'), 'rows' => $m[0]], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), 9);
+    $tmp = "{$dir}/." . BUYBACK_FILE . '.' . getmypid() . '.tmp';
+    $ok = file_put_contents($tmp, $payload) !== false && rename($tmp, $file);
+    logLine("buyback mobaste: {$n} rows, saved " . ($ok ? 'ok' : 'FAILED'));
+}
+
+if (in_array('--buyback', $args, true)) {
+    try {
+        syncBuyback($config);
+    } catch (Throwable $e) {
+        logLine('buyback ERROR: ' . $e->getMessage());
+        exit(1);
+    }
+    exit(0);
+}
+
 // 知らないショップ名（打ち間違い・パスに使えない文字）は止める。
 // --dry だけは SHOP_CODES にない店も試せる（新しい店を足す前に API の生の応答を見るため。2026-10-27〜。送信も洗い替えもしない）
 foreach ($onlyShops as $shopCode) {
@@ -350,6 +410,15 @@ foreach ($onlyShops ?: SHOP_CODES as $shopCode) {
     } catch (Throwable $e) {
         logLine("{$shopCode} ERROR: " . $e->getMessage());
         $failed++;
+    }
+}
+
+// 買取価格（週1回。普段は間隔の確認だけで終わる）
+if (!$dryRun && !$onlyShops) {
+    try {
+        syncBuyback($config);
+    } catch (Throwable $e) {
+        logLine('buyback ERROR: ' . $e->getMessage());
     }
 }
 

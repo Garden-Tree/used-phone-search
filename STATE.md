@@ -24,7 +24,7 @@
 - **楽天ショップ**: 9店（`lib/shops.ts`）。同社の別売場は公式統合（イオシス・エムモバ）
 - **Yahoo! 7店・Amazon**: VC（2025875）。Amazon 11/22復活
 - **収益枠**: 回線（`ModelSimCalc`・`SimTile`・`/sim`）、買取（`/kaitori`）、`RepairOrReplace.tsx`
-- **買取価格**: ネットオフ・にこスマ週1回（`/iphone/kaitori`）。14日停止で自動除外（モバステ403）
+- **買取価格**: ネットオフ・にこスマ週1回（`/iphone/kaitori`）。14日停止で自動除外（モバステはサーバー取得）
 - **特集**: `/iphone/report/<月>`（1日）、`/how-long`、`/<種>/guide`、`/resale-value`、`/iphone/battery`
 - **YouTube**: 予約は2日後まで
 - **X**: 下書きのみAI・投稿返信は手動。URLは自分リプに。表・回答7／隣村2／日常1・18時以降（`ideas/2026-12-17-x-yebisu.md`）
