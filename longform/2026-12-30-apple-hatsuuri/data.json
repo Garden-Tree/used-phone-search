@@ -1,0 +1,631 @@
+{
+ "date": "2026-12-24",
+ "shops": 18,
+ "source": "script.md（data-query.log・集計 2026-12-24 22:35 JST・18店）。ギフトカードの額と日程は前回の仮の値。Apple の発表後に直し、公開の前日に取り直す",
+ "thumbnail": {
+  "lines": [
+   "Appleの初売り",
+   "新品？中古？"
+  ],
+  "badge": [
+   {
+    "text": "17e・17・16・Air"
+   },
+   {
+    "text": "答えは逆",
+    "red": true
+   }
+  ],
+  "footer": "【2027年1月】"
+ },
+ "bgm": [
+  {
+   "from": 1,
+   "file": "longform/assets/sound/nandeshou.mp3",
+   "vol": 0.094,
+   "credit": "BGM: なんでしょう？ by KK（OpenTracks https://opentracks.com/bgm/detail/710）"
+  },
+  {
+   "from": 2,
+   "file": "longform/assets/sound/pastel-house.mp3",
+   "vol": 0.038,
+   "credit": "BGM: パステルハウス by かずち（OpenTracks）"
+  },
+  {
+   "from": 5,
+   "file": "longform/assets/sound/nichiyou-no-gogo.mp3",
+   "vol": 0.091,
+   "credit": "BGM: 日曜の午後 by KK（OpenTracks）"
+  },
+  {
+   "from": 12,
+   "file": "longform/assets/sound/morning-loop.mp3",
+   "vol": 0.046,
+   "credit": "BGM: Morning by しゃろう（OpenTracks）"
+  }
+ ],
+ "chapters": [
+  {
+   "title": "初売りで1万円引きなのだ！",
+   "scene": {
+    "type": "problems",
+    "heading": "お年玉でiPhoneを買いたい",
+    "who": "11・7年目",
+    "img": "longform/assets/irasutoya/battery-low.png",
+    "items": [
+     {
+      "text": "初売りに並んだ",
+      "cue": "もう並んでいる"
+     },
+     {
+      "text": "1万円引きのはず",
+      "cue": "1万円引きなのだ"
+     },
+     {
+      "text": "値引きじゃない？",
+      "cue": "それ、値引きじゃない"
+     }
+    ],
+    "fx": [
+     {
+      "cue": "初売りなのだ",
+      "off": -0.5,
+      "se": "dodon",
+      "zoom": {
+       "x": 0.06,
+       "y": 0.88,
+       "s": 2.4
+      },
+      "cut": true,
+      "shake": 0.6,
+      "overlay": "longform/assets/fx/burst-zunda.png"
+     },
+     {
+      "cue": "何のために並んで",
+      "after": true,
+      "off": 0.05,
+      "se": "sad"
+     }
+    ]
+   }
+  },
+  {
+   "title": "答え：新品がいい機種、中古がいい機種",
+   "scene": {
+    "type": "flow",
+    "heading": "Appleの初売りと中古",
+    "q": "どっちを買う？",
+    "keepAll": true,
+    "branches": [
+     {
+      "label": "17e",
+      "answer": "新品",
+      "sub": "初売りで",
+      "cue": "17eなら、初売り",
+      "say": "17e"
+     },
+     {
+      "label": "16・Air",
+      "answer": "中古",
+      "sub": "カードを引いても安い",
+      "cue": "16とAirは、中古",
+      "say": "16とAir"
+     },
+     {
+      "label": "17",
+      "answer": "？",
+      "sub": "条件で変わる",
+      "cue": "しかも17だけは",
+      "say": "17"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "17の答えがひっくり返る条件は後半で",
+      "accent": "後半で",
+      "cue": "それは後半でね",
+      "color": "gold",
+      "dur": 5.5
+     }
+    ]
+   }
+  },
+  {
+   "title": "初売りの中身：もらえるのはギフトカード",
+   "scene": {
+    "type": "table",
+    "heading": "Appleの初売りでもらえるもの",
+    "columns": [
+     "項目",
+     "中身"
+    ],
+    "large": true,
+    "focus": true,
+    "emphasis": [
+     1
+    ],
+    "rows": [
+     {
+      "cells": [
+       "いつ",
+       "1月2日〜5日"
+      ],
+      "cue": "1月2日から5日"
+     },
+     {
+      "cells": [
+       "もらえるもの",
+       "Apple Gift Card"
+      ],
+      "cue": "Apple Gift Card"
+     },
+     {
+      "cells": [
+       "お会計",
+       "いつもと同じ"
+      ],
+      "cue": "レジで払うのは"
+     },
+     {
+      "cells": [
+       "17e",
+       "8,000円分"
+      ],
+      "cue": "額は、17eが"
+     },
+     {
+      "cells": [
+       "17・16・Air",
+       "12,000円分"
+      ],
+      "cue": "額は、17eが"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "使えるのはAppleの製品・アプリ・iCloudなど",
+      "accent": "Appleの製品",
+      "cue": "使えるのはApple",
+      "color": "cyan",
+      "dur": 5.5
+     },
+     {
+      "text": "現金とは交換できない",
+      "accent": "交換できない",
+      "cue": "交換できない決まり",
+      "color": "red",
+      "dur": 5.5
+     }
+    ]
+   }
+  },
+  {
+   "title": "比べ方：新品より安い中古は何台ある？",
+   "scene": {
+    "type": "checklist",
+    "heading": "新品と中古の比べ方",
+    "items": [
+     {
+      "text": "新品からカードの分を引く",
+      "sub": "初売りの新品",
+      "cue": "カードの分を引く",
+      "checkCue": "安い中古がいっぱい"
+     },
+     {
+      "text": "それより安い中古を数える",
+      "sub": "大手18店の在庫",
+      "cue": "カードの分を引く",
+      "checkCue": "ほとんどなければ"
+     },
+     {
+      "text": "容量をそろえる",
+      "sub": "16は128GB、ほかは256GB",
+      "cue": "容量は、新品と中古で",
+      "checkCue": "ずるはなし"
+     }
+    ]
+   }
+  },
+  {
+   "title": "17e：初売りの新品が強い",
+   "scene": {
+    "type": "versus",
+    "heading": "iPhone 17e・256GB",
+    "left": {
+     "title": "初売りの新品",
+     "value": "116,800円",
+     "sub": "定価 124,800円",
+     "valueCue": "約11.7万円だよ",
+     "valueHide": "？円",
+     "details": [
+      {
+       "text": "電池100%",
+       "cue": "電池は100%"
+      },
+      {
+       "text": "Appleの保証1年",
+       "cue": "電池は100%"
+      }
+     ]
+    },
+    "right": {
+     "title": "中古の相場",
+     "value": "120,800円",
+     "sub": "大手18店",
+     "valueCue": "相場は約12.1万円",
+     "valueHide": "？円",
+     "details": [
+      {
+       "text": "新品より安いのは4%",
+       "cue": "25台に1台",
+       "red": true
+      },
+      {
+       "text": "未使用品 129,129円",
+       "cue": "未使用品だと"
+      }
+     ]
+    },
+    "callouts": [
+     {
+      "text": "今日の値段は概要欄のサイトで毎日更新",
+      "accent": "毎日更新",
+      "cue": "概要欄のサイトで毎日",
+      "color": "gold",
+      "dur": 5.5
+     }
+    ]
+   }
+  },
+  {
+   "title": "16：カードをもらっても、中古が安い",
+   "scene": {
+    "type": "photo",
+    "heading": "16は中古が安い",
+    "src": "longform/2026-12-30-apple-hatsuuri/img/16-back.jpg",
+    "credit": "iPhone 16 Ultramarine Rear — Padgriffin / CC BY 4.0 / Wikimedia Commons",
+    "points": [
+     {
+      "text": "初売りの新品 127,800円",
+      "sub": "定価 139,800円",
+      "cue": "約12.8万円かかる"
+     },
+     {
+      "text": "中古の相場 112,980円",
+      "sub": "128GB",
+      "cue": "約11.3万円。4台に"
+     },
+     {
+      "text": "76%が新品より安い",
+      "sub": "1,335台中 1,009台",
+      "cue": "約11.3万円。4台に",
+      "say": "4台に3台"
+     },
+     {
+      "text": "電池交換 17,200円",
+      "sub": "Appleに頼むと",
+      "cue": "16は約1.7万円"
+     },
+     {
+      "text": "電池85%以上 63%",
+      "sub": "1,335台中 839台",
+      "cue": "6割を超えている"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Air：差は4万円",
+   "scene": {
+    "type": "photo",
+    "heading": "Airはほぼ全部の中古が安い",
+    "src": "longform/2026-12-30-apple-hatsuuri/img/air-back.jpg",
+    "credit": "Sky Blue iPhone Air — Ahmad Ali Karim / CC0 / Wikimedia Commons",
+    "points": [
+     {
+      "text": "676台中 675台",
+      "sub": "初売りの新品より安い",
+      "cue": "676台のうち"
+     },
+     {
+      "text": "初売りの新品 177,800円",
+      "sub": "定価 189,800円",
+      "cue": "差は約4万円"
+     },
+     {
+      "text": "中古の相場 137,680円",
+      "sub": "256GB",
+      "cue": "差は約4万円"
+     },
+     {
+      "text": "6.5インチ・165g",
+      "sub": "電池85%以上の在庫 74%",
+      "cue": "電池が元気な在庫"
+     }
+    ]
+   }
+  },
+  {
+   "title": "17：答えがひっくり返る条件",
+   "scene": {
+    "type": "lineup",
+    "style": "tab",
+    "heading": "iPhone 17・256GBはどっち？",
+    "items": [
+     {
+      "tag": "初売りの新品",
+      "title": "カードを引くと",
+      "value": "147,800円",
+      "sub": "定価 159,800円",
+      "cue": "約14.8万円"
+     },
+     {
+      "tag": "中古",
+      "title": "相場",
+      "value": "148,980円",
+      "sub": "新品より1,180円高い",
+      "cue": "相場は約14.9万円"
+     },
+     {
+      "tag": "中古",
+      "title": "電池85%以上",
+      "value": "145,980円",
+      "sub": "新品より1,820円安い",
+      "pick": true,
+      "cue": "約14.6万円に下がる"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "同じきれいさの17でも、店で約8,000円違う",
+      "accent": "約8,000円",
+      "cue": "店によって約8,000円",
+      "color": "red",
+      "dur": 5.5
+     },
+     {
+      "text": "新品はカードを使う人・保証が欲しい人",
+      "accent": "カードを使う人",
+      "cue": "カードを使う予定があって",
+      "color": "cyan",
+      "dur": 5.5
+     },
+     {
+      "text": "視聴者の9割以上がまだ未登録！",
+      "accent": "9割以上",
+      "cue": "9割以上が",
+      "color": "gold",
+      "dur": 5.5
+     }
+    ]
+   }
+  },
+  {
+   "title": "カードを使わない人は、答えが変わる",
+   "scene": {
+    "type": "bars",
+    "heading": "カードなしだと中古はいくら安い？",
+    "unit": "円",
+    "rows": [
+     {
+      "label": "Air",
+      "sub": "256GB",
+      "median": 52120,
+      "cue": "4台とも中古"
+     },
+     {
+      "label": "16",
+      "sub": "128GB",
+      "median": 26820,
+      "cue": "4台とも中古"
+     },
+     {
+      "label": "17",
+      "sub": "256GB",
+      "median": 10820,
+      "cue": "4台とも中古"
+     },
+     {
+      "label": "17e",
+      "sub": "256GB",
+      "median": 4000,
+      "cue": "4台とも中古"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "17eは4,000円差なら新品も選べる",
+      "accent": "4,000円差",
+      "cue": "17eの差は",
+      "color": "cyan",
+      "dur": 5.5
+     },
+     {
+      "text": "ケースや充電器を買う人は使い道あり",
+      "accent": "使い道あり",
+      "cue": "ケースや充電器",
+      "color": "gold",
+      "dur": 5.5
+     }
+    ]
+   }
+  },
+  {
+   "title": "中古を選ぶなら、見る所は3つ",
+   "scene": {
+    "type": "checklist",
+    "heading": "中古で見る所",
+    "items": [
+     {
+      "text": "電池の最大容量",
+      "sub": "数字が書いてある1台",
+      "cue": "1つ目は、電池",
+      "checkCue": "2つ目は、保証"
+     },
+     {
+      "text": "保証の長さ",
+      "sub": "30日〜1年",
+      "cue": "正解。30日",
+      "checkCue": "3つ目は、利用制限"
+     },
+     {
+      "text": "利用制限の保証",
+      "sub": "返金・交換してくれる店",
+      "cue": "3つ目は、利用制限",
+      "checkCue": "返金や交換を"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "店ごとの保証と値段は概要欄のサイトで",
+      "accent": "概要欄のサイト",
+      "cue": "店ごとの保証と値段",
+      "color": "gold",
+      "dur": 5.5
+     }
+    ]
+   }
+  },
+  {
+   "title": "初売りの日にやること",
+   "scene": {
+    "type": "checklist",
+    "heading": "初売りの日にやること",
+    "items": [
+     {
+      "text": "対象の機種か見る",
+      "sub": "Appleのサイトで",
+      "cue": "欲しい機種が対象か",
+      "checkCue": "知らずに買ったら"
+     },
+     {
+      "text": "カードの使い道を決める",
+      "sub": "ケース・アプリなど",
+      "cue": "先に決めておくこと",
+      "checkCue": "引き出しで眠っちゃう"
+     },
+     {
+      "text": "その日の中古と比べる",
+      "sub": "大手18店",
+      "cue": "最後は、その日",
+      "checkCue": "中古のお店にも、初売り"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "前回のゲオ 1/1〜1/4 店頭の中古スマホ10%オフ",
+      "accent": "10%オフ",
+      "cue": "前回はゲオの店頭",
+      "color": "gold",
+      "dur": 7.0
+     },
+     {
+      "text": "新しいシリーズのiPhoneなどは対象外",
+      "accent": "対象外",
+      "cue": "ただ、目玉商品",
+      "color": "red",
+      "dur": 5.5
+     },
+     {
+      "text": "約11万円の16なら 1万円以上安くなる計算",
+      "accent": "1万円以上",
+      "cue": "10%なら、約11万円",
+      "color": "cyan",
+      "dur": 5.5
+     }
+    ]
+   }
+  },
+  {
+   "title": "今のiPhoneのままでいい人",
+   "scene": {
+    "type": "checklist",
+    "heading": "今のままでいいのはこんな人",
+    "items": [
+     {
+      "text": "13以降を使っている",
+      "cue": "13以降で",
+      "checkCue": "夕方に電池が切れる"
+     },
+     {
+      "text": "電池に困っていない",
+      "cue": "13以降で",
+      "checkCue": "夕方に電池が切れる"
+     },
+     {
+      "text": "容量が足りている",
+      "cue": "13以降で",
+      "checkCue": "夕方に電池が切れる"
+     }
+    ]
+   }
+  },
+  {
+   "title": "まとめ：ぼくはこれにするのだ",
+   "scene": {
+    "type": "flow",
+    "heading": "Appleの初売りと中古",
+    "q": "どっちを買う？",
+    "keepAll": true,
+    "branches": [
+     {
+      "label": "17e",
+      "answer": "新品",
+      "sub": "電池100%・保証1年",
+      "pick": true
+     },
+     {
+      "label": "16・Air",
+      "answer": "中古",
+      "sub": "約1.5万〜4万円安い"
+     },
+     {
+      "label": "17",
+      "answer": "条件しだい",
+      "sub": "電池の数字を見る"
+     }
+    ],
+    "stamp": {
+     "text": "これに／決めた",
+     "cue": "初売りの新品で買うのだ",
+     "x": 0.056,
+     "y": 0.235,
+     "size": 215
+    },
+    "callouts": [
+     {
+      "text": "17e・17・AirはeSIMだけ。回線を先に確認",
+      "accent": "eSIMだけ",
+      "cue": "SIMカードが入らない",
+      "color": "red",
+      "dur": 5.5
+     },
+     {
+      "text": "今使っている機種をコメントで！",
+      "accent": "コメントで！",
+      "cue": "今使っている機種",
+      "color": "gold",
+      "dur": 6.0
+     }
+    ]
+   }
+  },
+  {
+   "title": "次におすすめの動画",
+   "scene": {
+    "type": "endScreen",
+    "heading": "次はこちらの動画がおすすめ",
+    "videos": [
+     {
+      "id": "_ees-4OS8j4",
+      "title": "iPhone 13・SE 3・12・11、あと何年使える？"
+     },
+     {
+      "id": "n-JAkf_sLXQ",
+      "title": "予算5万円の中古スマホ、iPhoneとAndroidどっちが長く使える？"
+     }
+    ]
+   }
+  }
+ ]
+}

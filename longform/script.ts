@@ -66,6 +66,8 @@ export function forVoice(text: string): string {
     [/(\d{1,2}),?(\d{3})ニト|(\d{1,3})ニト/g, (m: string) => `${kanjiNum(Number(m.replace(/[^\d]/g, "")))}ニト`],
     [/Adobe/g, "アドビ"], [/\bP3\b/g, "ピースリー"], [/Thunderbolt\s*5/g, "サンダーボルトファイブ"], [/Thunderbolt\s*4/g, "サンダーボルトフォー"],
     [/(\d)分の1/g, "$1ぶんのいち"],
+    // 「約12.9万円」がヤクジュウ／ニイテン／キュウマンエンに切れて「約10、2.9万」に聞こえる → 1語に（初売りの回・12/24。11.x・14.x は切れても正しく聞こえる）
+    [/12\.([1-9])万円/g, (_m: string, f: string) => `ジュウニーテン${DIGIT_KANA[f]}マンエン`],
     // 「最大24時間」がニジュウ／ヨジカン、「1.23キロ」がイッテンニイ／サンキロ、「35台のうち11台」がウチジュウ／イチダイに切れる（10/29）
     [/(\d{2})時間/g, (_m: string, n: string) => `${hourKana(Number(n))}ジカン`],
     [/(\d)\.(\d+)キロ/g, (_m: string, i: string, f: string) => `${INT_TEN[i] ?? i + "テン"}${[...f.replace(/0+$/, "")].map((c) => DIGIT_KANA[c]).join("")}キロ`],
@@ -130,7 +132,7 @@ export type ScriptItem = { chapter?: string; who?: Who; text?: string; gap?: num
 
 /** 本文を章・台詞の並びにする（voice-draft.ts の読み方そのまま） */
 export function scriptItems(md: string): ScriptItem[] {
-  const body = md.split(/^---$/m)[1] ?? md;
+  const body = (md.split(/^---$/m)[1] ?? md).replaceAll("〔仮〕", ""); // 〔仮〕＝発表待ちの台詞の印。読まない・字幕に出さない（finish.sh が残りを止める）
   const items: ScriptItem[] = [];
   let gap: number | undefined;
   for (const line of body.split(/\r?\n/)) {
@@ -148,7 +150,7 @@ export type ScriptChapter = { title: string; cues: string[]; lines: { who: Who; 
 
 /** 章ごとにまとめる（【画面】の指示も持つ） */
 export function scriptChapters(md: string): ScriptChapter[] {
-  const body = md.split(/^---$/m)[1] ?? md;
+  const body = (md.split(/^---$/m)[1] ?? md).replaceAll("〔仮〕", ""); // 〔仮〕＝発表待ちの台詞の印。読まない・字幕に出さない（finish.sh が残りを止める）
   const out: ScriptChapter[] = [];
   let gap: number | undefined;
   for (const line of body.split(/\r?\n/)) {

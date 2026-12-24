@@ -3,6 +3,7 @@
 # リミッター（真のピーク -1 dBTP 以下）は video.tsx に入っていないので、書き出しは必ずこれで行う
 set -e
 D="$1"; [ -f "$D/data.json" ] || { echo "使い方: bash longform/finish.sh longform/<フォルダ>"; exit 1; }
+grep -q "〔仮〕" "$D/script.md" && { echo "script.md に〔仮〕の台詞が残っている。確定した数字に直して印を消してから書き出す"; exit 1; }
 export NODE_PATH="$(pwd -W 2>/dev/null || pwd)/node_modules" PYTHONIOENCODING=utf-8
 X="npx tsx --tsconfig .claude/tsconfig.longform.json"
 $X longform/timeline.ts "$D" > /dev/null
