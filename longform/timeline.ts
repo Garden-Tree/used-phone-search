@@ -211,7 +211,9 @@ function resolveReveal(scene: SceneData, lines: TimelineLine[], chStart: number,
     // その台詞の中に項目の言葉があれば、言葉の位置まで遅らせる（棒が台詞に合わせて1本ずつ伸びる。11/23）
     const w = words[key];
     const l = lines[i];
-    const idx = w ? (occurrences(l.text, w, allWordsOf(words))[0] ?? -1) : -1;
+    let idx = w ? (occurrences(l.text, w, allWordsOf(words))[0] ?? -1) : -1;
+    // 写真の章で、1つの台詞が2つ以上の項目を順に言うとき（「相場は約9万円で…約8.3万円を足す」）は、言葉が見つからなくても cue の位置まで遅らせる（先に出てしまうため。12/24 ユーザー）
+    if (idx < 0 && scene.type === "photo" && key.startsWith("item:") && (scene.points ?? []).filter((p) => p.cue && l.text.includes(p.cue)).length > 1) idx = l.text.indexOf(cue);
     reveal[key] = round((idx > 0 ? l.start + ((l.end - l.start) * idx) / Math.max(1, l.text.length) : l.start) - chStart);
     lastLine = Math.max(lastLine, i);
   };
