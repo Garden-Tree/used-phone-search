@@ -29,6 +29,8 @@ export type BarsScene = {
   diffs?: { from: number; to: number; label: string; cue?: string; at?: number; pos?: "top" | "mid" | "bottom" }[];
   /** 数字の札・値のポップを出す（11/27 動きの見本〜） */
   motion?: boolean;
+  /** 最初から機種名と「？年」を並べ、台詞に合わせて数字と棒を入れる（最初の数字まで長いとき・12/25） */
+  preview?: boolean;
   /** 機種名の列を広く・大きく、値の列を詰める（値が短いとき・12/17） */
   wideLabel?: boolean;
   /** いま話している行（最後に出た行）以外を薄くする（12/21 試験・TV 視聴向け） */

@@ -886,7 +886,9 @@ async function check(dir: string, tl: Timeline) {
     const loc = is.ch ? `章${is.ch}${is.line ? `-${is.line}` : ""}` : "全体";
     console.log(`  [${is.level.toUpperCase()}] ${loc} (${is.code}): ${is.message}`);
   }
-  // D. 8秒静止チェッカー（12/22〜）: endScreen 以外の各章で、カード内の変化の最大間隔を計測
+  // D. 静止チェッカー（12/22〜）: endScreen 以外の各章で、カード内の変化の最大間隔を計測。しきい値は変化なし 10 秒・見出しだけの画面 5 秒（12/25 ユーザー「15秒以上は間延び・何も出ていない17秒」）
+  const STATIC_MAX = 10, EMPTY_MAX = 5;
+  const emptyWarns: { ch: number; at: number }[] = [];
   const staticWarns: { ch: number; gap: number }[] = [];
   let maxStatic = 0;
   for (const ch of tl.chapters) {
@@ -901,13 +903,17 @@ async function check(dir: string, tl: Timeline) {
       const t1 = Math.min(nextR !== undefined && nextR > r ? nextR : Infinity, r + (co.dur ?? 5.0), dur);
       evs.push(t1);
     });
+    const firsts = Object.entries(ch.scene.reveal).filter(([k]) => /^(item|callout|img|stamp)/.test(k)).map(([, r]) => r);
+    const first = firsts.length ? Math.min(...firsts) : 0;
+    if (["bars", "table", "checklist", "lineup", "bigNumber"].includes(ch.scene.type) && !(ch.scene as { preview?: boolean }).preview && first > EMPTY_MAX) emptyWarns.push({ ch: ch.index, at: first });
     evs.sort((a, b) => a - b);
     let gap = 0;
     for (let i = 1; i < evs.length; i++) gap = Math.max(gap, evs[i] - evs[i - 1]);
     if (gap > maxStatic) maxStatic = gap;
-    if (gap > 8.0) staticWarns.push({ ch: ch.index, gap });
+    if (gap > STATIC_MAX) staticWarns.push({ ch: ch.index, gap });
   }
-  console.log(`静止検査: 最大無変化 ${maxStatic.toFixed(1)} 秒（8秒超え: ${staticWarns.length} 章）`);
+  console.log(`静止検査: 最大無変化 ${maxStatic.toFixed(1)} 秒（${STATIC_MAX}秒超え: ${staticWarns.length} 章）・見出しだけの画面 ${EMPTY_MAX}秒超え: ${emptyWarns.length} 章`);
+  for (const w of emptyWarns) console.log(`  [WARN] 章${w.ch} (empty): 最初の項目が出るまで ${w.at.toFixed(1)} 秒`);
   for (const sw of staticWarns) console.log(`  [WARN] 章${sw.ch} (static-gap): 最大 ${sw.gap.toFixed(1)} 秒変化なし`);
 }
 

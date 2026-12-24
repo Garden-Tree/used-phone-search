@@ -137,6 +137,7 @@ npx tsx longform/clip-short.tsx <dir> <開始-終了,…> "<題1>" "<題2>" <名
 - 切り抜きショート: 区間は `timeline.json` の `start`・`end` を指定する。掛け合い3〜5ラリー・合計59秒未満・上部に元動画のサムネイルを配置。横動画を出さない日の 18:00 に予約公開し、関連動画に元の横動画を設定する。
 - 音声ミキシング: ナレーションを -16 LUFS に調整 → BGM（`longform/assets/sound/`、なければ `shorts/assets/bgm.mp3`）を 0.07 倍で合成。**場面ごとに BGM を切り替える**（12/5 公開回〜。`data.json` の `bgm` で `from`＝章番号、`vol` は Cyber Society 基準の倍率。茶番＝なんでしょう？／本編＝パステルハウス／比較＝日曜の午後／まとめ＝Morning。OpenTracks 素材、1.2秒クロスフェード）→ 2パス loudnorm で -14 LUFS・ピーク -1 dBTP に整える。ジングルは `makeJingle`。
 - `youtube.txt`: タイトルは `script.md`「タイトル案」の1番目、本文は「概要欄（下書き）」、パラメータは `utm_campaign=long_YYYYMMDD`。
+- **間延びのしきい値（12/25〜）**: 画面の変化なしは10秒まで、見出しだけの画面は5秒まで。`video.tsx check` が超えた章を `[WARN]`（static-gap・empty）で出すので、0章にしてから渡す。埋め方は、台詞の要点を `callouts` で足す・棒グラフは `preview: true`（最初から機種名と「？年」を並べる）。薄くする表（`focus`）は最後の行の2.5秒後に全行を濃く戻す。
 - チャンネル登録アニメ: 最初に「チャンネル登録」と発言する台詞に合わせて `longform/assets/gb/` を8秒間クロマキー合成する。緑フチが残っていないか確認する。
 
 ## `data.json` の scene 種別

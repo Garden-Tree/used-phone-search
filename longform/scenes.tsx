@@ -644,8 +644,9 @@ function Bars({ s, t, reveal }: { s: BarsScene; t: number; reveal: Record<string
         const p = shown(reveal, `item:${i}`, t);
         const pm = r.min !== undefined ? shown(reveal, `min:${i}`, t) : 0;
         const g = (s as { grow?: Record<string, number> }).grow?.[`item:${i}`] ?? 1;
-        const w = Math.max(4, Math.round((track * r.median * p * g) / max));
-        const shownValue = money(r.median * g, s.unit);
+        const hidden = !!s.preview && p <= 0; // まだ話していない行は「？」
+        const w = hidden ? 0 : Math.max(4, Math.round((track * r.median * p * g) / max));
+        const shownValue = hidden ? `？${s.unit}` : money(r.median * g, s.unit);
         const subs = (r.sub ?? "").split("\n").filter(Boolean);
         const pickFs = WIDE ? MIN_FONT + 10 : MIN_FONT;
         const pickText = r.pickLabel ?? "おすすめ";
@@ -656,14 +657,14 @@ function Bars({ s, t, reveal }: { s: BarsScene; t: number; reveal: Record<string
         const needH = Math.max(labelFont * LH + subs.length * F.sub * LH, F.value * 1.1 + (r.stock ? F.small * LH : 0), DOT + 8 + (r.min !== undefined ? MIN_H : 0));
         if (needH > rowH + 2) report(`棒の行「${r.label}」は高さ ${Math.round(needH)}px 要るが ${rowH}px しかない（行を減らすか補足を短く）`);
         return (
-          <div key={i} style={{ ...row, width: INNER_W, height: rowH, opacity: p > 0 ? focusOpacity(s.focus, s.rows.length, reveal, t, i) : 0, borderTop: i ? `2px solid ${C.line}` : "none", background: isMarked(s, `item:${i}`, t) ? MARK_BG : "transparent", borderRadius: 10, ...bump(s, `item:${i}`) }}>
+          <div key={i} style={{ ...row, width: INNER_W, height: rowH, opacity: p > 0 || s.preview ? focusOpacity(s.focus, s.rows.length, reveal, t, i) : 0, borderTop: i ? `2px solid ${C.line}` : "none", background: isMarked(s, `item:${i}`, t) ? MARK_BG : "transparent", borderRadius: 10, ...bump(s, `item:${i}`) }}>
             <div style={{ ...col, width: LABEL }}>
               <div style={{ ...row }}>
                 <div style={{ display: "flex", fontSize: labelFont, fontWeight: 900, color: C.ink, lineHeight: LH, whiteSpace: "nowrap" }}>{r.label}</div>
                 {r.pick ? <div style={{ display: "flex", flexShrink: 0, marginLeft: 12, padding: "0 18px", borderRadius: 8, background: C.red, color: C.white, fontSize: pickFs, fontWeight: 900, whiteSpace: "nowrap" }}>{pickText}</div> : null}
               </div>
               {subs.map((line, k) => (
-                <div key={k} style={{ display: "flex", fontSize: F.sub, fontWeight: 500, color: C.sub, lineHeight: LH, whiteSpace: "nowrap" }}>{line}</div>
+                <div key={k} style={{ display: "flex", fontSize: F.sub, fontWeight: 500, color: C.sub, lineHeight: LH, whiteSpace: "nowrap", opacity: hidden ? 0 : 1 }}>{line}</div>
               ))}
             </div>
             {/* 最安は赤い点の下に（右の列に3行並べると、5行の表で次の行の罫線に重なった。10/25） */}
@@ -677,7 +678,7 @@ function Bars({ s, t, reveal }: { s: BarsScene; t: number; reveal: Record<string
                 <div style={{ display: "flex", position: "absolute", left: Math.max(0, Math.round((track * r.min) / max) - 40), top: DOT + 10, fontSize: MIN_H - 4, fontWeight: 900, color: C.red, opacity: pm, whiteSpace: "nowrap" }}>{`最安 ${r.minLabel ?? money(r.min, s.unit)}`}</div>
               ) : null}
             </div>
-            <div style={{ ...col, width: VALUE, marginLeft: GAP, opacity: p, ...(s.motion ? { transform: `scale(${popScale(t - (reveal[`item:${i}`] ?? -99))})`, transformOrigin: "left center" } : {}) }}>
+            <div style={{ ...col, width: VALUE, marginLeft: GAP, opacity: hidden ? 0.45 : s.preview ? 1 : p, ...(s.motion ? { transform: `scale(${popScale(t - (reveal[`item:${i}`] ?? -99))})`, transformOrigin: "left center" } : {}) }}>
               <div style={{ display: "flex", fontSize: fit(money(r.median, s.unit), VALUE, F.value, MIN_FONT, "棒の値"), fontWeight: 900, color: s.motion && popScale(t - (reveal[`item:${i}`] ?? -99)) > 1.01 ? C.red : C.ink, lineHeight: 1.1, whiteSpace: "nowrap" }}>{shownValue}</div>
               {r.stock ? <div style={{ display: "flex", fontSize: F.small, fontWeight: 500, color: C.sub, lineHeight: LH }}>{r.stock}</div> : null}
             </div>
@@ -2224,7 +2225,8 @@ function LineupStyled({ s, t, reveal }: { s: LineupScene; t: number; reveal: Rec
   const op = (i: number) => (sliding.includes(i) ? 0.12 * Math.max(0, 1 - (t - bigEnd(i)!) / (SLIDE * 0.5)) : shown(reveal, `item:${i}`, t) > 0 && i !== big ? 1 : 0.12);
   const TAB_H = 0.72;
   const slot = (i: number): { l: number; t: number; w: number; h: number; cell: (w: number, h: number, sc: number) => React.ReactNode } => {
-    const it = s.items[i];
+    // まだ話していないカードの数字は薄くても読めてしまうので「？」にしておく（12/25）
+    const it = shownIdx.includes(i) ? s.items[i] : { ...s.items[i], value: "？", sub: s.items[i].sub ? "　" : undefined };
     if (style === "rows") { const GAP = 18; const rh = Math.min(cap(170), Math.floor((areaH - 20 - GAP * (n - 1)) / n)); return { l: 0, t: 10 + i * (rh + GAP), w: INNER_W, h: rh, cell: (w, h, sc) => lineupTabCell(it, w, h, sc) }; }
     if (style === "steps") { const GAP = 20; const cw = Math.floor((INNER_W - GAP * (n - 1)) / n); const hh = Math.round(areaH * (0.74 + (0.24 * i) / Math.max(1, n - 1))); return { l: i * (cw + GAP), t: areaH - 6 - hh, w: cw, h: hh, cell: (w, h, sc) => lineupStepCell(it, w, h, sc) }; }
     // 並んだカードは低め（大きく出すときに同じ形のまま 1.5 倍にできるように。11/27）。縦は真ん中
