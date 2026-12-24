@@ -308,8 +308,13 @@ const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 const ease = (x: number) => 1 - Math.pow(1 - clamp01(x), 3);
 /** 項目が出る進み具合（0〜1）。0.4 秒で出きる */
 const shown = (reveal: Record<string, number>, key: string, t: number) => ease((t - (reveal[key] ?? 0)) / 0.4);
-/** focus（12/21 試験）: 最後に出た行だけ濃く、それより前に出た行は薄くする。薄くなるのは次の行が出てから 0.4 秒かけて */
+/** focus（12/21 試験）: 最後に出た行だけ濃く、それより前に出た行は薄くする。薄くなるのは次の行が出てから 0.4 秒かけて。
+ *  全部出たら focusEnd（timeline.ts・最後の行の 2.5 秒後）で全行を濃く戻す（12/24 ユーザー） */
 const focusOpacity = (on: boolean | undefined, n: number, reveal: Record<string, number>, t: number, i: number) => {
+  const o = focusDim(on, n, reveal, t, i);
+  return reveal.focusEnd === undefined ? o : o + (1 - o) * shown(reveal, "focusEnd", t);
+};
+const focusDim = (on: boolean | undefined, n: number, reveal: Record<string, number>, t: number, i: number) => {
   if (!on) return 1;
   let last = -1;
   for (let j = 0; j < n; j++) if (shown(reveal, `item:${j}`, t) > 0) last = j;

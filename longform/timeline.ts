@@ -367,6 +367,11 @@ export async function buildTimeline(dir: string, speed = DEFAULT_LONG_SPEED): Pr
       t += dur;
     }
     const { reveal, lastLine } = resolveReveal(d.scene, lines, chStart, ch.title, warnings);
+    // focus の行は、最後の行が出て 2.5 秒たったら全部を濃く戻す（12/24 ユーザー）
+    if ((d.scene as { focus?: boolean }).focus) {
+      const last = Math.max(...Object.entries(reveal).filter(([k]) => k.startsWith("item:")).map(([, r]) => r));
+      if (last > 0) reveal.focusEnd = round(last + 2.5);
+    }
     auditWords(d.scene, ch.title, warnings);
     // 見本の静止画: 最後に出る項目の台詞（なければ真ん中の台詞）の最初のページの途中
     const sl = lines[lastLine >= 0 ? lastLine : Math.floor(lines.length / 2)];
