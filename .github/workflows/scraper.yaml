@@ -313,7 +313,8 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: |
-          for _ in $(seq 48); do [ -f yahoo-geo/done ] && break; sleep 10; done
+          # 取得は約14分。前の手順が早く終わる回は、ここでの待ちが長くなる（8分では足りず、12/24 午後は価格が付かなかった）。終わればすぐ次へ進む
+          for _ in $(seq 90); do [ -f yahoo-geo/done ] && break; sleep 10; done
           tail -n 40 yahoo-geo/fetch.log || true
           npx tsx scripts/link-geo-yahoo.ts yahoo-geo/geoshopping-prices.json.gz
 

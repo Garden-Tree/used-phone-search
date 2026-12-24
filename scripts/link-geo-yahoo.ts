@@ -40,7 +40,8 @@ async function main() {
         "altUrl" = CASE WHEN x.price < d.price THEN d.url ELSE ${head}::text || x.sku || ${tail}::text END
       FROM x WHERE d.id = x.id`;
     return [reset, linked];
-  }, { timeout: 120_000 });
+    // 待っている間に Neon が休止していることがあるので、開始も長めに待つ（標準の2秒では P2028 で失敗した・12/24）
+  }, { maxWait: 20_000, timeout: 120_000 });
   console.log(`ゲオ Yahoo!店: 価格 ${prices.length} 件・結び付け ${linked} 件（前回分の取り消し ${reset} 件）`);
   if (prices.length === 0) console.log("::warning::ゲオ Yahoo!店の価格が取れていない（今回は楽天市場店だけの表示）");
   await prisma.$disconnect();
