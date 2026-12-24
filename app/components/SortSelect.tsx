@@ -1,7 +1,7 @@
 'use client';
 
 import { ChevronDown } from 'lucide-react';
-import { useRouter, usePathname, useSearchParams } from 'next/navigation';
+import { useUpdateParams } from '@/app/components/FilterPanel';
 
 const SORT_OPTIONS = [
   { value: 'price_asc', label: '価格が安い順' },
@@ -15,16 +15,11 @@ const DEFAULT_CLASS =
 
 /** 並び替え。見た目は Flexbox の表示枠で揃えてネイティブ <select> を全面に透明重ねし、端末ごとの文字ズレや二重矢印を防ぐ */
 export default function SortSelect({ currentSort, className, idSuffix }: { currentSort: string; className?: string; idSuffix?: string }) {
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
+  const updateParams = useUpdateParams();
   const currentLabel = SORT_OPTIONS.find((o) => o.value === currentSort)?.label ?? SORT_OPTIONS[0].label;
 
   const handleSortChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const newSort = e.target.value;
-    const params = new URLSearchParams(searchParams.toString());
-    params.set('sort', newSort);
-    router.push(`${pathname}?${params.toString()}`);
+    updateParams({ sort: e.target.value });
   };
 
   return (

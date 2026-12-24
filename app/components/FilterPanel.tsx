@@ -1,6 +1,6 @@
 'use client';
 
-import { useRouter, usePathname, useSearchParams } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { AIRPODS_SHOPS, GALAXY_TAB_SHOPS, GALAXY_WATCH_SHOPS, MAC_SHOPS, PIXEL_WATCH_SHOPS, SHOPS, SURFACE_SHOPS, WATCH_SHOPS } from '@/lib/shops';
 import { WATCH_CARRIERS, WATCH_SIZE_OPTIONS } from '@/lib/watchCatalog';
@@ -33,9 +33,13 @@ const SHOP_OPTIONS = [
 /** 条件の URL パラメータ（model・sort・device は絞り込みの条件ではない） */
 export const NON_FILTER_KEYS = ['model', 'sort', 'device'];
 
-/** 現在の URL のパラメータを部分的に書き換えて移動する（null はそのパラメータを消す） */
+/**
+ * 現在の URL のパラメータを部分的に書き換える（null はそのパラメータを消す）。
+ * router.push は使わない: 静的書き出しでは、条件つきの URL（/search?model=…）を直接開いた人が押すと、
+ * 最初に開いた URL に戻されて何も変わらない（Next.js 16.2.4・2026-12-24 に本番で確認）。
+ * 絞り込みはブラウザの中だけで済むので、useSearchParams と連動する history.pushState で足りる
+ */
 export function useUpdateParams() {
-  const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   return (updates: Record<string, string | null>) => {
@@ -44,7 +48,8 @@ export function useUpdateParams() {
       if (value === null) params.delete(key);
       else params.set(key, value);
     });
-    router.push(`${pathname}?${params.toString()}`);
+    window.history.pushState(null, '', `${pathname}?${params.toString()}`);
+    window.scrollTo({ top: 0, behavior: 'instant' });
   };
 }
 
