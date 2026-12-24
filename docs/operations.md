@@ -123,7 +123,7 @@
 ### 同一企業の別売り場（`ALIAS_SHOPS`・ショップ数にはカウントしない）
 - `scripts/link-duplicate-shops.ts` で公式側レコードに `altPrice`・`altUrl` を付与し、モール側レコードを非表示にする。
 - イオシス⇔楽天: 機種・容量・色・キャリア・ランク・電池80%未満で照合。`lib/rakutenIosys.ts` と `scraper/iosis_scraper.py` のパース仕様は片方を変えたらもう片方も合わせる。
-- エムモバ⇔エムコム Yahoo: 機種・容量・ランク・価格で照合。
+- エムモバ⇔エムコム Yahoo: 機種・容量・ランク・価格で照合。公式の一覧は `sort_by`・複数の `filter` を付けずに開く（robots.txt で禁止）。1件ずつ2.5秒間隔（約6分）で、403・429 が出たらその回はやめる。
 
 ### Yahoo!ショッピング
 - `scripts/fetch-yahoo.ts`（API v3・2秒間隔）→ `yahoo-data/` → `ingest-rakuten.ts yahoo-data --family yahoo`

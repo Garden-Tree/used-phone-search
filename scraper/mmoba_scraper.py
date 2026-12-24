@@ -2,12 +2,40 @@ import time
 import re
 import requests
 from bs4 import BeautifulSoup
-from concurrent.futures import ThreadPoolExecutor
 from common import run_scraper
 
-def get_detail_info(url, headers):
+# robots.txt は並べ替え（sort_by）と複数の絞り込み（filter…&…filter）が付いた一覧を禁止しているので、何も付けずに開く。
+# 在庫切れと小物（2,000円未満）はこちらで外す（2026-12-24）
+LIST_URL = "https://ec.emcom.site/collections/iphone?page={page}"
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+}
+# 1件ずつ、この秒数をあけて開く。10並列で開いていたときは毎回5ページ目で 429 になっていた
+INTERVAL_SEC = 2.5
+_last_request = 0.0
+
+
+class Refused(Exception):
+    """403・429。再試行せず、その回の取得をそこでやめる"""
+
+
+def polite_get(url):
+    global _last_request
+    wait = _last_request + INTERVAL_SEC - time.monotonic()
+    if wait > 0:
+        time.sleep(wait)
     try:
-        response = requests.get(url, headers=headers, timeout=10)
+        response = requests.get(url, headers=HEADERS, timeout=15)
+    finally:
+        _last_request = time.monotonic()
+    if response.status_code in (403, 429):
+        raise Refused(f"HTTP {response.status_code} {url}")
+    return response
+
+
+def get_detail_info(url):
+    try:
+        response = polite_get(url)
         if response.status_code == 200:
             soup = BeautifulSoup(response.text, "html.parser")
             description = soup.select_one(".product__description")
@@ -38,11 +66,13 @@ def get_detail_info(url, headers):
                 'networkStatus': network_status,
                 'batteryHealthFromDesc': battery_health
             }
+    except Refused:
+        raise
     except Exception as e:
         print(f"    Error fetching detail {url}: {e}")
     return {'networkStatus': "-", 'batteryHealthFromDesc': None}
 
-def parse_mmoba_html(html_content, headers):
+def parse_mmoba_html(html_content):
     soup = BeautifulSoup(html_content, "html.parser")
     raw_items = []
     
@@ -59,6 +89,11 @@ def parse_mmoba_html(html_content, headers):
         raw_name = title_tag.text.strip()
         url = "https://ec.emcom.site" + title_tag['href']
         
+        # 在庫切れ（Shopify の標準テーマの印）
+        badge = " ".join(b.get_text(strip=True) for b in li.select(".card__badge"))
+        if li.select_one(".price--sold-out") or re.search(r"売り切れ|在庫切れ|sold\s*out", badge, re.IGNORECASE):
+            continue
+
         # Price
         price_tag = li.select_one(".price-item--regular")
         price = 0
@@ -96,6 +131,8 @@ def parse_mmoba_html(html_content, headers):
             full_model = re.sub(r'iPhone\s?(\d+e?|X[SR]?|SE|Air|Duo|8|7)', r'iPhone \1', full_model, flags=re.IGNORECASE)
             # 2. モデル番号[スペース]サフィックス
             full_model = re.sub(r'(\d+e?|X[SR]?|SE|Air|Duo|8|7)\s?(Pro\sMax|Pro|Plus|mini)', r'\1 \2', full_model, flags=re.IGNORECASE)
+            # 「Pro MAX」のような大文字の表記ゆれをカタログの名前にそろえる
+            full_model = re.sub(r'\bPro\s+Max\b', 'Pro Max', full_model, flags=re.IGNORECASE)
             model_name = full_model
             
             # SE generation normalization
@@ -164,57 +201,69 @@ def parse_mmoba_html(html_content, headers):
             'shopName': 'エムモバ'
         })
         
-    # Fetch details in parallel
-    final_items = []
-    print(f"    Fetching details for {len(raw_items)} items...")
-    with ThreadPoolExecutor(max_workers=10) as executor:
-        futures = {executor.submit(get_detail_info, item['url'], headers): item for item in raw_items}
-        for future in futures:
-            item = futures[future]
-            details = future.result()
-            # If details confirm 100% or replaced, use it
-            if details.get('batteryHealthFromDesc') == 100:
-                item['batteryHealth'] = 100
-            elif item['batteryHealth'] is None and details.get('batteryHealthFromDesc'):
-                item['batteryHealth'] = details.get('batteryHealthFromDesc')
-                
-            item['networkStatus'] = details['networkStatus']
-            # If title had status and detail has "-", prefer title status
-            if item.get('networkStatusFromTitle') and (item['networkStatus'] == "-" or not item['networkStatus']):
-                item['networkStatus'] = item['networkStatusFromTitle']
-            
-            if item.get('conditionRank') == 'S':
-                item['batteryHealth'] = 100
-                
-            final_items.append(item)
-            
-    return final_items
+    return raw_items
 
-def scrape_mmoba(max_pages=10):
+
+def apply_details(item, details):
+    # If details confirm 100% or replaced, use it
+    if details.get('batteryHealthFromDesc') == 100:
+        item['batteryHealth'] = 100
+    elif item['batteryHealth'] is None and details.get('batteryHealthFromDesc'):
+        item['batteryHealth'] = details.get('batteryHealthFromDesc')
+
+    item['networkStatus'] = details['networkStatus']
+    # If title had status and detail has "-", prefer title status
+    if item.get('networkStatusFromTitle') and (item['networkStatus'] == "-" or not item['networkStatus']):
+        item['networkStatus'] = item['networkStatusFromTitle']
+
+    if item.get('conditionRank') == 'S':
+        item['batteryHealth'] = 100
+
+
+def needs_detail(item):
+    """題名だけで電池と利用制限が分かる商品は、商品ページを開かない"""
+    battery_known = item['batteryHealth'] is not None or item['conditionRank'] == 'S'
+    return not (battery_known and item.get('networkStatusFromTitle'))
+
+
+def scrape_mmoba(max_pages=20):
     print("Starting scraper for Em-moba...")
-    
-    headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
-    }
-    
+
     all_items = []
+    seen = set()
+    refused = False
     for page in range(1, max_pages + 1):
-        url = f"https://ec.emcom.site/collections/iphone?filter.v.availability=1&filter.v.price.gte=2000&sort_by=best-selling&page={page}"
         try:
             print(f"  Fetching Page {page}...")
-            response = requests.get(url, headers=headers, timeout=15)
+            response = polite_get(LIST_URL.format(page=page))
             response.raise_for_status()
-            items = parse_mmoba_html(response.text, headers)
-            if not items:
-                print("  No more items found.")
-                break
-            print(f"  Page {page}: Found {len(items)} items")
-            all_items.extend(items)
-            time.sleep(1) # Polite delay
+        except Refused as e:
+            print(f"::warning::エムモバ: 一覧の {page} ページ目で断られたので、ここまでの分だけにする（{e}）")
+            refused = True
+            break
         except Exception as e:
             print(f"  Error on Page {page}: {e}")
             break
-            
+        items = [i for i in parse_mmoba_html(response.text) if i['url'] not in seen]
+        seen.update(i['url'] for i in items)
+        print(f"  Page {page}: Found {len(items)} items")
+        all_items.extend(items)
+        if not re.search(rf"[?&;]page={page + 1}(?!\d)", response.text):
+            break
+
+    targets = [i for i in all_items if needs_detail(i)]
+    print(f"  Fetching details for {len(targets)} of {len(all_items)} items...")
+    no_details = {'networkStatus': "-", 'batteryHealthFromDesc': None}
+    for item in all_items:
+        details = no_details
+        if not refused and needs_detail(item):
+            try:
+                details = get_detail_info(item['url'])
+            except Refused as e:
+                print(f"::warning::エムモバ: 商品ページで断られたので、残りは題名の情報だけにする（{e}）")
+                refused = True
+        apply_details(item, details)
+
     print(f"Finished scraping. Total items found: {len(all_items)}")
     return all_items
 
