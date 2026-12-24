@@ -180,14 +180,29 @@ export function plateOpacity(t: number): number {
 /** フェードの間に PNG にする秒（毎コマ） */
 export const plateFadePoints = (): number[] => Array.from({ length: Math.round(NAME_FADE * FPS) + 1 }, (_, j) => NAME_FIRST_SEC - NAME_FADE + j / FPS);
 
+/** 名前の中の空白（「13 mini」）の目印。折り返しの場所を探すときに、語の間の空白と区別する。画面に出す前に普通の空白へ戻す */
+const NAME_SPACE = "\u00a0";
+/**
+ * 行の途中で切らない名前（12/24 ユーザー: 「13 mini」「Apple Intelligence」を分けない）。
+ * 字幕は「、」も空白にするので、「英数字の間の空白ぜんぶ」ではなく、続く語（mini・Pro など）か前に付く語（iPhone・Galaxy など）で見分ける
+ */
+const NAME = /(?:(?:iPhone|iPad|Pixel|Galaxy|Xperia|AQUOS|OPPO|Xiaomi|Redmi|MacBook|Surface|AirPods|Apple) )?(?:SE ?)?第[0-9]+世代|(?:iPhone|iPad|Pixel|Galaxy|Xperia|AQUOS|OPPO|Xiaomi|Redmi|MacBook|Surface|AirPods|Apple) [A-Za-z0-9]+(?: (?:mini|Pro|Max|Plus|Air|Ultra|FE)(?![A-Za-z]))*|[A-Za-z0-9]+(?: (?:mini|Pro|Max|Plus|Air|Ultra|FE|Lite)(?![A-Za-z]))+/y;
+
 /** 太字の目安幅（lib/ogFont.ts の fitFontSize と同じ数え方）: 漢字・かな 1em、英数字 0.6em、空白 0.3em */
-export const textEm = (s: string) => Array.from(s).reduce((w, c) => w + (c === " " ? 0.3 : c.charCodeAt(0) > 0x2e80 ? 1 : 0.6), 0);
+export const textEm = (s: string) => Array.from(s).reduce((w, c) => w + (c === " " || c === NAME_SPACE ? 0.3 : c.charCodeAt(0) > 0x2e80 ? 1 : 0.6), 0);
 
 /**
  * 字幕を行に分ける。英数字のつながり（iPhone・13 Pro の各語・1.5万円・2,538件）とカタカナの語は切らず、
  * 句読点・閉じかっこ・小さい字・長音は行頭に来ないよう前に、開きかっこは後ろにつける
  */
 export function wrapSubtitle(text: string, lineEm = SUB_LINE_EM): string[] {
+  // 名前を切らないと行数が増えるときだけ、名前の中でも切る
+  const kept = wrapLines(text, lineEm, true);
+  const plain = wrapLines(text, lineEm, false);
+  return kept.length > plain.length ? plain : kept;
+}
+
+function wrapLines(text: string, lineEm: number, keepNames: boolean): string[] {
   const chars = Array.from(text);
   const tokens: string[] = [];
   const isWord = (c: string) => /[A-Za-z0-9.,%+\-−'’]/.test(c);
@@ -196,10 +211,19 @@ export function wrapSubtitle(text: string, lineEm = SUB_LINE_EM): string[] {
   const NO_HEAD = "。、！？」』）】,.!?ぁぃぅぇぉっゃゅょゎァィゥェォッャュョーヶ〜…・：";
   const OPEN = "「『（【";
   let pending = "";
+  const nameAt = (i: number): string => {
+    if (!keepNames || (i > 0 && /[A-Za-z0-9]/.test(chars[i - 1]))) return "";
+    NAME.lastIndex = chars.slice(0, i).join("").length;
+    return NAME.exec(text)?.[0] ?? "";
+  };
+  const show = (x: string) => x.replaceAll(NAME_SPACE, " ").trim();
   for (let i = 0; i < chars.length; ) {
-    let tok = chars[i];
-    i++;
-    if (isWord(tok)) {
+    const name = nameAt(i);
+    let tok = name ? name.replaceAll(" ", NAME_SPACE) : chars[i];
+    i += name ? Array.from(name).length : 1;
+    if (name) {
+      // 名前はひとまとまり（単位は付かない）
+    } else if (isWord(tok)) {
       while (i < chars.length && isWord(chars[i])) tok += chars[i++];
       for (let k = 0; k < 2 && i < chars.length && UNIT.includes(chars[i]); k++) tok += chars[i++];
     } else if (isKatakana(tok)) {
@@ -238,7 +262,7 @@ export function wrapSubtitle(text: string, lineEm = SUB_LINE_EM): string[] {
   // スペースで切ると行数が増えるときは、いつもの折り返しにする（3行にはみ出さない・12/15 ユーザー）
   const plain = run(false);
   const lines = run(true).length > plain.length ? plain : run(true);
-  if (lines.length !== 2) return lines;
+  if (lines.length !== 2) return lines.map(show);
   // 2行のときは、句読点の後ろで切れるならそこで切る（真ん中にいちばん近いところ）。語の途中で折れた見た目を減らす
   const total = textEm(text);
   let best = -1;
@@ -254,8 +278,8 @@ export function wrapSubtitle(text: string, lineEm = SUB_LINE_EM): string[] {
       best = i;
     }
   }
-  if (best < 0) return lines;
-  return [tokens.slice(0, best + 1).join("").trim(), tokens.slice(best + 1).join("").trim()];
+  if (best < 0) return lines.map(show);
+  return [show(tokens.slice(0, best + 1).join("")), show(tokens.slice(best + 1).join(""))];
 }
 
 const C = {
