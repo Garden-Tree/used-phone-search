@@ -2,11 +2,12 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import SiteHeader from "@/app/components/SiteHeader";
 import SiteFooter from "@/app/components/SiteFooter";
+import BankAppChecker from "@/app/components/BankAppChecker";
 import { modelPagePath } from "@/lib/catalog";
 import { storageLabel, yen } from "@/lib/format";
 import { getModelStats } from "@/lib/modelStats";
 import { repairStatus } from "@/lib/appleVintage";
-import { BANK_APPS, BANK_CHECKED, BANK_DAYS, BANK_NEWS_SOURCE, IOS1877_SOURCE } from "@/lib/bankApps";
+import { BANK_APPS, BANK_CHECKED, BANK_NEWS_SOURCE, IOS1877_SOURCE } from "@/lib/bankApps";
 import { SITE_NAME, SITE_URL, OG_BASE } from "@/lib/site";
 
 // 機種ページと同じくビルドのたびに作る（1日3回）
@@ -28,15 +29,8 @@ const slash = (iso: string) => iso.replace(/-0?/g, "/");
 /** 買い替え先: iOS 27 に対応する機種のうち、相場の安いほうから選びやすい6機種 */
 const CANDIDATES = ["iPhone SE (第2世代)", "iPhone SE (第3世代)", "iPhone 11", "iPhone 12", "iPhone 13", "iPhone 14"];
 
-/** 図1: 機種ごとに入れられるいちばん新しい iOS。18 の線に届くかどうか */
-const IOS_STEPS = ["15", "16", "17", "18", "26", "27"];
-const NEED_STEP = IOS_STEPS.indexOf("18");
-const REACH = [
-  { models: "iPhone 7・7 Plus", max: "15" },
-  { models: "iPhone 8・8 Plus・X", max: "16" },
-  { models: "iPhone XS・XS Max・XR", max: "18" },
-  { models: "iPhone 11 以降・SE 第2世代以降", max: "27" },
-];
+/** 始まる日ごとにまとめた銀行（lib/bankApps.ts の並び＝日付順） */
+const DAYS = [...new Set(BANK_APPS.map((b) => b.day))].map((day) => ({ day, banks: BANK_APPS.filter((b) => b.day === day) }));
 
 const DETAILS = "group border-t border-line-soft first:border-t-0";
 const SUMMARY = "min-h-11 px-3.5 py-2.5 cursor-pointer list-none [&::-webkit-details-marker]:hidden hover:bg-ground";
@@ -58,8 +52,7 @@ export default async function BankAppPage() {
   const updated = stats.map((s) => s.lastUpdated).filter((d): d is Date => d !== null).sort((a, b) => b.getTime() - a.getTime())[0] ?? null;
   const dateText = (updated ?? new Date()).toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo", year: "numeric", month: "numeric", day: "numeric" });
 
-  const lead = "ゆうちょ・三井住友などの銀行アプリは、2026年12月下旬から順次、古い iOS の iPhone で使えなくなります。iPhone 8・X 以前は iOS 18 に更新できず使えなくなり、XS・XR 以降は iOS 18.7.7 以上に更新すれば使えます。";
-  const maxPrice = Math.max(...rows.map((r) => r.s.medianPrice ?? 0), 1);
+  const lead = "ゆうちょ・三井住友などの銀行アプリは、2026年12月下旬から順次、iPhone 8・X 以前では使えなくなります。XS・XR 以降は、iOS を 18.7.7 以上に更新すれば使えます。";
   const priceText = rows.slice(0, 3).map((r) => `${r.model}が${yen(r.s.medianPrice ?? 0)}${r.s.medianStorage ? `（${storageLabel(r.s.medianStorage, r.model)}）` : ""}`).join("、");
   const need1877 = BANK_APPS.filter((b) => b.need === "18.7.7").map((b) => b.name).join("・");
   const unofficial = BANK_APPS.filter((b) => !b.official).map((b) => b.name).join("・");
@@ -119,95 +112,50 @@ export default async function BankAppPage() {
           <p className="text-[13px] md:text-sm text-ink-sub leading-relaxed">{lead}</p>
         </div>
 
-        {/* 図1: 機種ごとに、iOS 18 の線に届くか */}
-        <section className="flex flex-col gap-2">
-          <h2 className="text-lg md:text-xl font-bold">iOS 18 まで上げられる？</h2>
-          <div className={`${CARD} px-3.5 py-4`}>
-            <ul className="flex flex-col gap-4">
-              {REACH.map((g) => {
-                const step = IOS_STEPS.indexOf(g.max);
-                const ok = step >= NEED_STEP;
-                return (
-                  <li key={g.models}>
-                    <div className="flex items-baseline justify-between gap-3 mb-1.5">
-                      <span className="text-sm font-bold">{g.models}</span>
-                      <span className={`shrink-0 text-[13px] font-bold ${ok ? "text-safe" : "text-warn"}`}>{ok ? "○ 更新すれば使える" : "× 使えなくなる"}</span>
-                    </div>
-                    <div className="relative h-6 rounded bg-ground">
-                      <div className={`h-full rounded-r flex items-center justify-end pr-2 text-[11px] font-bold text-white ${ok ? "bg-brand-600" : "bg-ink-mute"}`} style={{ width: `${((step + 1) / IOS_STEPS.length) * 100}%` }}>iOS {g.max}</div>
-                      <div aria-hidden className="absolute -inset-y-1 border-l-2 border-dashed border-ink shadow-[0_0_0_1px_#fff]" style={{ left: `${(NEED_STEP / IOS_STEPS.length) * 100}%` }} />
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-            <div className="relative mt-2 h-4 text-[11px] font-bold">
-              <span className="absolute -translate-x-1/2 whitespace-nowrap" style={{ left: `${(NEED_STEP / IOS_STEPS.length) * 100}%` }}>↑ iOS 18 に届けば使える</span>
-            </div>
-          </div>
-          <p className="text-[11px] text-ink-mute">棒は、その機種に入れられるいちばん新しい iOS。</p>
-        </section>
+        <BankAppChecker banks={BANK_APPS} />
 
-        {/* 図2: 銀行ごとの開始日。行を開くと、止まるものと代わりの方法 */}
+        {/* 日付ごとの銀行。行を開くと、止まるものと代わりの方法 */}
         <section className="flex flex-col gap-2">
-          <h2 className="text-lg md:text-xl font-bold">いつから使えなくなる？</h2>
-          <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-ink-sub">
-            <span className="inline-flex items-center gap-1.5"><span aria-hidden className="w-4 h-3 rounded-sm bg-brand-200" />iOS 18 未満が対象</span>
-            <span className="inline-flex items-center gap-1.5"><span aria-hidden className="w-4 h-3 rounded-sm bg-brand-600" />iOS 18.7.7 未満が対象</span>
-          </div>
-          <div className={`${CARD} overflow-hidden`}>
-            <div aria-hidden className="grid px-3.5 py-1.5 bg-ground text-[11px] text-ink-mute" style={{ gridTemplateColumns: `repeat(${BANK_DAYS.length}, minmax(0, 1fr))` }}>
-              {BANK_DAYS.map((d) => <span key={d}>{d}</span>)}
-            </div>
-            {BANK_APPS.map((b) => (
-              <details key={b.name} className={DETAILS}>
-                <summary className={SUMMARY}>
-                  <span className="flex items-center justify-between gap-2 mb-1.5"><span className="text-[13px] font-bold">{b.name}<span className="sr-only">（iOS {b.need} 以上が必要・{b.start}）</span></span><Chevron /></span>
-                  <span aria-hidden className="grid h-6 rounded bg-ground overflow-hidden" style={{ gridTemplateColumns: `repeat(${BANK_DAYS.length}, minmax(0, 1fr))` }}>
-                    {b.bars.map((x, i) => (
-                      <span key={x.from} className={`row-start-1 flex items-center px-1.5 text-[11px] font-bold whitespace-nowrap ${x.need === "18" ? "bg-brand-200 text-brand-900" : "bg-brand-600 text-white"} ${i > 0 ? "border-l-2 border-white" : ""}`} style={{ gridColumn: `${x.from + 1} / ${(b.bars[i + 1]?.from ?? BANK_DAYS.length) + 1}` }}>{x.label}</span>
-                    ))}
-                  </span>
-                </summary>
-                <dl className="px-3.5 pb-3 grid grid-cols-[5.5rem_1fr] gap-x-2 gap-y-1 text-[12px] leading-relaxed">
-                  <dt className="text-ink-mute">いつから</dt><dd>{b.start}</dd>
-                  <dt className="text-ink-mute">止まるもの</dt><dd>{b.stop}</dd>
-                  {b.alt && <><dt className="text-ink-mute">更新できない人</dt><dd>{b.alt}</dd></>}
-                  <dt className="text-ink-mute">出典</dt><dd><a href={b.url} target="_blank" rel="noopener" className={LINK}>{b.official ? "銀行のお知らせ" : "ITmedia NEWS の記事"}</a></dd>
-                </dl>
-              </details>
-            ))}
-          </div>
-          <p className="text-[11px] text-ink-mute leading-relaxed">
-            行を押すと代わりの方法が出ます。{slash(BANK_CHECKED)}確認（{unofficial}は報道）。日程は変わることがあります。
-          </p>
-        </section>
-
-        <section className="flex flex-col gap-2">
-          <h2 className="text-lg md:text-xl font-bold">更新のしかた</h2>
-          <ol className="grid grid-cols-3 gap-2 text-center">
-            {[["1", "設定"], ["2", "一般"], ["3", "ソフトウェアアップデート"]].map(([n, t]) => (
-              <li key={n} className={`${CARD} px-1.5 py-3 flex flex-col items-center gap-1.5`}>
-                <span aria-hidden className="w-6 h-6 rounded-full bg-brand-600 text-white text-xs font-bold inline-flex items-center justify-center">{n}</span>
-                <span className="text-[13px] font-bold leading-snug">{t === "ソフトウェアアップデート" ? <><span className="inline-block">ソフトウェア</span><span className="inline-block">アップデート</span></> : t}</span>
+          <h2 className="text-lg md:text-xl font-bold">銀行ごとの開始日</h2>
+          <ol className={`${CARD} overflow-hidden`}>
+            {DAYS.map((d) => (
+              <li key={d.day} className="flex border-t border-line first:border-t-0">
+                <div className="w-[76px] shrink-0 pl-3.5 py-2.5 border-r border-line-soft leading-tight">
+                  <b className="text-lg">{d.day}</b><small className="block text-[11px] text-ink-mute">から順次</small>
+                </div>
+                <div className="flex-1 min-w-0">
+                  {d.banks.map((b) => (
+                    <details key={b.name} className={DETAILS}>
+                      <summary className={`${SUMMARY} flex items-center gap-2`}>
+                        <span className="flex-1 min-w-0 text-sm font-bold">{b.name}</span>
+                        <span className={`shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold ${b.need === "18" ? "bg-brand-50 text-brand-800" : "bg-brand-800 text-white"}`}>iOS {b.need}〜</span>
+                        <Chevron />
+                      </summary>
+                      <dl className="px-3.5 pb-3 grid grid-cols-[5rem_1fr] gap-x-2 gap-y-1 text-[12px] leading-relaxed">
+                        <dt className="text-ink-mute">いつから</dt><dd>{b.start}</dd>
+                        <dt className="text-ink-mute">止まるもの</dt><dd>{b.stop}</dd>
+                        {b.alt && <><dt className="text-ink-mute">代わり・注意</dt><dd>{b.alt}</dd></>}
+                        <dt className="text-ink-mute">出典</dt><dd><a href={b.url} target="_blank" rel="noopener" className={LINK}>{b.official ? "銀行のお知らせ" : "ITmedia NEWS の記事"}</a></dd>
+                      </dl>
+                    </details>
+                  ))}
+                </div>
               </li>
             ))}
           </ol>
+          <p className="text-[11px] text-ink-mute leading-relaxed">「iOS 18.7.7〜」は、iOS 18 でも 18.7.6 までは使えなくなります。{slash(BANK_CHECKED)}確認（{unofficial}は報道）。日程は変わることがあります。</p>
         </section>
 
-        {/* 図3: 買い替え先の相場 */}
         {rows.length > 0 && (
-          <section className="flex flex-col gap-2">
+          <section id="price" className="flex flex-col gap-2 scroll-mt-4">
             <h2 className="text-lg md:text-xl font-bold">買い替えるなら、中古でいくら？</h2>
-            <ul className={`${CARD} px-3.5 py-2`}>
+            <ul className="grid grid-cols-2 md:grid-cols-3 gap-2">
               {rows.map((r) => (
                 <li key={r.model}>
-                  <Link href={modelPagePath(r.model)} className="block py-2 group">
-                    <span className="flex items-baseline justify-between gap-3 mb-1">
-                      <span className="text-[13px] font-bold text-brand-600 group-hover:text-brand-800">{r.model}{r.s.medianStorage && <span className="ml-1.5 text-[11px] font-normal text-ink-mute">{storageLabel(r.s.medianStorage, r.model)}</span>}</span>
-                      <span className="text-sm font-bold">{yen(r.s.medianPrice ?? 0)}</span>
-                    </span>
-                    <span aria-hidden className="block h-3 rounded-r bg-brand-600" style={{ width: `${((r.s.medianPrice ?? 0) / maxPrice) * 100}%` }} />
+                  <Link href={modelPagePath(r.model)} className={`${CARD} block h-full px-3.5 py-3 hover:border-brand-200`}>
+                    <b className="block text-sm">{r.model}</b>
+                    <b className="block mt-1 text-xl text-price">{(r.s.medianPrice ?? 0).toLocaleString()}<small className="text-xs">円</small></b>
+                    <small className="block text-[11px] text-ink-mute">{r.s.medianStorage && `${storageLabel(r.s.medianStorage, r.model)}の相場・`}{r.s.count.toLocaleString()}件</small>
                   </Link>
                 </li>
               ))}
