@@ -741,6 +741,10 @@ export default async function ModelPage({ params }: Props) {
                 <Link href="/about#data" className={`${LINK} ml-1 whitespace-nowrap`}>集計の方法</Link>
               </p>
             )}
+            {/* 銀行アプリの iOS の引き上げ（12/25〜）。iOS 27 非対応の旧機種だけに出す */}
+            {isIphone && !ALL_CATALOG_MODELS.includes(model) && (
+              <Link href="/iphone/bank-app" className="text-[13px] font-bold text-brand-600 hover:underline underline-offset-4">銀行アプリが使えなくなるiPhoneはどれ？ &rarr;</Link>
+            )}
             <p className="text-[11px] md:text-xs text-ink-mute leading-relaxed">
               {updatedText && stats.lastUpdated && <>更新 <time dateTime={stats.lastUpdated.toISOString()}>{updatedText}</time> ・ </>}
               <span className="inline-block mr-1 px-1 py-px rounded border border-line font-bold">PR</span>

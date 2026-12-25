@@ -242,6 +242,7 @@ export default async function HowLongPage() {
             バッテリー交換: <a href={APPLE_REPAIR_SOURCE.battery} target="_blank" rel="noopener" className={LINK}>Apple「iPhone のバッテリー交換」</a>・
             発売年: Apple の技術仕様。中古: 大手中古ショップの販売中の在庫（{dateText}時点・1日4回取得）。<Link href="/about#data" className={LINK}>集計の方法</Link>
           </p>
+          <p className="mt-2"><Link href="/iphone/bank-app" className="font-bold text-brand-600 hover:underline underline-offset-4 text-sm">銀行アプリが使えなくなるiPhoneはどれ？ &rarr;</Link></p>
           <p className="mt-2"><Link href="/iphone" className="font-bold text-brand-600 hover:underline underline-offset-4 text-sm">中古iPhoneの相場一覧 &rarr;</Link></p>
         </section>
       </main>

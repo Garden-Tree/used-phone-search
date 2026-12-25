@@ -25,7 +25,7 @@
 - **Yahoo! 7店・Amazon**: VC（2025875）
 - **収益枠**: 回線（`ModelSimCalc`・`SimTile`・`/sim`）、買取（`/kaitori`）、`RepairOrReplace.tsx`
 - **買取価格**: ネットオフ・にこスマ週1回（`/iphone/kaitori`）。14日停止で自動除外（モバステはPHP）
-- **特集**: `/iphone/report/<月>`（1日）、`/how-long`、`/<種>/guide`、`/resale-value`、`/iphone/battery`
+- **特集**: `/iphone/report/<月>`（1日）、`/how-long`、`/<種>/guide`、`/resale-value`、`/iphone/battery`・`bank-app`
 - **YouTube**: 予約は2日後まで
 - **X**: 下書きのみAI・投稿返信は手動。URLは自分リプに。表・回答7／隣村2／日常1・18時以降（`ideas/2026-12-17-x-yebisu.md`）
 - **公開**: 横動画週3〜4・切り抜きは翌日のみ週3〜4（3択か発見の数字）。セールはショート
@@ -41,8 +41,8 @@
 | 1/4 | ゲオの年末セールの枠（`geo_sale`・12/13〜31） | クリック・A8 成果があれば A8 店のセールバッジへ（`ideas/2026-12-13-a8-sale-badge.md`） |
 | 1/3 | Dead click対策・/search枠改善（12/20）・色（12/23）・直接来た人の絞り込み修正（12/24） | Clarity Dead click率・good/warranty_pick_search 人数 |
 | 1/5 | 登録・サイト案内 各3回（12/17〜の回） | 登録率 0.12%・long_* 流入と比べる |
-| 1/7 | X の型（12/18〜・`ideas/2026-12-17-x-yebisu.md`） | 表示・フォロワー（12/17 32人）→ 記事用に有料1か月か |
-| 1/12 | /ipad title・where-to-buy（12/15）・/iphone説明文・比較3本 | Bing の Share（ipad 中古 価格 15%・どこで買う 23%） |
+| 1/7 | X の型（12/18〜） | 表示・フォロワー（12/17 32人）→ 記事用に有料1か月か |
+| 1/12 | /ipad title・where-to-buy（12/15）・/iphone説明文・比較3本・bank-app | Bing の Share（ipad 中古 価格 15%・どこで買う 23%） |
 | 12/28・1/10 | 全ハブ統一・`/pc`改修・PR整理（12/20） | ChatGPT 26/日以上・直帰率・`/pc`店クリック |
 | 1/6 | 横動画17〜18時公開・逆転フック・終盤導線（12/21〜） | 初動インプ（12時回比）・登録率・コア視聴者>0% |
 | **毎月1日** | 出典確認・相場レポート | 毎回ログ |

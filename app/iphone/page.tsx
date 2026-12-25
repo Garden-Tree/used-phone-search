@@ -193,6 +193,7 @@ export default async function IphoneIndexPage() {
         <section id="guides" className="my-8 scroll-mt-4">
           <h2 className="text-lg font-bold mb-3">ガイド・特集</h2>
           <div className="flex flex-wrap gap-2">
+            <Link href="/iphone/bank-app" className="px-3.5 min-h-10 inline-flex items-center rounded-full text-sm font-bold bg-white border border-line text-ink-sub hover:border-brand-200 hover:text-brand-800">銀行アプリが使えなくなるiPhoneはどれ？銀行ごとの開始日</Link>
             <Link href="/iphone/price-factors" className="px-3.5 min-h-10 inline-flex items-center rounded-full text-sm font-bold bg-white border border-line text-ink-sub hover:border-brand-200 hover:text-brand-800">電池・状態ランク・容量・世代で、値段はいくら違う？</Link>
             <Link href="/iphone/how-long" className="px-3.5 min-h-10 inline-flex items-center rounded-full text-sm font-bold bg-white border border-line text-ink-sub hover:border-brand-200 hover:text-brand-800">中古iPhoneはいつまで使える？iOS 27・修理・バッテリー交換を機種別に</Link>
             <Link href="/iphone/battery" className="px-3.5 min-h-10 inline-flex items-center rounded-full text-sm font-bold bg-white border border-line text-ink-sub hover:border-brand-200 hover:text-brand-800">バッテリーは交換と買い替えどっちが得？1年あたりで計算</Link>
