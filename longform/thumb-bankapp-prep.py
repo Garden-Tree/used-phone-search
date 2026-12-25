@@ -56,7 +56,7 @@ def badge(d, ok):
 
 
 def app(d, ok=None, deg=0):
-    """架空の銀行アプリのアイコン（白い角丸に紺の建物）。実在の銀行のロゴは使わない。ok を渡すと右下に ✓／×"""
+    """架空の銀行アプリのアイコン（白い角丸に紺の建物）。実在の銀行のロゴは使わない。ok=False で全体に ×、ok=True で右下に ✓"""
     n = d * 4
     pad = int(n * 0.16)
     im = Image.new("RGBA", (n + pad, n + pad))
@@ -66,18 +66,28 @@ def app(d, ok=None, deg=0):
     g.rounded_rectangle((e, e, n - e, n - e), radius=int(n * 0.19), fill="#FFFFFF")
     c = "#1B3FA8"
     f = lambda *v: tuple(int(x * n) for x in v)
-    g.polygon([f(0.5, 0.13), f(0.87, 0.35), f(0.87, 0.41), f(0.13, 0.41), f(0.13, 0.35)], fill=c)
-    for x in (0.2, 0.37, 0.54, 0.71):
-        g.rectangle(f(x, 0.45, x + 0.09, 0.69), fill=c)
-    g.rectangle(f(0.13, 0.73, 0.87, 0.81), fill=c)
+    g.polygon([f(0.5, 0.1), f(0.91, 0.32), f(0.91, 0.4), f(0.09, 0.4), f(0.09, 0.32)], fill=c)
+    for x in (0.13, 0.335, 0.545, 0.75):
+        g.rectangle(f(x, 0.445, x + 0.12, 0.71), fill=c)
+    g.rectangle(f(0.09, 0.755, 0.91, 0.86), fill=c)
     im = im.resize(((n + pad) // 4, (n + pad) // 4), Image.LANCZOS)
-    if ok is not None:
+    if ok is False:  # アイコン全体に赤い × を重ねる（白フチ・建物が見えるよう線は細め）
+        big = Image.new("RGBA", (n + pad, n + pad))
+        g = ImageDraw.Draw(big)
+        lo, hi = n * 0.07, n * 0.93
+        for w, col in ((int(n * 0.125), "#FFFFFF"), (int(n * 0.085), "#E11D1D")):
+            for q in ([(lo, lo), (hi, hi)], [(hi, lo), (lo, hi)]):
+                g.line(q, fill=col, width=w)
+                for x, y in q:
+                    g.ellipse((x - w / 2, y - w / 2, x + w / 2, y + w / 2), fill=col)
+        im.alpha_composite(big.resize(im.size, Image.LANCZOS))
+    elif ok:
         b = badge(int(d * 0.56), ok)
         im.alpha_composite(b, (im.width - b.width, im.height - b.height))
     return im.rotate(deg, Image.BICUBIC, expand=True)
 
 
 z = fit(ZUN, 1000)  # 顔だけ入るように大きく
-layer("b1", [(fit(IP8, 600, -26, 1.35), 622, 0), (app(320, False), 850, 215)], op=0.7)
-layer("b2", [(fit(IP8, 440, -26, 1.4), 690, -60), (app(230, False), 895, 45), (z, 1028 - z.width // 2, 304)], glow=(60, 40, 0), op=0.45)
-layer("b3", [(fit(IP8, 270, -26, 1.35), 905, 160), (fit(XR, 300, 6, 1.1), 1010, 415), (app(150, False), 1090, 225), (app(150, True), 1090, 450)], glow=(0, 0, 0), op=0.6)
+layer("b1", [(fit(IP8, 600, -26, 1.35), 622, 0), (app(370, False), 835, 190)], op=0.7)
+layer("b2", [(fit(IP8, 440, -26, 1.4), 690, -60), (app(255, False), 885, 35), (z, 1028 - z.width // 2, 304)], glow=(60, 40, 0), op=0.45)
+layer("b3", [(fit(IP8, 270, -26, 1.35), 905, 160), (fit(XR, 300, 6, 1.1), 1010, 415), (app(170, False), 1070, 215), (app(170, True), 1070, 440)], glow=(0, 0, 0), op=0.6)
