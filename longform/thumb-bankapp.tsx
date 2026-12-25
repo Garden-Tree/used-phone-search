@@ -1,7 +1,7 @@
 /**
  * 横動画 2026-12-27-bank-app-iphone のサムネ3案（テイスト違い A/B・12/25）。
  *   伝えること（3案共通）: 自分の iPhone で銀行アプリが使えなくなるか
- *   B1: 紺の型（iPhone 8 に ×）／B2: 黄＋ずんだもんの顔（始まる日）／B3: 赤＋8・X と XR・XS の2択カード
+ *   B1: 紺の型（iPhone 8＋架空の銀行アプリのアイコンに ×。実在の銀行のロゴは使わない）／B2: 黄＋ずんだもんの顔（始まる日）／B3: 赤＋8・X と XR・XS の2択カード
  *   実行: NODE_PATH=$(pwd -W)/node_modules npx tsx --tsconfig .claude/tsconfig.longform.json longform/thumb-bankapp.tsx
  *   写真と層は thumb-bankapp-prep.py
  */

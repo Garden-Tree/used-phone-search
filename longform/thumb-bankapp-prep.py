@@ -55,7 +55,29 @@ def badge(d, ok):
     return im.resize((d, d), Image.LANCZOS)
 
 
+def app(d, ok=None, deg=0):
+    """架空の銀行アプリのアイコン（白い角丸に紺の建物）。実在の銀行のロゴは使わない。ok を渡すと右下に ✓／×"""
+    n = d * 4
+    pad = int(n * 0.16)
+    im = Image.new("RGBA", (n + pad, n + pad))
+    g = ImageDraw.Draw(im)
+    g.rounded_rectangle((0, 0, n - 1, n - 1), radius=int(n * 0.23), fill="#1B3FA8")
+    e = int(n * 0.045)
+    g.rounded_rectangle((e, e, n - e, n - e), radius=int(n * 0.19), fill="#FFFFFF")
+    c = "#1B3FA8"
+    f = lambda *v: tuple(int(x * n) for x in v)
+    g.polygon([f(0.5, 0.13), f(0.87, 0.35), f(0.87, 0.41), f(0.13, 0.41), f(0.13, 0.35)], fill=c)
+    for x in (0.2, 0.37, 0.54, 0.71):
+        g.rectangle(f(x, 0.45, x + 0.09, 0.69), fill=c)
+    g.rectangle(f(0.13, 0.73, 0.87, 0.81), fill=c)
+    im = im.resize(((n + pad) // 4, (n + pad) // 4), Image.LANCZOS)
+    if ok is not None:
+        b = badge(int(d * 0.56), ok)
+        im.alpha_composite(b, (im.width - b.width, im.height - b.height))
+    return im.rotate(deg, Image.BICUBIC, expand=True)
+
+
 z = fit(ZUN, 1000)  # 顔だけ入るように大きく
-layer("b1", [(fit(IP8, 600, -26, 1.35), 622, 0), (badge(250, False), 905, 330)], op=0.7)
-layer("b2", [(fit(IP8, 440, -26, 1.4), 690, -60), (z, 1028 - z.width // 2, 304)], glow=(60, 40, 0), op=0.45)
-layer("b3", [(fit(IP8, 270, -26, 1.35), 905, 160), (fit(XR, 300, 6, 1.1), 1010, 415)], glow=(0, 0, 0), op=0.6)
+layer("b1", [(fit(IP8, 600, -26, 1.35), 622, 0), (app(320, False), 850, 215)], op=0.7)
+layer("b2", [(fit(IP8, 440, -26, 1.4), 690, -60), (app(230, False), 895, 45), (z, 1028 - z.width // 2, 304)], glow=(60, 40, 0), op=0.45)
+layer("b3", [(fit(IP8, 270, -26, 1.35), 905, 160), (fit(XR, 300, 6, 1.1), 1010, 415), (app(150, False), 1090, 225), (app(150, True), 1090, 450)], glow=(0, 0, 0), op=0.6)
