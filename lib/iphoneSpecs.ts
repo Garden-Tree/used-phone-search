@@ -107,3 +107,23 @@ export const SPEC_ROWS: { label: string; value: (s: IphoneSpec) => string }[] = 
   { label: "充電端子", value: (s) => s.port },
   { label: "生体認証", value: (s) => s.auth },
 ];
+
+/**
+ * 比較ページだけに足す項目（背面カメラ・SIM）。両方の機種が載っている組にだけ出す（片方だけ分からない表にしない）。
+ * 無いと「15 と 17e の違いは発売とチップだけ」に見える（12/25）。Apple の技術仕様（specId のページ）で確かめた機種だけ書く
+ */
+const COMPARE_EXTRA: Record<string, { camera: string; sim: string }> = {
+  "iPhone 17e": { camera: "48MPのみ", sim: "eSIMのみ" },
+  "iPhone 15": { camera: "48MP＋超広角", sim: "nanoSIM・eSIM" },
+  "iPhone 13": { camera: "12MP＋超広角", sim: "nanoSIM・eSIM" },
+  "iPhone SE (第3世代)": { camera: "12MPのみ", sim: "nanoSIM・eSIM" },
+};
+
+/** 比較する2機種の項目と値。SPEC_ROWS に、両方とも分かっているときだけ背面カメラと SIM を足す */
+export function compareRows(a: string, b: string, sa: IphoneSpec, sb: IphoneSpec): { label: string; va: string; vb: string }[] {
+  const rows = SPEC_ROWS.map((r) => ({ label: r.label, va: r.value(sa), vb: r.value(sb) }));
+  const ea = COMPARE_EXTRA[a];
+  const eb = COMPARE_EXTRA[b];
+  if (ea && eb) rows.push({ label: "背面カメラ", va: ea.camera, vb: eb.camera }, { label: "SIM", va: ea.sim, vb: eb.sim });
+  return rows;
+}

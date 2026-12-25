@@ -38,6 +38,10 @@ function buildPairs(): [string, string][] {
     ["iPhone SE (第2世代)", "iPhone SE (第3世代)"],
     ["iPhone SE (第3世代)", "iPhone 13 mini"],
     ["iPhone SE (第3世代)", "iPhone 16e"],
+    // 12/25: 動画（SE から・2027年の回）と同じ迷い方の3組
+    ["iPhone SE (第3世代)", "iPhone 13"],
+    ["iPhone 13", "iPhone 17e"],
+    ["iPhone 15", "iPhone 17e"],
   );
 
   // iPad（「買い替えるなら新しい方か」「Air と Pro どっち」で迷われる組）

@@ -12,7 +12,7 @@ import { getModelStats, type ModelStats, type PriceRow } from "@/lib/modelStats"
 import { SITE_NAME, SITE_URL, OG_BASE } from "@/lib/site";
 import { medianLabel, yen, storageLabel } from "@/lib/format";
 import { activeShopsFor } from "@/lib/activeShops";
-import { SPEC_ROWS, specSourceName, specUrl } from "@/lib/iphoneSpecs";
+import { compareRows, specSourceName, specUrl } from "@/lib/iphoneSpecs";
 import { compareSpecOf as specOf } from "@/lib/androidSpecs";
 import { PIXEL_INFO, jaMonth, updateUntil, updateYearsLeft } from "@/lib/pixelCatalog";
 import { GALAXY_RELEASED } from "@/lib/galaxyCatalog";
@@ -223,9 +223,8 @@ function SpecTable({ a, b }: { a: string; b: string }) {
             </tr>
           </thead>
           <tbody>
-            {SPEC_ROWS.map((r) => {
-              const va = r.value(sa);
-              const vb = r.value(sb);
+            {compareRows(a, b, sa, sb).map((r) => {
+              const { va, vb } = r;
               const diff = va !== vb ? "font-bold text-ink" : "text-ink-mute";
               return (
                 <tr key={r.label} className="border-t border-line-soft">
@@ -268,7 +267,7 @@ function DiffBox({ a, b, sa, sb }: { a: string; b: string; sa: ModelStats; sb: M
   const spa = specOf(a);
   const spb = specOf(b);
   if (!diffs || !spa || !spb) return null;
-  const same = SPEC_ROWS.filter((r) => r.value(spa) === r.value(spb)).map((r) => r.value(spa));
+  const same = compareRows(a, b, spa, spb).filter((r) => r.va === r.vb).map((r) => r.va);
   // 長い機種名は表の列で折り返すので、同じ語の頭（iPhone・Galaxy など）を2つ目から省く
   // 「iPhone 15 Plus」→「15 Plus」。残りが「(第10世代)」や数字だけになるときは縮めない（iPad の右列が「(第10世代)」だけになった。11/2）
   const short = (m: string) => {

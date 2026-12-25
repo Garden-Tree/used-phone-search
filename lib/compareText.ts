@@ -1,4 +1,4 @@
-import { SPEC_ROWS } from "@/lib/iphoneSpecs";
+import { compareRows } from "@/lib/iphoneSpecs";
 import { compareSpecOf as specOf } from "@/lib/androidSpecs";
 import { storageLabel, yen } from "@/lib/format";
 import type { Faq } from "@/lib/modelFaq";
@@ -21,7 +21,7 @@ export function specDiffs(a: string, b: string): { label: string; va: string; vb
   const sa = specOf(a);
   const sb = specOf(b);
   if (!sa || !sb) return null;
-  return SPEC_ROWS.map((r) => ({ label: r.label, va: r.value(sa), vb: r.value(sb) })).filter((r) => r.va !== r.vb);
+  return compareRows(a, b, sa, sb).filter((r) => r.va !== r.vb);
 }
 
 /** 「発売は A が 2022年、B が 2025年。チップは … それ以外（画面・充電端子）は同じです」 */
@@ -30,9 +30,9 @@ export function specDiffSentence(a: string, b: string): string {
   if (diffs === null) return "";
   const sa = specOf(a)!;
   const sb = specOf(b)!;
-  if (diffs.length === 0) return `${a} と ${b} は、発売・チップ・画面・充電端子・生体認証がすべて同じです。`;
+  if (diffs.length === 0) return `${a} と ${b} は、${compareRows(a, b, sa, sb).map((r) => r.label).join("・")}がすべて同じです。`;
   const head = diffs.map((d) => `${d.label}は ${a} が ${d.va}、${b} が ${d.vb}`).join("。") + "。";
-  const same = SPEC_ROWS.filter((r) => r.value(sa) === r.value(sb)).map((r) => r.label);
+  const same = compareRows(a, b, sa, sb).filter((r) => r.va === r.vb).map((r) => r.label);
   return same.length > 0 ? `${head}それ以外（${same.join("・")}）は同じです。` : head;
 }
 
