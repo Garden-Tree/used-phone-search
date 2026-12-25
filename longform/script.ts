@@ -24,6 +24,8 @@ export const LONG_PAUSE = 0.5;
 export function forVoice(text: string): string {
   text = text.replace(/\\n|\r?\n/g, ""); // 改行（文字の \n も）は読まない（「かうならえぬ」・12/15）
   const words: [RegExp, string | ((...a: string[]) => string)][] = [
+    // 「18.7.7」を「ジュウハッテンナナ、ナナ」・SMTB を「エスエムテラ」と読む（銀行アプリの回・12/25）
+    [/18\.7\.7/g, "ジュウハッテンナナテンナナ"], [/18\.7\.6/g, "ジュウハッテンナナテンロク"], [/SMTB/g, "エスエムティービー"],
     // Tensor を「テンソー」と読む（Pixel の回・11/6）
     [/Tensor G2/g, "テンサージーツー"], [/Tensor G3/g, "テンサージースリー"], [/Tensor G4/g, "テンサージーフォー"], [/G3/g, "ジースリー"],
     [/USB-C/g, "ユーエスビーシー"], [/MagSafe/g, "マグセーフ"], [/(\d+)Hz/g, "$1ヘルツ"], [/\bOS\b/g, "オーエス"],

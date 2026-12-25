@@ -1,0 +1,770 @@
+{
+  "date": "2026-12-25",
+  "shops": 18,
+  "source": "script.md（data-query.log・集計 2026-12-25 16:54 JST・18店）。公開の前日に取り直す",
+  "thumbnail": {
+    "lines": [
+      "銀行アプリ",
+      "使えない？"
+    ],
+    "badge": [
+      {
+        "text": "iPhone"
+      },
+      {
+        "text": "8・X以前",
+        "red": true
+      }
+    ],
+    "footer": "XRは更新でOK【2026年12月】"
+  },
+  "bgm": [
+    {
+      "from": 1,
+      "file": "longform/assets/sound/nandeshou.mp3",
+      "vol": 0.094,
+      "credit": "BGM: なんでしょう？ by KK（OpenTracks https://opentracks.com/bgm/detail/710）"
+    },
+    {
+      "from": 2,
+      "file": "longform/assets/sound/pastel-house.mp3",
+      "vol": 0.038,
+      "credit": "BGM: パステルハウス by かずち（OpenTracks）"
+    },
+    {
+      "from": 7,
+      "file": "longform/assets/sound/nichiyou-no-gogo.mp3",
+      "vol": 0.091,
+      "credit": "BGM: 日曜の午後 by KK（OpenTracks）"
+    },
+    {
+      "from": 12,
+      "file": "longform/assets/sound/morning-loop.mp3",
+      "vol": 0.046,
+      "credit": "BGM: Morning by しゃろう（OpenTracks）"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "残高がゼロになったのだ！",
+      "scene": {
+        "type": "problems",
+        "heading": "通帳アプリを開こうとしたら…",
+        "who": "iPhone 8",
+        "img": "longform/assets/irasutoya/old-smartphone.png",
+        "items": [
+          {
+            "text": "残高が見えない",
+            "cue": "残高が見えない"
+          },
+          {
+            "text": "更新のボタンが出ない",
+            "cue": "更新のボタンが出てこない"
+          },
+          {
+            "text": "振り込みができない",
+            "cue": "振り込めない"
+          }
+        ],
+        "fx": [
+          {
+            "cue": "ぼくの貯金が",
+            "off": -0.5,
+            "se": "dodon",
+            "zoom": {
+              "x": 0.06,
+              "y": 0.88,
+              "s": 2.4
+            },
+            "cut": true,
+            "shake": 0.6,
+            "overlay": "longform/assets/fx/burst-zunda.png"
+          },
+          {
+            "cue": "振り込めない",
+            "after": true,
+            "off": 0.05,
+            "se": "sad"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "お金は無事・アプリが開けないだけ",
+            "accent": "開けないだけ",
+            "cue": "アプリが開けないだけ",
+            "color": "cyan",
+            "dur": 5.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "答え：iPhoneは3つに分かれる",
+      "scene": {
+        "type": "flow",
+        "heading": "銀行アプリはどうなる？",
+        "q": "使っているのは？",
+        "keepAll": true,
+        "branches": [
+          {
+            "label": "11・SE2以降",
+            "answer": "更新だけ",
+            "sub": "買い替え不要",
+            "cue": "11以降と、SEの",
+            "say": "11以降と、SEの"
+          },
+          {
+            "label": "XS・XR",
+            "answer": "更新で使える",
+            "sub": "次に注意",
+            "cue": "今回は、更新すれば",
+            "say": "今回は、更新すれば"
+          },
+          {
+            "label": "8・X以前",
+            "answer": "使えなくなる",
+            "sub": "更新できない",
+            "cue": "8とX、それより前",
+            "say": "8とX、それより前"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "2万円で買っても使えない機種がある",
+            "accent": "使えない機種",
+            "cue": "あわてて買うのは",
+            "color": "red",
+            "dur": 5.5
+          },
+          {
+            "text": "同じ3万円でも先の長さが違う2台",
+            "accent": "先の長さが違う",
+            "cue": "同じ3万円でも、先",
+            "color": "gold",
+            "dur": 5.5
+          },
+          {
+            "text": "機種と銀行を選ぶと答えが出るページ",
+            "accent": "答えが出る",
+            "cue": "自分の機種と銀行を",
+            "color": "cyan",
+            "dur": 5.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "いつから？銀行ごとの日付",
+      "scene": {
+        "type": "table",
+        "heading": "いつから使えなくなる？",
+        "columns": [
+          "銀行",
+          "いつから",
+          "必要なiOS"
+        ],
+        "large": true,
+        "focus": true,
+        "emphasis": [
+          1
+        ],
+        "rows": [
+          {
+            "cells": [
+              "三井住友・三菱UFJ",
+              "12/23から順次",
+              "18以上"
+            ],
+            "cue": "三井住友と三菱UFJは"
+          },
+          {
+            "cells": [
+              "ドコモSMTB",
+              "12/24から順次",
+              "18.7.7以上"
+            ],
+            "cue": "24日と25日から"
+          },
+          {
+            "cells": [
+              "みずほ",
+              "12/25から",
+              "18以上"
+            ],
+            "cue": "24日と25日から"
+          },
+          {
+            "cells": [
+              "ゆうちょ・りそな・auじぶん",
+              "12/28から",
+              "18.7.7以上"
+            ],
+            "cue": "24日と25日から"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "三菱UFJは振り込みなどが先・アプリは1月中",
+            "accent": "アプリは1月中",
+            "cue": "三菱UFJは、まず",
+            "color": "cyan",
+            "dur": 5.5
+          },
+          {
+            "text": "その日に全員が止まるわけではない",
+            "accent": "全員が止まるわけではない",
+            "cue": "順次だから",
+            "color": "cyan",
+            "dur": 5.5
+          },
+          {
+            "text": "古いiOSのままだと安全に使えないから",
+            "accent": "安全に使えない",
+            "cue": "古いiOSのままだと",
+            "color": "gold",
+            "dur": 5.5
+          },
+          {
+            "text": "PayPay：18以上は「おすすめ」 停止日は未発表",
+            "accent": "停止日は未発表",
+            "cue": "18以上をおすすめしている",
+            "color": "gold",
+            "dur": 5.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "iOS 18なのに、使えない人がいる",
+      "scene": {
+        "type": "screen",
+        "heading": "設定の画面はこんなイメージ",
+        "title": "設定 → 一般",
+        "rows": [
+          {
+            "label": "情報",
+            "value": "iOSバージョン"
+          },
+          {
+            "label": "ソフトウェアアップデート",
+            "value": "更新"
+          }
+        ],
+        "points": [
+          {
+            "row": 0,
+            "text": "今の番号を見る",
+            "sub": "情報 → iOSバージョン",
+            "cue": "「情報」を開く"
+          },
+          {
+            "row": 1,
+            "text": "ここで更新",
+            "sub": "設定 → 一般",
+            "cue": "ソフトウェアアップデートを押す"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "ゆうちょ・りそな・auじぶんは 18.7.7以上",
+            "accent": "18.7.7以上",
+            "cue": "18.7.7以上が条件",
+            "color": "red",
+            "dur": 5
+          },
+          {
+            "text": "18.7.6までは使えなくなる",
+            "accent": "18.7.6まで",
+            "cue": "18.7.6までだと",
+            "color": "red",
+            "dur": 5
+          },
+          {
+            "text": "充電しながら Wi-Fiにつないで",
+            "accent": "Wi-Fi",
+            "cue": "充電しながら、Wi-Fi",
+            "color": "cyan",
+            "dur": 4.5
+          },
+          {
+            "text": "メールのリンクからは更新しない",
+            "accent": "更新しない",
+            "cue": "それは押さないで",
+            "color": "red",
+            "dur": 5.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "XRとXSは、今回は大丈夫。でも……",
+      "scene": {
+        "type": "table",
+        "heading": "大きなiOSはどこまで届いた？",
+        "columns": [
+          "機種",
+          "最後の大きなiOS",
+          "銀行アプリ"
+        ],
+        "large": true,
+        "focus": true,
+        "emphasis": [
+          1
+        ],
+        "rows": [
+          {
+            "cells": [
+              "XR・XS",
+              "iOS 18",
+              "今回は使える"
+            ],
+            "cue": "今回はね"
+          },
+          {
+            "cells": [
+              "8・X",
+              "iOS 16",
+              "使えなくなる"
+            ],
+            "cue": "iOSの16が最後"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "次に条件が上がるとXRも対象に",
+            "accent": "XRも対象",
+            "cue": "銀行が次に条件を",
+            "color": "red",
+            "dur": 5.5
+          },
+          {
+            "text": "三井住友「今後も随時引き上げる予定」",
+            "accent": "随時引き上げる予定",
+            "cue": "三井住友銀行は、これからも",
+            "color": "gold",
+            "dur": 5.5
+          },
+          {
+            "text": "iOSが止まって約3年後に今回",
+            "accent": "約3年後",
+            "cue": "その3年くらい",
+            "color": "cyan",
+            "dur": 5.5
+          },
+          {
+            "text": "次のお知らせまでに替え先を決めておく",
+            "accent": "替え先を決めておく",
+            "cue": "今すぐ替えなくても",
+            "color": "cyan",
+            "dur": 5.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "替えずに済ませる方法",
+      "scene": {
+        "type": "table",
+        "heading": "アプリの代わりは？",
+        "columns": [
+          "方法",
+          "気をつけること"
+        ],
+        "large": true,
+        "focus": true,
+        "emphasis": [
+          1
+        ],
+        "rows": [
+          {
+            "cells": [
+              "ATM・窓口",
+              "今までどおり"
+            ],
+            "cue": "ATMや窓口なら"
+          },
+          {
+            "cells": [
+              "ゆうちょダイレクト",
+              "送金の準備に約1か月"
+            ],
+            "cue": "ゆうちょなら、パソコン"
+          },
+          {
+            "cells": [
+              "三井住友のブラウザ",
+              "セーフティパスに注意"
+            ],
+            "cue": "三井住友は注意"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "書類の手続き＋トークンの申し込み",
+            "accent": "トークン",
+            "cue": "書類の手続きと",
+            "color": "cyan",
+            "dur": 5.5
+          },
+          {
+            "text": "窓口か、条件に合う別のスマホで解除",
+            "accent": "解除",
+            "cue": "窓口か、条件に合う",
+            "color": "gold",
+            "dur": 5.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "2万円で買うと損する1台",
+      "scene": {
+        "type": "lineup",
+        "style": "tab",
+        "heading": "相場が約2万円の3台",
+        "items": [
+          {
+            "title": "iPhone X",
+            "value": "19,580円",
+            "sub": "64GBの相場",
+            "tag": "iOS 16まで",
+            "cue": "約2万円の3台"
+          },
+          {
+            "title": "iPhone XR",
+            "value": "19,580円",
+            "sub": "64GBの相場",
+            "tag": "iOS 18まで",
+            "cue": "XRと、SEの"
+          },
+          {
+            "title": "SE 第2世代",
+            "value": "19,778円",
+            "sub": "64GBの相場",
+            "tag": "iOS 27に対応",
+            "cue": "SEの第2世代。全部",
+            "pick": true
+          }
+        ],
+        "callouts": [
+          {
+            "text": "Xは買っても銀行アプリが使えない",
+            "accent": "使えない",
+            "cue": "でも、Xは買っても",
+            "color": "red",
+            "dur": 5.0
+          },
+          {
+            "text": "Xの在庫は今も約170台",
+            "accent": "約170台",
+            "cue": "170台くらい",
+            "color": "red",
+            "dur": 5.0
+          },
+          {
+            "text": "XRは次に条件が上がると対象に",
+            "accent": "次に条件が上がると",
+            "cue": "使えるけど、さっき",
+            "color": "gold",
+            "dur": 5.0
+          },
+          {
+            "text": "約2万円で選ぶならSE第2世代",
+            "accent": "SE第2世代",
+            "cue": "約2万円で選ぶなら",
+            "color": "cyan",
+            "dur": 5.0
+          },
+          {
+            "text": "値段だけでは気づけない",
+            "accent": "気づけない",
+            "cue": "値段だけ見ていると",
+            "color": "gold",
+            "dur": 5.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "同じ3万円で、先の長さが違う2台",
+      "scene": {
+        "type": "table",
+        "heading": "11とSE第3世代を比べると",
+        "columns": [
+          "",
+          "iPhone 11",
+          "SE 第3世代"
+        ],
+        "large": true,
+        "focus": true,
+        "emphasis": [
+          2
+        ],
+        "rows": [
+          {
+            "cells": [
+              "値段",
+              "30,980円",
+              "31,009円"
+            ],
+            "cue": "11と、SEの第3世代",
+            "emphasis": []
+          },
+          {
+            "cells": [
+              "画面",
+              "6.1インチ",
+              "4.7インチ"
+            ],
+            "cue": "11のほうが、画面が",
+            "emphasis": [
+              1
+            ]
+          },
+          {
+            "cells": [
+              "チップ",
+              "A13（2019年）",
+              "A15（2021年）"
+            ],
+            "cue": "中のチップは、SE"
+          },
+          {
+            "cells": [
+              "電池85%〜",
+              "27%",
+              "59%"
+            ],
+            "cue": "電池も差があるよ"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "チップの古い順に新しいiOSが止まってきた",
+            "accent": "古い順",
+            "cue": "チップの古い順",
+            "color": "cyan",
+            "dur": 5.5
+          },
+          {
+            "text": "次に近いのは11とSE第2世代",
+            "accent": "11とSE第2世代",
+            "cue": "その順番でいくと",
+            "color": "red",
+            "dur": 5.5
+          },
+          {
+            "text": "大きい画面が譲れない人は11",
+            "accent": "大きい画面",
+            "cue": "大きい画面が譲れない",
+            "color": "cyan",
+            "dur": 3.6
+          },
+          {
+            "text": "視聴者の9割以上がまだ未登録！",
+            "accent": "9割以上",
+            "cue": "9割以上が",
+            "color": "gold",
+            "dur": 5.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "8の人はSEの第3世代",
+      "scene": {
+        "type": "photo",
+        "heading": "8から替えるならSE第3世代",
+        "src": "longform/2026-12-27-bank-app-iphone/img/8-hand.jpg",
+        "credit": "iPhone 8 silver — Tinh tế Photo / CC0 / Wikimedia Commons",
+        "points": [
+          {
+            "text": "大きさは8と同じ",
+            "sub": "138.4×67.3mm",
+            "cue": "高さも幅も、8と同じ"
+          },
+          {
+            "text": "ホームボタンと指紋",
+            "sub": "そのまま使える",
+            "cue": "高さも幅も、8と同じ",
+            "say": "ホームボタンも指紋も"
+          },
+          {
+            "text": "動画 13→15時間",
+            "sub": "Appleの仕様",
+            "cue": "それで動画の再生は"
+          }
+        ],
+        "images": [
+          {
+            "src": "longform/2026-12-27-bank-app-iphone/img/se3-front.jpg",
+            "credit": "iPhone SE 3rd Gen — Toad40 / CC BY-SA 4.0 / Wikimedia Commons",
+            "cue": "高さも幅も、8と同じ"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Xの人は13",
+      "scene": {
+        "type": "photo",
+        "heading": "Xから替えるなら13",
+        "src": "longform/2026-12-27-bank-app-iphone/img/13-front.jpg",
+        "credit": "iPhone 13 front — メイド理世 / CC BY-SA 4.0 / Wikimedia Commons",
+        "points": [
+          {
+            "text": "相場 50,859円",
+            "sub": "128GB",
+            "cue": "13だね。相場は"
+          },
+          {
+            "text": "マスクのまま開く",
+            "sub": "Face IDの設定で",
+            "cue": "13は、設定すれば"
+          },
+          {
+            "text": "動画 13→19時間",
+            "sub": "Appleの仕様",
+            "cue": "13は、設定すれば",
+            "say": "動画の再生も"
+          },
+          {
+            "text": "望遠はなくなる",
+            "sub": "Xにはある",
+            "cue": "Xの望遠"
+          }
+        ],
+        "images": [
+          {
+            "src": "longform/2026-12-27-bank-app-iphone/img/13-back.jpg",
+            "credit": "iPhone 13 for Tora — Tatsuo Yamashita / CC BY 2.0 / Wikimedia Commons",
+            "cue": "Xの望遠"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "買い取りの上限：8は4,500円／Xは6,500円",
+            "accent": "上限",
+            "cue": "買い取りの上限で",
+            "color": "cyan",
+            "dur": 5.5
+          },
+          {
+            "text": "今日の値段は概要欄のサイトで毎日更新",
+            "accent": "毎日更新",
+            "cue": "今日の値段は",
+            "color": "gold",
+            "dur": 5.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "古いiPhoneを、すぐ手放さないで",
+      "scene": {
+        "type": "checklist",
+        "heading": "古いほうを消すのは最後",
+        "items": [
+          {
+            "text": "機種変更のやり方を読む",
+            "sub": "銀行のサイト",
+            "checkCue": "次に、新しいほう"
+          },
+          {
+            "text": "新しいiPhoneで登録",
+            "sub": "古いほうは残したまま",
+            "checkCue": "それで、使えたら"
+          },
+          {
+            "text": "使えたら古いほうを消す",
+            "sub": "残高と振り込みを確認",
+            "checkCue": "お別れの順番"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "新しいほうで使えるまで消さない",
+            "accent": "消さない",
+            "cue": "古いほうを、先に消さない",
+            "color": "red",
+            "dur": 5.0
+          },
+          {
+            "text": "銀行アプリは手続きのやり直しがあることも",
+            "accent": "手続きのやり直し",
+            "cue": "手続きをやり直す",
+            "color": "cyan",
+            "dur": 5.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "まとめ：ぼくはこれにするのだ",
+      "scene": {
+        "type": "flow",
+        "heading": "銀行アプリのために替えるなら",
+        "q": "どれにする？",
+        "keepAll": true,
+        "branches": [
+          {
+            "label": "ホームボタン",
+            "answer": "SE3",
+            "sub": "約3.1万円",
+            "pick": true
+          },
+          {
+            "label": "約2万円",
+            "answer": "SE2",
+            "sub": "iOS 27に対応"
+          },
+          {
+            "label": "大きい画面",
+            "answer": "13",
+            "sub": "約5.1万円"
+          }
+        ],
+        "stamp": {
+          "text": "これに／決めた",
+          "cue": "SEの第3世代にする",
+          "x": 0.056,
+          "y": 0.235,
+          "size": 215
+        },
+        "callouts": [
+          {
+            "text": "11以降の人は今日のうちに更新だけ",
+            "accent": "更新だけ",
+            "cue": "11以降の人は",
+            "color": "cyan",
+            "dur": 5.5
+          },
+          {
+            "text": "使っている機種と銀行をコメントで！",
+            "accent": "コメントで！",
+            "cue": "みんなのiPhoneは",
+            "color": "gold",
+            "dur": 6
+          }
+        ]
+      }
+    },
+    {
+      "title": "次におすすめの動画",
+      "scene": {
+        "type": "endScreen",
+        "heading": "次はこちらの動画がおすすめ",
+        "videos": [
+          {
+            "id": "8wRcYh7III8",
+            "title": "iPhone XR・XS、まだ使う？"
+          },
+          {
+            "id": "h_eXaBFQM7o",
+            "title": "iPhone SEから替えると何が変わる？"
+          }
+        ]
+      }
+    }
+  ]
+}
