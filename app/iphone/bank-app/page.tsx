@@ -7,7 +7,7 @@ import { modelPagePath } from "@/lib/catalog";
 import { storageLabel, yen } from "@/lib/format";
 import { getModelStats } from "@/lib/modelStats";
 import { repairStatus } from "@/lib/appleVintage";
-import { BANK_APPS, BANK_CHECKED, BANK_NEWS_SOURCE, IOS1877_SOURCE } from "@/lib/bankApps";
+import { BANK_APPS, BANK_CHECKED, BANK_NEWS_SOURCE, IOS1877_SOURCE, OTHER_APPS } from "@/lib/bankApps";
 import { SITE_NAME, SITE_URL, OG_BASE } from "@/lib/site";
 
 // 機種ページと同じくビルドのたびに作る（1日3回）
@@ -144,6 +144,22 @@ export default async function BankAppPage() {
             ))}
           </ol>
           <p className="text-[11px] text-ink-mute leading-relaxed">「iOS 18.7.7〜」は、iOS 18 でも 18.7.6 までは使えなくなります。{slash(BANK_CHECKED)}確認（{unofficial}は報道）。日程は変わることがあります。</p>
+        </section>
+
+        <section className="flex flex-col gap-2">
+          <h2 className="text-lg md:text-xl font-bold">PayPay・楽天・証券のアプリは？</h2>
+          <ul className="grid md:grid-cols-3 gap-2">
+            {OTHER_APPS.map((x) => (
+              <li key={x.name} className={`${CARD} px-3.5 py-3`}>
+                <div className="flex items-center justify-between gap-2">
+                  <b className="text-sm">{x.name}</b>
+                  <span className="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold bg-brand-50 text-brand-800">{x.need}</span>
+                </div>
+                <b className="block mt-1.5 text-[13px]">{x.status}<span className={`ml-2 font-normal ${x.stop ? "text-warn" : "text-ink-mute"}`}>{x.stop ? "使えない" : "停止日は未発表"}</span></b>
+                <p className="mt-0.5 text-[12px] text-ink-sub leading-relaxed">{x.note}（<a href={x.url} target="_blank" rel="noopener" className={LINK}>お知らせ</a>）</p>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {rows.length > 0 && (

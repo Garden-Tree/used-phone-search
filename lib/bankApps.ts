@@ -78,3 +78,11 @@ export const BANK_APPS: BankApp[] = [
     url: "https://www.jibunbank.co.jp/announcement/important/detail/a75675532314f9d5fd73154536d3a59a075bed43ec2bd7ca76d935e919ed1344/index.html",
   },
 ];
+
+/** 銀行以外で、同じ時期に iOS の条件を上げたアプリ（公式のお知らせで確認）。stop: 止まる日が決まっているか */
+export type OtherApp = { name: string; need: string; status: string; stop: boolean; note: string; url: string };
+export const OTHER_APPS: OtherApp[] = [
+  { name: "PayPay", need: "iOS 18〜", status: "おすすめの条件", stop: false, note: "18 未満で使えなくなるかは発表されていない", url: "https://paypay.ne.jp/notice/20261222/f-01/" },
+  { name: "楽天証券", need: "iOS 18〜", status: "12/24夕方に終了", stop: true, note: "iSPEED・iSPEED 先物・iSPEED FX・iGrow の4つ", url: "https://www.rakuten-sec.co.jp/web/info/info20261224-01.html" },
+  { name: "楽天グループの各アプリ", need: "iOS 18.7.11〜", status: "更新のお願い", stop: false, note: "上げられない iPhone は使えなくなる可能性がある。ウェブサイトを案内", url: "https://ichiba.faq.rakuten.net/detail/000031258" },
+];
