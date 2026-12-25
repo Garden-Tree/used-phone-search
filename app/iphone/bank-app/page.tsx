@@ -6,7 +6,7 @@ import { modelPagePath } from "@/lib/catalog";
 import { storageLabel, yen } from "@/lib/format";
 import { getModelStats } from "@/lib/modelStats";
 import { repairStatus } from "@/lib/appleVintage";
-import { BANK_APPS, BANK_CHECKED, BANK_NEWS_SOURCE, IOS1877_SOURCE } from "@/lib/bankApps";
+import { BANK_APPS, BANK_CHECKED, BANK_DAYS, BANK_NEWS_SOURCE, IOS1877_SOURCE } from "@/lib/bankApps";
 import { SITE_NAME, SITE_URL, OG_BASE } from "@/lib/site";
 
 // 機種ページと同じくビルドのたびに作る（1日3回）
@@ -28,11 +28,19 @@ const slash = (iso: string) => iso.replace(/-0?/g, "/");
 /** 買い替え先: iOS 27 に対応する機種のうち、相場の安いほうから選びやすい6機種 */
 const CANDIDATES = ["iPhone SE (第2世代)", "iPhone SE (第3世代)", "iPhone 11", "iPhone 12", "iPhone 13", "iPhone 14"];
 
-const GROUPS = [
-  { models: "iPhone 8・8 Plus・X 以前", sub: "7・6s・SE（第1世代）なども", answer: "使えなくなる", tone: "text-warn", todo: "iOS 18 に更新できません。アプリを使うなら買い替えです" },
-  { models: "iPhone XS・XS Max・XR", sub: "", answer: "更新すれば使える", tone: "", todo: "iOS 18.7.7 以上に更新します。iOS 27 には対応していません" },
-  { models: "iPhone 11 以降・SE（第2世代）以降", sub: "", answer: "更新すれば使える", tone: "", todo: "最新の iOS に更新します。買い替えは要りません" },
+/** 図1: 機種ごとに入れられるいちばん新しい iOS。18 の線に届くかどうか */
+const IOS_STEPS = ["15", "16", "17", "18", "26", "27"];
+const NEED_STEP = IOS_STEPS.indexOf("18");
+const REACH = [
+  { models: "iPhone 7・7 Plus", max: "15" },
+  { models: "iPhone 8・8 Plus・X", max: "16" },
+  { models: "iPhone XS・XS Max・XR", max: "18" },
+  { models: "iPhone 11 以降・SE 第2世代以降", max: "27" },
 ];
+
+const DETAILS = "group border-t border-line-soft first:border-t-0";
+const SUMMARY = "min-h-11 px-3.5 py-2.5 cursor-pointer list-none [&::-webkit-details-marker]:hidden hover:bg-ground";
+const Chevron = () => <span aria-hidden className="shrink-0 text-ink-mute text-xs transition-transform group-open:rotate-180">▾</span>;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -50,7 +58,8 @@ export default async function BankAppPage() {
   const updated = stats.map((s) => s.lastUpdated).filter((d): d is Date => d !== null).sort((a, b) => b.getTime() - a.getTime())[0] ?? null;
   const dateText = (updated ?? new Date()).toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo", year: "numeric", month: "numeric", day: "numeric" });
 
-  const lead = "iOS 18 に更新できない iPhone 8・8 Plus・X 以前では、ゆうちょ・三井住友・みずほなどの銀行アプリが2026年12月下旬から順次使えなくなります。iPhone XS・XR 以降と SE（第2世代）以降は、iOS 18.7.7 以上に更新すれば使えます。";
+  const lead = "ゆうちょ・三井住友などの銀行アプリは、2026年12月下旬から順次、古い iOS の iPhone で使えなくなります。iPhone 8・X 以前は iOS 18 に更新できず使えなくなり、XS・XR 以降は iOS 18.7.7 以上に更新すれば使えます。";
+  const maxPrice = Math.max(...rows.map((r) => r.s.medianPrice ?? 0), 1);
   const priceText = rows.slice(0, 3).map((r) => `${r.model}が${yen(r.s.medianPrice ?? 0)}${r.s.medianStorage ? `（${storageLabel(r.s.medianStorage, r.model)}）` : ""}`).join("、");
   const need1877 = BANK_APPS.filter((b) => b.need === "18.7.7").map((b) => b.name).join("・");
   const unofficial = BANK_APPS.filter((b) => !b.official).map((b) => b.name).join("・");
@@ -68,6 +77,10 @@ export default async function BankAppPage() {
       q: "銀行アプリのために買い替えるなら、中古でいくら？",
       a: `iOS 27 に対応する機種の中古の相場は、${dateText}時点で${priceText}です（在庫がいちばん多い容量の中央値）。`,
     }] : []),
+    {
+      q: "買い替える前にやることは？",
+      a: "銀行のお知らせを先に読んでください。アプリで認証している口座は、解除や登録し直しが必要なことがあります。古い iPhone は、手続きが終わるまで手元に置いておくと安心です。",
+    },
     {
       q: "Android のスマホも対象？",
       a: "このページでまとめた引き上げは iPhone（iOS）の話です。Android の条件は銀行ごとに違うので、お使いの銀行のお知らせで確認してください。",
@@ -106,88 +119,113 @@ export default async function BankAppPage() {
           <p className="text-[13px] md:text-sm text-ink-sub leading-relaxed">{lead}</p>
         </div>
 
-        <section className={`${CARD} divide-y divide-line-soft`} aria-label="機種ごとの答え">
-          {GROUPS.map((g) => (
-            <div key={g.models} className="px-3.5 py-3">
-              <div className="flex items-baseline justify-between gap-3">
-                <span className="text-sm font-bold">{g.models}{g.sub && <span className="block text-[11px] font-normal text-ink-mute">{g.sub}</span>}</span>
-                <span className={`shrink-0 text-sm font-bold ${g.tone}`}>{g.answer}</span>
-              </div>
-              <p className="mt-1 text-[12px] text-ink-sub">{g.todo}</p>
+        {/* 図1: 機種ごとに、iOS 18 の線に届くか */}
+        <section className="flex flex-col gap-2">
+          <h2 className="text-lg md:text-xl font-bold">iOS 18 まで上げられる？</h2>
+          <div className={`${CARD} px-3.5 py-4`}>
+            <ul className="flex flex-col gap-4">
+              {REACH.map((g) => {
+                const step = IOS_STEPS.indexOf(g.max);
+                const ok = step >= NEED_STEP;
+                return (
+                  <li key={g.models}>
+                    <div className="flex items-baseline justify-between gap-3 mb-1.5">
+                      <span className="text-sm font-bold">{g.models}</span>
+                      <span className={`shrink-0 text-[13px] font-bold ${ok ? "text-safe" : "text-warn"}`}>{ok ? "○ 更新すれば使える" : "× 使えなくなる"}</span>
+                    </div>
+                    <div className="relative h-6 rounded bg-ground">
+                      <div className={`h-full rounded-r flex items-center justify-end pr-2 text-[11px] font-bold text-white ${ok ? "bg-brand-600" : "bg-ink-mute"}`} style={{ width: `${((step + 1) / IOS_STEPS.length) * 100}%` }}>iOS {g.max}</div>
+                      <div aria-hidden className="absolute -inset-y-1 border-l-2 border-dashed border-ink shadow-[0_0_0_1px_#fff]" style={{ left: `${(NEED_STEP / IOS_STEPS.length) * 100}%` }} />
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+            <div className="relative mt-2 h-4 text-[11px] font-bold">
+              <span className="absolute -translate-x-1/2 whitespace-nowrap" style={{ left: `${(NEED_STEP / IOS_STEPS.length) * 100}%` }}>↑ iOS 18 に届けば使える</span>
             </div>
-          ))}
+          </div>
+          <p className="text-[11px] text-ink-mute">棒は、その機種に入れられるいちばん新しい iOS。</p>
         </section>
 
+        {/* 図2: 銀行ごとの開始日。行を開くと、止まるものと代わりの方法 */}
         <section className="flex flex-col gap-2">
-          <h2 className="text-lg md:text-xl font-bold">銀行ごとの開始日と条件</h2>
-          <ul className={`${CARD} divide-y divide-line-soft`}>
+          <h2 className="text-lg md:text-xl font-bold">いつから使えなくなる？</h2>
+          <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-ink-sub">
+            <span className="inline-flex items-center gap-1.5"><span aria-hidden className="w-4 h-3 rounded-sm bg-brand-200" />iOS 18 未満が対象</span>
+            <span className="inline-flex items-center gap-1.5"><span aria-hidden className="w-4 h-3 rounded-sm bg-brand-600" />iOS 18.7.7 未満が対象</span>
+          </div>
+          <div className={`${CARD} overflow-hidden`}>
+            <div aria-hidden className="grid px-3.5 py-1.5 bg-ground text-[11px] text-ink-mute" style={{ gridTemplateColumns: `repeat(${BANK_DAYS.length}, minmax(0, 1fr))` }}>
+              {BANK_DAYS.map((d) => <span key={d}>{d}</span>)}
+            </div>
             {BANK_APPS.map((b) => (
-              <li key={b.name} className="px-3.5 py-3 text-[13px]">
-                <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="font-bold text-sm">{b.name}</h3>
-                  <span className="shrink-0 font-bold">iOS {b.need} 以上</span>
-                </div>
-                <dl className="mt-1.5 grid grid-cols-[5.5rem_1fr] gap-x-2 gap-y-1 text-[12px] leading-relaxed">
+              <details key={b.name} className={DETAILS}>
+                <summary className={SUMMARY}>
+                  <span className="flex items-center justify-between gap-2 mb-1.5"><span className="text-[13px] font-bold">{b.name}<span className="sr-only">（iOS {b.need} 以上が必要・{b.start}）</span></span><Chevron /></span>
+                  <span aria-hidden className="grid h-6 rounded bg-ground overflow-hidden" style={{ gridTemplateColumns: `repeat(${BANK_DAYS.length}, minmax(0, 1fr))` }}>
+                    {b.bars.map((x, i) => (
+                      <span key={x.from} className={`row-start-1 flex items-center px-1.5 text-[11px] font-bold whitespace-nowrap ${x.need === "18" ? "bg-brand-200 text-brand-900" : "bg-brand-600 text-white"} ${i > 0 ? "border-l-2 border-white" : ""}`} style={{ gridColumn: `${x.from + 1} / ${(b.bars[i + 1]?.from ?? BANK_DAYS.length) + 1}` }}>{x.label}</span>
+                    ))}
+                  </span>
+                </summary>
+                <dl className="px-3.5 pb-3 grid grid-cols-[5.5rem_1fr] gap-x-2 gap-y-1 text-[12px] leading-relaxed">
                   <dt className="text-ink-mute">いつから</dt><dd>{b.start}</dd>
                   <dt className="text-ink-mute">止まるもの</dt><dd>{b.stop}</dd>
                   {b.alt && <><dt className="text-ink-mute">更新できない人</dt><dd>{b.alt}</dd></>}
+                  <dt className="text-ink-mute">出典</dt><dd><a href={b.url} target="_blank" rel="noopener" className={LINK}>{b.official ? "銀行のお知らせ" : "ITmedia NEWS の記事"}</a></dd>
                 </dl>
-                <a href={b.url} target="_blank" rel="noopener" className={`${LINK} mt-1 inline-block text-[11px]`}>{b.official ? "銀行のお知らせ" : "ITmedia NEWS の記事"}</a>
-              </li>
+              </details>
             ))}
-          </ul>
+          </div>
           <p className="text-[11px] text-ink-mute leading-relaxed">
-            {slash(BANK_CHECKED)}確認。{unofficial}は報道で確認した内容です。日程や条件は変わることがあるので、手続きの前に銀行のお知らせを見てください。ここにない銀行でも、同じ引き上げが進んでいます。
+            行を押すと代わりの方法が出ます。{slash(BANK_CHECKED)}確認（{unofficial}は報道）。日程は変わることがあります。
           </p>
         </section>
 
         <section className="flex flex-col gap-2">
-          <h2 className="text-lg md:text-xl font-bold">iOS の確認と更新</h2>
-          <ol className={`${CARD} divide-y divide-line-soft text-[13px]`}>
-            <li className="px-3.5 py-2.5"><span className="font-bold">今の iOS を見る</span><span className="block text-ink-sub">「設定」→「一般」→「情報」→「iOSバージョン」</span></li>
-            <li className="px-3.5 py-2.5"><span className="font-bold">更新する</span><span className="block text-ink-sub">バックアップを取ってから「設定」→「一般」→「ソフトウェアアップデート」</span></li>
-            <li className="px-3.5 py-2.5"><span className="font-bold">買い替えるなら、先に銀行のお知らせを読む</span><span className="block text-ink-sub">アプリで認証している口座は、解除や登録し直しが必要なことがあります。古い iPhone は手続きが終わるまで手元に置いておくと安心です</span></li>
+          <h2 className="text-lg md:text-xl font-bold">更新のしかた</h2>
+          <ol className="grid grid-cols-3 gap-2 text-center">
+            {[["1", "設定"], ["2", "一般"], ["3", "ソフトウェアアップデート"]].map(([n, t]) => (
+              <li key={n} className={`${CARD} px-1.5 py-3 flex flex-col items-center gap-1.5`}>
+                <span aria-hidden className="w-6 h-6 rounded-full bg-brand-600 text-white text-xs font-bold inline-flex items-center justify-center">{n}</span>
+                <span className="text-[13px] font-bold leading-snug">{t === "ソフトウェアアップデート" ? <><span className="inline-block">ソフトウェア</span><span className="inline-block">アップデート</span></> : t}</span>
+              </li>
+            ))}
           </ol>
         </section>
 
+        {/* 図3: 買い替え先の相場 */}
         {rows.length > 0 && (
           <section className="flex flex-col gap-2">
-            <h2 className="text-lg md:text-xl font-bold">買い替えるなら、中古の相場</h2>
-            <p className="text-[13px] text-ink-sub">どれも iOS 27 に対応{allRepairable && "し、Apple の修理も受けられ"}{allRepairable ? "ます" : "しています"}。相場の安い順です。</p>
-            <div className={`${CARD} overflow-hidden`}>
-              <table className="w-full text-[13px] tabular-nums">
-                <caption className="sr-only">銀行アプリを使い続けるための買い替え先と中古の相場</caption>
-                <thead className="bg-ground text-[11px] text-ink-mute">
-                  <tr>
-                    <th scope="col" className="text-left font-normal pl-3.5 pr-2 py-2">機種</th>
-                    <th scope="col" className="text-right font-normal pl-2 pr-3.5 py-2">中古の相場</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.map((r) => (
-                    <tr key={r.model} className="border-t border-line-soft">
-                      <th scope="row" className="text-left font-normal pl-3.5 pr-2 py-2.5"><Link href={modelPagePath(r.model)} className="font-bold text-brand-600 hover:text-brand-800">{r.model}</Link></th>
-                      <td className="text-right pl-2 pr-3.5 py-2.5 whitespace-nowrap">
-                        <span className="font-bold">{yen(r.s.medianPrice ?? 0)}</span>
-                        {r.s.medianStorage && <span className="block text-[10px] text-ink-mute">{storageLabel(r.s.medianStorage, r.model)}・{r.s.count.toLocaleString()}件</span>}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="text-[11px] text-ink-mute leading-relaxed">在庫がいちばん多い容量の中央値（{dateText}時点・大手中古ショップの販売中の在庫）。<Link href="/about#data" className={LINK}>集計の方法</Link></p>
+            <h2 className="text-lg md:text-xl font-bold">買い替えるなら、中古でいくら？</h2>
+            <ul className={`${CARD} px-3.5 py-2`}>
+              {rows.map((r) => (
+                <li key={r.model}>
+                  <Link href={modelPagePath(r.model)} className="block py-2 group">
+                    <span className="flex items-baseline justify-between gap-3 mb-1">
+                      <span className="text-[13px] font-bold text-brand-600 group-hover:text-brand-800">{r.model}{r.s.medianStorage && <span className="ml-1.5 text-[11px] font-normal text-ink-mute">{storageLabel(r.s.medianStorage, r.model)}</span>}</span>
+                      <span className="text-sm font-bold">{yen(r.s.medianPrice ?? 0)}</span>
+                    </span>
+                    <span aria-hidden className="block h-3 rounded-r bg-brand-600" style={{ width: `${((r.s.medianPrice ?? 0) / maxPrice) * 100}%` }} />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="text-[11px] text-ink-mute leading-relaxed">どれも iOS 27 に対応{allRepairable && "・Apple の修理も可"}。在庫がいちばん多い容量の中央値（{dateText}時点）。<Link href="/about#data" className={LINK}>集計の方法</Link></p>
           </section>
         )}
 
-        <section className="flex flex-col gap-3">
+        <section className="flex flex-col gap-2">
           <h2 className="text-lg md:text-xl font-bold">よくある質問</h2>
-          {faqs.map((f) => (
-            <div key={f.q} className="text-sm">
-              <h3 className="font-bold"><span className="text-brand-600 mr-1">Q.</span>{f.q}</h3>
-              <p className="text-ink-sub leading-relaxed mt-1">{f.a}</p>
-            </div>
-          ))}
+          <div className={`${CARD} overflow-hidden`}>
+            {faqs.map((f) => (
+              <details key={f.q} className={DETAILS}>
+                <summary className={`${SUMMARY} flex items-center justify-between gap-3 text-[13px]`}><h3 className="font-bold">{f.q}</h3><Chevron /></summary>
+                <p className="px-3.5 pb-3 text-[13px] text-ink-sub leading-relaxed">{f.a}</p>
+              </details>
+            ))}
+          </div>
         </section>
 
         <section className="flex flex-col gap-1 text-[11px] text-ink-mute leading-relaxed">
