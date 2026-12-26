@@ -24,3 +24,5 @@ if __name__ == "__main__":
     src = unicodedata.normalize("NFC", src).rstrip("\n")
     w = weight(src)
     print(f"{w}/280", "OK" if w <= 280 else f"{w - 280} オーバー")
+    if "。" in src:
+        print(f"「。」が {src.count(chr(0x3002))} 個ある（X では使わない）")
