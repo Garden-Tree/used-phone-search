@@ -88,6 +88,8 @@ export const VIDEOS = {
   screenCrack: { id: "YUI1IPMdPN4", title: "iPhone画面修理はいくら？直す？買い替える？5機種は買い替えがオトク｜修理代と中古相場で判定【2026年12月】", minutes: 9, asOf: "2026-12-22", heading: "画面が割れたら直すか・売って買い替えるかを動画で見る" },
   // 12/23 18:00 公開（5万円前後の6台: SE3・12・13・Pixel 7a・8・AQUOS sense9 を1年あたりで比べる。/sumaho/budget/under-50000・/pixel/budget/under-50000 に。機種ページは専用回・判定の回のまま）
   under50k: { id: "n-JAkf_sLXQ", title: "予算5万円の中古スマホ、iPhoneとAndroidどっちが長く使える？6台勝ち抜き戦｜1年あたりで決着【2026年12月】", minutes: 9, asOf: "2026-12-22", heading: "5万円でiPhoneとAndroidのどっちが長く使えるかを動画で見る" },
+  // 12/25 18:00 公開（SE から替えると何が変わる？ホームボタンなしの操作・13 mini・13・15。SE3 は待つ答え。SE3 の機種ページで 11/23 の回と入れ替え。SE2 は専用回のまま）
+  seSwitch: { id: "h_eXaBFQM7o", title: "iPhone SEから替えると何が変わる？ホームボタンなしで困る3つ｜13 mini・13・15、SE2とSE3で答えは逆【2026年12月】", minutes: 9, asOf: "2026-12-24", heading: "SE から替えると何が変わるかを動画で見る" },
 } satisfies Record<string, Video>;
 
 /**
@@ -104,7 +106,7 @@ export function videoForModel(model: string): Video | null {
   if (model === "iPhone 16") return VIDEOS.iphone16Now;
   if (model === "iPhone 12") return VIDEOS.iphone12Now;
   if (model === "iPhone 15") return VIDEOS.iphone15Now;
-  if (model === "iPhone SE (第3世代)") return VIDEOS.se3Keep;
+  if (model === "iPhone SE (第3世代)") return VIDEOS.seSwitch;
   if (model === "iPhone SE (第2世代)") return VIDEOS.se2Keep;
   if (model === "iPhone XR" || model === "iPhone XS") return VIDEOS.xrxsKeep;
   if (model === "iPhone 12 Pro" || model === "iPhone 13 Pro") return VIDEOS.pro1213Keep;
