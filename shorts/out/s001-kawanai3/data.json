@@ -8,7 +8,8 @@
   "sefront": "longform/assets/commons/iphone-se3-front-red-toad40.jpg",
   "xr": "longform/assets/commons/iphonexr-coral-chinofutaba.jpg",
   "17hand": "longform/assets/commons/iphone17e-back-chinofutaba.jpg",
-  "17shop": "longform/assets/commons/iphone17e-pink-kyu3a.jpg"
+  "17shop": "longform/assets/commons/iphone17e-pink-kyu3a.jpg",
+  "battery": "shorts/out/s001-kawanai3/img/battery11.png"
  },
  "lines": [
   {
@@ -86,8 +87,44 @@
   {
    "who": "つむぎ",
    "speed": 1.35,
-   "text": "同じ3万円なら、SE3。こっちは2029年まで来そう。",
-   "sub": "同じ3万円なら\nSE3|こっちは|2029年まで\n来そう",
+   "into": 1.2,
+   "text": "しかも電池、85%以上は3割しかないし。",
+   "sub": "しかも電池|85%以上は\n3割しかないし",
+   "shot": [
+    "battery",
+    0.25,
+    0.655,
+    1.6,
+    1.68
+   ],
+   "circle": [
+    0.157,
+    0.63,
+    0.155,
+    0.034
+   ],
+   "gap": 0.1
+  },
+  {
+   "who": "ずんだもん",
+   "style": "なみだめ",
+   "speed": 1.3,
+   "text": "じゃあ、何ならいいのだ。",
+   "sub": "じゃあ\n何ならいいのだ",
+   "shot": [
+    "11",
+    0.3,
+    0.5,
+    1.15,
+    1.2
+   ],
+   "gap": 0.05
+  },
+  {
+   "who": "つむぎ",
+   "speed": 1.35,
+   "text": "同じ3万円なら、SE3。こっちは2029年まで来そうだよ。",
+   "sub": "同じ3万円なら\nSE3|こっちは|2029年まで\n来そうだよ",
    "shot": [
     "se",
     0.5,
@@ -119,8 +156,8 @@
    "who": "ずんだもん",
    "speed": 1.45,
    "into": 1.3,
-   "text": "じゃあXR！2万円なのだ！",
-   "sub": "じゃあ\nXR！|2万円\nなのだ！",
+   "text": "XRは？2万円なのだ！",
+   "sub": "XRは？|2万円\nなのだ！",
    "shot": [
     "xr",
     0.5,
@@ -197,10 +234,9 @@
     1.18
    ],
    "big": [
-    "中古 120,780円",
+    "中古の相場 120,780円",
     "新品 124,800円"
    ],
-   "note": "中古は12/28の相場（256GB）\nいちばん安い1台は110,980円",
    "gap": 0.6
   },
   {
@@ -223,8 +259,8 @@
   {
    "who": "ずんだもん",
    "speed": 1.35,
-   "text": "みんなのは何なのだ？書いてくれたら、あと何年か調べるのだ。",
-   "sub": "みんなのは\n何なのだ？|書いて\nくれたら|あと何年か\n調べるのだ",
+   "text": "みんなのは、何なのだ？",
+   "sub": "みんなのは\n何なのだ？",
    "shot": [
     "11red",
     0.5,

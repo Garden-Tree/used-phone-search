@@ -17,7 +17,7 @@ import { engineAvailable, synthesize, visemesOf } from "./voice";
 import { forVoice, type Who } from "../longform/script";
 
 type Line = {
-  who: Who; text: string; /** 字幕（改行は \n・声に合わせて切り替える所は |。1行7字くらいまで＝120px 前後の大きさ） */ sub: string;
+  who: Who; text: string; /** 字幕（改行は \n・声に合わせて切り替える所は |。1行7字くらいまで＝100px 前後の大きさ） */ sub: string;
   /** VOICEVOX のスタイル（ずんだもんだけ。ツンツン・なみだめ・ヘロヘロ・ヒソヒソ） */ style?: string;
   expr?: string; speed?: number; /** 抑揚 */ into?: number; /** 次までの間（秒） */ gap?: number;
   /** [写真, 中心x, 中心y, 始めの倍率, 終わりの倍率]（中心は 0〜1） */ shot: [string, number, number, number, number];
@@ -27,7 +27,7 @@ type Line = {
 };
 type Data = { title: string; photos: Record<string, string>; lines: Line[] };
 
-const W = 1080, H = 1920, FPS = 30, TAIL = 0.35, L = 60, CW = W - 60 - 190;
+const W = 1080, H = 1920, FPS = 30, TAIL = 0.9, L = 60, CW = W - 60 - 190;
 const [dir, mode] = process.argv.slice(2);
 if (!dir) throw new Error("使い方: talk-short.tsx <フォルダ> [stills]");
 const d: Data = JSON.parse(readFileSync(join(dir, "data.json"), "utf8"));
@@ -79,12 +79,12 @@ async function main() {
     const only = !l.sub; // 大きい文字だけの台詞は画面の真ん中に
     const n: ReactElement = (
       <div style={{ display: "flex", position: "relative", width: W, height: H }}>
-        <div style={{ display: "flex", flexDirection: "column", position: "absolute", left: L, top: only ? 760 : 300, transform: `rotate(${i % 2 ? 2 : -3}deg)` }}>
-          {big.map((s, k) => <Out key={k} t={s} size={fit(s, CW - 40, only ? 170 : 118)} fam="Dela Gothic One" color={only ? "#fff" : k === big.length - 1 && big.length > 1 ? "#FFE600" : "#fff"} edge="#111" />)}
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", position: "absolute", left: 0, width: W, top: only ? 760 : 300, transform: `rotate(${i % 2 ? 2 : -3}deg)` }}>
+          {big.map((s, k) => <Out key={k} t={s} size={fit(s, 900, only ? 170 : 124)} fam="Dela Gothic One" color={only ? "#fff" : k === big.length - 1 && big.length > 1 ? "#FFE600" : "#fff"} edge="#111" />)}
         </div>
         {l.note ? <div style={{ display: "flex", position: "absolute", left: L, top: 590, flexDirection: "column" }}>{l.note.split("\n").map((x, k) => <Out key={k} t={x} size={fit(x, CW - 20, 46)} w={5} />)}</div> : null}
-        <div style={{ display: "flex", flexDirection: "column", position: "absolute", left: L, top: sub.length > 1 ? 1020 : 1150, width: CW, alignItems: l.who === "つむぎ" ? "flex-end" : "flex-start" }}>
-          {sub.map((s, k) => <Out key={k} t={s} size={Math.min(...sub.map((x) => fit(x, CW - 20, 128)))} color={l.who === "つむぎ" ? "#FFF3B0" : "#E4FFC7"} />)}
+        <div style={{ display: "flex", flexDirection: "column", position: "absolute", left: L, top: sub.length > 1 ? 1070 : 1180, width: CW, alignItems: l.who === "つむぎ" ? "flex-end" : "flex-start" }}>
+          {sub.map((s, k) => <Out key={k} t={s} size={Math.min(...sub.map((x) => fit(x, CW - 20, 102)))} color={l.who === "つむぎ" ? "#FFF3B0" : "#E4FFC7"} />)}
         </div>
       </div>
     );
@@ -147,11 +147,11 @@ async function main() {
     // 話している人だけ
     let v = "_";
     if (u < l.dur) for (const [s, x] of l.vis) { if (s > u) break; v = "aiueo".includes(x) ? x : "_"; }
-    const f = l.face ?? 1, h = Math.round(780 * f), ct = 1320 + (l.sub ? 0 : 80);
+    const f = l.face ?? (l.who === "つむぎ" ? 1.5 : 1), h = Math.round(780 * f), ct = 1320 + (l.sub ? 0 : 80);
     const c = await chara(l, v, ct, h);
     const enter = i > 0 && lines[i - 1].who !== l.who ? Math.max(0, 1 - u / 0.12) ** 2 : 0;
     const hop = u < l.dur ? -Math.abs(Math.sin(u * (l.speed ?? 1.35) * 5)) * 10 : 0;
-    const x = l.who === "ずんだもん" ? (l.face ? 120 : 20) : 890 - c.w + 30;
+    const x = l.who === "ずんだもん" ? (l.face ? 120 : 20) : 950 - c.w;
     return sharp(bg, { raw: { width: W, height: H, channels: 3 } }).composite([
       { input: c.b, left: x, top: Math.round(ct + enter * 260 + hop) }, { input: texts[i][cuts[i].filter((x) => x <= u).length - 1], left: 0, top: 0 },
     ]).removeAlpha();
@@ -170,11 +170,11 @@ async function main() {
   const f = lines.map((l, i) => `[${i}:a]${A},acompressor=threshold=0.1:ratio=3:attack=5:release=120:makeup=2,adelay=${Math.round(l.at * 1000)}:all=1[v${i}]`);
   ses.forEach((l, i) => f.push(`[${lines.length + i}:a]${A},volume=0.4,adelay=${Math.round(l.at * 1000)}:all=1[s${i}]`));
   const off = lines.filter((l) => l.mute).map((l) => `between(t,${(l.at - 0.1).toFixed(2)},${l.end.toFixed(2)})`).join("+") || "0";
-  f.push(`[${lines.length + ses.length}:a]${A},atrim=0:${total},volume='if(${off},0,0.06)':eval=frame[b]`);
+  f.push(`[${lines.length + ses.length}:a]${A},atrim=0:${total},volume='if(${off},0,0.06)':eval=frame,afade=t=out:st=${(total - 2.5).toFixed(2)}:d=2.5[b]`);
   f.push(`${lines.map((_, i) => `[v${i}]`).join("")}${ses.map((_, i) => `[s${i}]`).join("")}[b]amix=inputs=${lines.length + ses.length + 1}:duration=longest:normalize=0,atrim=0:${total},loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]`);
   const wav = join(dir, "mix.wav");
   if (spawnSync("ffmpeg", ["-y", "-loglevel", "error", ...inputs, "-filter_complex", f.join(";"), "-map", "[a]", wav], { stdio: "inherit" }).status) throw new Error("音の合成に失敗");
-  const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", `${W}x${H}`, "-r", String(FPS), "-i", "-", "-i", wav, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "medium", "-b:v", "2100k", "-maxrate", "3500k", "-bufsize", "5000k", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", join(dir, "short.mp4")], { stdio: ["pipe", "inherit", "inherit"] });
+  const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", `${W}x${H}`, "-r", String(FPS), "-i", "-", "-i", wav, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "medium", "-b:v", "1850k", "-maxrate", "3500k", "-bufsize", "5000k", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", join(dir, "short.mp4")], { stdio: ["pipe", "inherit", "inherit"] });
   const N = Math.round(total * FPS), B = 12;
   for (let k = 0; k < N; k += B) {
     const bs = await Promise.all(Array.from({ length: Math.min(B, N - k) }, async (_, j) => (await frame((k + j) / FPS)).raw().toBuffer()));
