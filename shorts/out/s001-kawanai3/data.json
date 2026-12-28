@@ -1,0 +1,31 @@
+{
+  "title": "正直、2027年に買わないほうがいいiPhone 3台",
+  "asOf": "2026年12月28日",
+  "speed": 1.42,
+  "lines": [
+    { "who": "ずんだもん", "expr": "surprised", "card": "hook", "text": "2027年に買わないでほしいiPhone！", "sub": "" },
+    { "who": "つむぎ", "card": "a1", "text": "1台目は11。新しいiOSは、2027年ごろまでの見込みだよ。", "sub": "新しいiOSは\n2027年ごろまでの見込み" },
+    { "who": "ずんだもん", "expr": "shock", "card": "a1", "text": "あと1年もないのだ！？", "sub": "あと1年もないのだ！？" },
+    { "who": "つむぎ", "card": "a2", "text": "中古は約3.1万円。同じ値段のSE3なら、2029年ごろまで、iOSが来そう。", "sub": "同じ値段のSE3なら\n2029年ごろまで来そう" },
+    { "who": "ずんだもん", "card": "b1", "text": "2台目は、XRなのだ！", "sub": "2台目はXRなのだ！" },
+    { "who": "つむぎ", "card": "b2", "text": "最新のiOSが、もう来ないの。2万円くらいでも、もったいないよ。", "sub": "2万円くらいでも\nもったいないよ" },
+    { "who": "ずんだもん", "card": "reg", "text": "損したくない人は、チャンネル登録なのだ！", "sub": "損したくない人は\nチャンネル登録なのだ！" },
+    { "who": "つむぎ", "card": "c1", "text": "3台目は、中古の、17e。", "sub": "3台目は 中古の17e" },
+    { "who": "ずんだもん", "expr": "surprised", "card": "c1", "text": "まだ新しいのに、なぜなのだ！？", "sub": "まだ新しいのに\nなぜなのだ！？" },
+    { "who": "つむぎ", "card": "c2", "text": "新品とは、4,000円くらいしか違わないの。買うなら、新品がいいね。", "sub": "買うなら 新品がいいね" },
+    { "who": "ずんだもん", "card": "end", "text": "今の機種を書いたら、まだ使うか答えるのだ！", "sub": "まだ使うか答えるのだ！" }
+  ],
+  "cards": {
+    "hook": { "type": "hook", "lines": ["2027年に", "買わないで", "ほしいiPhone"], "phones": ["11", "xr", "17e"], "hide": 2 },
+    "a1": { "type": "phone", "no": 1, "name": "iPhone 11", "phone": "11", "label": "新しいiOS", "big": "2027年", "small": "ごろまでの見込み" },
+    "a2": { "type": "versus", "no": 1, "head": "どっちも 約3.1万円", "rows": [["iPhone 11の新しいiOS", "2027年ごろまで", 0], ["iPhone SE3の新しいiOS", "2029年ごろまで", 1]], "note": "どちらも64GB SE3は画面が小さめ" },
+    "b1": { "type": "phone", "no": 2, "name": "iPhone XR", "phone": "xr", "label": "", "big": "", "small": "" },
+    "b2": { "type": "phone", "no": 2, "name": "iPhone XR", "phone": "xr", "label": "最新のiOS", "big": "来ない", "small": "中古は約2万円" },
+    "c1": { "type": "phone", "no": 3, "name": "中古の17e", "phone": "17e", "label": "", "big": "", "small": "" },
+    "c2": { "type": "price", "no": 3, "head": "差は 約4,000円だけ", "rows": [["中古", "120,780円", 0], ["新品", "124,800円", 1]], "note": "256GB" },
+    "reg": { "type": "end", "lines": ["チャンネル", "登録"], "note": "損しない買い方を発信中" },
+    "end": { "type": "end", "lines": ["今の機種は？"], "note": "コメントで教えてね" }
+  },
+  "photos": { "11": "iphone11-purple-cut.png", "xr": "iphonexr-coral-cut.png", "17e": "iphone17e-pink-cut.png" },
+  "note": "相場は大手18店の中央値（12/28） 年数は見込み"
+}
