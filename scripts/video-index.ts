@@ -54,6 +54,12 @@ for (const d of shortDirs) {
     const clip = String(s.liveClip ?? "");
     hook = clip.startsWith("ai-") ? "AI" : clip ? "実写" : "カード";
   } catch { /* 台本なし */ }
+  // 掛け合いショート（talk-short.tsx・12/28〜）は data.json
+  try {
+    const s = JSON.parse(readFileSync(join(dir, "data.json"), "utf8"));
+    voice = "掛け合い";
+    hook = `実写「${cell(s.lines[0].text)}」`;
+  } catch { /* data.json なし */ }
   const m = metrics.get(norm(title));
   lines.push(`| ${d.slice(0, 10)} | ${theme} | ${voice} | ${hook} | ${cell(title)} | ${m?.views ?? ""} | ${m?.vvs ?? ""} | ${m?.subs ?? ""} | ${m?.id ?? ""} |`);
 }

@@ -1,6 +1,6 @@
 # shorts/（横動画と共有するモジュール）
 
-12/28 からオリジナルショートを再開（毎日1本・100本目標）。新しい回は **`shorts/talk-short.tsx`**（掛け合い・約30秒。`shorts/out/<回>/data.json` に台詞と画面を書く。秒割りは `ideas/2026-12-28-shorts.md` 16、見本は `s001-kawanai3`）で作る。**AI っぽく見せない決まりは同 18 を必ず守る**（カード・グラデーション・札は使わない、毎回同じひな型にしない）。手順: `stills` で画面 → `python longform/transcribe-check.py <フォルダ>` で読み → 書き出し。横動画の切り抜きは `longform/clip-short.tsx`。
+12/28 からオリジナルショートを再開（毎日1本・100本目標）。新しい回は **`shorts/talk-short.tsx`**（掛け合い・約30秒。`shorts/out/<回>/data.json` に台詞と画面を書く。秒割りは `ideas/2026-12-28-shorts.md` 16、見本は `2026-12-28-kawanai3`）で作る。**AI っぽく見せない決まりは同 18 を必ず守る**（カード・グラデーション・札は使わない、毎回同じひな型にしない）。手順: `stills` で画面 → `python longform/transcribe-check.py <フォルダ>` で読み → 書き出し。横動画の切り抜きは `longform/clip-short.tsx`。
 
 11/23 以前の `make-short.tsx` の回は終了。ショート専用テーマやレイアウトの旧仕様は Git 履歴を参照（コード自体は残っており動作する）。
 
