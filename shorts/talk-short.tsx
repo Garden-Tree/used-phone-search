@@ -17,7 +17,7 @@ import { engineAvailable, synthesize, visemesOf } from "./voice";
 import { forVoice, type Who } from "../longform/script";
 
 type Line = {
-  who: Who; text: string; /** 字幕（改行は \n） */ sub: string;
+  who: Who; text: string; /** 字幕（改行は \n・声に合わせて切り替える所は |。1行7字くらいまで＝120px 前後の大きさ） */ sub: string;
   /** VOICEVOX のスタイル（ずんだもんだけ。ツンツン・なみだめ・ヘロヘロ・ヒソヒソ） */ style?: string;
   expr?: string; speed?: number; /** 抑揚 */ into?: number; /** 次までの間（秒） */ gap?: number;
   /** [写真, 中心x, 中心y, 始めの倍率, 終わりの倍率]（中心は 0〜1） */ shot: [string, number, number, number, number];
@@ -73,8 +73,8 @@ async function main() {
   const all = d.lines.map((l) => l.sub + (l.big ?? []).join("") + (l.note ?? "")).join("") + "0";
   const fonts = [await font("M PLUS Rounded 1c", 900, all), await font("Dela Gothic One", 400, all)];
   // 字幕と大きい文字（台詞ごとに1枚）
-  const texts = await Promise.all(lines.map(async (l, i) => {
-    const sub = l.sub ? l.sub.split("\n") : [];
+  const texts = await Promise.all(lines.map((l, i) => Promise.all(l.sub.split("|").map(async (page) => {
+    const sub = page ? page.split("\n") : [];
     const big = l.big ?? [];
     const only = !l.sub; // 大きい文字だけの台詞は画面の真ん中に
     const n: ReactElement = (
@@ -82,14 +82,22 @@ async function main() {
         <div style={{ display: "flex", flexDirection: "column", position: "absolute", left: L, top: only ? 760 : 300, transform: `rotate(${i % 2 ? 2 : -3}deg)` }}>
           {big.map((s, k) => <Out key={k} t={s} size={fit(s, CW - 40, only ? 170 : 118)} fam="Dela Gothic One" color={only ? "#fff" : k === big.length - 1 && big.length > 1 ? "#FFE600" : "#fff"} edge="#111" />)}
         </div>
-        {l.note ? <div style={{ display: "flex", position: "absolute", left: L, top: 590 }}><Out t={l.note} size={fit(l.note, CW - 20, 32)} w={4} /></div> : null}
-        <div style={{ display: "flex", flexDirection: "column", position: "absolute", left: L, top: sub.length > 1 ? 1130 : 1180, width: CW, alignItems: l.who === "つむぎ" ? "flex-end" : "flex-start" }}>
-          {sub.map((s, k) => <Out key={k} t={s} size={Math.min(...sub.map((x) => fit(x, CW - 30, l.face ? 92 : 78)))} color={l.who === "つむぎ" ? "#FFF3B0" : "#E4FFC7"} />)}
+        {l.note ? <div style={{ display: "flex", position: "absolute", left: L, top: 590, flexDirection: "column" }}>{l.note.split("\n").map((x, k) => <Out key={k} t={x} size={fit(x, CW - 20, 46)} w={5} />)}</div> : null}
+        <div style={{ display: "flex", flexDirection: "column", position: "absolute", left: L, top: sub.length > 1 ? 1020 : 1150, width: CW, alignItems: l.who === "つむぎ" ? "flex-end" : "flex-start" }}>
+          {sub.map((s, k) => <Out key={k} t={s} size={Math.min(...sub.map((x) => fit(x, CW - 20, 128)))} color={l.who === "つむぎ" ? "#FFF3B0" : "#E4FFC7"} />)}
         </div>
       </div>
     );
     return Buffer.from(await new ImageResponse(n, { width: W, height: H, fonts }).arrayBuffer());
-  }));
+  }))));
+  // 字幕を切り替える秒: 読みの長さの目安で割り、0.35 秒以内に声の切れ目があればそこへ寄せる
+  const yomi = (x: string) => [...x.replace(/iPhone/g, "ああああ").replace(/iOS/g, "ああああああ")].reduce((a, c) => a + (/[0-9]/.test(c) ? 2 : /[一-龠]/.test(c) ? 1.9 : /[ぁ-んァ-ヶA-Za-z]/.test(c) ? 1 : 0), 0);
+  const cuts = lines.map((l) => {
+    const ps = l.sub.split("|").map(yomi), sum = ps.reduce((a, b) => a + b, 0) || 1;
+    const pauses = l.vis.filter(([s, v], k) => v === "_" && k > 0 && (l.vis[k + 1]?.[0] ?? l.dur) - s > 0.1).map(([s], _k) => s);
+    let acc = 0;
+    return ps.map((p) => { const at = (acc / sum) * l.dur; acc += p; if (!at) return 0; const near = pauses.find((x) => Math.abs(x - at) < 0.35); return near !== undefined ? near + 0.05 : at; });
+  });
 
   // 写真（カメラで撮った向きに直し、丸は写真に直接描く）
   const bases = new Map<string, { data: Buffer; w: number; h: number }>();
@@ -145,12 +153,12 @@ async function main() {
     const hop = u < l.dur ? -Math.abs(Math.sin(u * (l.speed ?? 1.35) * 5)) * 10 : 0;
     const x = l.who === "ずんだもん" ? (l.face ? 120 : 20) : 890 - c.w + 30;
     return sharp(bg, { raw: { width: W, height: H, channels: 3 } }).composite([
-      { input: c.b, left: x, top: Math.round(ct + enter * 260 + hop) }, { input: texts[i], left: 0, top: 0 },
+      { input: c.b, left: x, top: Math.round(ct + enter * 260 + hop) }, { input: texts[i][cuts[i].filter((x) => x <= u).length - 1], left: 0, top: 0 },
     ]).removeAlpha();
   };
 
   if (mode === "stills") {
-    const cells = await Promise.all(lines.map(async (l) => sharp(await (await frame(l.at + Math.min(0.6, l.dur * 0.6))).png().toBuffer()).resize(300, 533).png().toBuffer()));
+    const cells = await Promise.all(lines.flatMap((l, i) => cuts[i].map((c) => l.at + c + 0.15)).map(async (tt) => sharp(await (await frame(tt)).png().toBuffer()).resize(300, 533).png().toBuffer()));
     await sharp({ create: { width: 2100, height: Math.ceil(cells.length / 7) * 533, channels: 3, background: "#888" } }).composite(cells.map((c, i) => ({ input: c, left: (i % 7) * 300, top: Math.floor(i / 7) * 533 }))).png().toFile(join(dir, "contact.png"));
     return;
   }
