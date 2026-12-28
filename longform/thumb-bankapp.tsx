@@ -125,9 +125,32 @@ const w3 = (
   </Frame>
 );
 
+// 12/28 赤の2択（B3）と入れ替える候補（競合の当たりで多い「機種を並べて ×／✓」と「明るい地・縦の大きい文字」）
+const w4 = (
+  <Frame bg="radial-gradient(circle at 50% 60%, #2F8BFF 0%, #0B57D0 60%, #063A96 100%)">
+    <Layer name="b4" />
+    <T x={EDGE + 4} y={48}><SmoothOutline text="銀行アプリ" size={126} color={WHITE} edge={BLACK} w={9} spacing={-6} /></T>
+    <T x={EDGE + 640} y={48}><SmoothOutline text="使える？" size={126} color={YELLOW} edge={BLACK} w={9} spacing={-6} /></T>
+    {["8", "XR", "11", "SE2"].map((t, i) => (
+      <div key={t} style={{ position: "absolute", left: EDGE + i * 290, top: 476, width: 290, display: "flex", justifyContent: "center" }}>
+        <SmoothOutline text={t} size={122} color={WHITE} edge={BLACK} w={9} spacing={-4} />
+      </div>
+    ))}
+  </Frame>
+);
+const w5 = (
+  <Frame bg="linear-gradient(120deg, #FFFFFF 0%, #EAF6FF 55%, #BFE3FF 100%)">
+    <Layer name="b5" />
+    {["使", "え", "な", "い", "？"].map((t, i) => (
+      <T key={t} x={EDGE + 6} y={58 + i * 121}><SmoothOutline text={t} size={132} color={RED} edge={WHITE} w={10} shadow={SOFT} /></T>
+    ))}
+    <T x={250} y={56}><SmoothOutline text="銀行アプリ" size={126} color={BLACK} edge={WHITE} w={9} spacing={-6} shadow={SOFT} /></T>
+  </Frame>
+);
+
 (async () => {
   const fonts = await notoSansJp(readFileSync(__filename, "utf8"));
-  const plans: [string, ReactNode][] = [["B1", w1], ["B2", w2], ["B3", w3]];
+  const plans: [string, ReactNode][] = [["B1", w1], ["B2", w2], ["B3", w3], ["B4", w4], ["B5", w5]];
   const checkDir = CHECK ? ARGV[1] : "";
   if (CHECK) mkdirSync(checkDir, { recursive: true });
   for (const [name, node] of plans) {

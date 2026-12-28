@@ -92,3 +92,15 @@ z = fit(ZUN, 560)  # 顔だけ・画面の下端で切る（12/25 半分くら�
 layer("b1", [(fit(IP8, 600, -26, 1.35), 622, 0), (app(330, False), 850, 262)], op=0.7)
 layer("b2", [(fit(IP8, 600, -26, 1.4), 622, 0), (app(238, False), 740, 296), (z, 1132 - z.width // 2, 490)], glow=(60, 40, 0), op=0.45)
 layer("b3", [(fit(IP8, 270, -26, 1.35), 905, 160), (fit(XR, 300, 6, 1.1), 1010, 415), (app(135, False), 1122, 235), (app(135, True), 1122, 455)], glow=(0, 0, 0), op=0.6)
+
+# 12/28 競合の調査から: 赤の2択（B3）と入れ替える候補。B4＝機種を横に並べて ×／✓、B5＝明るい地・縦の大きい文字
+IP11 = Image.open(A / "commons" / "iphone11-purple-cut.png").convert("RGBA")
+SE2 = Image.open(A / "commons" / "iphone-se2-red-back-cut.png").convert("RGBA")
+row = [(fit(IP8, 425, -37, 1.3), False), (fit(XR, 462, 0, 1.05), True), (fit(IP11, 462, 1.5, 1.05), True), (fit(SE2, 462, 0, 1.1), True)]
+items = []
+for i, (p, ok) in enumerate(row):
+    cx = 60 + 145 + i * 290
+    items += [(p, cx - p.width // 2, 212), (badge(132, ok), cx + 20, 196)]
+layer("b4", items, glow=(255, 255, 255), op=0.5)
+z5 = fit(ZUN, 900)
+layer("b5", [(fit(IP8, 660, -26, 1.35), 65, 175), (app(268, False), 372, 436), (z5, 1010 - z5.width // 2, 170)], glow=(0, 40, 80), op=0.35)
