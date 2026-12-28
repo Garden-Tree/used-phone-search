@@ -1,31 +1,28 @@
 {
-  "title": "正直、2027年に買わないほうがいいiPhone 3台",
-  "asOf": "2026年12月28日",
-  "speed": 1.42,
-  "lines": [
-    { "who": "ずんだもん", "expr": "surprised", "card": "hook", "text": "2027年に買わないでほしいiPhone！", "sub": "" },
-    { "who": "つむぎ", "card": "a1", "text": "1台目は11。新しいiOSは、2027年ごろまでの見込みだよ。", "sub": "新しいiOSは\n2027年ごろまでの見込み" },
-    { "who": "ずんだもん", "expr": "shock", "card": "a1", "text": "あと1年もないのだ！？", "sub": "あと1年もないのだ！？" },
-    { "who": "つむぎ", "card": "a2", "text": "中古は約3.1万円。同じ値段のSE3なら、2029年ごろまで、iOSが来そう。", "sub": "同じ値段のSE3なら\n2029年ごろまで来そう" },
-    { "who": "ずんだもん", "card": "b1", "text": "2台目は、XRなのだ！", "sub": "2台目はXRなのだ！" },
-    { "who": "つむぎ", "card": "b2", "text": "最新のiOSが、もう来ないの。2万円くらいでも、もったいないよ。", "sub": "2万円くらいでも\nもったいないよ" },
-    { "who": "ずんだもん", "card": "reg", "text": "損したくない人は、チャンネル登録なのだ！", "sub": "損したくない人は\nチャンネル登録なのだ！" },
-    { "who": "つむぎ", "card": "c1", "text": "3台目は、中古の、17e。", "sub": "3台目は 中古の17e" },
-    { "who": "ずんだもん", "expr": "surprised", "card": "c1", "text": "まだ新しいのに、なぜなのだ！？", "sub": "まだ新しいのに\nなぜなのだ！？" },
-    { "who": "つむぎ", "card": "c2", "text": "新品とは、4,000円くらいしか違わないの。買うなら、新品がいいね。", "sub": "買うなら 新品がいいね" },
-    { "who": "ずんだもん", "card": "end", "text": "今の機種を書いたら、まだ使うか答えるのだ！", "sub": "まだ使うか答えるのだ！" }
-  ],
-  "cards": {
-    "hook": { "type": "hook", "lines": ["2027年に", "買わないで", "ほしいiPhone"], "phones": ["11", "xr", "17e"], "hide": 2 },
-    "a1": { "type": "phone", "no": 1, "name": "iPhone 11", "phone": "11", "label": "新しいiOS", "big": "2027年", "small": "ごろまでの見込み" },
-    "a2": { "type": "versus", "no": 1, "head": "どっちも 約3.1万円", "rows": [["iPhone 11の新しいiOS", "2027年ごろまで", 0], ["iPhone SE3の新しいiOS", "2029年ごろまで", 1]], "note": "どちらも64GB SE3は画面が小さめ" },
-    "b1": { "type": "phone", "no": 2, "name": "iPhone XR", "phone": "xr", "label": "", "big": "", "small": "" },
-    "b2": { "type": "phone", "no": 2, "name": "iPhone XR", "phone": "xr", "label": "最新のiOS", "big": "来ない", "small": "中古は約2万円" },
-    "c1": { "type": "phone", "no": 3, "name": "中古の17e", "phone": "17e", "label": "", "big": "", "small": "" },
-    "c2": { "type": "price", "no": 3, "head": "差は 約4,000円だけ", "rows": [["中古", "120,780円", 0], ["新品", "124,800円", 1]], "note": "256GB" },
-    "reg": { "type": "end", "lines": ["チャンネル", "登録"], "note": "損しない買い方を発信中" },
-    "end": { "type": "end", "lines": ["今の機種は？"], "note": "コメントで教えてね" }
+  "title": "2027年に買うのは正直やめたほうがいいiPhone、3台",
+  "photos": {
+    "11red": "longform/assets/commons/iphone11-red-ahmadkurdi44.jpg",
+    "11": "longform/assets/commons/iphone11-purple-rberchie.jpg",
+    "site": "shorts/out/s001-kawanai3/img/site11.png",
+    "se": "longform/assets/commons/iphone-se3-back-starlight-meidoriyo.jpg",
+    "sefront": "longform/assets/commons/iphone-se3-front-red-toad40.jpg",
+    "xr": "longform/assets/commons/iphonexr-coral-chinofutaba.jpg",
+    "17hand": "longform/assets/commons/iphone17e-back-chinofutaba.jpg",
+    "17shop": "longform/assets/commons/iphone17e-pink-kyu3a.jpg"
   },
-  "photos": { "11": "iphone11-purple-cut.png", "xr": "iphonexr-coral-cut.png", "17e": "iphone17e-pink-cut.png" },
-  "note": "相場は大手18店の中央値（12/28） 年数は見込み"
+  "lines": [
+    { "who": "つむぎ", "expr": "surprised", "speed": 1.35, "into": 1.25, "text": "え、iPhone 11、買うの？やめときなって。", "sub": "え、iPhone 11買うの？\nやめときなって", "shot": ["11red", 0.58, 0.45, 1.0, 1.05], "big": ["iPhone 11", "今から買う？"], "gap": 0.05 },
+    { "who": "ずんだもん", "style": "ツンツン", "speed": 1.35, "into": 1.2, "text": "なんでなのだ。3万円なのだ。", "sub": "なんでなのだ\n3万円なのだ", "shot": ["site", 0.74, 0.36, 1.25, 1.3], "circle": [0.88, 0.408, 0.2, 0.055] },
+    { "who": "つむぎ", "speed": 1.3, "text": "新しいiOS、2027年で終わりそうなんだよね。", "sub": "新しいiOS\n2027年で終わりそうなんだよね", "shot": ["11", 0.72, 0.58, 1.5, 1.6], "gap": 0.35 },
+    { "who": "ずんだもん", "style": "ヒソヒソ", "expr": "surprised", "speed": 1.05, "text": "あと、9か月？", "sub": "…あと9か月？", "shot": ["11", 0.72, 0.46, 2.6, 2.6], "face": 1.5, "gap": 0.15 },
+    { "who": "つむぎ", "speed": 1.35, "text": "同じ3万円なら、SE3。こっちは2029年まで来そう。", "sub": "同じ3万円ならSE3\nこっちは2029年まで来そう", "shot": ["se", 0.5, 0.6, 1.2, 1.28], "big": ["SE（第3世代）"], "gap": 0.02 },
+    { "who": "つむぎ", "expr": "wink", "speed": 1.4, "text": "画面、ちっちゃいけどね。", "sub": "画面 ちっちゃいけどね", "shot": ["sefront", 0.5, 0.5, 1.0, 1.06], "gap": 0.02 },
+    { "who": "ずんだもん", "speed": 1.45, "into": 1.3, "text": "じゃあXR！2万円なのだ！", "sub": "じゃあXR！\n2万円なのだ！", "shot": ["xr", 0.5, 0.45, 1.05, 1.12], "gap": 0.3 },
+    { "who": "つむぎ", "speed": 1.1, "into": 0.8, "text": "iOS、もう来てない。", "sub": "", "shot": ["xr", 0.36, 0.2, 1.7, 1.7], "big": ["iOS", "もう来てない"], "mute": true, "gap": 0.55 },
+    { "who": "ずんだもん", "style": "なみだめ", "expr": "shock", "speed": 1.1, "text": "来てないのだ。", "sub": "…来てないのだ", "shot": ["xr", 0.36, 0.17, 2.1, 2.1], "face": 1.5, "mute": true, "gap": 0.25 },
+    { "who": "ずんだもん", "style": "ツンツン", "speed": 1.45, "into": 1.3, "text": "もういいのだ、17eにするのだ！中古で12万円！", "sub": "もういいのだ 17eにするのだ！\n中古で12万円！", "shot": ["17hand", 0.48, 0.5, 1.0, 1.1], "gap": 0.02 },
+    { "who": "つむぎ", "speed": 1.3, "text": "新品と、4,000円くらいしか変わんないよ。", "sub": "新品と4,000円くらいしか\n変わんないよ", "shot": ["17shop", 0.48, 0.42, 1.1, 1.18], "big": ["中古 120,780円", "新品 124,800円"], "note": "中古は12/28の相場（256GB） いちばん安い1台は110,980円", "gap": 0.6 },
+    { "who": "ずんだもん", "style": "ヘロヘロ", "expr": "shock", "speed": 1.1, "text": "じゃあ、中古の意味は？", "sub": "じゃあ 中古の意味は？", "shot": ["17shop", 0.48, 0.3, 2.2, 2.2], "face": 1.5, "gap": 0.2 },
+    { "who": "ずんだもん", "speed": 1.35, "text": "みんなのは何なのだ？書いてくれたら、あと何年か調べるのだ。", "sub": "みんなのは何なのだ？\nあと何年か調べるのだ", "shot": ["11red", 0.5, 0.4, 1.15, 1.05] }
+  ]
 }
