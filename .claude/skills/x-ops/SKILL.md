@@ -41,3 +41,4 @@ AI エージェントによる X のブラウザ操作（投稿・返信・い�
 npx tsx scripts/x-price.ts "iPhone 15" "Pixel 8a"
 ```
 機種名は `lib/*Catalog.ts` の正式表記を使う。iOS 27 対応は iPhone 11 以降および iPhone SE（第2世代）以降。
+- **届いた返信・送信済みの確認（読むだけ）**: Yahoo!リアルタイム検索で `@used_gadelog`（届いた返信）と `id:used_gadelog`（自分の投稿・返信）を見る。個別の返信数は `api.fxtwitter.com/status/<id>`（1秒以上あける）。検索に出ない返信もある（12/28）
