@@ -28,7 +28,7 @@
 - **特集**: `/iphone/report/<月>`（1日）、`/how-long`、`/<種>/guide`、`/resale-value`、`/iphone/battery`・`bank-app`
 - **YouTube**: 予約は3日後まで
 - **X**: 下書きのみAI・投稿返信は手動。URLは自分リプに。表・回答7／隣村2／日常1・18時以降（`ideas/2026-12-17-x-yebisu.md`）
-- **公開**: 横動画週3〜4。**ショートは毎日1本・100本目標（12/28決定・「◯◯を使ってる人へ」）**`ideas/2026-12-28.md`
+- **公開**: 横動画週3〜4。**ショートは毎日1本・100本目標（12/28決定・1機種ずつ）**`ideas/2026-12-28-shorts.md`
 - **横動画**: 広いスマホ8割・ニッチ2割（iPad・店単体は月1以下）。「まだ使う？」継続・月1 BEST5。登録・案内各3回。12/21〜逆転フック後半回収・未登録9割本音・悩み名指し終了画面・複数機種10〜12分OK・17〜18時公開テスト（`longform/README.md`）
 - **掲載機種**: iPhone・iPad・Pixel・Galaxy・Mac据置・Xperia・AQUOS・OPPO・Xiaomi・Watch3社・Surface・AirPods・Galaxy Tab
 - **中古PC**: `/pc`。PC WRAP・Qualit・PC next・Be-StockはA8、他楽天
