@@ -4,7 +4,7 @@
  * <フォルダ>/data.json → short.mp4（stills は台詞ごとの見本 contact.png）。読みの確認: python longform/transcribe-check.py <フォルダ>
  * AI っぽくしない決まり（12/28 ユーザー「AI臭がすごい」・ideas/2026-12-28-shorts.md の18）:
  *   グラデーションの背景・角丸のカード・札（◯台目）・左の色線・切り抜き写真の中央置きは使わない。写真は実写をそのまま全画面で。
- *   同じ配置を2回続けない。台詞の長さと速さをそろえない（1行ごとに speed・into・style・gap を変える）。効果音は毎回つけない
+ *   同じ配置を2回続けない。台詞の長さと速さをそろえない（1行ごとに speed・into・gap を少し変える。声のスタイルは基本ノーマルで、変えるのはオチの1か所だけ）。効果音は毎回つけない
  * 文字は安全な帯（上 280・下 480・右 190）の中だけ
  */
 import { spawn, spawnSync } from "node:child_process";
@@ -25,7 +25,7 @@ type Line = {
   /** 写真の上の手書きの丸 [中心x, 中心y, 半径x, 半径y]（写真に対する 0〜1） */ circle?: [number, number, number, number];
   /** BGM を止める */ mute?: boolean; se?: string;
 };
-type Data = { title: string; photos: Record<string, string>; lines: Line[] };
+type Data = { title: string; /** 上に出し続ける題（小さめの1行） */ head?: string; photos: Record<string, string>; lines: Line[] };
 
 const W = 1080, H = 1920, FPS = 30, TAIL = 0.9, L = 60, CW = W - 60 - 190;
 const [dir, mode] = process.argv.slice(2);
@@ -70,7 +70,7 @@ async function main() {
   mkdirSync(join(dir, "voice-draft"), { recursive: true });
   writeFileSync(join(dir, "voice-draft/list.txt"), lines.map((l) => `file '${l.file.replace(/\\/g, "/")}'`).join("\n"));
 
-  const all = d.lines.map((l) => l.sub + (l.big ?? []).join("") + (l.note ?? "")).join("") + "0";
+  const all = d.lines.map((l) => l.sub + (l.big ?? []).join("") + (l.note ?? "")).join("") + (d.head ?? "") + "0";
   const fonts = [await font("M PLUS Rounded 1c", 900, all), await font("Dela Gothic One", 400, all)];
   // 字幕と大きい文字（台詞ごとに1枚）
   const texts = await Promise.all(lines.map((l, i) => Promise.all(l.sub.split("|").map(async (page) => {
@@ -79,9 +79,10 @@ async function main() {
     const only = !l.sub; // 大きい文字だけの台詞は画面の真ん中に
     const n: ReactElement = (
       <div style={{ display: "flex", position: "relative", width: W, height: H }}>
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", position: "absolute", left: 0, width: W, top: only ? 760 : 300, transform: `rotate(${i % 2 ? 2 : -3}deg)` }}>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", position: "absolute", left: 0, width: W, top: only ? 760 : d.head ? 410 : 300, transform: `rotate(${i % 2 ? 2 : -3}deg)` }}>
           {big.map((s, k) => <Out key={k} t={s} size={fit(s, 900, only ? 170 : 124)} fam="Dela Gothic One" color={only ? "#fff" : k === big.length - 1 && big.length > 1 ? "#FFE600" : "#fff"} edge="#111" />)}
         </div>
+        {d.head ? <div style={{ display: "flex", position: "absolute", left: 0, width: W, top: 272, height: 104, background: "#000", alignItems: "center", justifyContent: "center", fontFamily: "M PLUS Rounded 1c", fontSize: fit(d.head, 940, 66), color: "#fff", whiteSpace: "nowrap" }}>{d.head}</div> : null}
         {l.note ? <div style={{ display: "flex", position: "absolute", left: L, top: 590, flexDirection: "column" }}>{l.note.split("\n").map((x, k) => <Out key={k} t={x} size={fit(x, CW - 20, 46)} w={5} />)}</div> : null}
         <div style={{ display: "flex", flexDirection: "column", position: "absolute", left: L, top: sub.length > 1 ? 1070 : 1180, width: CW, alignItems: l.who === "つむぎ" ? "flex-end" : "flex-start" }}>
           {sub.map((s, k) => <Out key={k} t={s} size={Math.min(...sub.map((x) => fit(x, CW - 20, 102)))} color={l.who === "つむぎ" ? "#FFF3B0" : "#E4FFC7"} />)}
