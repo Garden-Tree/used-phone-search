@@ -271,6 +271,7 @@ function wrapLines(text: string, lineEm: number, keepNames: boolean): string[] {
   for (let i = 0; i < tokens.length - 1; i++) {
     acc += tokens[i];
     if (!/[、。！？」 ]$/.test(acc)) continue;
+    if (/」$/.test(acc) && /^[ぁ-ん]/.test(tokens[i + 1])) continue; // 「…」の後ろの助詞（を・と）を行頭に出さない（12/28）
     const a = textEm(acc.trim());
     if (a > lineEm || total - a > lineEm) continue;
     if (Math.abs(total / 2 - a) < bestGap) {
@@ -278,8 +279,34 @@ function wrapLines(text: string, lineEm: number, keepNames: boolean): string[] {
       best = i;
     }
   }
+  if (best < 0) best = phraseBreak(tokens, lineEm);
   if (best < 0) return lines.map(show);
   return [show(tokens.slice(0, best + 1).join("")), show(tokens.slice(best + 1).join(""))];
+}
+
+const WORDS = new Intl.Segmenter("ja", { granularity: "word" });
+/**
+ * 空白や句読点で切れない2行の字幕を、文節の頭で切る（12/28〜。「もらえないか／ら」「やり直／すこと」を防ぐ）。
+ * 語の切れ目で、前がひらがな・次がひらがな以外のところのうち、真ん中にいちばん近い token の番号。なければ -1
+ */
+function phraseBreak(tokens: string[], lineEm: number): number {
+  const text = tokens.join("");
+  const heads = new Set(Array.from(WORDS.segment(text), (w) => w.index));
+  const total = textEm(text);
+  let best = -1;
+  let gap = Infinity;
+  let acc = "";
+  for (let i = 0; i < tokens.length - 1; i++) {
+    acc += tokens[i];
+    if (!heads.has(acc.length) || !/[ぁ-ん 、。！？]$/.test(acc) || /^[ぁ-ん 」]/.test(tokens[i + 1])) continue;
+    const a = textEm(acc.trim());
+    if (a > lineEm || textEm(tokens.slice(i + 1).join("").trim()) > lineEm) continue;
+    if (Math.abs(total / 2 - a) < gap) {
+      gap = Math.abs(total / 2 - a);
+      best = i;
+    }
+  }
+  return best;
 }
 
 const C = {
