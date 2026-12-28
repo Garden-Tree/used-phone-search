@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import SiteHeader from "@/app/components/SiteHeader";
 import SiteFooter from "@/app/components/SiteFooter";
 import BankAppChecker from "@/app/components/BankAppChecker";
+import VideoEmbed from "@/app/components/VideoEmbed";
+import { VIDEOS } from "@/lib/videos";
 import { modelPagePath } from "@/lib/catalog";
 import { storageLabel, yen } from "@/lib/format";
 import { getModelStats } from "@/lib/modelStats";
@@ -145,6 +147,8 @@ export default async function BankAppPage() {
           </ol>
           <p className="text-[11px] text-ink-mute leading-relaxed">「iOS 18.7.7〜」は、iOS 18 でも 18.7.6 までは使えなくなります。{slash(BANK_CHECKED)}確認（{unofficial}は報道）。日程は変わることがあります。</p>
         </section>
+
+        <VideoEmbed video={VIDEOS.bankApp} heading={VIDEOS.bankApp.heading} />
 
         <section className="flex flex-col gap-2">
           <h2 className="text-lg md:text-xl font-bold">PayPay・楽天・証券のアプリは？</h2>

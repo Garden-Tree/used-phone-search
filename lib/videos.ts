@@ -90,6 +90,10 @@ export const VIDEOS = {
   under50k: { id: "n-JAkf_sLXQ", title: "予算5万円の中古スマホ、iPhoneとAndroidどっちが長く使える？6台勝ち抜き戦｜1年あたりで決着【2026年12月】", minutes: 9, asOf: "2026-12-22", heading: "5万円でiPhoneとAndroidのどっちが長く使えるかを動画で見る" },
   // 12/25 18:00 公開（SE から替えると何が変わる？ホームボタンなしの操作・13 mini・13・15。SE3 は待つ答え。SE3 の機種ページで 11/23 の回と入れ替え。SE2 は専用回のまま）
   seSwitch: { id: "h_eXaBFQM7o", title: "iPhone SEから替えると何が変わる？ホームボタンなしで困る3つ｜13 mini・13・15、SE2とSE3で答えは逆【2026年12月】", minutes: 9, asOf: "2026-12-24", heading: "SE から替えると何が変わるかを動画で見る" },
+  // 12/26 18:00 公開（待つと下がる？3か月の相場。/iphone/resale-value と 17 Pro Max に）
+  buy2027: { id: "H3PNQ5AEWAY", title: "2027年、中古iPhoneは待つと下がる？買っていい6台・急がない6台｜17 Pro Maxは3か月で2.5万円安【2026年12月】", minutes: 9, asOf: "2026-12-25", heading: "中古iPhoneは待つと下がるかを動画で見る" },
+  // 12/28 19:00 公開（銀行アプリが使えなくなる iPhone。/iphone/bank-app と 8・X に）
+  bankApp: { id: "busFbNDAlPM", title: "銀行アプリが使えなくなるiPhone、あなたのは？更新で済む機種・替える機種と、2万円で買うと損する1台【2026年12月】", minutes: 9, asOf: "2026-12-26", heading: "更新で済む機種・替える機種を動画で見る" },
 } satisfies Record<string, Video>;
 
 /**
@@ -106,6 +110,8 @@ export function videoForModel(model: string): Video | null {
   if (model === "iPhone 16") return VIDEOS.iphone16Now;
   if (model === "iPhone 12") return VIDEOS.iphone12Now;
   if (model === "iPhone 15") return VIDEOS.iphone15Now;
+  if (model === "iPhone 8" || model === "iPhone 8 Plus" || model === "iPhone X") return VIDEOS.bankApp;
+  if (model === "iPhone 17 Pro Max") return VIDEOS.buy2027;
   if (model === "iPhone SE (第3世代)") return VIDEOS.seSwitch;
   if (model === "iPhone SE (第2世代)") return VIDEOS.se2Keep;
   if (model === "iPhone XR" || model === "iPhone XS") return VIDEOS.xrxsKeep;

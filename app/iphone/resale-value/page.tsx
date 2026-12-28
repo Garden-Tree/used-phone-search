@@ -2,6 +2,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import SiteHeader from "@/app/components/SiteHeader";
 import SiteFooter from "@/app/components/SiteFooter";
+import VideoEmbed from "@/app/components/VideoEmbed";
+import { VIDEOS } from "@/lib/videos";
 import { modelPagePath } from "@/lib/catalog";
 import { storageLabel, yen } from "@/lib/format";
 import { activeShops } from "@/lib/activeShops";
@@ -196,6 +198,8 @@ export default async function ResaleValuePage() {
             </div>
           </section>
         )}
+
+        <VideoEmbed video={VIDEOS.buy2027} heading={VIDEOS.buy2027.heading} />
 
         {/* 売るなら（買取の A8。機種ページの「今のスマホを売る」と同じリンク・計測） */}
         <section className="flex flex-col gap-2">
