@@ -29,7 +29,7 @@ async function main() {
     console.log("全体", await stat({ AND: base }));
     for (const g of ["S", "A", "B", "C"]) console.log(`状態${g}`, await stat({ AND: [...base, { conditionRank: g }] }));
     console.log("電池85+", await stat({ AND: [...base, { batteryHealth: { gte: 85 } }] }), "| 電池95+", await stat({ AND: [...base, { batteryHealth: { gte: 95 } }] }));
-    if (nw) for (const card of [8000, 12000, 15000]) console.log(`新品−${card} = ${nw - card} 以下の中古`, await prisma.deviceInventory.count({ where: { AND: [...base, { price: { lte: nw - card } }] } }), "件");
+    if (nw) for (const card of [0, 8000, 12000, 16000]) console.log(`新品−${card} = ${nw - card} より安い中古`, await prisma.deviceInventory.count({ where: { AND: [...base, { price: { lt: nw - card } }] } }), "件");
   }
   await prisma.$disconnect();
 }
