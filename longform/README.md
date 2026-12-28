@@ -157,6 +157,7 @@ npx tsx longform/clip-short.tsx <dir> <開始-終了,…> "<題1>" "<題2>" <名
 ## 音声と読み上げ調整
 
 - `script.ts` が台本を章・`【画面】`・台詞へパースする（行間 0.25秒、章間 1.1秒、話速 1.15）。
+- **機種の数字は英語読み**（12/28 ユーザー決定）。`17e`・`11` などは `forVoice` が自動で直す。1けたは「iPhone 8」のように名前つきで書く。iOS の話の台詞にある数字だけの機種名は直らないので、名前つきで書く。
 - 読み間違いは `shorts/voice.ts` の `READING_FIXES` または `longform/script.ts` の `forVoice` で修正する。キャッシュ JSON の `spoken`・`kana` で確認できる。
 - **音声を生成したら毎回、文字起こしで読み上げをチェックする**: `python longform/transcribe-check.py <dir>`（Whisper small・CPU 実行）。元台詞と乖離が大きい行から順に `transcribe-check.txt`（および `.json`）へ出力されるので、認識結果と `kana` を見比べて `READING_FIXES` に追記する。
 - ユーザー辞書（`shorts/voice-dict.json`）を更新すると既存キャッシュが無効化（`stale`）されるため、動画書き出し前に `voice-draft.ts` を再実行する。VOICEVOX の基本仕様は `shorts/README.md` を参照。

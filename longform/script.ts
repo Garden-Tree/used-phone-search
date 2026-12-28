@@ -21,8 +21,21 @@ export const LONG_PAUSE = 0.5;
  * shorts の speakable が知らない語・記号を、台本のうちに読みへ直す。
  * 「7万件」「新しめ」などショートでも出る読み違いは shorts/voice.ts の READING_FIXES（speakable が合成の前に通す）
  */
+const EN_NUM: Record<string, string> = { "6": "シックス", "7": "セブン", "8": "エイト", "9": "ナイン", "10": "テン", "11": "イレブン", "12": "トゥエルブ", "13": "サーティーン", "14": "フォーティーン", "15": "フィフティーン", "16": "シックスティーン", "17": "セブンティーン", "18": "エイティーン" };
+/**
+ * 機種の数字は英語読み（12/28 ユーザー決定）。金額・台数・容量・iOS の数字は日本語のまま。
+ * 機種名だけの 11〜18 は、後ろが助詞や Pro などのときだけ直す。1けたは「iPhone 8」「Pixel 8a」のように名前つきで書いたときだけ。iOS の話をしている台詞の数字だけの 11〜18 は直さない（iOS の番号と区別できない）
+ */
+export function modelEnglish(text: string): string {
+  return text
+    .replace(/SE\s?([23])(?!\d)/g, (_m, n: string) => `エスイー${n === "2" ? "ツー" : "スリー"}`)
+    .replace(/(iPhone|Pixel) ?(\d{1,2})(?![\d.,%万円台店])(e|a)?/g, (m, b: string, n: string, e?: string) => EN_NUM[n] ? `${b} ${EN_NUM[n]}${e === "e" ? "イー" : e === "a" ? "エー" : ""}` : m)
+    .replace(/(?<![\d.,/約第年月]|iOS ?|^.*iOS.*)(1[1-8])(e(?![a-z])|(?=\s?(?:Pro|Plus|mini|Air)|[のはがをともにでなだ、。・」？！…]|って|まで|から|より|みたい|以降|$))/g, (_m, n: string, e: string) => EN_NUM[n] + (e ? "イー" : ""));
+}
+
 export function forVoice(text: string): string {
   text = text.replace(/\\n|\r?\n/g, ""); // 改行（文字の \n も）は読まない（「かうならえぬ」・12/15）
+  text = modelEnglish(text);
   const words: [RegExp, string | ((...a: string[]) => string)][] = [
     // 「18.7.7」を「ジュウハッテンナナ、ナナ」・SMTB を「エスエムテラ」と読む（銀行アプリの回・12/25）
     [/18\.7\.7/g, "ジュウハッテンナナテンナナ"], [/18\.7\.6/g, "ジュウハッテンナナテンロク"], [/SMTB/g, "エスエムティービー"],
