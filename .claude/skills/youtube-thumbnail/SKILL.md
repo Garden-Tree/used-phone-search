@@ -46,3 +46,11 @@ description: >-
 
 - 見た目の型を変えた3案を作成し、YouTube Studio の「テストと比較」に登録する。**1案目は黄**（12/28。勝者なし・判定できずのときは1案目が残る。黄は7回中5回で1位）。赤の2択は弱いので、機種を横に並べて ×／✓ などに替える（`thumb-bankapp.tsx` の `w4`）。
 - テスト結果は `ideas/YYYY-MM-DD.md` と `docs/video-metrics.tsv` に記録し、勝ったパターンを上記の表へ反映する。
+
+### チャンネルブランド検証プール（12/29〜・1/12 判定）
+
+- **主役日本語フォント（固定）**: `コーポレート・ロゴ ver3 Bold`（`CorpLogoV3`）。`longform/thumb-brand.ts` の `loadBrandThumbFonts()` で読み込む（フォント本体は gitignore 済み `longform/assets/fonts/`。Satori 対策で登録ウェイトは `400` 統一のため JSX も `fontWeight: 400`）。
+- **アクセント併用プール**: 主役1語の極太化 `源暎きわみゴ`（`GenEiKiwamiGo`）／検品ラベル `マキナス 4 Flat`（`Makinas4Flat`）／斜め手書きスタンプ `Yusei Magic`（Google Fonts）。
+- **数字フォント**: `Barlow Condensed`（`N1` 本命）／`Oswald`（`N2`）／`Anton`（`N3`）。
+- **カラー 4 案（`BRAND_PALETTES`・クリーム `C5` は除外）**: `C2`（山吹全面×藍帯・**1案目の軸**）／`C1`（オフ白方眼×藍帯×山吹・2案目）／`C4`（深藍方眼×アンバー橙）or `C7`（深藍方眼×アシッドライム）（3案目）。
+- **サイズ目安**: 主役 `166〜204px`・札 `102〜114px`。スマホ関連動画実寸 `168×94` で潰れず読めること。詳細は `ideas/2026-12-29-brand-voice-format-report.md` §7。
