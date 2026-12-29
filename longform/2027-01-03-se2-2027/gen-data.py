@@ -61,12 +61,12 @@ add('13 miniと、SE2の買い直しはどう？','13 miniと買い直し',dict(
  images=[dict(src=se2b,credit=C_SE2,cue='電池のいい別のSE2')],
  callouts=[co('広い画面にお金を出したい人向け','広い画面','画面の広さにお金を','cyan',4.5),co('SE2 電池85%以上 10台に4台未満','4台未満','85%以上ある在庫は、10台','red'),co('今のSE2に新しい電池 データ移行なし','データ移行なし','データを移す手間')]))
 add('お正月のうちにやること3つ','今日やること3つ',dict(type='checklist',heading='お正月のうちにやること',items=[
- dict(text='電池の最大容量を見る',sub='設定 → バッテリー',cue='まず、設定のバッテリー',checkCue='ぼくの使いすぎ'),dict(text='今の買取額を見る',sub='概要欄のサイト・毎週更新',cue='2つ目は、いま売れる',checkCue='3つ目は？'),dict(text='いつまで使うか決める',sub='今年まで・あと2年',cue='いつまで使うかを決める',checkCue='それが決まれば')],
+ dict(text='電池の最大容量を見る',sub='設定 → バッテリー',cue='まず、設定のバッテリー',checkCue='ぼくの使いすぎ'),dict(text='今の買取額を見る',sub='概要欄のサイト・毎週更新',cue='2つ目は、いま売れる',checkCue='3つ目は？'),dict(text='いつまで使うか決める',sub='今年・あと2年・もっと長く',cue='いつまで使うかを決める',checkCue='それが決まれば')],
  callouts=[co('ずんだもんのSE2 76%','76%','ぼくのは、76%','red')]))
 add('まとめ：ぼくはこれにするのだ','まとめ',dict(type='flow',heading='iPhone SE2、2027年も使う？',q='いつまで使う？',keepAll=True,branches=[
- dict(B[0],sub='電池代をかけない'),dict(B[1],sub='1年 6,000円',pick=True),dict(B[2],sub='1年 約8,900円')],
- stamp=dict(text='これに／決めた',cue='だから、電池を替えるのだ',x=0.581,y=0.33,size=174),
- callouts=[co('電池交換は3月までに','3月まで','3月までに替えて'),co('いつまで使う？ 電池は何%？ コメントで','コメントで','みんなは今のiPhone','gold',6.0)]))
+ dict(B[0],sub='電池代をかけない'),dict(B[1],sub='1年 6,000円'),dict(B[2],sub='1年 約8,900円',pick=True)],
+ stamp=dict(text='これに／決めた',cue='だから、SE第3世代にするのだ',x=0.862,y=0.33,size=174),
+ callouts=[co('SE3 2029年秋ごろまでの見込み','2029年秋ごろ','2029年の秋ごろまで使えて'),co('買うなら 電池85%以上','85%以上','買うときは、電池が','gold'),co('SE2とSE3 見た目はほとんど同じ','ほとんど同じ','でも、見た目はほとんど','cyan',4.5),co('電池交換は3月までに','3月まで','あと2年使う人は、3月'),co('いつまで使う？ 電池は何%？ コメントで','コメントで','みんなは今のiPhone','gold',6.0)]))
 add('次におすすめの動画',None,dict(type='endScreen',heading='次はこちらの動画がおすすめ',videos=[dict(id='h_eXaBFQM7o',title='iPhone SEから替えると何が変わる？'),dict(id='busFbNDAlPM',title='iPhone 8・X、銀行アプリが使えなくなる？')]))
 json.dump(dict(date='2026-12-29',shops=18,showNextHud=True,source='script.md（data-query.log・集計 2026-12-29 16:22 JST・18店）。公開の前日に取り直す',
  thumbnail=dict(lines=['iPhone SE2','2027年も使う？'],badge=[dict(text='電池交換'),dict(text='1.2万円',red=True)],footer='【2027年1月】'),bgm=bgm,chapters=ch),open(f'{D}/data.json','w',encoding='utf8',newline='\n'),ensure_ascii=False,indent=2)

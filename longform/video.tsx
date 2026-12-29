@@ -650,19 +650,24 @@ async function audio(dir: string, tl: Timeline, work: string) {
 }
 
 /**
- * チャンネル登録のお願いの台詞（終了画面の章を除いて、最初に「チャンネル登録」を言う台詞）に、グリーンバックの動きを全画面で重ねる（11/23）。
+ * チャンネル登録のお願いの台詞（subscribeTimes）に、グリーンバックの動きを全画面で重ねる（11/23）。
  * 素材: みりんの動画素材「チャンネル登録01」（商用・YouTube の収益化可・表記は任意）に、効果音ラボ「クリック」（商用可・表記不要）を
  * クリックの3か所（2.05・3.05・4.25 秒）に重ねたもの。音も本編の音に足す
  */
 const SUBSCRIBE_GB = "longform/assets/gb/subscribe-jp-like-bell-green-1080-miirriin01-click.mp4";
 const SUBSCRIBE_SEC = 8;
-/** 登録のお願いの台詞ごとに（章ごとに最初の1回・終了画面の章は除く。12/17〜 毎回ボタンを出す） */
+/**
+ * 「チャンネル登録」「登録ボタン」と言う台詞ごとに毎回（12/29〜・ユーザー。前は章ごとに1回）。前のカットインが出ている8秒の間は重ねない。
+ * 終了画面の章は除く（YouTube の登録ボタンと動画の枠に重なる）
+ */
 function subscribeTimes(tl: Timeline): number[] {
   const out: number[] = [];
   for (const ch of tl.chapters) {
     if (ch.scene.type === "endScreen") continue;
-    const l = ch.lines.find((x) => /チャンネル登録|チャンネル、.*登録していない|登録はタダ/.test(x.text));
-    if (l && (out.length === 0 || l.start - out[out.length - 1] >= SUBSCRIBE_SEC)) out.push(l.start);
+    for (const l of ch.lines) {
+      if (!/チャンネル登録|登録ボタン|チャンネル、.*登録していない|登録はタダ/.test(l.text)) continue;
+      if (out.length === 0 || l.start - out[out.length - 1] >= SUBSCRIBE_SEC) out.push(l.start);
+    }
   }
   return out;
 }
