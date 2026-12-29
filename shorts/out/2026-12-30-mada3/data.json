@@ -1,0 +1,251 @@
+{
+ "title": "正直まだ買い替えなくていいiPhone、3台",
+ "head": "まだ買い替えなくていいiPhone",
+ "photos": {
+  "13": "longform/assets/commons/iphone13-tora.jpg",
+  "13f": "longform/assets/commons/iphone13-front-meidoriyo.jpg",
+  "13s": "longform/assets/commons/iphone13-white-chinofutaba.jpg",
+  "site": "shorts/out/2026-12-30-mada3/img/site14.png",
+  "se": "longform/assets/commons/iphone-se3-back-starlight-meidoriyo.jpg",
+  "sef": "longform/assets/commons/iphone-se3-front-red-toad40.jpg",
+  "14": "longform/assets/commons/iphone14-blue-back-hand-kkpcw.jpg",
+  "11": "longform/assets/commons/iphone11-purple-rberchie.jpg"
+ },
+ "lines": [
+  {
+   "who": "ずんだもん",
+   "speed": 1.38,
+   "into": 1.3,
+   "text": "つむぎの13、もう古いのだ。買い替えるのだ！",
+   "sub": "つむぎの13\nもう古いのだ|買い替える\nのだ！",
+   "shot": [
+    "13s",
+    0.45,
+    0.42,
+    1.0,
+    1.08
+   ],
+   "big": [
+    "iPhone 13",
+    "もう古い？"
+   ],
+   "gap": 0.1
+  },
+  {
+   "who": "つむぎ",
+   "speed": 1.2,
+   "into": 1.2,
+   "text": "え、新しいiOS、2029年まで来そうだよ？",
+   "sub": "え、新しいiOS|2029年まで\n来そうだよ？",
+   "shot": [
+    "13f",
+    0.5,
+    0.42,
+    1.05,
+    1.12
+   ],
+   "gap": 0.2
+  },
+  {
+   "who": "ずんだもん",
+   "speed": 1.4,
+   "into": 1.3,
+   "expr": "surprised",
+   "text": "で、でも、電池がへろへろなのだ！",
+   "sub": "で、でも\n電池が|へろへろ\nなのだ！",
+   "shot": [
+    "13",
+    0.45,
+    0.45,
+    1.0,
+    1.06
+   ],
+   "gap": 0.05
+  },
+  {
+   "who": "つむぎ",
+   "speed": 1.2,
+   "into": 1.2,
+   "text": "交換すれば、1万6千円くらい。",
+   "sub": "交換すれば\nいいよ",
+   "shot": [
+    "13s",
+    0.42,
+    0.3,
+    1.55,
+    1.63
+   ],
+   "big": [
+    "電池交換",
+    "15,600円"
+   ],
+   "bigFx": "slam",
+   "gap": 0.05
+  },
+  {
+   "who": "つむぎ",
+   "speed": 1.2,
+   "into": 1.2,
+   "text": "中古の14にしたら、6万4千円だよ？",
+   "sub": "中古の14は\n6万4千円だよ？",
+   "shot": [
+    "site",
+    0.8,
+    0.33,
+    1.35,
+    1.4
+   ],
+   "gap": 0.3,
+   "circle": [
+    0.857,
+    0.306,
+    0.17,
+    0.026
+   ]
+  },
+  {
+   "who": "ずんだもん",
+   "speed": 1.4,
+   "into": 1.3,
+   "text": "じゃあSE3は！見た目が古いのだ！",
+   "sub": "じゃあSE3は！|見た目が\n古いのだ！",
+   "shot": [
+    "sef",
+    0.5,
+    0.5,
+    1.0,
+    1.05
+   ],
+   "gap": 0.1
+  },
+  {
+   "who": "つむぎ",
+   "speed": 1.2,
+   "into": 1.2,
+   "text": "チップ、13と同じだよ。",
+   "sub": "チップは\n13と同じだよ",
+   "shot": [
+    "se",
+    0.5,
+    0.45,
+    1.15,
+    1.22
+   ],
+   "gap": 0.35
+  },
+  {
+   "who": "ずんだもん",
+   "speed": 0.98,
+   "into": 1.4,
+   "expr": "shock",
+   "face": 1.5,
+   "text": "この見た目で？",
+   "sub": "…この見た目で？",
+   "shot": [
+    "sef",
+    0.52,
+    0.75,
+    2.1,
+    2.1
+   ],
+   "mute": true,
+   "gap": 0.25
+  },
+  {
+   "who": "ずんだもん",
+   "speed": 1.25,
+   "into": 1.3,
+   "text": "なら、iPhone 14は！",
+   "sub": "なら14は！",
+   "shot": [
+    "14",
+    0.5,
+    0.4,
+    1.0,
+    1.05
+   ],
+   "gap": 0.05
+  },
+  {
+   "who": "つむぎ",
+   "speed": 1.2,
+   "into": 1.2,
+   "expr": "wink",
+   "text": "それも同じチップ。まだ使えるよ。",
+   "sub": "それも\n同じチップ|まだ使えるよ",
+   "shot": [
+    "14",
+    0.45,
+    0.25,
+    1.5,
+    1.58
+   ],
+   "gap": 0.1
+  },
+  {
+   "who": "つむぎ",
+   "speed": 1.2,
+   "into": 1.2,
+   "text": "そろそろなのは、11のほうかな。",
+   "sub": "そろそろなのは\n11のほうかな",
+   "shot": [
+    "11",
+    0.72,
+    0.45,
+    1.2,
+    1.28
+   ],
+   "gap": 0.3
+  },
+  {
+   "who": "つむぎ",
+   "speed": 1.12,
+   "into": 1.25,
+   "text": "ていうか、なんでそんなに、替えさせたいの？",
+   "sub": "ていうか|なんで\n替えさせたいの？",
+   "shot": [
+    "13f",
+    0.5,
+    0.35,
+    1.0,
+    1.1
+   ],
+   "gap": 0.55
+  },
+  {
+   "who": "ずんだもん",
+   "speed": 0.95,
+   "into": 1.35,
+   "style": "なみだめ",
+   "expr": "shock",
+   "face": 1.5,
+   "text": "おさがり、ほしいのだ。",
+   "sub": "…おさがり\nほしいのだ",
+   "shot": [
+    "13",
+    0.7,
+    0.35,
+    2.0,
+    2.0
+   ],
+   "mute": true,
+   "gap": 0.4
+  },
+  {
+   "who": "つむぎ",
+   "speed": 1.08,
+   "into": 1.25,
+   "expr": "wink",
+   "text": "じゃあ、2029年まで待ってね。",
+   "sub": "2029年まで\n待ってね",
+   "shot": [
+    "13s",
+    0.42,
+    0.45,
+    1.15,
+    1.22
+   ],
+   "gap": 0
+  }
+ ]
+}

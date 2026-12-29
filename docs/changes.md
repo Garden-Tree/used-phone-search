@@ -405,3 +405,4 @@
 - 12/29 X引用元チェーン（@keito_fukugyo 4投稿・48項目）のショート適用整理と12月後半YouTube競合調査（タコ下取り最新・おくつ・セミガジェ・まさもば・小規模ブレイク組・ずんだもんショート空白）を実施し、1月前半の横6案・ショート3〜9本目案を ideas/2026-12-29-video-ideas.md と docs/video-competitors.md に記録
 - 12/29 shorts/talk-short.tsx に X「48選」の本命演出を追加実装（すべて省略可・既存1本目互換確認済み）: progress/loop・shot 7要素パン＋shotEase（snap/whip）・split（y=860 上下2画面・Buffer.concat）・flip（dark/mono/peek）・bigFx（slam/pop/shake）・bigColor・strike・count・rem。mono の1ch化バグと split の3ch縞ノイズを修正し、デモ動画・途中フレーム目視確認済み
 - 12/29 15時 初売りの回（bIXZawy1cWI・9:18）を 12/30 18:00 に公開予約。サムネ A/B 3案（N1 黄・N2「値引きゼロ」・N3 12.8万と11.2万）・終了画面（あと何年使える？／予算5万円の6台・登録）・再生リスト「中古iPhone・iPadの選び方」・AI 使用いいえ・有料プロモなし。チェックは問題なし
+- 12/29 15時台 初売りの回（bIXZawy1cWI）の公開予約を 12/30 から 12/29 18:00 に前倒し（ユーザー指示）。ショート3本目「正直まだ買い替えなくていいiPhone、3台」（13・SE3・14／ずんだもんが買い替えを勧める→実はおさがりが欲しい・約35秒）を書き出し、確認待ち
