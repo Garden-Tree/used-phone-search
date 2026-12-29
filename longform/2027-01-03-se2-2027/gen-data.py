@@ -28,16 +28,16 @@ add('昔のスマホじゃないのだ！','昔のスマホ？',dict(type='probl
  dict(text='昔のスマホと言われた',cue='親戚の小学生に'),dict(text='ボタンに人が集まる',cue='ホームボタンを押したら'),dict(text='夕方に電池がへとへと',cue='夕方になると')],
  callouts=[co('8年目でも まだ動く','まだ動く','でも、まだちゃんと動く','cyan',4.0)],
  fx=[dict(cue='昔のスマホじゃないのだ！！！',off=0.05,se='dodon',zoom=dict(x=0.06,y=0.88,s=2.4),cut=True,shake=0.6,overlay='longform/assets/fx/burst-zunda.png'),dict(cue='珍しい生き物を見る目',after=True,off=0.05,se='sad')]))
-B=[dict(label='秋に替える',answer='そのまま'),dict(label='あと2年使う',answer='電池交換'),dict(label='もっと長く',answer='SE3')]
+B=[dict(label='今年替える',answer='そのまま'),dict(label='あと2年使う',answer='電池交換'),dict(label='もっと長く',answer='SE3')]
 add('答え：いつまで使うかで決まる','いつまで使う？',dict(type='flow',heading='iPhone SE2、2027年も使う？',q='いつまで使う？',keepAll=True,branches=[
- dict(B[0],sub='電池代をかけない',cue='秋に買い替えるなら、どうするのだ',say='電池はそのまま'),dict(B[1],sub=yen(BATT),cue='あと2年使うなら',say='あと2年使うなら'),dict(B[2],sub='新しいiOSで使う',cue='それなら、中古のSE第3世代',say='SE第3世代')],
+ dict(B[0],sub='電池代をかけない',cue='今年のうちに買い替えるなら',say='電池はそのまま'),dict(B[1],sub=yen(BATT),cue='あと2年使うなら',say='あと2年使うなら'),dict(B[2],sub='新しいiOSで使う',cue='それなら、中古のSE第3世代',say='SE第3世代')],
  callouts=[co('SE2は iOS 27 に対応','iOS 27','今のiOS 27にも'),co('電池交換 いちばん安い人・高い人','安い人・高い人','電池交換がいちばん安い人と','gold'),co('今日の値段 概要欄のサイトで毎日更新','毎日更新','今日の値段は、概要欄')]))
 add('今のSE2、いくらの価値がある？','SE2の今の価値',dict(type='bars',heading='iPhone SE2・64GBの今の値段',unit='円',focus=True,rows=[
  dict(label='中古で買う',median=SE2,say='中古で買う',cue='中古で買うと、64GB'),dict(label='売る',sub='傷が少ない',median=SELL,say='売るとき',cue='でも、売るときは'),dict(label='割れて売る',sub='本体割れ',median=BROKEN,say='約2,100円',cue='約2,100円。'),dict(label='電池交換',sub='Apple',median=BATT,say='電池交換は、Apple',cue='電池交換は、Appleで',pick=True,pickLabel='売値より高い')],
  callouts=[co(f'割れると −{SELL-BROKEN:,}円',f'−{SELL-BROKEN:,}円','約5,000円も、消える','red'),co('2027年の節目 3月・6月・9月','3月・6月・9月','そこで見てほしい','gold')]))
 add('節目①：3月、お店から消えて5年','①3月 修理',dict(type='flow',heading='節目① 3月ごろ Appleの修理',q='お店から消えて？',keepAll=True,branches=[
  dict(label='5年まで',answer='受けられる',sub='2027年3月ごろまで',cue='Appleの修理は、お店に',say='最低5年'),dict(label='5〜7年',answer='部品しだい',sub='2029年3月ごろまで',cue='5年を過ぎると、部品',say='5年を過ぎると'),dict(label='7年から',answer='受けられない',sub='2029年3月ごろから',cue='7年を過ぎると、Apple',say='7年を過ぎると')],
- callouts=[co('SE2の販売終了 2022年3月','2022年3月','SE2がAppleのお店から消えて','gold',5.0),co('XR 5年を過ぎても12月の一覧になし','一覧になし','XRは5年を過ぎた'),co('電池交換は3月までが安心','3月まで','Appleで電池を替えると決めている','gold')]))
+ callouts=[co('SE2の販売終了 2022年3月','2022年3月','SE2がAppleのお店から消えて','gold',5.0),co('XR 5年を過ぎても12月の一覧になし','一覧になし','XRは5年を過ぎた'),co('電池交換は3月までが安心','3月まで','Appleで電池を替えると決めている','gold'),co('iPhone 18・18e 3月の報道 Appleは未発表','Appleは未発表','iPhone 18と、18e','red'),co('新品も考えるなら 電池はまだ替えない','まだ替えない','新品も考えているなら','gold')]))
 add('節目②：6月、次のiOSの発表','②6月 次のiOS',dict(type='table',heading='節目② 6月 次のiOSの発表',columns=['SE2と次のiOS','今わかること'],large=True,focus=True,emphasis=[1],rows=[
  dict(cells=['対応機種の発表','6月ごろ'],cue='6月。いつもの年なら'),dict(cells=['SE2が外れる話','まだ噂'],cue='その話、今はまだ噂'),dict(cells=['SE2のチップ','秋で8年'],cue='SE2のチップは2019年'),dict(cells=['XRのチップ','7年で対象外'],cue='ちなみにXRのチップ')],
  callouts=[co('外れても不思議じゃない でも未定','未定','だから、外れても不思議','red'),co('困っていないなら 6月の発表のあとで','6月の発表のあと','6月の発表を見てから','gold')]))
@@ -46,7 +46,7 @@ add('節目③：9月、外れたらすぐ使えない？','③9月 外れたら
  callouts=[co('次のiOSの配信 いつもは9月','9月','いつもなら、次のiOS','gold',5.0),co('電話・写真 そのまま使える','そのまま','ならないよ。電話も'),co('安全の更新 止まる？','止まる？','安全のための更新が止まったら','red',4.5),co('SE2 あと2年の見込み','あと2年','それで、「あと2年」','gold',4.5),co('銀行アプリ 古いiOSを先に外すことも','銀行アプリ','銀行みたいなアプリ','red')]))
 add('種明かし：同じ電池交換が、1.7万円にも6,000円にもなる','電池交換の種明かし',dict(type='bars',heading='電池交換 1年あたりのお金',unit='円',focus=True,rows=[
  dict(label='払うお金',sub='Apple',median=BATT,say='電池交換は1万2,000円',cue='電池交換は1万2,000円'),dict(label='9月に手放す',sub='約8か月',median=17000,say='約1万7,000円',cue='約1万7,000円。'),dict(label='2年使う',median=6000,say='6,000円',cue='半分だから、6,000円',pick=True,pickLabel='約3分の1')],
- callouts=[co('12,000円 ÷ 使う年数','÷ 使う年数','使う年数で割ってみる'),co('9月に買い替え 使うのは約8か月','約8か月','まず、9月に買い替える人','red'),co('秋に替えるなら 電池はそのまま','電池はそのまま','だから、秋に買い替えるなら','gold'),co('秋まで待てない 今、本体を替える','今、本体','秋まで待てないくらい')]))
+ callouts=[co('12,000円 ÷ 使う年数','÷ 使う年数','使う年数で割ってみる'),co('9月に買い替え 使うのは約8か月','約8か月','まず、9月に買い替える人','red'),co('今年替えるなら 電池はそのまま','電池はそのまま','だから、今年買い替えるなら','gold'),co('秋まで待てない 今、本体を替える','今、本体','秋まで待てないくらい')]))
 add('SE3に替えると、1年あたり約8,900円','SE3に替えると',dict(type='photo',heading='中古のSE3 64GB',src=se3f,credit=C_SE3F,points=[
  dict(text=f'相場 {yen(SE3)}',sub='64GB',cue='今と同じ使い心地'),dict(text=f'足すお金 {yen(SE3-SELL)}',sub='SE2を売って',cue='約2万4,000円。'),dict(text='1年 約8,900円',sub='2029年秋ごろまで',cue='1年あたりにすると、約8,900円'),dict(text='大きさ 同じ',sub='動画 13→15時間',cue='ホームボタンも大きさも同じ'),dict(text='電池85%以上 約6割',sub='中古の在庫',cue='気をつけたいのは')],
  images=[dict(src=se3b,credit=C_SE3B,cue='ホームボタンも大きさも同じ')],
@@ -56,7 +56,7 @@ add('13 miniと、SE2の買い直しはどう？','13 miniと買い直し',dict(
  images=[dict(src=se2b,credit=C_SE2,cue='電池のいい別のSE2')],
  callouts=[co('広い画面にお金を出したい人向け','広い画面','画面の広さにお金を','cyan',4.5),co('SE2 電池85%以上 10台に4台未満','4台未満','85%以上ある在庫は、10台','red'),co('今のSE2に新しい電池 データ移行なし','データ移行なし','データを移す手間')]))
 add('お正月のうちにやること3つ','今日やること3つ',dict(type='checklist',heading='お正月のうちにやること',items=[
- dict(text='電池の最大容量を見る',sub='設定 → バッテリー',cue='まず、設定のバッテリー',checkCue='ぼくの使いすぎ'),dict(text='今の買取額を見る',sub='概要欄のサイト・毎週更新',cue='2つ目は、いま売れる',checkCue='3つ目は？'),dict(text='いつまで使うか決める',sub='秋まで・あと2年',cue='いつまで使うかを決める',checkCue='それが決まれば')],
+ dict(text='電池の最大容量を見る',sub='設定 → バッテリー',cue='まず、設定のバッテリー',checkCue='ぼくの使いすぎ'),dict(text='今の買取額を見る',sub='概要欄のサイト・毎週更新',cue='2つ目は、いま売れる',checkCue='3つ目は？'),dict(text='いつまで使うか決める',sub='今年まで・あと2年',cue='いつまで使うかを決める',checkCue='それが決まれば')],
  callouts=[co('ずんだもんのSE2 76%','76%','ぼくのは、76%','red')]))
 add('まとめ：ぼくはこれにするのだ','まとめ',dict(type='flow',heading='iPhone SE2、2027年も使う？',q='いつまで使う？',keepAll=True,branches=[
  dict(B[0],sub='電池代をかけない'),dict(B[1],sub='1年 6,000円',pick=True),dict(B[2],sub='1年 約8,900円')],
