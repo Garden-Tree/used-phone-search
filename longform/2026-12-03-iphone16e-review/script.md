@@ -218,7 +218,7 @@
 
 iPhone 16e の店ごとの在庫と最安値（毎日更新）: https://used.gadelog.com/iphone/iphone-16e?utm_source=youtube&utm_medium=social&utm_campaign=long_20261203
 iPhone 16e の買取価格（毎週更新）: https://used.gadelog.com/iphone/iphone-16e/kaitori?utm_source=youtube&utm_medium=social&utm_campaign=long_20261203
-買取店の実名と当日の査定実録（ブログ記事）: https://gadelog.com/iphone16e-tradein-vs-kaitori/
+買取店の実名と16eの査定・6社とAppleの下取り比較（ブログ記事）: https://gadelog.com/iphone%e8%b2%b7%e5%8f%96%e3%81%af%e3%81%a9%e3%81%93%e3%81%8c%e4%b8%80%e7%95%aa%e9%ab%98%e3%81%84%ef%bc%9f6%e7%a4%be%e3%81%a8apple%e4%b8%8b%e5%8f%96%e3%82%8a%e3%82%92%e6%a9%9f%e7%a8%ae%e5%88%a5/
 iPhone 16e 長期レビュー記事（ブログ）: https://gadelog.com/%e3%80%90%e9%95%b7%e6%9c%9f%e3%83%ac%e3%83%93%e3%83%a5%e3%83%bc%e3%80%91-iphone-16e%e3%82%92%e5%8d%8a%e5%b9%b4%e4%bd%bf%e3%81%a3%e3%81%a6%e5%88%86%e3%81%8b%e3%81%a3%e3%81%9f%e3%81%93%e3%81%a8%e3%80%82/
 
 （チャプターは書き出し後の実測）
