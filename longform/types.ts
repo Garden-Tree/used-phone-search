@@ -11,7 +11,7 @@ export type PaletteKey = keyof typeof SITE;
 export type BigNumberScene = {
   type: "bigNumber";
   heading: string;
-  items: { label?: string; value: string; unit?: string; cue?: string }[];
+  items: { label?: string; value: string; unit?: string; cue?: string; say?: string }[];
   /** 前と今の値段を大きく並べる（12/12〜）。あるときは見出しを上の帯に出し、items（差）はその下に出す */
   change?: { from: { label: string; value: string }; to: { label: string; value: string }; unit?: string };
   note?: string;
@@ -100,7 +100,7 @@ export type PhotoScene = {
   heading: string;
   src: string;
   credit: string;
-  points?: { text: string; sub?: string; cue?: string; say?: string }[];
+  points?: { text: string; value?: string; sub?: string; cue?: string; say?: string }[];
   /** 差し替える画像（cue の台詞が始まったら次の画像に替わる。最初は src）。credit はそれぞれ */
   images?: { src: string; credit: string; cue: string; crop?: { x: number; y: number; w: number; h: number } }[];
   /** 見せたい所だけ拡大（画像の幅・高さに対する割合 x・y・w・h） */
@@ -146,7 +146,7 @@ export type SceneExtras = {
   /** はんこ（11/27〜）: cue で赤い丸はんこが斜めに押される（結論・逆転） */
   stamp?: { text: string; cue?: string; /** 置き場所（カードの幅・高さに対する割合・左上）と大きさ px。なければ右上・250 */ x?: number; y?: number; size?: number; /** circle（丸・既定）・square（角はんこ）・ribbon（赤い札） */ style?: "circle" | "square" | "ribbon" };
   /** 要点コールアウト札（12/22〜）: 長い静止区間にポンッと出して数秒後に消える一言結論・数字のピル */
-  callouts?: { text: string; accent?: string; cue: string; dur?: number; color?: "gold" | "cyan" | "red"; pos?: "top" | "bottom" }[];
+  callouts?: { text: string; accent?: string; cue: string; say?: string; dur?: number; color?: "gold" | "cyan" | "red"; pos?: "top" | "bottom" }[];
 };
 
 /** 線グラフが左から描かれる（11/27〜）。points は [日付の札, 値]。draw の cue で描き始める。callout は描き終わりに出す札 */
@@ -266,7 +266,9 @@ export type LongData = {
   source?: string;
   /** サムネの文字（なければ 1本目の「予算別の正解 5万円→iPhone 13」）。badge は白い札の中の文字（red で赤い大きな数字） */
   thumbnail?: ThumbnailData;
-  chapters: { title: string; scene: SceneData }[];
+  /** 右上の常駐「次」章予告 HUD を出すか（省略時・true で表示、false で非表示） */
+  showNextHud?: boolean;
+  chapters: { title: string; hud?: string; scene: SceneData }[];
 };
 
 export type ThumbnailData = { lines: string[]; badge: { text: string; red?: boolean }[]; footer: string };
@@ -291,6 +293,8 @@ export type TimelineLine = {
 export type TimelineChapter = {
   index: number;
   title: string;
+  /** 右上の常駐「次」HUD に出す短い章予告文（最大14文字目安） */
+  hud?: string;
   start: number;
   end: number;
   /** 台本の【画面】（参考。実際に映すのは scene） */
@@ -312,5 +316,6 @@ export type Timeline = {
   fps: number;
   speed: number;
   total: number;
+  showNextHud?: boolean;
   chapters: TimelineChapter[];
 };

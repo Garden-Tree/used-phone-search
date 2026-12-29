@@ -29,7 +29,7 @@ import { modelPagePath } from "@/lib/catalog";
 import { longFonts } from "./fonts";
 import { loadCharaArt } from "./art";
 import { visemesOf } from "../shorts/voice";
-import { ANIM_STEPS, END_SCREEN, FPS, H, LAYOUT_NAME, MIN_FONT, W, animAt, animEvents, calloutAt, calloutOut, CALLOUT_OUT, chapterShownAt, emptySprite, growPoints, ringPx, ringSprite, speakerDy, speakerSprite, spriteRegion, subProgress, plateOpacity, plateFadePoints, fontProblems, endScreenWindow, frameAt, localAt, revealedAt, stateAt, tailOf, lineExpr, burstOn, BURST_SEC, markedKeys, slideFrame, SLIDE_F, ZOOM_F, noteZoom, thinkOn, LINEUP_BIG, LINEUP_SLIDE, TREND_SEC, YEARS_SEC, YEARS_EXT_SEC, type CharaArt, type Expr } from "./scenes";
+import { ANIM_STEPS, END_SCREEN, FPS, H, LAYOUT_NAME, MIN_FONT, W, animAt, animEvents, calloutAt, calloutEnd, calloutOut, CALLOUT_OUT, chapterShownAt, emptySprite, growPoints, ringPx, ringSprite, speakerDy, speakerSprite, spriteRegion, subProgress, plateOpacity, plateFadePoints, fontProblems, endScreenWindow, frameAt, localAt, revealedAt, stateAt, tailOf, lineExpr, burstOn, BURST_SEC, markedKeys, slideFrame, SLIDE_F, ZOOM_F, noteZoom, thinkOn, LINEUP_BIG, LINEUP_SLIDE, TREND_SEC, YEARS_SEC, YEARS_EXT_SEC, type CharaArt, type Expr } from "./scenes";
 import type { Who } from "./script";
 import type { LongData, ThumbnailData, Timeline } from "./types";
 
@@ -321,11 +321,10 @@ function plan(tl: Timeline, art: CharaArt, levels: number[] = [], vis: Map<strin
     // 集中線が消える秒
     if (ch.scene.reveal.burst !== undefined) points.add(ch.start + ch.scene.reveal.burst + BURST_SEC);
     // 要点コールアウト札の開始・終了秒
-    (ch.scene.callouts ?? []).forEach((co, k) => {
+    (ch.scene.callouts ?? []).forEach((_co, k) => {
       const r = ch.scene.reveal[`callout:${k}`];
-      if (r === undefined) return;
-      const nextR = k + 1 < (ch.scene.callouts?.length ?? 0) ? ch.scene.reveal[`callout:${k + 1}`] : undefined;
-      const t1 = Math.min(nextR !== undefined && nextR > r ? nextR : Infinity, r + (co.dur ?? 5.0));
+      const t1 = calloutEnd(ch, k);
+      if (r === undefined || t1 === null) return;
       points.add(Math.round((ch.start + r) * 1000) / 1000);
       points.add(Math.round((ch.start + t1) * 1000) / 1000);
       const f1 = Math.ceil((ch.start + t1) * FPS - 1e-6);
@@ -662,7 +661,7 @@ function subscribeTimes(tl: Timeline): number[] {
   const out: number[] = [];
   for (const ch of tl.chapters) {
     if (ch.scene.type === "endScreen") continue;
-    const l = ch.lines.find((x) => x.text.includes("チャンネル登録"));
+    const l = ch.lines.find((x) => /チャンネル登録|チャンネル、.*登録していない|登録はタダ/.test(x.text));
     if (l && (out.length === 0 || l.start - out[out.length - 1] >= SUBSCRIBE_SEC)) out.push(l.start);
   }
   return out;
@@ -717,7 +716,7 @@ function youtubeText(dir: string, tl: Timeline, artFiles: string[]): string {
     // 説明欄の形（11/23・ユーザーが SE3 で直した形）: リンク → 紹介1文 → チャプター → クレジット → PR → タグ。
     // 結論・数字の箇条書き・※の注意書きは入れない（下書きにあっても落とす）
     const bodyLines = (creditAt < 0 ? lines : lines.slice(0, creditAt)).map((l) => l.trimEnd());
-    const links = bodyLines.filter((l) => /^.+: https:\/\/used\.gadelog\.com/.test(l));
+    const links = bodyLines.filter((l) => /^.+: https:\/\/(?:used\.)?gadelog\.com/.test(l));
     const pr = lines.filter((l) => l.startsWith("中古スマホにするなら回線も見直す") || l.includes("hb.afl.rakuten.co.jp"));
     // Amazon（11/26 ユーザー）: 【PR】の見出しとリンクをいちばん上に、値段の断り・アソシエイトの1文は下のほうにまとめる
     const amazon = lines.filter((l) => /^【PR】Amazon/.test(l) || /: https:\/\/www\.amazon\.co\.jp\//.test(l));
@@ -896,11 +895,9 @@ async function check(dir: string, tl: Timeline) {
     const dur = ch.end - ch.start;
     const evs: number[] = [0, dur];
     for (const v of Object.values(ch.scene.reveal)) if (typeof v === "number" && v >= 0 && v <= dur) evs.push(v);
-    (ch.scene.callouts ?? []).forEach((co, k) => {
-      const r = ch.scene.reveal[`callout:${k}`];
-      if (r === undefined) return;
-      const nextR = k + 1 < (ch.scene.callouts?.length ?? 0) ? ch.scene.reveal[`callout:${k + 1}`] : undefined;
-      const t1 = Math.min(nextR !== undefined && nextR > r ? nextR : Infinity, r + (co.dur ?? 5.0), dur);
+    (ch.scene.callouts ?? []).forEach((_co, k) => {
+      const t1 = calloutEnd(ch, k);
+      if (t1 === null) return;
       evs.push(t1);
     });
     const firsts = Object.entries(ch.scene.reveal).filter(([k]) => /^(item|callout|img|stamp)/.test(k)).map(([, r]) => r);

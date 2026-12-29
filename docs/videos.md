@@ -159,7 +159,7 @@
 | 2026-12-01 | monthly | 中古iPhoneおすすめBEST5【2026年12月】5万・7万・9万・11万・15万円の正解と、新品より高い3台 | 全機種の中古相場: https://used.gadelog.com/?utm_source=youtube&utm_medium=social&utm_campaign=long |  |  |
 | 2026-12-01 | monthly-fx | 【2026年12月】中古iPhone、買っていい5台・いま買わない3台｜17 Pro Maxが1か月で8,800円下がった | 全機種の中古相場: https://used.gadelog.com/?utm_source=youtube&utm_medium=social&utm_campaign=long |  |  |
 | 2026-12-02 | xrxs-keep | iPhone XR・XS、まだ使う？電池交換は売値の2倍｜iOS 27が来ない今、替えるなら12・13 Pro・15【2026年12月】 | iPhone XR の買取価格: https://used.gadelog.com/iphone/iphone-xr/kaitori?utm_source=youtube&utm_ |  |  |
-| 2026-12-03 | iphone16e-review | （youtube.txt なし・台本／構成案のみ） | | | |
+| 2026-12-03 | iphone16e-review | iPhone 16eを1年半使って売った本音｜非正規修理で査定5.4万円ダウン？電池93%の実測と今中古で買う答え【2027年1月】 | iPhone 16e の店ごとの在庫と最安値（毎日更新）: https://used.gadelog.com/iphone/iphone-16e?utm_source=youtub |  |  |
 | 2026-12-04 | battery-long | （youtube.txt なし・台本／構成案のみ） | | | |
 | 2026-12-04 | bf-accessories | 【12/7まで】ブラックフライデーで揃うスマホ周辺機器5選｜Ankerの65W充電器は3ポートと300円差【2026年12月】 | 【PR】Amazon ブラックフライデー（12/7 23:59まで）紹介アイテム Anker Nano Power Bank (5000mAh, MagGo, Slim): htt |  |  |
 | 2026-12-04 | iphone12pro-13pro-keep | iPhone 12 Pro・13 Pro、まだ使う？電池1.6万円の答え｜13 Proは続投、替えるなら15 Proか17【2026年12月】 | iPhone 15 Pro の店ごとの在庫と最安値: https://used.gadelog.com/iphone/iphone-15-pro?utm_source=youtub |  |  |

@@ -1,7 +1,8 @@
 {
-  "date": "2026-11-17",
-  "shops": 16,
-  "source": "script.md の数字そのまま（data-query.ts → data-query.log・集計 2026/11/17 14:27 JST）。体験は記事A・B（gadelog.com）。スペックは lib/iphoneSpecs.ts と Apple の技術仕様（11/19 確認）。修理は lib/appleRepairPrices.ts。公開の前日に取り直す。endScreen の id は公開時に lib/videos.ts から入れる",
+  "date": "2026-12-28",
+  "shops": 18,
+  "showNextHud": true,
+  "source": "script.md（第3稿・12/28 フル刷新）。data-query.log（2026-12-28 22:56 JST・18店・iPhone 35,651件）。体験は運営者記事A・B（gadelog.com）の事実のみ。スペック・修理・新品は lib/iphoneSpecs.ts・lib/appleRepairPrices.ts・lib/applePrices.ts（12/2 確認）。",
   "thumbnail": {
     "lines": [
       "iPhone 16e",
@@ -9,103 +10,485 @@
     ],
     "badge": [
       {
-        "text": "売値"
+        "text": "査定"
       },
       {
-        "text": "6.8万円",
+        "text": "−5.4万円",
         "red": true
       }
     ],
-    "footer": "iPhone 16eを1年半使って売った【2026年12月】"
+    "footer": "【2027年1月】"
   },
-  "chapters": [
+  "bgm": [
     {
-      "title": "結論：1年半使って電池93%",
-      "scene": {
-        "type": "bigNumber",
-        "heading": "iPhone 16e を1年半使って売った",
-        "items": [
-          {
-            "label": "1年半で電池",
-            "value": "93",
-            "unit": "%",
-            "cue": "今日は、このチャンネルの運営者が"
-          },
-          {
-            "label": "売った額",
-            "value": "68,400",
-            "unit": "円",
-            "cue": "電池の最大容量は93%"
-          },
-          {
-            "label": "中古の相場（128GB）",
-            "value": "104,280",
-            "unit": "円",
-            "cue": "128GBの相場は10万4,280円"
-          }
-        ],
-        "note": "体験は運営者の記事（gadelog.com）から。中古は大手中古ショップ16店の在庫の真ん中の値段（2026/11/17）"
-      }
+      "from": 1,
+      "file": "longform/assets/sound/nandeshou.mp3",
+      "vol": 0.094,
+      "credit": "BGM: なんでしょう？ by KK（OpenTracks https://opentracks.com/bgm/detail/710）"
     },
     {
-      "title": "運営者の16e：1年半のメイン機",
+      "from": 2,
+      "file": "longform/assets/sound/pastel-house.mp3",
+      "vol": 0.038,
+      "credit": "BGM: パステルハウス by かずち（OpenTracks）"
+    },
+    {
+      "from": 6,
+      "file": "longform/assets/sound/nichiyou-no-gogo.mp3",
+      "vol": 0.091,
+      "credit": "BGM: 日曜の午後 by KK（OpenTracks）"
+    },
+    {
+      "from": 12,
+      "file": "longform/assets/sound/morning-loop.mp3",
+      "vol": 0.046,
+      "credit": "BGM: Morning by しゃろう（OpenTracks）"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "1年半使って売ったら、5万円消えたのだ！？",
+      "hud": "16eの査定実録",
       "scene": {
-        "type": "checklist",
-        "heading": "運営者の iPhone 16e",
+        "type": "problems",
+        "heading": "iPhone 16e 売却実録",
+        "who": "16e・1年半",
+        "img": "longform/assets/irasutoya/old-smartphone.png",
         "items": [
           {
-            "text": "128GB・ブラック",
-            "sub": "2025年4月〜2026年10月・毎日メインで",
-            "cue": "使ったのは128GBのブラック"
+            "text": "16e 購入検討",
+            "cue": "買おうと思って"
           },
           {
-            "text": "決め手は3つ",
-            "sub": "軽さ・電池の持ち・デザイン",
-            "cue": "軽さと、電池の持ちと"
+            "text": "買取店A 6.8万円",
+            "cue": "高い店では"
           },
           {
-            "text": "A18・6.1インチ・USB-C",
-            "sub": "Apple の技術仕様",
-            "cue": "16eはチップがA18で"
+            "text": "買取店D 1.4万円",
+            "cue": "ある店では"
+          }
+        ],
+        "fx": [
+          {
+            "cue": "5万円も消えた",
+            "off": -0.45,
+            "se": "dodon",
+            "zoom": {
+              "x": 0.06,
+              "y": 0.88,
+              "s": 2.4
+            },
+            "cut": true,
+            "shake": 0.6,
+            "overlay": "longform/assets/fx/burst-zunda.png"
+          },
+          {
+            "cue": "損をしたくない",
+            "after": true,
+            "off": 0.05,
+            "se": "sad"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "査定差 5.4万円のワケ",
+            "accent": "5.4万円",
+            "cue": "ちゃんとした理由",
+            "color": "red",
+            "dur": 5.0
           }
         ]
       }
     },
     {
-      "title": "16eと16、何が違う？",
+      "title": "答え：16eが合う人、15や17eがいい人",
+      "hud": "16eは買い？答え",
+      "scene": {
+        "type": "flow",
+        "heading": "中古16e どれを選ぶ？",
+        "q": "優先は？",
+        "keepAll": true,
+        "branches": [
+          {
+            "label": "軽さ・電池持ち",
+            "answer": "中古 16e",
+            "sub": "128GB",
+            "cue": "先に答えを分けると",
+            "say": "16e"
+          },
+          {
+            "label": "安さ重視",
+            "answer": "中古 15",
+            "sub": "超広角あり",
+            "cue": "値段を抑えたいなら",
+            "say": "15"
+          },
+          {
+            "label": "256GB・MagSafe",
+            "answer": "新品 17e",
+            "sub": "逆転注意",
+            "cue": "256GBやMagSafe",
+            "say": "17e"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "査定−5.4万・256GB逆転は後半",
+            "accent": "後半",
+            "cue": "その落とし穴は",
+            "color": "gold",
+            "dur": 6.0
+          },
+          {
+            "text": "最新相場は概要欄で毎日更新",
+            "accent": "毎日更新",
+            "cue": "今日の相場は",
+            "color": "cyan",
+            "dur": 5.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "1年半メインで使って分かった、よかった3つ",
+      "hud": "1年半の良かった点",
+      "scene": {
+        "type": "photo",
+        "heading": "1年半で良かった3点",
+        "src": "longform/2026-12-03-iphone16e-review/img/16e-back.jpg",
+        "credit": "運営者撮影（gadelog.com）",
+        "images": [
+          {
+            "src": "longform/2026-12-03-iphone16e-review/img/16e-case.jpg",
+            "credit": "運営者撮影（gadelog.com）",
+            "cue": "カメラが1つだから"
+          }
+        ],
+        "points": [
+          {
+            "text": "167gの軽さ",
+            "sub": "ポケット収まり ○",
+            "cue": "1つ目の軽さは"
+          },
+          {
+            "text": "電池 1日余裕",
+            "sub": "上限80%・公式26h",
+            "cue": "2つ目は電池の持ち"
+          },
+          {
+            "text": "机に平置きOK",
+            "sub": "単眼・出っ張り小",
+            "cue": "カメラが1つだから"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "128GB・1年半メイン使用",
+            "accent": "128GB",
+            "cue": "運営者が使っていたのは",
+            "color": "cyan",
+            "dur": 5.0
+          },
+          {
+            "text": "軽使用で2日目まで持続",
+            "accent": "2日目",
+            "cue": "軽い使い方の日は",
+            "color": "gold",
+            "dur": 5.0
+          },
+          {
+            "text": "単眼カメラで机に平置き○",
+            "accent": "平置き○",
+            "cue": "ガタガタしない",
+            "color": "cyan",
+            "dur": 5.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "超広角もMagSafeもなし。正直どうだった？",
+      "hud": "削られた機能と不満",
       "scene": {
         "type": "table",
-        "heading": "iPhone 16e と iPhone 16",
+        "heading": "削られた機能の実感",
         "columns": [
-          "",
+          "機能",
+          "実感"
+        ],
+        "emphasis": [
+          1
+        ],
+        "large": true,
+        "focus": true,
+        "rows": [
+          {
+            "cells": [
+              "超広角 ×",
+              "問題なし"
+            ],
+            "cue": "あるよ。でも1年半",
+            "say": "あるよ"
+          },
+          {
+            "cells": [
+              "MagSafe ×",
+              "ケース対応"
+            ],
+            "cue": "MagSafeもないけど"
+          },
+          {
+            "cells": [
+              "映像出力 ×",
+              "未使用"
+            ],
+            "cue": "映像出力がない"
+          },
+          {
+            "cells": [
+              "指紋認証 ×",
+              "唯一の不満"
+            ],
+            "cue": "指紋認証がなくて"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "広角は一歩下がればOK",
+            "accent": "一歩下がればOK",
+            "cue": "一歩下がって撮れば",
+            "color": "cyan",
+            "dur": 5.0
+          },
+          {
+            "text": "Face IDのみは16・17e共通",
+            "accent": "16・17e共通",
+            "cue": "Apple Watchがあれば",
+            "color": "gold",
+            "dur": 5.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "1年半・充電304回で、電池は93%だった",
+      "hud": "電池93%と在庫実態",
+      "scene": {
+        "type": "bigNumber",
+        "heading": "売る前の電池実測",
+        "items": [
+          {
+            "label": "最大容量",
+            "value": "93",
+            "unit": "%",
+            "cue": "売る前に見たら",
+            "say": "売る前"
+          },
+          {
+            "label": "充放電",
+            "value": "304",
+            "unit": "回",
+            "cue": "充電した回数は"
+          },
+          {
+            "label": "充電上限",
+            "value": "80",
+            "unit": "%",
+            "cue": "充電の上限をずっと"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "中古16e 電池90%以上が約9割",
+            "accent": "約9割",
+            "cue": "いまお店に並ぶ",
+            "color": "gold",
+            "dur": 10.0
+          },
+          {
+            "text": "90%以上との相場差 1,180円",
+            "accent": "1,180円",
+            "cue": "相場差は、わずか約1,200円",
+            "color": "cyan",
+            "dur": 6.0
+          },
+          {
+            "text": "電池90%以上表記が狙い目",
+            "accent": "90%以上",
+            "cue": "説明に90%以上",
+            "color": "gold",
+            "dur": 5.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "売ったらいくら？下取りと買取店で大差",
+      "hud": "査定5.4万差の実録",
+      "scene": {
+        "type": "bars",
+        "heading": "16e 128GB 査定実測",
+        "unit": "円",
+        "focus": true,
+        "preview": true,
+        "rows": [
+          {
+            "label": "買取店A",
+            "sub": "ランクB",
+            "median": 68400,
+            "pick": true,
+            "pickLabel": "最高額",
+            "cue": "買取店Aは"
+          },
+          {
+            "label": "買取店B",
+            "sub": "前後",
+            "median": 65000,
+            "cue": "買取店BとCも"
+          },
+          {
+            "label": "買取店C",
+            "sub": "前後",
+            "median": 64000,
+            "cue": "買取店BとCも"
+          },
+          {
+            "label": "Apple下取り",
+            "sub": "見積もり",
+            "median": 53000,
+            "cue": "Appleの下取りの"
+          },
+          {
+            "label": "買取店D",
+            "sub": "非正規修理",
+            "median": 14000,
+            "cue": "買取店Dは"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "非正規修理で −54,400円",
+            "accent": "−54,400円",
+            "cue": "バイクから落として",
+            "color": "red",
+            "dur": 8.5
+          },
+          {
+            "text": "売却前は複数店査定",
+            "accent": "複数店査定",
+            "cue": "売るときは1店だけで",
+            "color": "cyan",
+            "dur": 6.0
+          },
+          {
+            "text": "視聴者の9割が未登録",
+            "accent": "9割",
+            "cue": "見てくれている人の",
+            "color": "gold",
+            "dur": 5.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "落とす前に知りたい修理代と、キズありの売値",
+      "hud": "修理代とキズ買取差",
+      "scene": {
+        "type": "photo",
+        "heading": "修理代とキズ買取差",
+        "src": "longform/2026-12-03-iphone16e-review/img/16e-worn.jpg",
+        "credit": "運営者撮影（gadelog.com）",
+        "points": [
+          {
+            "text": "16e 画面修理",
+            "value": "41,800円",
+            "sub": "Apple保証なし",
+            "cue": "16eが約4.2万円"
+          },
+          {
+            "text": "16・15 画面修理",
+            "value": "45,800円",
+            "sub": "+4,000円",
+            "cue": "16と15は約4.6万円"
+          },
+          {
+            "text": "電池交換",
+            "value": "17,200円",
+            "sub": "3機種共通",
+            "cue": "3機種とも同じ"
+          },
+          {
+            "text": "キズあり買取差",
+            "value": "−13,650円",
+            "sub": "6.6万→5.3万",
+            "cue": "キズありは約5.3万円"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "修理はApple正規が安全",
+            "accent": "Apple正規",
+            "cue": "直すならApple",
+            "color": "gold",
+            "dur": 6.0
+          },
+          {
+            "text": "ケース・フィルムで売値維持",
+            "accent": "売値維持",
+            "cue": "ケースと保護フィルム",
+            "color": "cyan",
+            "dur": 5.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "16eと16、約7,400円差で何が変わる？",
+      "hud": "中古16eと16の差",
+      "scene": {
+        "type": "table",
+        "heading": "中古16e vs 16 128GB",
+        "columns": [
+          "項目",
           "16e",
           "16"
         ],
         "emphasis": [],
+        "large": true,
+        "focus": true,
         "rows": [
           {
             "cells": [
-              "背面カメラ",
-              "48MPの1つ",
-              "48MP＋超広角"
+              "中古相場",
+              "104,280円",
+              "111,700円"
             ],
-            "cue": "いちばん大きいのはカメラ"
+            "cue": "128GBの相場は",
+            "emphasis": [
+              1
+            ]
+          },
+          {
+            "cells": [
+              "カメラ",
+              "48MP単眼",
+              "超広角あり"
+            ],
+            "cue": "超広角カメラが増えて",
+            "emphasis": [
+              2
+            ]
           },
           {
             "cells": [
               "MagSafe",
               "なし",
-              "あり（最大25W）"
+              "最大25W"
             ],
-            "cue": "磁石でくっつくMagSafe"
-          },
-          {
-            "cells": [
-              "カメラコントロール",
-              "なし",
-              "あり"
-            ],
-            "cue": "カメラコントロールのボタン"
+            "cue": "MagSafeも最大25",
+            "emphasis": [
+              2
+            ]
           },
           {
             "cells": [
@@ -113,7 +496,10 @@
               "最大26時間",
               "最大22時間"
             ],
-            "cue": "ビデオ再生は16eが"
+            "cue": "公式のビデオ再生は",
+            "emphasis": [
+              1
+            ]
           },
           {
             "cells": [
@@ -121,345 +507,186 @@
               "167g",
               "170g"
             ],
-            "cue": "ビデオ再生は16eが"
+            "cue": "重さも3グラム",
+            "emphasis": [
+              1
+            ]
           }
         ],
-        "note": "Apple の技術仕様（11/19 確認）。チップはどちらも A18・画面はどちらも 6.1インチ"
-      }
-    },
-    {
-      "title": "よかった3つ",
-      "scene": {
-        "type": "checklist",
-        "heading": "運営者がよかった3つ",
-        "items": [
+        "callouts": [
           {
-            "text": "軽い",
-            "sub": "ポケットに入れても収まりがいい",
-            "cue": "1つ目は軽さ"
+            "text": "差額 約7,400円・新品16は14万",
+            "accent": "約7,400円",
+            "cue": "差は、約7,400円",
+            "color": "gold",
+            "dur": 6.0
           },
           {
-            "text": "電池が持つ",
-            "sub": "充電の上限80%でも1日は余裕",
-            "cue": "2つ目は電池"
-          },
-          {
-            "text": "カメラの出っ張りが小さい",
-            "sub": "ケースを付けると机に平らに置ける",
-            "cue": "3つ目はカメラの出っ張り"
+            "text": "大手18店データで比較",
+            "accent": "大手18店",
+            "cue": "このチャンネルは",
+            "color": "cyan",
+            "dur": 5.0
           }
         ]
       }
     },
     {
-      "title": "割り切った点と、ひとつの不満",
+      "title": "約1.5万円安い中古15と、どっちがいい？",
+      "hud": "約1.5万安い中古15",
       "scene": {
-        "type": "table",
-        "heading": "削られた機能と、運営者の1年半",
-        "columns": [
-          "機能",
-          "1年半使って"
-        ],
-        "emphasis": [
-          1
-        ],
-        "rows": [
+        "type": "versus",
+        "heading": "中古15 vs 16e 128GB",
+        "left": {
+          "title": "中古 15",
+          "value": "89,654円",
+          "sub": "−14,626円",
+          "details": [
+            "A16",
+            {
+              "text": "超広角カメラ ○",
+              "ok": true
+            },
+            {
+              "text": "Apple Intelligence ×",
+              "red": true,
+              "cue": "無印の15は対象外"
+            }
+          ],
+          "cue": "15の128GBは約9万円"
+        },
+        "right": {
+          "title": "中古 16e",
+          "value": "104,280円",
+          "sub": "電池90%以上 9割",
+          "details": [
+            "A18",
+            {
+              "text": "電池 26時間",
+              "ok": true
+            },
+            {
+              "text": "Apple Intelligence ○",
+              "ok": true,
+              "cue": "Apple Intelligenceに対応"
+            }
+          ],
+          "cue": "16eは2世代新しい"
+        },
+        "callouts": [
           {
-            "cells": [
-              "超広角カメラ なし",
-              "困らなかった（下がって撮る）"
-            ],
-            "cue": "超広角のカメラは無いけど"
+            "text": "6.1インチ・USB-C 共通",
+            "accent": "USB-C",
+            "cue": "画面の大きさも端子も",
+            "color": "cyan",
+            "dur": 5.0
           },
           {
-            "cells": [
-              "MagSafe なし",
-              "置くだけの充電・ケースで足せる"
-            ],
-            "cue": "MagSafeも無いけど"
+            "text": "安さ・超広角 → 中古15",
+            "accent": "中古15",
+            "cue": "広く撮りたい人や",
+            "color": "gold",
+            "dur": 5.0
           },
           {
-            "cells": [
-              "指紋認証 なし",
-              "マスクのときは開きにくい"
-            ],
-            "cue": "顔で開くFace IDだけで"
+            "text": "AI・電池持ち → 中古16e",
+            "accent": "中古16e",
+            "cue": "自分の使い方に合わせて",
+            "color": "cyan",
+            "dur": 5.0
           }
-        ],
-        "note": "体験は運営者の記事から。16・17e も Face ID だけ"
+        ]
       }
     },
     {
-      "title": "1年半で電池は93%",
-      "scene": {
-        "type": "bigNumber",
-        "heading": "電池の最大容量（売る前）",
-        "items": [
-          {
-            "label": "最大容量",
-            "value": "93",
-            "unit": "%",
-            "cue": "売る前に見たら"
-          },
-          {
-            "label": "充電した回数",
-            "value": "304",
-            "unit": "回",
-            "cue": "売る前に見たら"
-          },
-          {
-            "label": "充電の上限",
-            "value": "80",
-            "unit": "%",
-            "cue": "ずっと充電の上限を80%"
-          }
-        ],
-        "note": "運営者の 16e（記事Bの実測）。設定の「バッテリー」で見られる"
-      }
-    },
-    {
-      "title": "売ったらいくら？下取りと買取店で1万5,400円",
+      "title": "256GBを買うなら、中古16eより新品17e",
+      "hud": "256GBで新品逆転",
       "scene": {
         "type": "bars",
-        "heading": "運営者の 16e 128GB を売った額（2026/10/24）",
+        "heading": "16e・17e 相場比較",
         "unit": "円",
+        "focus": true,
+        "preview": true,
         "rows": [
           {
-            "label": "買取店A",
-            "median": 68400,
-            "stock": "ランクB",
-            "cue": "いちばん高い店で"
-          },
-          {
-            "label": "買取店B",
-            "median": 65000,
-            "stock": "前後",
-            "cue": "いちばん高い店で"
-          },
-          {
-            "label": "Appleの下取り",
-            "median": 53000,
-            "stock": "見積もり",
-            "cue": "Appleの下取りの見積もりは"
-          },
-          {
-            "label": "買取店D",
-            "median": 14000,
-            "stock": "修理歴あり",
-            "cue": "1つの店では1万4,000円"
-          }
-        ],
-        "note": "店の名前は出さない・記事Bの実測。いまの買取の表示（128GB）は美品 66,150円・キズあり 52,500円"
-      }
-    },
-    {
-      "title": "中古の16eの相場：10万4,280円",
-      "scene": {
-        "type": "bars",
-        "heading": "中古の iPhone 16e の相場",
-        "unit": "円",
-        "rows": [
-          {
-            "label": "128GB",
+            "label": "中古16e",
+            "sub": "128GB・432件",
             "median": 104280,
-            "stock": "460件",
-            "cue": "128GBの相場は10万4,280円。460件"
+            "pick": true,
+            "pickLabel": "本命",
+            "say": "128GB"
           },
           {
-            "label": "256GB",
-            "median": 115269,
-            "stock": "65件",
-            "cue": "256GBは65件で"
+            "label": "中古16e",
+            "sub": "256GB・33件",
+            "median": 116980,
+            "cue": "相場は約12万円",
+            "say": "16eの256GB"
+          },
+          {
+            "label": "中古17e",
+            "sub": "256GB・346件",
+            "median": 120780,
+            "cue": "中古の17eも",
+            "say": "中古の17e"
+          },
+          {
+            "label": "新品17e",
+            "sub": "256GB・公式",
+            "median": 124800,
+            "pick": true,
+            "pickLabel": "差7,820円",
+            "cue": "新品の17eは",
+            "say": "新品の17e"
           }
         ],
-        "note": "大手中古ショップ16店（2026/11/17）。128GB の電池が分かる 286件のうち 90%以上 270件（94%）・90%以上 103,980円／80〜84% 102,800円"
+        "callouts": [
+          {
+            "text": "約7,800円差で新品17e",
+            "accent": "新品17e",
+            "cue": "約7,800円差だよ",
+            "color": "gold",
+            "dur": 6.0
+          },
+          {
+            "text": "A19・MagSafe・電池100%",
+            "accent": "MagSafe",
+            "cue": "しかも17eはチップが",
+            "color": "cyan",
+            "dur": 6.0
+          },
+          {
+            "text": "中古17eは新品と4,020円差",
+            "accent": "4,020円差",
+            "cue": "約4,000円しか違わない",
+            "color": "red",
+            "dur": 6.5
+          }
+        ]
       }
     },
     {
-      "title": "128GBと256GB、どっちにする？",
+      "title": "SE第3世代から替える人が、一番つまずく点",
+      "hud": "SE3からの注意点",
       "scene": {
         "type": "table",
-        "heading": "容量と値段",
+        "heading": "SE3 vs 16e 128GB",
         "columns": [
-          "",
-          "値段",
-          "差"
-        ],
-        "emphasis": [
-          2
-        ],
-        "rows": [
-          {
-            "cells": [
-              "中古の16e 128GB",
-              "104,280円",
-              "—"
-            ],
-            "cue": "運営者は128GBで"
-          },
-          {
-            "cells": [
-              "中古の16e 256GB",
-              "115,269円",
-              "+10,989円"
-            ],
-            "cue": "256GBにすると、中古で"
-          },
-          {
-            "cells": [
-              "新品の17e 256GB",
-              "124,800円",
-              "+9,531円"
-            ],
-            "cue": "新品の17eの256GBとの差は"
-          }
-        ],
-        "note": "中古は同じ容量の中央値（2026/11/17）。新品は Apple 公式・税込。17e は 256GB から"
-      }
-    },
-    {
-      "title": "中古の15とどっちにする？",
-      "scene": {
-        "type": "table",
-        "heading": "中古の 15 と 16e（128GB）",
-        "columns": [
-          "",
-          "15",
+          "項目",
+          "SE3",
           "16e"
         ],
         "emphasis": [],
+        "large": true,
+        "focus": true,
         "rows": [
           {
             "cells": [
-              "相場",
-              "91,700円",
+              "中古相場",
+              "42,378円",
               "104,280円"
             ],
-            "cue": "中古の15は128GBで"
-          },
-          {
-            "cells": [
-              "チップ",
-              "A16",
-              "A18"
-            ],
-            "cue": "違うのはチップで"
-          },
-          {
-            "cells": [
-              "Apple Intelligence",
-              "対象外",
-              "対応"
-            ],
-            "cue": "Apple Intelligenceが使えるのは"
-          }
-        ],
-        "note": "どちらも 6.1インチ・USB-C・Face ID・iOS 27 対応（Apple 公式）"
-      }
-    },
-    {
-      "title": "新品の17eとの差は2万520円",
-      "scene": {
-        "type": "table",
-        "heading": "16e の中古と、16・17e",
-        "columns": [
-          "",
-          "値段",
-          "中身"
-        ],
-        "emphasis": [
-          1
-        ],
-        "rows": [
-          {
-            "cells": [
-              "中古の16e 128GB",
-              "104,280円",
-              "A18"
-            ],
-            "cue": "後継の17eは"
-          },
-          {
-            "cells": [
-              "新品の17e 256GB",
-              "124,800円",
-              "A19・MagSafe"
-            ],
-            "cue": "17eはチップがA19"
-          },
-          {
-            "cells": [
-              "中古の16 128GB",
-              "116,700円",
-              "A18・超広角"
-            ],
-            "cue": "同じA18の16なら"
-          }
-        ],
-        "note": "新品は Apple 公式・税込。中古の 17e は 125,980円で新品より +1,180円"
-      }
-    },
-    {
-      "title": "修理代も16eは安い",
-      "scene": {
-        "type": "table",
-        "heading": "Apple の修理料金（保証対象外・税込）",
-        "columns": [
-          "機種",
-          "画面",
-          "電池"
-        ],
-        "emphasis": [
-          1
-        ],
-        "rows": [
-          {
-            "cells": [
-              "16e",
-              "41,800円",
-              "17,200円"
-            ],
-            "cue": "Appleで画面を直すと"
-          },
-          {
-            "cells": [
-              "16",
-              "45,800円",
-              "17,200円"
-            ],
-            "cue": "16と15は4万5,800円"
-          },
-          {
-            "cells": [
-              "15",
-              "45,800円",
-              "17,200円"
-            ],
-            "cue": "16と15は4万5,800円"
-          }
-        ],
-        "note": "Apple の料金（10/21 確認）"
-      }
-    },
-    {
-      "title": "SEからの乗り換えなら",
-      "scene": {
-        "type": "table",
-        "heading": "SE（第3世代）と 16e",
-        "columns": [
-          "",
-          "SE（第3世代）",
-          "16e"
-        ],
-        "emphasis": [],
-        "rows": [
-          {
-            "cells": [
-              "中古128GB",
-              "40,500円",
-              "104,280円"
-            ],
-            "cue": "SEの第3世代の128GBは"
+            "cue": "SE第3世代の128GB"
           },
           {
             "cells": [
@@ -467,7 +694,7 @@
               "4.7インチ",
               "6.1インチ"
             ],
-            "cue": "画面は4.7インチから"
+            "cue": "画面は4.7から"
           },
           {
             "cells": [
@@ -475,7 +702,7 @@
               "Lightning",
               "USB-C"
             ],
-            "cue": "端子はLightningから"
+            "cue": "端子もLightningから"
           },
           {
             "cells": [
@@ -483,55 +710,87 @@
               "Touch ID",
               "Face ID"
             ],
-            "cue": "指で開くTouch IDから"
+            "cue": "ホームボタンが消えて"
           }
         ],
-        "note": "Apple の技術仕様。中古は同じ容量の中央値（2026/11/17）"
+        "callouts": [
+          {
+            "text": "SE3との差額 約6.2万円",
+            "accent": "約6.2万円",
+            "cue": "SE第3世代の128GB",
+            "color": "cyan",
+            "dur": 7.0
+          },
+          {
+            "text": "USB-C化でケーブル買替",
+            "accent": "USB-C化",
+            "cue": "端子もLightningから",
+            "say": "端子も",
+            "color": "cyan",
+            "dur": 6.0
+          },
+          {
+            "text": "指紋派は店頭で要確認",
+            "accent": "店頭で要確認",
+            "cue": "マスク中に開きにくい",
+            "color": "gold",
+            "dur": 5.0
+          }
+        ]
       }
     },
     {
-      "title": "まとめ",
+      "title": "まとめ：16eは買い？後悔しない選び方",
+      "hud": "まとめと次回投票",
       "scene": {
-        "type": "table",
-        "heading": "iPhone 16e：1年半使って、いま買うなら",
-        "columns": [
-          "項目",
-          "数字"
-        ],
-        "emphasis": [
-          1
-        ],
-        "rows": [
+        "type": "flow",
+        "heading": "中古16e 結論",
+        "q": "どれを選ぶ？",
+        "keepAll": true,
+        "branches": [
           {
-            "cells": [
-              "1年半で電池",
-              "93%（上限80%・304回）"
-            ],
-            "cue": "まとめるね"
+            "label": "軽さ・電池・128GB",
+            "answer": "中古 16e",
+            "sub": "電池90%以上",
+            "say": "16e",
+            "pick": true
           },
           {
-            "cells": [
-              "売った額",
-              "68,400円（下取り 53,000円）"
-            ],
-            "cue": "まとめるね"
+            "label": "安さ・超広角",
+            "answer": "中古 15",
+            "sub": "差−14,626円",
+            "say": "15"
           },
           {
-            "cells": [
-              "中古の16e 128GB",
-              "104,280円・電池90%以上がほとんど"
-            ],
-            "cue": "中古の16eは、128GBで"
-          },
-          {
-            "cells": [
-              "安くするなら／容量なら",
-              "中古の15／新品の17e"
-            ],
-            "cue": "安くするなら15"
+            "label": "256GB・MagSafe",
+            "answer": "新品 17e",
+            "sub": "保証1年",
+            "say": "17e"
           }
         ],
-        "note": "数字は 2026/11/17。体験の詳しい話は概要欄の記事から"
+        "stamp": {
+          "text": "これに／決めた",
+          "cue": "中古16eにするのだ",
+          "x": 0.025,
+          "y": 0.37,
+          "size": 165
+        },
+        "callouts": [
+          {
+            "text": "修理はApple正規へ",
+            "accent": "Apple正規",
+            "cue": "落としたら",
+            "color": "cyan",
+            "dur": 5.0
+          },
+          {
+            "text": "機種・電池%と次回希望はコメントで",
+            "accent": "コメントで",
+            "cue": "みんなのスマホは",
+            "color": "gold",
+            "dur": 7.0
+          }
+        ]
       }
     },
     {
@@ -541,15 +800,14 @@
         "heading": "次はこちらの動画がおすすめ",
         "videos": [
           {
-            "id": "MSsibdtHR1E",
-            "title": "iPhoneを売って買い替えると実質いくら？13→14は+28,980円｜買取3店と中古相場で計算"
+            "id": "4P5c1LG_57s",
+            "title": "中古iPhone 15は今買い？相場9万980円｜14との差2.6万円はUSB-Cの差【2026年11月】"
           },
           {
-            "id": "TODO-iphone15",
-            "title": "中古iPhone 15は今買い？（11/28 公開の回・ID は公開後に入れる）"
+            "id": "MSsibdtHR1E",
+            "title": "iPhoneを売って買い替えると実質いくら？13→14は+28,980円｜買取3店と中古相場で計算"
           }
-        ],
-        "note": "相場は毎日更新: used.gadelog.com"
+        ]
       }
     }
   ]

@@ -394,4 +394,9 @@
 - 12/28 23時前 ショート2本目「iPhone 8と銀行アプリ」（12/29 用・`shorts/out/2026-12-29-bank8`）を書き出し。横動画の映像は使わず新しい掛け合いで作成。確認待ち
 - 12/28 22時台 ショート2本目を直し（ユーザー指示）: 冒頭「買えたのだ」・つむぎの説明の台詞を1.2前後に落として発音をはっきり・「右は8、左はSE2」・字幕は話す言葉より短くしてよい（次からの決まり）
 - 12/28 22:50 ショート2本目「そのiPhone 8、銀行アプリ使えなくなるよ」（u08rVA-Fyr4・0:43）を 12/29 8:00 に公開予約（Studio で日時を確認）。通知なし・関連動画 busFbNDAlPM・有料プロモなし・AI の使用「いいえ」・チェックは問題なし。1本目 QnO7g_wI1Xc は公開から約25分で272回
+- 12/28 23時台 YouTube 成長施策を即時実装: ①`longform/types.ts`・`timeline.ts`・`scenes.tsx` に常駐「次章」HUD ピル（`showNextHud`・`hud`）を追加 ②`2026-12-03-iphone16e-review` を12/28最新データ（18店・35,651件）＋運営者実機写真3枚＋非正規修理−5.4万円フック＋終盤次回アンケートでフル刷新・10:13本書き出し ③サムネA/B 3案（E1 黄／E2 さいちょう式「大損した」／E3 6.8万vs1.4万）を `thumb-16e-prep.py`・`thumb-16e.tsx` で作成 ④競合4ch追加分析と13〜15分大型調査企画2本（残クレ1円vs中古・3.8万台3か月追跡）を `ideas/2026-12-28-youtube-strategy.md`・`docs/video-competitors.md`・`longform/README.md`・`STATE.md`（5KB未満整理）へ反映
+- 12/28 23:45 16e動画レビュー指摘8点を反映・再書き出し: 常駐「次」HUDを枠なし36pxへ拡大／`focus` dim を出現時刻順＆言及・蛍光ペン時に濃く戻す修正／`Photo` に `value` 右揃え統一サイズ追加／`Versus` カンマ被り解消・行間拡大・バッジ化／`calloutEnd` で下部札をセリフ終了まで保持／`forVoice` に `何だ・何の・何です・何でしょ` の「なん」読み追加／CH5出現順修正＋`long-page`2件解消／全章スライド文字を単語・数字へ圧縮
 - 12/28 23:04 53件を push し、手動の site_only（今日1回目）で本番に反映。動画の埋め込みを本番で確認: 銀行アプリの回＝/iphone/bank-app・8・8 Plus・X、2027年の回＝/iphone/resale-value・17 Pro Max
+- 12/29 横動画の話速を 1.15→1.22・行間を 0.25→0.20 秒へ微増（longform/script.ts）、youtube.txt に gadelog.com ブログリンクを残す対応（longform/video.tsx）、bigNumber の say 対応（types.ts・timeline.ts）。16e 実体験回 CH6 に買取店実名ブログ誘導を追加し 1.22 速で再書き出し（9:45・review-720p.mp4 更新・静止/ルール/ちらつき警告0）
+- 12/29 16e動画レビュー指摘10点を反映・再書き出し: チップ英語読み（A10〜A20・M1〜M5）・「運営者」読み修正（script.ts）／resolveMarks・resolveMentions・focusOpacity の光り方バグ修正（timeline.ts・scenes.tsx）／subscribeTimes で未登録9割カットイン対応（video.tsx）／callouts の say 対応（types.ts・timeline.ts）／CH1・CH5・CH8勝者赤字・CH10・CH11 USB-Cバッジ・CH13五七五修正（9:40・警告0）
+- 12/29 16e動画追加修正2点を反映・再書き出し: CH1「運営者」の `ウ` 無音化を修正（`思って、運営者→思ってうんえいしゃ`・script.ts）／`Photo` の金額フォントを拡大し左（見出し+補足）・右（金額）中央揃えへ変更（scenes.tsx）（9:40・警告0）

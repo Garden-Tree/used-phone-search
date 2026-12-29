@@ -335,20 +335,28 @@ const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 const ease = (x: number) => 1 - Math.pow(1 - clamp01(x), 3);
 /** 項目が出る進み具合（0〜1）。0.4 秒で出きる */
 const shown = (reveal: Record<string, number>, key: string, t: number) => ease((t - (reveal[key] ?? 0)) / 0.4);
-/** focus（12/21 試験）: 最後に出た行だけ濃く、それより前に出た行は薄くする。薄くなるのは次の行が出てから 0.4 秒かけて。
+/** focus（12/21 試験・12/28 修正）: 実際に出た時刻が自分より後の行があるときだけ薄くする。
+ *  言及（shake）や蛍光ペン（marks）で触れられた行は薄いままにせず 1 に戻す。
  *  全部出たら focusEnd（timeline.ts・最後の行の 2.5 秒後）で全行を濃く戻す（12/24 ユーザー） */
-const focusOpacity = (on: boolean | undefined, n: number, reveal: Record<string, number>, t: number, i: number) => {
-  const o = focusDim(on, n, reveal, t, i);
-  return reveal.focusEnd === undefined ? o : o + (1 - o) * shown(reveal, "focusEnd", t);
-};
-const focusDim = (on: boolean | undefined, n: number, reveal: Record<string, number>, t: number, i: number) => {
+const focusOpacity = (on: boolean | undefined, n: number, reveal: Record<string, number>, t: number, i: number, s?: object) => {
   if (!on) return 1;
-  let last = -1;
-  for (let j = 0; j < n; j++) if (shown(reveal, `item:${j}`, t) > 0) last = j;
-  if (last <= i) return 1;
-  // 1つ前より古い行は、もう薄いまま（新しい行が出るたびに濃く戻さない）
-  for (let j = i + 1; j < last; j++) if (shown(reveal, `item:${j}`, t) > 0) return 0.4;
-  return 1 - 0.6 * shown(reveal, `item:${last}`, t);
+  if (s && isMarked(s, `item:${i}`, t)) return 1;
+  const raw = (s as { revealRaw?: Record<string, number> } | undefined)?.revealRaw ?? reveal;
+  const o = focusDim(on, n, reveal, t, i, raw);
+  return raw.focusEnd === undefined ? o : o + (1 - o) * shown(raw, "focusEnd", t);
+};
+const focusDim = (on: boolean | undefined, n: number, reveal: Record<string, number>, t: number, i: number, raw: Record<string, number> = reveal) => {
+  if (!on) return 1;
+  const ri = raw[`item:${i}`] ?? 0;
+  const later: number[] = [];
+  for (let j = 0; j < n; j++) {
+    if (j === i || shown(reveal, `item:${j}`, t) <= 0) continue;
+    const rj = raw[`item:${j}`] ?? 0;
+    if (rj > ri + 0.25) later.push(j);
+  }
+  if (!later.length) return 1;
+  if (later.length >= 2) return 0.4;
+  return 1 - 0.6 * shown(reveal, `item:${later[0]}`, t);
 };
 /** 集中線（11/27〜）: burst の秒から BURST_SEC 秒だけ出す */
 export const BURST_SEC = 1.2;
@@ -684,7 +692,7 @@ function Bars({ s, t, reveal }: { s: BarsScene; t: number; reveal: Record<string
         const needH = Math.max(labelFont * LH + subs.length * F.sub * LH, F.value * 1.1 + (r.stock ? F.small * LH : 0), DOT + 8 + (r.min !== undefined ? MIN_H : 0));
         if (needH > rowH + 2) report(`棒の行「${r.label}」は高さ ${Math.round(needH)}px 要るが ${rowH}px しかない（行を減らすか補足を短く）`);
         return (
-          <div key={i} style={{ ...row, width: INNER_W, height: rowH, opacity: p > 0 || s.preview ? focusOpacity(s.focus, s.rows.length, reveal, t, i) : 0, borderTop: i ? `2px solid ${C.line}` : "none", background: isMarked(s, `item:${i}`, t) ? MARK_BG : "transparent", borderRadius: 10, ...bump(s, `item:${i}`) }}>
+          <div key={i} style={{ ...row, width: INNER_W, height: rowH, opacity: p > 0 || s.preview ? focusOpacity(s.focus, s.rows.length, reveal, t, i, s) : 0, borderTop: i ? `2px solid ${C.line}` : "none", background: isMarked(s, `item:${i}`, t) ? MARK_BG : "transparent", borderRadius: 10, ...bump(s, `item:${i}`) }}>
             <div style={{ ...col, width: LABEL }}>
               <div style={{ ...row }}>
                 <div style={{ display: "flex", fontSize: labelFont, fontWeight: 900, color: C.ink, lineHeight: LH, whiteSpace: "nowrap" }}>{r.label}</div>
@@ -767,7 +775,7 @@ function Pairs({ s, t, reveal }: { s: PairsScene; t: number; reveal: Record<stri
         const g = (s as { grow?: Record<string, number> }).grow?.[`item:${i}`] ?? p;
         const diff = r.diffLabel ?? signed(r.b - r.a, s.unit);
         return (
-          <div key={i} style={{ ...row, width: INNER_W, height: rowH, opacity: p > 0 ? focusOpacity(s.focus, s.rows.length, reveal, t, i) : 0, borderTop: i ? `2px solid ${C.line}` : "none", ...bump(s, `item:${i}`) }}>
+          <div key={i} style={{ ...row, width: INNER_W, height: rowH, opacity: p > 0 ? focusOpacity(s.focus, s.rows.length, reveal, t, i, s) : 0, borderTop: i ? `2px solid ${C.line}` : "none", ...bump(s, `item:${i}`) }}>
             <div style={{ display: "flex", width: LABEL, fontSize: labelFont, fontWeight: 900, color: C.ink, whiteSpace: "nowrap" }}>{r.label}</div>
             <div style={{ ...col, width: track + VALUE, marginLeft: GAP }}>
               {[r.a, r.b].map((v, k) => (
@@ -817,7 +825,7 @@ function Table({ s, t, reveal }: { s: TableScene; t: number; reveal: Record<stri
       {s.rows.map((r, i) => {
         const p = shown(reveal, `item:${i}`, t);
         return (
-          <div key={i} style={{ ...row, width: INNER_W, height: rowH, background: isMarked(s, `item:${i}`, t) ? MARK_BG : i % 2 ? C.rowAlt : C.white, borderBottom: `2px solid ${C.line}`, opacity: p * focusOpacity(s.focus, s.rows.length, reveal, t, i), ...bump(s, `item:${i}`) }}>
+          <div key={i} style={{ ...row, width: INNER_W, height: rowH, background: isMarked(s, `item:${i}`, t) ? MARK_BG : i % 2 ? C.rowAlt : C.white, borderBottom: `2px solid ${C.line}`, opacity: p * focusOpacity(s.focus, s.rows.length, reveal, t, i, s), ...bump(s, `item:${i}`) }}>
             {s.columns.map((_, j) => {
               const v = r.cells[j] ?? "";
               const em = (r.emphasis ?? s.emphasis)?.includes(j);
@@ -1029,24 +1037,39 @@ function Photo({ s, t, reveal }: { s: PhotoScene; t: number; reveal: Record<stri
           </div>
           {credit ? <div style={{ display: "flex", position: "absolute", bottom: -26, left: 0, width: boxW, justifyContent: "center", fontSize: creditFont, fontWeight: 500, color: "rgba(100,116,139,0.55)", whiteSpace: "nowrap" }}>{credit}</div> : null}
         </div>
-        {points.length ? (
-          <div style={{ ...col, width: textW, marginLeft: GAP }}>
-            {points.map((it, i) => {
-              const isBad = it.text.startsWith("× ");
-              const labelText = isBad ? it.text.slice(2) : it.text;
-              const fs = fit(labelText, isBad ? textW - 60 : textW, Math.min(cap(56), Math.floor(rowH * 0.5)), MIN_FONT, "写真の横の行");
-              return (
-                <div key={i} style={{ ...col, width: textW, height: rowH, justifyContent: "center", opacity: shown(reveal, `item:${i}`, t), borderTop: i ? `2px solid ${C.line}` : "none", ...bump(s, `item:${i}`) }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: fs, fontWeight: 900, color: isBad ? C.red : C.ink, lineHeight: 1.2 }}>
-                    {isBad ? <Mark v="×" size={44} /> : null}
-                    <div style={{ display: "flex" }}>{labelText}</div>
+        {points.length ? (() => {
+          const hasVal = points.some((p) => !!p.value);
+          const maxValEm = hasVal ? Math.max(...points.filter((p) => p.value).map((p) => textEm(p.value!)), 1) : 1;
+          const valFs = hasVal ? Math.max(MIN_FONT, Math.min(cap(54), Math.floor(rowH * 0.56), Math.floor((textW * 0.50) / maxValEm))) : 0;
+          const valW = hasVal ? Math.ceil(maxValEm * valFs) + 16 : 0;
+          const labelW = hasVal ? textW - valW - 18 : textW;
+          const labelMax = Math.min(cap(38), Math.floor(rowH * 0.36));
+          const labelFs = hasVal ? Math.min(labelMax, ...points.map((p) => { const bad = p.text.startsWith("× "); return fit(bad ? p.text.slice(2) : p.text, bad ? labelW - 56 : labelW, labelMax, MIN_FONT, "写真の横の行"); })) : 0;
+          return (
+            <div style={{ ...col, width: textW, marginLeft: GAP }}>
+              {points.map((it, i) => {
+                const isBad = it.text.startsWith("× ");
+                const labelText = isBad ? it.text.slice(2) : it.text;
+                const fs = hasVal ? labelFs : fit(labelText, isBad ? textW - 60 : textW, Math.min(cap(56), Math.floor(rowH * 0.5)), MIN_FONT, "写真の横の行");
+                const isMinus = !!it.value && (it.value.startsWith("−") || it.value.startsWith("-"));
+                return (
+                  <div key={i} style={{ ...col, width: textW, height: rowH, justifyContent: "center", opacity: shown(reveal, `item:${i}`, t), borderTop: i ? `2px solid ${C.line}` : "none", ...bump(s, `item:${i}`) }}>
+                    <div style={{ display: "flex", flexDirection: "row", alignItems: "center", justifyContent: "space-between", width: textW }}>
+                      <div style={{ display: "flex", flexDirection: "column" }}>
+                        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: fs, fontWeight: 900, color: isBad ? C.red : C.ink, lineHeight: 1.15, whiteSpace: "nowrap" }}>
+                          {isBad ? <Mark v="×" size={44} /> : null}
+                          <div style={{ display: "flex" }}>{labelText}</div>
+                        </div>
+                        {it.sub ? <div style={{ display: "flex", marginTop: 4, fontSize: fit(it.sub, hasVal ? labelW : textW, Math.max(MIN_FONT + 2, Math.min(cap(36), Math.floor(rowH * 0.30))), MIN_FONT, "写真の横の補足"), fontWeight: 500, color: C.sub, lineHeight: 1.15 }}>{it.sub}</div> : null}
+                      </div>
+                      {it.value ? <div style={{ display: "flex", fontSize: valFs, fontWeight: 900, color: isMinus ? C.red : C.ink, lineHeight: 1.1, whiteSpace: "nowrap", marginLeft: 18 }}>{it.value}</div> : null}
+                    </div>
                   </div>
-                  {it.sub ? <div style={{ display: "flex", marginTop: 2, fontSize: fit(it.sub, textW, Math.max(MIN_FONT + 4, Math.min(cap(46), Math.floor(rowH * 0.33))), MIN_FONT, "写真の横の補足"), fontWeight: 500, color: C.sub, lineHeight: 1.2 }}>{it.sub}</div> : null}
-                </div>
-              );
-            })}
-          </div>
-        ) : null}
+                );
+              })}
+            </div>
+          );
+        })() : null}
       </div>
       <Note text={s.note} />
     </div>
@@ -1237,20 +1260,23 @@ function Versus({ s, t, reveal }: { s: VersusScene; t: number; reveal: Record<st
       );
     }
     return (
-      <div style={{ ...col, position: "relative", width: cardW, height: areaH - 36, alignItems: "center", justifyContent: "center", paddingTop: c.crosses?.length ? 10 : 56, background: won ? "#FFF5F5" : C.rowAlt, border: `4px solid ${won ? C.red : C.line}`, boxShadow: won ? `0 0 0 6px ${C.red}` : "none", borderRadius: 28, opacity: p * (lost ? 0.55 : 1), ...bump(s, `item:${i}`) }}>
+      <div style={{ ...col, position: "relative", width: cardW, height: areaH - 36, alignItems: "center", justifyContent: "center", paddingTop: c.crosses?.length ? 10 : 24, paddingBottom: 24, background: won ? "#FFF5F5" : C.rowAlt, border: `4px solid ${won ? C.red : C.line}`, boxShadow: won ? `0 0 0 6px ${C.red}` : "none", borderRadius: 28, opacity: p * (lost ? 0.55 : 1), ...bump(s, `item:${i}`) }}>
         {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
         {img ? <img src={img.src} width={imgW} height={imgH} style={{ width: imgW, height: imgH, borderRadius: 12, marginBottom: 10 }} /> : null}
         <div style={{ display: "flex", fontSize: fit(c.title, cardW - 60, cap(52), MIN_FONT, "2択の題"), fontWeight: 900, color: C.ink }}>{c.title}</div>
-        <div style={{ display: "flex", marginTop: 10, fontSize: fit(c.value, cardW - 60, cap(c.details?.length ? 92 : 110), MIN_FONT, "2択の値"), fontWeight: 900, color: won ? C.red : C.ink, lineHeight: 1, ...bump(s, `value:${side}`) }}>{c.valueCue && t < (reveal[`value:${side}`] ?? 0) ? c.valueHide ?? "？" : c.value}</div>
-        {c.sub ? <div style={{ display: "flex", marginTop: 10, fontSize: fit(c.sub, cardW - 60, cap(42), MIN_FONT + 4, "2択の補足"), fontWeight: 700, color: C.sub }}>{c.sub}</div> : null}
+        <div style={{ display: "flex", marginTop: 8, fontSize: fit(c.value, cardW - 60, cap(c.details?.length ? 84 : 104), MIN_FONT, "2択の値"), fontWeight: 900, color: won ? C.red : C.ink, lineHeight: 1.18, ...bump(s, `value:${side}`) }}>{c.valueCue && t < (reveal[`value:${side}`] ?? 0) ? c.valueHide ?? "？" : c.value}</div>
+        {c.sub ? <div style={{ display: "flex", marginTop: 26, fontSize: fit(c.sub, cardW - 60, cap(42), MIN_FONT + 4, "2択の補足"), fontWeight: 700, color: C.sub, lineHeight: 1.25 }}>{c.sub}</div> : null}
         {c.details?.length ? (
-          <div style={{ ...col, marginTop: 14, gap: 8, alignItems: "center" }}>
+          <div style={{ ...col, marginTop: 24, gap: 14, alignItems: "center" }}>
             {c.details.map((d, k) => {
               const item = typeof d === "string" ? { text: d } : d;
               const dKey = `detail:${side}:${k}`;
               const dp = item.cue ? shown(reveal, dKey, t) : 1;
+              const bg = item.red ? "#FEE2E2" : item.ok ? "#DCFCE7" : C.white;
+              const fg = item.red ? C.red : item.ok ? SITE.safe : C.ink;
+              const bd = item.red ? "#FCA5A5" : item.ok ? "#86EFAC" : C.line;
               return (
-                <div key={k} style={{ display: "flex", fontSize: fit(item.text, cardW - 90, cap(40), MIN_FONT + 4, "2択の詳細"), fontWeight: item.red ? 900 : 700, color: item.red ? C.red : C.ink, background: item.red ? "#FEE2E2" : "transparent", padding: item.red ? "4px 20px" : "0", borderRadius: item.red ? 12 : 0, opacity: dp, ...bump(s, dKey) }}>{item.text}</div>
+                <div key={k} style={{ display: "flex", fontSize: fit(item.text, cardW - 110, cap(36), MIN_FONT, "2択の詳細"), fontWeight: 900, color: fg, background: bg, border: `2px solid ${bd}`, padding: "6px 24px", borderRadius: 14, lineHeight: 1.2, opacity: dp, ...bump(s, dKey) }}>{item.text}</div>
               );
             })}
           </div>
@@ -1351,6 +1377,19 @@ function Lineup({ s, t, reveal }: { s: LineupScene; t: number; reveal: Record<st
 /** 札の文字（12/22 ユーザー「もうちょっと大きく」・36→56）。下に出す章は、札の分だけ中身を縮めて重ならないようにする（calloutShrink） */
 const CALLOUT_FONT = 56;
 const calloutShrink = (ch: TimelineChapter) => ch.scene.type !== "until" && (ch.scene.callouts ?? []).some((c) => c.pos !== "top");
+/** 札が消える秒（章の頭から）。dur だけでなく、該当するセリフを言い終わるまで確実に残す（12/28 ユーザー） */
+export function calloutEnd(ch: TimelineChapter, k: number): number | null {
+  const list = ch.scene.callouts;
+  if (!list?.[k]) return null;
+  const at = (ch.scene as { revealRaw?: Record<string, number> }).revealRaw ?? ch.scene.reveal;
+  const t0 = at[`callout:${k}`];
+  if (t0 === undefined) return null;
+  const next = k + 1 < list.length ? at[`callout:${k + 1}`] : undefined;
+  const line = ch.lines.find((l) => l.text.includes(list[k].cue)) ?? ch.lines.find((l) => t0 >= l.start - ch.start - 0.05 && t0 <= l.end - ch.start + 0.05);
+  const lineEnd = line ? line.end - ch.start : t0;
+  const minEnd = Math.max(t0 + (list[k].dur ?? 5.0), lineEnd + 0.35);
+  return Math.min(next !== undefined && next > t0 ? next : Infinity, minEnd, ch.end - ch.start);
+}
 /** いま出ている札と、消える秒（章の頭から） */
 function calloutNow(ch: TimelineChapter, local: number): { k: number; end: number } | null {
   const list = ch.scene.callouts;
@@ -1360,9 +1399,8 @@ function calloutNow(ch: TimelineChapter, local: number): { k: number; end: numbe
   for (let k = 0; k < list.length; k++) {
     const t0 = at[`callout:${k}`];
     if (t0 === undefined) continue;
-    const next = k + 1 < list.length ? at[`callout:${k + 1}`] : undefined;
-    const end = Math.min(next !== undefined && next > t0 ? next : Infinity, t0 + (list[k].dur ?? 5.0), ch.end - ch.start);
-    if (local >= t0 - 0.002 && local < end) return { k, end };
+    const end = calloutEnd(ch, k);
+    if (end !== null && local >= t0 - 0.002 && local < end) return { k, end };
   }
   return null;
 }
@@ -2621,6 +2659,16 @@ export function fontProblems(tl: Timeline): string[] {
   return out;
 }
 
+/** 右上に常駐させる「次」章の予告文。endScreen や次章が endScreen のときは null */
+function nextHudLabel(tl: Timeline, ch: TimelineChapter): string | null {
+  if (tl.showNextHud === false || ch.scene.type === "endScreen") return null;
+  const nextCh = tl.chapters[ch.index];
+  if (!nextCh || nextCh.scene.type === "endScreen") return null;
+  if (nextCh.hud?.trim()) return nextCh.hud.trim();
+  const short = nextCh.title.replace(/^[^：:]{1,8}[：:]/, "").trim() || nextCh.title;
+  return Array.from(short).length > 14 ? `${Array.from(short).slice(0, 13).join("")}…` : short;
+}
+
 /** t 秒（動画の頭から）のコマ */
 export function frameAt(tl: Timeline, t: number, opts: FrameOpts = {}): ReactElement {
   const { ch, line, page } = stateAt(tl, t);
@@ -2642,11 +2690,24 @@ export function frameAt(tl: Timeline, t: number, opts: FrameOpts = {}): ReactEle
   const base0 = opts.layer === "base";
   // 章の頭に出ている項目が1つもない表は、半透明で寄せると灰色の板に見える（12/9 ユーザー）。不透明のまま寄せる
   const blankStart = ch.scene.type === "table" && !Object.entries(ch.scene.reveal).some(([k, r]) => k.startsWith("item:") && r <= 0);
+  const URL_W = 360;
+  const HUD_FONT = 36;
+  const nextLabel = HEAD_IN_BAR ? nextHudLabel(tl, ch) : null;
+  const hudW = nextLabel ? Math.min(620, Math.ceil(textEm(nextLabel) * HUD_FONT) + 92) : 0;
+  const headMaxW = W - CARD.x * 2 - URL_W - 40 - (hudW ? hudW + 24 : 0);
+  const showNext = !!nextLabel && (!ch.scene.heading || textEm(ch.scene.heading) * MIN_FONT <= headMaxW);
+  const hudTextFs = nextLabel ? Math.min(HUD_FONT, Math.floor((hudW - 84) / Math.max(1, textEm(nextLabel)))) : HUD_FONT;
   return (
     <div style={{ display: "flex", position: "relative", width: W, height: H, background: C.bg, fontFamily: "Noto Sans JP" }}>
       {/* 左上: カードの見出し（12/6〜。章の帯の代わり。bigNumber・終了画面は自分の中に大きな見出しを持つので出さない） */}
       {HEAD_IN_BAR && (ch.scene.type !== "bigNumber" || ch.scene.change) && ch.scene.type !== "endScreen" && ch.scene.heading ? (
-        <div style={{ display: "flex", position: "absolute", left: CARD.x + 8, top: HEADER.y - 4, height: HEADER.h, alignItems: "center", fontSize: fit(ch.scene.heading, W - CARD.x * 2 - 420, cap(52), MIN_FONT, "見出し"), fontWeight: 900, color: C.white }}>{ch.scene.heading}</div>
+        <div style={{ display: "flex", position: "absolute", left: CARD.x + 8, top: HEADER.y - 4, height: HEADER.h, alignItems: "center", fontSize: fit(ch.scene.heading, showNext ? headMaxW : W - CARD.x * 2 - 420, showNext ? cap(44) : cap(52), MIN_FONT, "見出し"), fontWeight: 900, color: C.white }}>{ch.scene.heading}</div>
+      ) : null}
+      {showNext && nextLabel ? (
+        <div style={{ ...row, position: "absolute", right: (L.headerX ?? 40) + URL_W + 22, top: HEADER.y - 4, height: HEADER.h, alignItems: "center", gap: 12 }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", background: "#FFE100", color: C.bg, fontSize: 26, fontWeight: 900, borderRadius: 8, padding: "4px 12px", whiteSpace: "nowrap" }}>次</div>
+          <div style={{ display: "flex", fontSize: hudTextFs, fontWeight: 900, color: C.white, whiteSpace: "nowrap" }}>{nextLabel}</div>
+        </div>
       ) : null}
       <div style={{ display: "flex", position: "absolute", right: (L.headerX ?? 40) + 8, top: HEADER.y + 16, fontSize: MIN_FONT, fontWeight: 900, color: C.url }}>used.gadelog.com</div>
       <div style={{ ...col, position: "absolute", left: CARD.x, top: CARD.y, width: CARD.w, height: CARD.h, padding: CARD.pad, background: C.white, borderRadius: 24, ...(opts.camera ? { overflow: "hidden" } : {}), ...(() => { const f = slideFrame(ch, t); return f === undefined ? {} : { transform: `translateX(${Math.round(SLIDE_PX * (1 - easeOut(f / SLIDE_F)))}px)`, opacity: blankStart ? 1 : 0.35 + 0.65 * easeOut(f / SLIDE_F) }; })() }}>

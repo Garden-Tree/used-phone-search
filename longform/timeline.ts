@@ -147,7 +147,7 @@ function keywordOf(text: string | undefined): string | null {
 function itemWords(scene: SceneData): Record<string, string | null> {
   const out: Record<string, string | null> = {};
   switch (scene.type) {
-    case "bigNumber": scene.items.forEach((it, i) => (out[`item:${i}`] = keywordOf(it.label))); break;
+    case "bigNumber": scene.items.forEach((it, i) => (out[`item:${i}`] = it.say ?? keywordOf(it.label))); break;
     case "checklist": scene.items.forEach((it, i) => (out[`item:${i}`] = keywordOf(it.text.split(" → ").pop()))); break;
     case "bars": case "pairs": scene.rows.forEach((r, i) => (out[`item:${i}`] = (r as { say?: string }).say ?? keywordOf(r.label))); break;
     case "table": scene.rows.forEach((r, i) => (out[`item:${i}`] = (r as { say?: string }).say ?? keywordOf(r.cells[0]))); break;
@@ -252,7 +252,7 @@ function resolveReveal(scene: SceneData, lines: TimelineLine[], chStart: number,
   if (scene.source) { words.source = scene.source.cue ?? null; find("source", scene.source.cue); }
   if (scene.think) { words.think = scene.think.cue ?? null; find("think", scene.think.cue); }
   if (scene.stamp) { words.stamp = scene.stamp.cue ?? null; find("stamp", scene.stamp.cue); }
-  (scene.callouts ?? []).forEach((c, k) => { words[`callout:${k}`] = null; find(`callout:${k}`, c.cue); });
+  (scene.callouts ?? []).forEach((c, k) => { words[`callout:${k}`] = c.say ?? null; find(`callout:${k}`, c.cue); });
   if (scene.type === "versus") {
     find("item:0", scene.left.cue);
     find("item:1", scene.right.cue);
@@ -297,15 +297,19 @@ function resolveReveal(scene: SceneData, lines: TimelineLine[], chStart: number,
 }
 
 function resolveMentions(scene: SceneData, lines: TimelineLine[], chStart: number, reveal: Record<string, number>): Record<string, number[]> {
-  const words = Object.entries(itemWords(scene));
+  const allW = itemWords(scene);
+  const words = Object.entries(allW);
+  const itemReveals = Object.entries(reveal).filter(([k]) => k.startsWith("item:"));
   const out: Record<string, number[]> = {};
   for (const [key, w] of words) {
     if (!w) continue;
     const at = reveal[key] ?? 0;
-    // 台詞の中の位置で秒を割り振る（「電池交換、14 Pro、15、17e」を言うたびに震わせる。11/23）。出た瞬間から 0.3 秒以内は除く
     const ts: number[] = [];
     for (const l of lines) {
-      for (const idx of occurrences(l.text, w, allWordsOf(itemWords(scene)))) {
+      const s0 = round(l.start - chStart), e0 = round(l.end - chStart);
+      // この台詞で別の項目が新しく出るときは、比較で触れただけの過去行を揺らさない（12/29）
+      if (itemReveals.some(([k, r]) => k !== key && r > 0 && r >= s0 - 0.05 && r <= e0 + 0.05)) continue;
+      for (const idx of occurrences(l.text, w, allWordsOf(allW))) {
         const tm = round(l.start + ((l.end - l.start) * idx) / Math.max(1, l.text.length) - chStart);
         if (tm > at + 0.3) ts.push(tm);
       }
@@ -321,17 +325,34 @@ function resolveMentions(scene: SceneData, lines: TimelineLine[], chStart: numbe
  */
 function resolveMarks(scene: SceneData, lines: TimelineLine[], chStart: number, reveal: Record<string, number>): Record<string, [number, number][]> {
   const words = Object.entries(itemWords(scene)).filter((e): e is [string, string] => !!e[1]);
+  const isFocus = !!(scene as { focus?: boolean }).focus;
+  const itemReveals = Object.entries(reveal).filter(([k]) => k.startsWith("item:"));
   const out: Record<string, [number, number][]> = {};
   for (const l of lines) {
+    const s0 = round(l.start - chStart), e0 = round(l.end - chStart);
+    const revealingOnLine = itemReveals.filter(([, r]) => r > 0 && r >= s0 - 0.05 && r <= e0 + 0.05);
+    const firstSentence = l.text.split(/[。！？]/)[0] ?? "";
     let best: [string, number] | null = null;
     for (const [key, w] of words) {
-      const idx = occurrences(l.text, w, words.map((e) => e[1]))[0] ?? -1;
-      if (idx >= 0 && idx < 10 && (!best || idx < best[1])) best = [key, idx];
+      const idx = occurrences(firstSentence, w, words.map((e) => e[1]))[0] ?? -1;
+      if (idx < 0 || idx >= 10) continue;
+      const after = firstSentence.slice(idx + w.length);
+      if (/^(?:より|とは|との差|と比べ)/.test(after)) continue;
+      if (!best || idx < best[1]) best = [key, idx];
     }
     if (!best) continue;
-    const s0 = round(l.start - chStart), e0 = round(l.end - chStart);
-    if (s0 < (reveal[best[0]] ?? 0) + 0.3) continue; // 出たその台詞は塗らない
-    (out[best[0]] ??= []).push([s0, e0]);
+    const key = best[0];
+    const rk = reveal[key] ?? 0;
+    if (s0 < rk + 0.3) continue; // 出たその台詞は塗らない
+    if (revealingOnLine.some(([k, r]) => k !== key && r <= s0 + 0.5)) continue;
+    const nextReveal = revealingOnLine.filter(([k, r]) => k !== key && r > s0 + 0.5).map(([, r]) => r).sort((a, b) => a - b)[0];
+    const markEnd = nextReveal !== undefined ? round(nextReveal - 0.1) : e0;
+    if (markEnd <= s0 + 0.2) continue;
+    if (isFocus && (reveal.focusEnd === undefined || s0 < reveal.focusEnd)) {
+      const hasLaterRevealed = itemReveals.some(([k, r]) => k !== key && r <= s0 && r > rk + 0.25);
+      if (!hasLaterRevealed) continue;
+    }
+    (out[key] ??= []).push([s0, markEnd]);
   }
   return out;
 }
@@ -384,9 +405,9 @@ export async function buildTimeline(dir: string, speed = DEFAULT_LONG_SPEED): Pr
       ts.forEach((x, i) => (reveal[`chk:${i}`] = Math.max(x, reveal[`item:${i}`] ?? 0)));
     }
     const marks = resolveMarks(d.scene, lines, chStart, reveal);
-    out.push({ index: ci + 1, title: ch.title, start: round(chStart), end: round(t), cues: ch.cues, scene: { ...d.scene, reveal, mention, marks }, lines, stillAt });
+    out.push({ index: ci + 1, title: ch.title, ...(d.hud ? { hud: d.hud } : {}), start: round(chStart), end: round(t), cues: ch.cues, scene: { ...d.scene, reveal, mention, marks }, lines, stillAt });
   }
-  const timeline: Timeline = { date: data.date, shops: data.shops, width: W, height: H, fps: FPS, speed, total: round(t), chapters: out };
+  const timeline: Timeline = { date: data.date, shops: data.shops, width: W, height: H, fps: FPS, speed, total: round(t), ...(data.showNextHud !== undefined ? { showNextHud: data.showNextHud } : {}), chapters: out };
   // 終了画面: 最後の章だけ・絵が出てから最後の台詞の終わりまでが END_SCREEN.sec 秒以内（超えると要素が出る前に台詞が始まる）
   out.forEach((c, i) => {
     if (c.scene.type === "endScreen" && i !== out.length - 1) warnings.push(`「${c.title}」（終了画面）は最後の章にしてください`);
