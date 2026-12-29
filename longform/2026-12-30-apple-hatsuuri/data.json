@@ -49,26 +49,26 @@
       "title": "初売りで1万円引きなのだ！",
       "scene": {
         "type": "problems",
-        "heading": "お年玉でiPhoneを買いたい",
+        "heading": "貯金でiPhoneを買いたい",
         "who": "11・7年目",
         "img": "longform/assets/irasutoya/battery-low.png",
         "items": [
           {
-            "text": "初売りに並んだ",
-            "cue": "もう並んでいる"
-          },
-          {
             "text": "1万円引きのはず",
-            "cue": "1万円引きなのだ"
+            "cue": "新しいiPhoneなのだ"
           },
           {
-            "text": "払う額は同じ？",
+            "text": "払う額は同じ",
             "cue": "レジで払う額は変わらない"
+          },
+          {
+            "text": "1万円はもう餅に",
+            "cue": "もうずんだ餅を"
           }
         ],
         "fx": [
           {
-            "cue": "初売りなのだ",
+            "cue": "貯金箱を割ったのだ",
             "off": -0.5,
             "se": "dodon",
             "zoom": {
@@ -81,7 +81,7 @@
             "overlay": "longform/assets/fx/burst-zunda.png"
           },
           {
-            "cue": "何のために並んで",
+            "cue": "ずんだ餅を買っちゃった",
             "after": true,
             "off": 0.05,
             "se": "sad"
