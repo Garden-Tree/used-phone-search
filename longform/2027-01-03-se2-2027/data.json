@@ -1,0 +1,694 @@
+{
+  "date": "2026-12-29",
+  "shops": 18,
+  "showNextHud": true,
+  "source": "script.md（data-query.log・集計 2026-12-29 16:22 JST・18店）。公開の前日に取り直す",
+  "thumbnail": {
+    "lines": [
+      "iPhone SE2",
+      "2027年も使う？"
+    ],
+    "badge": [
+      {
+        "text": "電池交換"
+      },
+      {
+        "text": "1.2万円",
+        "red": true
+      }
+    ],
+    "footer": "【2027年1月】"
+  },
+  "bgm": [
+    {
+      "from": 1,
+      "file": "longform/assets/sound/nandeshou.mp3",
+      "vol": 0.094,
+      "credit": "BGM: なんでしょう？ by KK（OpenTracks https://opentracks.com/bgm/detail/710）"
+    },
+    {
+      "from": 2,
+      "file": "longform/assets/sound/pastel-house.mp3",
+      "vol": 0.038,
+      "credit": "BGM: パステルハウス by かずち（OpenTracks）"
+    },
+    {
+      "from": 6,
+      "file": "longform/assets/sound/nichiyou-no-gogo.mp3",
+      "vol": 0.091,
+      "credit": "BGM: 日曜の午後 by KK（OpenTracks）"
+    },
+    {
+      "from": 10,
+      "file": "longform/assets/sound/morning-loop.mp3",
+      "vol": 0.046,
+      "credit": "BGM: Morning by しゃろう（OpenTracks）"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "昔のスマホじゃないのだ！",
+      "hud": "昔のスマホ？",
+      "scene": {
+        "type": "problems",
+        "heading": "お正月、SE2を出したら…",
+        "who": "SE2・8年目",
+        "img": "longform/assets/irasutoya/old-smartphone.png",
+        "items": [
+          {
+            "text": "昔のスマホと言われた",
+            "cue": "親戚の小学生に"
+          },
+          {
+            "text": "ボタンに人が集まる",
+            "cue": "ホームボタンを押したら"
+          },
+          {
+            "text": "夕方に電池がへとへと",
+            "cue": "夕方になると"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "8年目でも まだ動く",
+            "accent": "まだ動く",
+            "cue": "でも、まだちゃんと動く",
+            "color": "cyan",
+            "dur": 4.0
+          }
+        ],
+        "fx": [
+          {
+            "cue": "昔のスマホじゃないのだ！！！",
+            "off": 0.05,
+            "se": "dodon",
+            "zoom": {
+              "x": 0.06,
+              "y": 0.88,
+              "s": 2.4
+            },
+            "cut": true,
+            "shake": 0.6,
+            "overlay": "longform/assets/fx/burst-zunda.png"
+          },
+          {
+            "cue": "珍しい生き物を見る目",
+            "after": true,
+            "off": 0.05,
+            "se": "sad"
+          }
+        ]
+      }
+    },
+    {
+      "title": "答え：いつまで使うかで決まる",
+      "hud": "いつまで使う？",
+      "scene": {
+        "type": "flow",
+        "heading": "iPhone SE2、2027年も使う？",
+        "q": "いつまで使う？",
+        "keepAll": true,
+        "branches": [
+          {
+            "label": "秋に替える",
+            "answer": "そのまま",
+            "sub": "電池代をかけない",
+            "cue": "秋に買い替えるなら、どうするのだ",
+            "say": "電池はそのまま"
+          },
+          {
+            "label": "あと2年使う",
+            "answer": "電池交換",
+            "sub": "12,000円",
+            "cue": "あと2年使うなら",
+            "say": "あと2年使うなら"
+          },
+          {
+            "label": "もっと長く",
+            "answer": "SE3",
+            "sub": "新しいiOSで使う",
+            "cue": "それなら、中古のSE第3世代",
+            "say": "SE第3世代"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "SE2は iOS 27 に対応",
+            "accent": "iOS 27",
+            "cue": "去年の秋に出たiOS 27",
+            "color": "cyan",
+            "dur": 5.5
+          },
+          {
+            "text": "電池交換 いちばん安い人・高い人",
+            "accent": "安い人・高い人",
+            "cue": "電池交換がいちばん安い人と",
+            "color": "gold",
+            "dur": 5.5
+          },
+          {
+            "text": "今日の値段 概要欄のサイトで毎日更新",
+            "accent": "毎日更新",
+            "cue": "今日の値段は、概要欄",
+            "color": "cyan",
+            "dur": 5.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "今のSE2、いくらの価値がある？",
+      "hud": "SE2の今の価値",
+      "scene": {
+        "type": "bars",
+        "heading": "iPhone SE2・64GBの今の値段",
+        "unit": "円",
+        "focus": true,
+        "rows": [
+          {
+            "label": "中古で買う",
+            "median": 19980,
+            "say": "中古で買う",
+            "cue": "中古で買うと、64GB"
+          },
+          {
+            "label": "売る",
+            "sub": "傷が少ない",
+            "median": 7000,
+            "say": "売るとき",
+            "cue": "でも、売るときは"
+          },
+          {
+            "label": "割れて売る",
+            "sub": "本体割れ",
+            "median": 2100,
+            "say": "約2,100円",
+            "cue": "約2,100円。"
+          },
+          {
+            "label": "電池交換",
+            "sub": "Apple",
+            "median": 12000,
+            "say": "電池交換は、Apple",
+            "cue": "電池交換は、Appleで",
+            "pick": true,
+            "pickLabel": "売値より高い"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "割れると −4,900円",
+            "accent": "−4,900円",
+            "cue": "約5,000円も、消える",
+            "color": "red",
+            "dur": 5.5
+          },
+          {
+            "text": "2027年の節目 3月・6月・9月",
+            "accent": "3月・6月・9月",
+            "cue": "そこで見てほしい",
+            "color": "gold",
+            "dur": 5.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "節目①：3月、お店から消えて5年",
+      "hud": "①3月 修理",
+      "scene": {
+        "type": "flow",
+        "heading": "節目① 3月ごろ Appleの修理",
+        "q": "お店から消えて？",
+        "keepAll": true,
+        "branches": [
+          {
+            "label": "5年まで",
+            "answer": "受けられる",
+            "sub": "2027年3月ごろまで",
+            "cue": "Appleの修理は、お店に",
+            "say": "最低5年"
+          },
+          {
+            "label": "5〜7年",
+            "answer": "部品しだい",
+            "sub": "2029年3月ごろまで",
+            "cue": "5年を過ぎると、部品",
+            "say": "5年を過ぎると"
+          },
+          {
+            "label": "7年から",
+            "answer": "受けられない",
+            "sub": "2029年3月ごろから",
+            "cue": "7年を過ぎると、Apple",
+            "say": "7年を過ぎると"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "SE2の販売終了 2022年3月",
+            "accent": "2022年3月",
+            "cue": "SE2がAppleのお店から消えて",
+            "color": "gold",
+            "dur": 5.0
+          },
+          {
+            "text": "XR 5年を過ぎても12月の一覧になし",
+            "accent": "一覧になし",
+            "cue": "XRは5年を過ぎた",
+            "color": "cyan",
+            "dur": 5.5
+          },
+          {
+            "text": "電池交換は3月までが安心",
+            "accent": "3月まで",
+            "cue": "Appleで電池を替えると決めている",
+            "color": "gold",
+            "dur": 5.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "節目②：6月、次のiOSの発表",
+      "hud": "②6月 次のiOS",
+      "scene": {
+        "type": "table",
+        "heading": "節目② 6月 次のiOSの発表",
+        "columns": [
+          "SE2と次のiOS",
+          "今わかること"
+        ],
+        "large": true,
+        "focus": true,
+        "emphasis": [
+          1
+        ],
+        "rows": [
+          {
+            "cells": [
+              "対応機種の発表",
+              "6月ごろ"
+            ],
+            "cue": "6月。いつもの年なら"
+          },
+          {
+            "cells": [
+              "SE2が外れる話",
+              "まだ噂"
+            ],
+            "cue": "その話、今はまだ噂"
+          },
+          {
+            "cells": [
+              "SE2のチップ",
+              "秋で8年"
+            ],
+            "cue": "SE2のチップは2019年"
+          },
+          {
+            "cells": [
+              "XRのチップ",
+              "7年で対象外"
+            ],
+            "cue": "ちなみにXRのチップ"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "外れても不思議じゃない でも未定",
+            "accent": "未定",
+            "cue": "だから、外れても不思議",
+            "color": "red",
+            "dur": 5.5
+          },
+          {
+            "text": "困っていないなら 6月の発表のあとで",
+            "accent": "6月の発表のあと",
+            "cue": "6月の発表を見てから",
+            "color": "gold",
+            "dur": 5.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "節目③：9月、外れたらすぐ使えない？",
+      "hud": "③9月 外れたら",
+      "scene": {
+        "type": "until",
+        "heading": "安全の更新はいつまで？ XRからの見込み",
+        "start": 2018,
+        "end": 2031,
+        "today": 2027.0,
+        "rows": [
+          {
+            "label": "XR",
+            "chip": "対象外",
+            "chipCue": "XRは2025年の秋に外れた",
+            "from": 2018.8,
+            "to": 2027.1,
+            "text": "2026年12月も更新",
+            "cue": "XRは2025年の秋に外れた"
+          },
+          {
+            "label": "SE2",
+            "from": 2020.3,
+            "to": 2028.95,
+            "text": "2028年末ごろ",
+            "cue": "SE2も同じなら",
+            "pick": true
+          }
+        ],
+        "callouts": [
+          {
+            "text": "次のiOSの配信 いつもは9月",
+            "accent": "9月",
+            "cue": "いつもなら、次のiOS",
+            "color": "gold",
+            "dur": 5.0
+          },
+          {
+            "text": "電話・写真 そのまま使える",
+            "accent": "そのまま",
+            "cue": "ならないよ。電話も",
+            "color": "cyan",
+            "dur": 5.5
+          },
+          {
+            "text": "安全の更新 止まる？",
+            "accent": "止まる？",
+            "cue": "安全のための更新が止まったら",
+            "color": "red",
+            "dur": 4.5
+          },
+          {
+            "text": "SE2 あと2年の見込み",
+            "accent": "あと2年",
+            "cue": "それで、「あと2年」",
+            "color": "gold",
+            "dur": 4.5
+          },
+          {
+            "text": "銀行アプリ 古いiOSを先に外すことも",
+            "accent": "銀行アプリ",
+            "cue": "銀行みたいなアプリ",
+            "color": "red",
+            "dur": 5.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "種明かし：同じ電池交換が、1.7万円にも6,000円にもなる",
+      "hud": "電池交換の種明かし",
+      "scene": {
+        "type": "bars",
+        "heading": "電池交換 1年あたりのお金",
+        "unit": "円",
+        "focus": true,
+        "rows": [
+          {
+            "label": "払うお金",
+            "sub": "Apple",
+            "median": 12000,
+            "say": "電池交換は1万2,000円",
+            "cue": "電池交換は1万2,000円"
+          },
+          {
+            "label": "9月に手放す",
+            "sub": "約8か月",
+            "median": 17000,
+            "say": "約1万7,000円",
+            "cue": "約1万7,000円。"
+          },
+          {
+            "label": "2年使う",
+            "median": 6000,
+            "say": "6,000円",
+            "cue": "半分だから、6,000円",
+            "pick": true,
+            "pickLabel": "約3分の1"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "12,000円 ÷ 使う年数",
+            "accent": "÷ 使う年数",
+            "cue": "使う年数で割ってみる",
+            "color": "cyan",
+            "dur": 5.5
+          },
+          {
+            "text": "9月に買い替え 使うのは約8か月",
+            "accent": "約8か月",
+            "cue": "まず、9月に買い替える人",
+            "color": "red",
+            "dur": 5.5
+          },
+          {
+            "text": "秋に替えるなら 電池はそのまま",
+            "accent": "電池はそのまま",
+            "cue": "だから、秋に買い替えるなら",
+            "color": "gold",
+            "dur": 5.5
+          },
+          {
+            "text": "秋まで待てない 今、本体を替える",
+            "accent": "今、本体",
+            "cue": "秋まで待てないくらい",
+            "color": "cyan",
+            "dur": 5.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "SE3に替えると、1年あたり約8,900円",
+      "hud": "SE3に替えると",
+      "scene": {
+        "type": "photo",
+        "heading": "中古のSE3 64GB",
+        "src": "longform/2027-01-03-se2-2027/img/se3-front.jpg",
+        "credit": "iPhone SE 3rd Gen — Toad40 / CC BY-SA 4.0 / Wikimedia Commons",
+        "points": [
+          {
+            "text": "相場 31,009円",
+            "sub": "64GB",
+            "cue": "今と同じ使い心地"
+          },
+          {
+            "text": "足すお金 24,009円",
+            "sub": "SE2を売って",
+            "cue": "約2万4,000円。"
+          },
+          {
+            "text": "1年 約8,900円",
+            "sub": "2029年秋ごろまで",
+            "cue": "1年あたりにすると、約8,900円"
+          },
+          {
+            "text": "大きさ 同じ",
+            "sub": "動画 13→15時間",
+            "cue": "ホームボタンも大きさも同じ"
+          },
+          {
+            "text": "電池85%以上 約6割",
+            "sub": "中古の在庫",
+            "cue": "気をつけたいのは"
+          }
+        ],
+        "images": [
+          {
+            "src": "longform/2027-01-03-se2-2027/img/se3-back.jpg",
+            "credit": "iPhone SE 3 Starlight back — メイド理世 / CC BY-SA 4.0 / Wikimedia Commons",
+            "cue": "ホームボタンも大きさも同じ"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "電池交換との差 1.4万円→1.2万円",
+            "accent": "1.2万円",
+            "cue": "12月のはじめより",
+            "color": "gold",
+            "dur": 5.5
+          },
+          {
+            "text": "電池も替えると 1年 約1.3万円",
+            "accent": "約1.3万円",
+            "cue": "途中で電池も替えると",
+            "color": "red",
+            "dur": 5.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "13 miniと、SE2の買い直しはどう？",
+      "hud": "13 miniと買い直し",
+      "scene": {
+        "type": "photo",
+        "heading": "中古の13 mini・別のSE2",
+        "src": "longform/2027-01-03-se2-2027/img/13mini-front.jpg",
+        "credit": "iPhone 13 mini display — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
+        "points": [
+          {
+            "text": "13 mini 5.4インチ",
+            "sub": "SE2より小さい",
+            "cue": "それなら13 mini"
+          },
+          {
+            "text": "重さ 140g",
+            "sub": "SE2は148g",
+            "cue": "ホームボタンをなくして"
+          },
+          {
+            "text": "足すお金 41,800円",
+            "sub": "1年 約1.5万円",
+            "cue": "SE2を売って、足すのは"
+          },
+          {
+            "text": "別のSE2 12,980円",
+            "sub": "電池交換 12,000円",
+            "cue": "いいところに気づいた"
+          }
+        ],
+        "images": [
+          {
+            "src": "longform/2027-01-03-se2-2027/img/se2-back.jpg",
+            "credit": "iPhone SE (第2世代) と iPhone 8 の比較 — A13Bionic / CC BY-SA 4.0 / Wikimedia Commons",
+            "cue": "電池のいい別のSE2"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "広い画面にお金を出したい人向け",
+            "accent": "広い画面",
+            "cue": "画面の広さにお金を",
+            "color": "cyan",
+            "dur": 4.5
+          },
+          {
+            "text": "SE2 電池85%以上 10台に4台未満",
+            "accent": "4台未満",
+            "cue": "85%以上ある在庫は、10台",
+            "color": "red",
+            "dur": 5.5
+          },
+          {
+            "text": "今のSE2に新しい電池 データ移行なし",
+            "accent": "データ移行なし",
+            "cue": "データを移す手間",
+            "color": "cyan",
+            "dur": 5.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "お正月のうちにやること3つ",
+      "hud": "今日やること3つ",
+      "scene": {
+        "type": "checklist",
+        "heading": "お正月のうちにやること",
+        "items": [
+          {
+            "text": "電池の最大容量を見る",
+            "sub": "設定 → バッテリー",
+            "cue": "まず、設定のバッテリー",
+            "checkCue": "ぼくの使いすぎ"
+          },
+          {
+            "text": "今の買取額を見る",
+            "sub": "概要欄のサイト・毎週更新",
+            "cue": "2つ目は、いま売れる",
+            "checkCue": "3つ目は？"
+          },
+          {
+            "text": "いつまで使うか決める",
+            "sub": "秋まで・あと2年",
+            "cue": "いつまで使うかを決める",
+            "checkCue": "それが決まれば"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "ずんだもんのSE2 76%",
+            "accent": "76%",
+            "cue": "ぼくのは、76%",
+            "color": "red",
+            "dur": 5.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "まとめ：ぼくはこれにするのだ",
+      "hud": "まとめ",
+      "scene": {
+        "type": "flow",
+        "heading": "iPhone SE2、2027年も使う？",
+        "q": "いつまで使う？",
+        "keepAll": true,
+        "branches": [
+          {
+            "label": "秋に替える",
+            "answer": "そのまま",
+            "sub": "電池代をかけない"
+          },
+          {
+            "label": "あと2年使う",
+            "answer": "電池交換",
+            "sub": "1年 6,000円",
+            "pick": true
+          },
+          {
+            "label": "もっと長く",
+            "answer": "SE3",
+            "sub": "1年 約8,900円"
+          }
+        ],
+        "stamp": {
+          "text": "これに／決めた",
+          "cue": "だから、電池を替えるのだ",
+          "x": 0.581,
+          "y": 0.33,
+          "size": 174
+        },
+        "callouts": [
+          {
+            "text": "電池交換は3月までに",
+            "accent": "3月まで",
+            "cue": "3月までに替えて",
+            "color": "cyan",
+            "dur": 5.5
+          },
+          {
+            "text": "いつまで使う？ 電池は何%？ コメントで",
+            "accent": "コメントで",
+            "cue": "みんなは今のiPhone",
+            "color": "gold",
+            "dur": 6.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "次におすすめの動画",
+      "scene": {
+        "type": "endScreen",
+        "heading": "次はこちらの動画がおすすめ",
+        "videos": [
+          {
+            "id": "h_eXaBFQM7o",
+            "title": "iPhone SEから替えると何が変わる？"
+          },
+          {
+            "id": "busFbNDAlPM",
+            "title": "iPhone 8・X、銀行アプリが使えなくなる？"
+          }
+        ]
+      }
+    }
+  ]
+}
