@@ -15,7 +15,7 @@
 ## 決定事項
 
 - **計測・基盤**: GA4（556047315）、Clarity、Neon、IndexNow毎日送信
-- **デザイン・動画**: `docs/design.md`。サムネA/B（3案・1案目黄・札「電池◯万円」）。**12/29〜ロゴv3固定・N1〜N3・C1/C2/C4/C7・アクセント3種をA/B判定（クリームなし・`longform/thumb-brand.ts`）**
+- **デザイン・動画**: `docs/design.md`。サムネA/B（3案・1案目黄・札「電池◯万円」）。**12/29〜ロゴv3固定・N1〜N3・C1/C2/C4/C7・アクセント3種を継続A/B（クリームなし・`longform/thumb-brand.ts`）**
 - **相場**: 最多容量の中央値（容量明記）。機種冒頭は容量別・良品最安・主要店・OS対応、titleに年月
 - **ページ**: 全静的（1日3回）。比較冒頭に違いの表。under-N 3機種未満・`/search`はnoindex。横動画は`lib/videos.ts`で埋込
 - **保証1年**: 価格カード・`PickPair`・`/search`絞込
@@ -61,6 +61,6 @@
 ```
 1. X: 返信2件・12/29下書き済（「。」なし）
 2. ショート: 公開QnO7g_wI1Xc→u08rVA-Fyr4→12/30 8時nD7luqRPT8U→12/31 8時aIUZnLPX1ps（**16e公開後に関連動画**）
-3. 初売り: 12/29 18時bIXZawy1cWI（N1〜N3）→固定・`lib/videos.ts`
-4. 16e: 12/30 18時2NEIomXBDeI（E1〜E3）／次: SE2 2027（1/3案・動画OK・サムネG1〜G3確認待）
+3. 初売り: 公開bIXZawy1cWI・固定済・サイト掲載はpush待ち（〜1/5）
+4. 16e: 12/30 18時2NEIomXBDeI（E1〜E3）／次: SE2 2027（1/3案・動画・サムネOK・Studioへのドラッグ待→1/2数字確認）
 ```

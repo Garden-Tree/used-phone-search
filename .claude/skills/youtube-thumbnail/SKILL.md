@@ -47,7 +47,7 @@ description: >-
 - 見た目の型を変えた3案を作成し、YouTube Studio の「テストと比較」に登録する。**1案目は黄**（12/28。勝者なし・判定できずのときは1案目が残る。黄は7回中5回で1位）。赤の2択は弱いので、機種を横に並べて ×／✓ などに替える（`thumb-bankapp.tsx` の `w4`）。
 - テスト結果は `ideas/YYYY-MM-DD.md` と `docs/video-metrics.tsv` に記録し、勝ったパターンを上記の表へ反映する。
 
-### チャンネルブランド検証プール（12/29〜・1/12 判定）
+### チャンネルブランド検証プール（12/29〜・1/12 に中間判定、その後も毎回 A/B を続ける＝12/30 ユーザー方針）
 
 - **主役日本語フォント（固定）**: `コーポレート・ロゴ ver3 Bold`（`CorpLogoV3`）。`longform/thumb-brand.ts` の `loadBrandThumbFonts()` で読み込む（フォント本体は gitignore 済み `longform/assets/fonts/`。Satori 対策で登録ウェイトは `400` 統一のため JSX も `fontWeight: 400`）。
 - **アクセント併用プール**: 主役1語の極太化 `源暎きわみゴ`（`GenEiKiwamiGo`）／検品ラベル `マキナス 4 Flat`（`Makinas4Flat`）／斜め手書きスタンプ `Yusei Magic`（Google Fonts）。

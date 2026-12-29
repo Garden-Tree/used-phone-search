@@ -424,3 +424,4 @@
 - 12/29 サムネのブランド検証プールを確定（ユーザー決定）: 主役「コーポレート・ロゴ ver3 Bold」固定・アクセント（源暎きわみゴ/マキナス4/Yusei Magic）・数字（Barlow Condensed/Oswald/Anton）・カラー4案（C1/C2/C4/C7、クリームC5除外）をA/Bで判定（1/12確認）。音声はVOICEVOX継続・生声も並行検討。フォントを longform/assets/fonts/（gitignore）へ配置し、longform/thumb-brand.ts・youtube-thumbnail スキル・STATE.md・ideas/2026-12-29-brand-voice-format-report.md を更新
 - 12/29 18時台 横動画の登録カットインを「チャンネル登録」「登録ボタン」と言うたびに出すように変更（終了画面だけ除く・`longform/video.tsx`・ユーザー）。SE2 の回の結論を電池交換→SE3 に変更（もっと長く使いたい・ユーザー）し、5:50 にカットイン追加・最後の一句も変更して書き出し直し
 - 12/29 22時台 SE2 2027年版のサムネ3案 G1〜G3 を作成（`longform/thumb-se2-2027.tsx`・ブランド検証プール C2/C1/C7・ユーザー確認待ち）。概要欄にサムネの写真のクレジットを追加
+- 12/30 0時台 初売りの回（bIXZawy1cWI）に固定コメント（春の新型の2行は入れない・ユーザー）、`lib/videos.ts` に登録し 17e・17・16・Air の機種ページに 1/5 まで掲載（push 待ち）。SE2 のサムネ G1〜G3 はユーザー OK。サムネは今後も毎回 A/B を続けて型を探る（ユーザー方針）

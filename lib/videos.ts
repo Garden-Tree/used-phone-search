@@ -94,6 +94,8 @@ export const VIDEOS = {
   buy2027: { id: "H3PNQ5AEWAY", title: "2027年、中古iPhoneは待つと下がる？買っていい6台・急がない6台｜17 Pro Maxは3か月で2.5万円安【2026年12月】", minutes: 9, asOf: "2026-12-25", heading: "中古iPhoneは待つと下がるかを動画で見る" },
   // 12/28 19:00 公開（銀行アプリが使えなくなる iPhone。/iphone/bank-app と 8・X に）
   bankApp: { id: "busFbNDAlPM", title: "iPhone 8・X、銀行アプリが使えなくなる？XRは更新でOK、替えるなら3.1万円のSE3か13【2026年12月】", minutes: 9, asOf: "2026-12-26", heading: "更新で済む機種・替える機種を動画で見る" },
+  // 12/29 18:00 公開（Appleの初売り 1/2〜1/5 と中古の比較。17e・17・16・Air の機種ページに 1/5 まで出し、過ぎたら元の回に戻る）
+  hatsuuri2027: { id: "bIXZawy1cWI", title: "Appleの初売りと中古iPhone、どっちが安い？17e・17・16・Airで答えは逆【2027年1月】", minutes: 9, asOf: "2026-12-29", heading: "Appleの初売りと中古のどっちが安いかを動画で見る" },
 } satisfies Record<string, Video>;
 
 /**
@@ -105,6 +107,8 @@ export function videoForModel(model: string): Video | null {
   if (/^iPhone 18 Pro( Max)?$/.test(model)) return VIDEOS.jirai;
   // 年末の回（12/13〜1/7）: 13・15 はゲオの年末セールの枠と合わせてこの回を出す
   if ((model === "iPhone 13" || model === "iPhone 15") && new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10) <= "2027-01-07") return VIDEOS.yearEnd;
+  // 初売りの回（〜1/5）: 動画で比べた4機種。初売りが終わったら元の回に戻す
+  if (/^iPhone (17e|17|16|Air)$/.test(model) && new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10) <= "2027-01-05") return VIDEOS.hatsuuri2027;
   // 機種そのものの回がある機種は、Proと無印の回より先に（1ページに1本）
   if (model === "iPhone 13") return VIDEOS.iphone13Now;
   if (model === "iPhone 16") return VIDEOS.iphone16Now;
