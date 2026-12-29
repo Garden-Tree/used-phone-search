@@ -93,7 +93,7 @@ export const VIDEOS = {
   // 12/26 18:00 公開（待つと下がる？3か月の相場。/iphone/resale-value と 17 Pro Max に）
   buy2027: { id: "H3PNQ5AEWAY", title: "2027年、中古iPhoneは待つと下がる？買っていい6台・急がない6台｜17 Pro Maxは3か月で2.5万円安【2026年12月】", minutes: 9, asOf: "2026-12-25", heading: "中古iPhoneは待つと下がるかを動画で見る" },
   // 12/28 19:00 公開（銀行アプリが使えなくなる iPhone。/iphone/bank-app と 8・X に）
-  bankApp: { id: "busFbNDAlPM", title: "銀行アプリが使えなくなるiPhone、あなたのは？更新で済む機種・替える機種と、2万円で買うと損する1台【2026年12月】", minutes: 9, asOf: "2026-12-26", heading: "更新で済む機種・替える機種を動画で見る" },
+  bankApp: { id: "busFbNDAlPM", title: "iPhone 8・X、銀行アプリが使えなくなる？XRは更新でOK、替えるなら3.1万円のSE3か13【2026年12月】", minutes: 9, asOf: "2026-12-26", heading: "更新で済む機種・替える機種を動画で見る" },
 } satisfies Record<string, Video>;
 
 /**
