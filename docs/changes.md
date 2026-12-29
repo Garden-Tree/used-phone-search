@@ -400,3 +400,4 @@
 - 12/29 横動画の話速を 1.15→1.22・行間を 0.25→0.20 秒へ微増（longform/script.ts）、youtube.txt に gadelog.com ブログリンクを残す対応（longform/video.tsx）、bigNumber の say 対応（types.ts・timeline.ts）。16e 実体験回 CH6 に買取店実名ブログ誘導を追加し 1.22 速で再書き出し（9:45・review-720p.mp4 更新・静止/ルール/ちらつき警告0）
 - 12/29 16e動画レビュー指摘10点を反映・再書き出し: チップ英語読み（A10〜A20・M1〜M5）・「運営者」読み修正（script.ts）／resolveMarks・resolveMentions・focusOpacity の光り方バグ修正（timeline.ts・scenes.tsx）／subscribeTimes で未登録9割カットイン対応（video.tsx）／callouts の say 対応（types.ts・timeline.ts）／CH1・CH5・CH8勝者赤字・CH10・CH11 USB-Cバッジ・CH13五七五修正（9:40・警告0）
 - 12/29 16e動画追加修正2点を反映・再書き出し: CH1「運営者」の `ウ` 無音化を修正（`思って、運営者→思ってうんえいしゃ`・script.ts）／`Photo` の金額フォントを拡大し左（見出し+補足）・右（金額）中央揃えへ変更（scenes.tsx）（9:40・警告0）
+- 12/29 9時台 16eの回（2NEIomXBDeI・9:40）を 1/1 18:00 に公開予約。サムネ A/B 3案（E1 黄・E2「大損した」・E3 6.8万と1.4万）・終了画面（15の回／売って買い替えの回・登録）・再生リスト「中古iPhone・iPadの選び方」・AI 使用いいえ・有料プロモなし。チェックは問題なし。ショートは 2本目が8時に公開（1時間で492回）、1本目は約11時間で1,387回
