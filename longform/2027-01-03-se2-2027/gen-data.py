@@ -31,7 +31,7 @@ add('昔のスマホじゃないのだ！','昔のスマホ？',dict(type='probl
 B=[dict(label='秋に替える',answer='そのまま'),dict(label='あと2年使う',answer='電池交換'),dict(label='もっと長く',answer='SE3')]
 add('答え：いつまで使うかで決まる','いつまで使う？',dict(type='flow',heading='iPhone SE2、2027年も使う？',q='いつまで使う？',keepAll=True,branches=[
  dict(B[0],sub='電池代をかけない',cue='秋に買い替えるなら、どうするのだ',say='電池はそのまま'),dict(B[1],sub=yen(BATT),cue='あと2年使うなら',say='あと2年使うなら'),dict(B[2],sub='新しいiOSで使う',cue='それなら、中古のSE第3世代',say='SE第3世代')],
- callouts=[co('SE2は iOS 27 に対応','iOS 27','去年の秋に出たiOS 27'),co('電池交換 いちばん安い人・高い人','安い人・高い人','電池交換がいちばん安い人と','gold'),co('今日の値段 概要欄のサイトで毎日更新','毎日更新','今日の値段は、概要欄')]))
+ callouts=[co('SE2は iOS 27 に対応','iOS 27','今のiOS 27にも'),co('電池交換 いちばん安い人・高い人','安い人・高い人','電池交換がいちばん安い人と','gold'),co('今日の値段 概要欄のサイトで毎日更新','毎日更新','今日の値段は、概要欄')]))
 add('今のSE2、いくらの価値がある？','SE2の今の価値',dict(type='bars',heading='iPhone SE2・64GBの今の値段',unit='円',focus=True,rows=[
  dict(label='中古で買う',median=SE2,say='中古で買う',cue='中古で買うと、64GB'),dict(label='売る',sub='傷が少ない',median=SELL,say='売るとき',cue='でも、売るときは'),dict(label='割れて売る',sub='本体割れ',median=BROKEN,say='約2,100円',cue='約2,100円。'),dict(label='電池交換',sub='Apple',median=BATT,say='電池交換は、Apple',cue='電池交換は、Appleで',pick=True,pickLabel='売値より高い')],
  callouts=[co(f'割れると −{SELL-BROKEN:,}円',f'−{SELL-BROKEN:,}円','約5,000円も、消える','red'),co('2027年の節目 3月・6月・9月','3月・6月・9月','そこで見てほしい','gold')]))
