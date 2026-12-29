@@ -134,12 +134,21 @@ async function main() {
   ).join("") + (d.head ?? "") + "0";
   const fonts = [await font("M PLUS Rounded 1c", 900, all), await font("Dela Gothic One", 400, all)];
 
+  // 題を改行（\n）で分けると、2行の大きい帯になる
+  const head2 = d.head?.includes("\n") ? d.head.split("\n") : null;
+  const headH = head2 ? 252 : 104;
+
   // 字幕・黒帯（残り数 rem 含む）・note の静止レイヤー（ページごと）
   const texts = await Promise.all(lines.map((l) => Promise.all(l.sub.split("|").map(async (page) => {
     const sub = page ? page.split("\n") : [];
     const n: ReactElement = (
       <div style={{ display: "flex", position: "relative", width: W, height: H }}>
-        {d.head || l.rem ? (
+        {head2 ? (
+          <div style={{ display: "flex", flexDirection: "column", position: "absolute", left: 0, width: W, top: 272, height: headH, background: "#000", alignItems: "center", justifyContent: "center" }}>
+            {head2.map((x, k) => <div key={k} style={{ display: "flex", fontFamily: "M PLUS Rounded 1c", fontSize: fit(x, k && l.rem ? 620 : 1000, 100), lineHeight: 1.12, color: k ? "#FFE600" : "#fff", whiteSpace: "nowrap" }}>{x}</div>)}
+            {l.rem ? <div style={{ display: "flex", position: "absolute", right: 40, bottom: 26, fontFamily: "Dela Gothic One", fontSize: fit(l.rem, 200, 60), color: "#fff", whiteSpace: "nowrap" }}>{l.rem}</div> : null}
+          </div>
+        ) : d.head || l.rem ? (
           <div style={{ display: "flex", position: "absolute", left: 0, width: W, top: 272, height: 104, background: "#000", alignItems: "center", justifyContent: l.rem ? "space-between" : "center", paddingLeft: l.rem ? 40 : 0, paddingRight: l.rem ? 40 : 0 }}>
             <div style={{ display: "flex", fontFamily: "M PLUS Rounded 1c", fontSize: d.head ? fit(d.head, l.rem ? 720 : 940, 66) : 66, color: "#fff", whiteSpace: "nowrap" }}>{d.head ?? ""}</div>
             {l.rem ? <div style={{ display: "flex", fontFamily: "Dela Gothic One", fontSize: fit(l.rem, 240, 56), color: "#FFE600", whiteSpace: "nowrap" }}>{l.rem}</div> : null}
@@ -159,7 +168,7 @@ async function main() {
     const hasBig = (l.big?.length ?? 0) > 0 || !!l.count;
     if (!hasBig) return null;
     const only = !l.sub;
-    const top = only ? 720 : d.head ? 390 : 285;
+    const top = only ? 720 : d.head ? 286 + headH : 285;
     const accent = l.bigColor ?? "#FFE600";
     const rot = i % 2 ? 2 : -3;
     const renderBig = async (countStep: number, strikeStep: number) => {
@@ -339,7 +348,7 @@ async function main() {
     // 黒帯下辺の極細進捗バー（progress: true）
     if (d.progress) {
       const pw = Math.max(1, Math.min(W, Math.round((tm / Math.max(0.01, total)) * W)));
-      overlays.push({ input: { create: { width: pw, height: 6, channels: 4, background: { r: 255, g: 230, b: 0, alpha: 1 } } }, left: 0, top: d.head ? 370 : 272 });
+      overlays.push({ input: { create: { width: pw, height: 6, channels: 4, background: { r: 255, g: 230, b: 0, alpha: 1 } } }, left: 0, top: d.head ? 266 + headH : 272 });
     }
 
     return sharp(bg, { raw: { width: W, height: H, channels: 3 } }).composite(overlays).removeAlpha();
