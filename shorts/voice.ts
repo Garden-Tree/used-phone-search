@@ -706,6 +706,8 @@ export function narrationOf(s: Script): Partial<Record<NarrationKey, string>> {
  * 怖すぎ・安すぎ・重すぎ・多すぎ・高め・安めは正しく読むので入れない
  */
 export const READING_FIXES: [RegExp, string][] = [
+  // 12/29 SE2 の回（ユーザー）: 「高級品」をコオキュウシナと読んだ
+  [/高級品/g, "こうきゅうひん"],
   // 12/29 初売りの回: 「お腹の中」をオハラノウチと読んだ
   [/お腹/g, "おなか"],
   // 12/13 年末回「6〜7%」を「ろくからななパーセント」と読む（数字〜数字%）

@@ -33,13 +33,13 @@
       "credit": "BGM: パステルハウス by かずち（OpenTracks）"
     },
     {
-      "from": 6,
+      "from": 7,
       "file": "longform/assets/sound/nichiyou-no-gogo.mp3",
       "vol": 0.091,
       "credit": "BGM: 日曜の午後 by KK（OpenTracks）"
     },
     {
-      "from": 10,
+      "from": 11,
       "file": "longform/assets/sound/morning-loop.mp3",
       "vol": 0.046,
       "credit": "BGM: Morning by しゃろう（OpenTracks）"
@@ -265,19 +265,51 @@
             "cue": "Appleで電池を替えると決めている",
             "color": "gold",
             "dur": 5.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "3月、新しいiPhoneが出る？",
+      "hud": "3月の新型？",
+      "scene": {
+        "type": "photo",
+        "heading": "iPhone 18・18e 3月に出る？",
+        "src": "longform/2027-01-03-se2-2027/img/17e-back.jpg",
+        "credit": "iPhone 17e — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
+        "points": [
+          {
+            "text": "18・18e 2〜3月の報道",
+            "cue": "iPhone 18と、18e"
           },
           {
-            "text": "iPhone 18・18e 3月の報道 Appleは未発表",
-            "accent": "Appleは未発表",
-            "cue": "iPhone 18と、18e",
-            "color": "red",
-            "dur": 5.5
+            "text": "Apple 未発表",
+            "cue": "まだ何も発表していない"
           },
           {
-            "text": "新品も考えるなら 電池はまだ替えない",
-            "accent": "まだ替えない",
+            "text": "17e 3月2日に発表",
+            "sub": "2026年・写真の機種",
+            "cue": "去年は17eが"
+          },
+          {
+            "text": "電池 まだ替えない",
+            "sub": "新品も考える人",
+            "cue": "そのかわり、電池はまだ"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "急がないなら 発表を見てから",
+            "accent": "発表を見てから",
             "cue": "新品も考えているなら",
             "color": "gold",
+            "dur": 4.0
+          },
+          {
+            "text": "新型を買わない人は 気にしなくてOK",
+            "accent": "気にしなくてOK",
+            "cue": "新型を買うつもりがない",
+            "color": "cyan",
             "dur": 5.5
           }
         ]
@@ -404,10 +436,17 @@
             "dur": 4.5
           },
           {
-            "text": "銀行アプリ 古いiOSを先に外すことも",
-            "accent": "銀行アプリ",
-            "cue": "銀行みたいなアプリ",
+            "text": "銀行アプリ 12月から iOS 18以上に",
+            "accent": "iOS 18以上",
+            "cue": "去年の12月から、iOS 18",
             "color": "red",
+            "dur": 5.5
+          },
+          {
+            "text": "SE2は iOS 27 今は大丈夫",
+            "accent": "今は大丈夫",
+            "cue": "iOS 27にできるから",
+            "color": "cyan",
             "dur": 5.5
           }
         ]
