@@ -37,7 +37,7 @@
 
 | 確認日 | 確認項目 | 判断基準 |
 | --- | --- | --- |
-| 12/28〜1/8 | サムネ A/B（iPad・Galaxy・画面割れ・5万・2027年・銀行） | 勝者残す・5万と2027は黄先行（`ideas/2026-12-12-thumb-ab.md`） |
+| 12/28〜1/8 | サムネ A/B（iPad・Galaxy・画面割れ・5万・2027年・銀行） | 勝者残す・5万と2027は黄先行・SE3再テストK1/K2確認待ち（`ideas/2026-12-12-thumb-ab.md`） |
 | 1/4 | ゲオ年末セール枠（`geo_sale`・12/13〜31） | クリック・A8成果（`ideas/2026-12-13-a8-sale-badge.md`） |
 | 1/3 | Dead click・/search枠・色・直接絞り込み修正 | Clarity Dead click・pick 人数 |
 | 1/5 | 登録・案内各3回（12/17〜） | 登録率0.12%・long_*流入比 |
@@ -60,7 +60,7 @@
 
 ```
 1. X: 12/30返信済・投稿1本は18時以降（`ideas/x-drafts-2026-12-30.md`）
-2. ショート: 公開QnO7g_wI1Xc→u08rVA-Fyr4→12/30 8時nD7luqRPT8U→12/31 8時aIUZnLPX1ps（**16e公開後に関連動画**）→1/1お年玉・1/2初売り16（位置修正済・予約待ち）
+2. ショート: 公開QnO7g_wI1Xc→u08rVA-Fyr4→12/30 8時nD7luqRPT8U→12/31 8時aIUZnLPX1ps（**16e公開後に関連動画**）→1/1 8時OaNhDKi8jUY→1/2 8時YaqDMbpIHhY／次は1/3分
 3. 初売り: 公開bIXZawy1cWI・固定済・サイト掲載済（〜1/5）
 4. 16e: 12/30 18時2NEIomXBDeI（E1〜E3）／次: SE2 2027 fVGbmOALHII（非公開・設定済→1/2数字確認→1/3 18時予約）
 ```
