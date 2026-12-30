@@ -1,0 +1,898 @@
+{
+  "date": "2026-12-31",
+  "shops": 18,
+  "showNextHud": true,
+  "source": "kaitori-6shops.md（下取り4社・買取6社 2026-12-27〜31）",
+  "thumbnail": {
+    "lines": [
+      "iPhoneの下取り",
+      "最大6.3万円差"
+    ],
+    "badge": [
+      {
+        "text": "ドコモ5.8万"
+      },
+      {
+        "text": "au12.1万",
+        "red": true
+      }
+    ],
+    "footer": "【2027年1月】"
+  },
+  "bgm": [
+    {
+      "from": 1,
+      "file": "longform/assets/sound/nandeshou.mp3",
+      "vol": 0.094,
+      "credit": "BGM: なんでしょう？ by KK（OpenTracks https://opentracks.com/bgm/detail/710）"
+    },
+    {
+      "from": 2,
+      "file": "longform/assets/sound/pastel-house.mp3",
+      "vol": 0.038,
+      "credit": "BGM: パステルハウス by かずち（OpenTracks）"
+    },
+    {
+      "from": 7,
+      "file": "longform/assets/sound/nichiyou-no-gogo.mp3",
+      "vol": 0.091,
+      "credit": "BGM: 日曜の午後 by KK（OpenTracks）"
+    },
+    {
+      "from": 11,
+      "file": "longform/assets/sound/morning-loop.mp3",
+      "vol": 0.046,
+      "credit": "BGM: Morning by しゃろう（OpenTracks）"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "3万円も損するのだ！？",
+      "scene": {
+        "type": "photo",
+        "heading": "iPhone 15 どこで売る？",
+        "src": "longform/2026-12-31-iphone-tradein-vs-buyback/img/15-blue.jpg",
+        "credit": "Back view of iPhone 15 Blue — メイド理世 / CC BY-SA 4.0 / Wikimedia Commons",
+        "points": [
+          {
+            "text": "大晦日の夜に急ぐ",
+            "cue": "大晦日の夜に"
+          },
+          {
+            "text": "ドコモ下取りへ直行",
+            "cue": "ドコモの下取りに"
+          },
+          {
+            "text": "いつもと同じ店で安心？",
+            "cue": "安心なのだ！"
+          }
+        ],
+        "images": [
+          {
+            "src": "longform/2026-12-31-iphone-tradein-vs-buyback/img/15-black.jpg",
+            "credit": "Back of iPhone 15 — ThePhotoGraphIc / CC BY-SA 4.0 / Wikimedia Commons",
+            "cue": "ドコモの下取りに"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "出す場所で 金額が激変",
+            "accent": "激変",
+            "cue": "ええっ、今すぐ出すのは",
+            "color": "red",
+            "dur": 4.5
+          },
+          {
+            "text": "差は 3万円以上",
+            "accent": "3万円以上",
+            "cue": "3万円！？",
+            "color": "gold",
+            "dur": 4.5
+          }
+        ],
+        "fx": [
+          {
+            "cue": "行ってくるのだ！！！",
+            "off": 0.05,
+            "se": "dodon",
+            "zoom": {
+              "x": 0.06,
+              "y": 0.88,
+              "s": 2.4
+            },
+            "cut": true,
+            "shake": 0.6,
+            "overlay": "longform/assets/fx/burst-zunda.png"
+          },
+          {
+            "cue": "危なかったのだ",
+            "off": 0.05,
+            "se": "sad"
+          }
+        ]
+      }
+    },
+    {
+      "title": "答え：売る場所の正解は4つ",
+      "hud": "売る場所の4択",
+      "scene": {
+        "type": "flow",
+        "heading": "iPhone どこに売る？",
+        "q": "重視するのは？",
+        "keepAll": true,
+        "branches": [
+          {
+            "label": "現金で自由",
+            "answer": "買取専門店",
+            "sub": "中古・生活費に",
+            "cue": "自由に次を買いたい人は"
+          },
+          {
+            "label": "乗換・長期",
+            "answer": "au増額",
+            "sub": "30か月以上",
+            "cue": "au に乗り換える人や"
+          },
+          {
+            "label": "Appleで新品",
+            "answer": "Apple",
+            "sub": "下取り額が割引に",
+            "cue": "Apple で買うなら"
+          },
+          {
+            "label": "画面が割れ",
+            "answer": "イオシス",
+            "sub": "破損の上限が高い",
+            "cue": "割れた iPhone は"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "容量と割れで 順位が変わる",
+            "accent": "順位が変わる",
+            "cue": "それが大間違い",
+            "color": "red",
+            "dur": 5.5
+          },
+          {
+            "text": "買取3社の値段 サイトで毎週更新",
+            "accent": "毎週更新",
+            "cue": "買取3社の値段は、概要欄",
+            "color": "gold",
+            "dur": 5.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "15で比べる、3.5万円の差",
+      "hud": "iPhone 15で比較",
+      "scene": {
+        "type": "bars",
+        "heading": "iPhone 15・128GB 良品で比較",
+        "unit": "円",
+        "preview": true,
+        "focus": true,
+        "rows": [
+          {
+            "label": "au増額",
+            "sub": "条件あり",
+            "median": 66000,
+            "say": "約6.6万円",
+            "cue": "au の増額で最大",
+            "pick": true,
+            "pickLabel": "最大3.5万円差"
+          },
+          {
+            "label": "買取上限",
+            "sub": "イオシス現金",
+            "median": 64000,
+            "say": "約6.4万円",
+            "cue": "イオシスの上限が"
+          },
+          {
+            "label": "Apple最大",
+            "sub": "割引・GC",
+            "median": 62000,
+            "say": "約6.2万円",
+            "cue": "Apple の下取りは"
+          },
+          {
+            "label": "ソフトバンク",
+            "sub": "PayPay",
+            "median": 46080,
+            "say": "約4.6万円",
+            "cue": "ソフトバンクは、約4.6万円"
+          },
+          {
+            "label": "ドコモ",
+            "sub": "dポイント",
+            "median": 31000,
+            "say": "約3.1万円",
+            "cue": "ドコモの良品は"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "ドコモの2倍！",
+            "accent": "2倍",
+            "cue": "ドコモの2倍もある",
+            "color": "gold",
+            "dur": 4.5
+          },
+          {
+            "text": "現金で戻る 買取店",
+            "accent": "現金",
+            "cue": "現金で戻ってくる",
+            "color": "cyan",
+            "dur": 4.5
+          },
+          {
+            "text": "上下で 35,000円差",
+            "accent": "35,000円差",
+            "cue": "3.5万円も差が",
+            "color": "red",
+            "dur": 5.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "13・14・16・SE3も全部比べた",
+      "hud": "全機種まとめ表",
+      "scene": {
+        "type": "table",
+        "heading": "主要iPhone 良品の下取り・買取比較",
+        "columns": [
+          "機種",
+          "ドコモ",
+          "SB",
+          "au",
+          "Apple",
+          "買取最高"
+        ],
+        "large": true,
+        "focus": true,
+        "emphasis": [
+          5
+        ],
+        "rows": [
+          {
+            "cells": [
+              "SE3 64",
+              "8,000",
+              "7,920",
+              "8,800",
+              "19,000",
+              "19,000"
+            ],
+            "cue": "SE3 の 64GB"
+          },
+          {
+            "cells": [
+              "13 128",
+              "14,000",
+              "28,080",
+              "20,900",
+              "39,000",
+              "32,000"
+            ],
+            "cue": "iPhone 13 の 128GB"
+          },
+          {
+            "cells": [
+              "14 128",
+              "21,000",
+              "30,960",
+              "35,200",
+              "50,000",
+              "43,000"
+            ],
+            "cue": "iPhone 14 も"
+          },
+          {
+            "cells": [
+              "16 128",
+              "43,000",
+              "74,880",
+              "92,400",
+              "90,000",
+              "84,000"
+            ],
+            "cue": "iPhone 16 は、ドコモ"
+          },
+          {
+            "cells": [
+              "16Pro 128",
+              "58,000",
+              "98,640",
+              "121,000",
+              "116,000",
+              "101,000"
+            ],
+            "cue": "iPhone 16 Pro だよ"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "多くの機種で ドコモが控えめ",
+            "accent": "控えめ",
+            "cue": "ドコモがいちばん控えめ",
+            "color": "cyan",
+            "dur": 4.0
+          },
+          {
+            "text": "SE3は2倍以上の差",
+            "accent": "2倍以上",
+            "cue": "どちらも約1.9万円",
+            "color": "gold",
+            "dur": 6.0
+          },
+          {
+            "text": "13は ドコモと2.5万円差",
+            "accent": "2.5万円差",
+            "cue": "おいしいお肉",
+            "color": "gold",
+            "dur": 4.5
+          },
+          {
+            "text": "16で 49,400円差",
+            "accent": "49,400円差",
+            "cue": "4.9万円も差がある",
+            "color": "red",
+            "dur": 4.0
+          },
+          {
+            "text": "16 Proで 63,000円差",
+            "accent": "63,000円差",
+            "cue": "6.3万円！？",
+            "color": "red",
+            "dur": 5.5
+          },
+          {
+            "text": "大手18店の在庫と 買取店で集計",
+            "accent": "大手18店",
+            "cue": "このチャンネルは、大手18店",
+            "color": "cyan",
+            "dur": 5.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "落とし穴：ポイント縛りとauの条件",
+      "hud": "ポイント縛り注意",
+      "scene": {
+        "type": "table",
+        "heading": "お金の戻り方と 主な条件",
+        "columns": [
+          "売り先",
+          "戻り方",
+          "注意点"
+        ],
+        "large": true,
+        "focus": true,
+        "rows": [
+          {
+            "cells": [
+              "ドコモ",
+              "dポイント",
+              "店舗割引か進呈"
+            ],
+            "cue": "ドコモは dポイント"
+          },
+          {
+            "cells": [
+              "SB",
+              "PayPay",
+              "出金・譲渡不可"
+            ],
+            "cue": "特に PayPay ポイント"
+          },
+          {
+            "cells": [
+              "Apple",
+              "割引・GC",
+              "Apple製品専用"
+            ],
+            "cue": "Apple も、新しい製品"
+          },
+          {
+            "cells": [
+              "au増額",
+              "Ponta等",
+              "30か月/乗換のみ"
+            ],
+            "cue": "au の増額特典も"
+          },
+          {
+            "cells": [
+              "買取店",
+              "現金・振込",
+              "自由に使える"
+            ],
+            "cue": "買取店は銀行振込や現金"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "現金じゃない 落とし穴に注意",
+            "accent": "現金じゃない",
+            "cue": "ここに大きな落とし穴",
+            "color": "red",
+            "dur": 5.5
+          },
+          {
+            "text": "条件外だと 15は −約2万円",
+            "accent": "−約2万円",
+            "cue": "約2万円ぶん減って",
+            "color": "red",
+            "dur": 4.0
+          },
+          {
+            "text": "au最高額は 新品同様だけ",
+            "accent": "新品同様",
+            "cue": "新品同様の場合だけ",
+            "color": "red",
+            "dur": 5.0
+          },
+          {
+            "text": "中古購入なら 現金がいちばん",
+            "accent": "現金",
+            "cue": "中古でも生活費でも",
+            "color": "gold",
+            "dur": 4.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "種明かし①：容量が増えると1位が逆転",
+      "hud": "256GBで逆転",
+      "scene": {
+        "type": "pairs",
+        "heading": "256GBだと 下取りと買取が逆転",
+        "unit": "円",
+        "legend": [
+          "下取り最高",
+          "買取最高"
+        ],
+        "colors": [
+          "brand600",
+          "price"
+        ],
+        "rows": [
+          {
+            "label": "15 256GB",
+            "a": 66000,
+            "b": 73000,
+            "cue": "iPhone 15 の 256GB",
+            "diffLabel": "＋7,000円"
+          },
+          {
+            "label": "16 256GB",
+            "a": 92400,
+            "b": 95000,
+            "cue": "16 の 256GB",
+            "diffLabel": "＋2,600円"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "Apple・au・SB 容量一律",
+            "accent": "容量一律",
+            "cue": "容量が何GBでも",
+            "color": "cyan",
+            "dur": 5.0
+          },
+          {
+            "text": "買取店とドコモ 大容量で増額",
+            "accent": "大容量で増額",
+            "cue": "いっぽう買取店とドコモは",
+            "color": "gold",
+            "dur": 5.0
+          },
+          {
+            "text": "15 256GBは 買取が＋7,000円",
+            "accent": "＋7,000円",
+            "cue": "7,000円も逆転",
+            "color": "gold",
+            "dur": 5.0
+          },
+          {
+            "text": "128GBの13・14は 下取りが強い",
+            "accent": "下取りが強い",
+            "cue": "逆に iPhone 13",
+            "color": "cyan",
+            "dur": 5.0
+          },
+          {
+            "text": "視聴者の9割以上が 未登録",
+            "accent": "9割以上",
+            "cue": "9割以上がまだ登録",
+            "color": "red",
+            "dur": 5.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "買取6社で比べたら、1万円差",
+      "hud": "買取6社の差",
+      "scene": {
+        "type": "bars",
+        "heading": "iPhone 15・128GB 買取6社の上限",
+        "unit": "円",
+        "preview": true,
+        "focus": true,
+        "rows": [
+          {
+            "label": "イオシス",
+            "median": 64000,
+            "say": "約6.4万円",
+            "cue": "イオシスが約6.4万円",
+            "pick": true,
+            "pickLabel": "最高額"
+          },
+          {
+            "label": "モバステ",
+            "median": 63000,
+            "say": "モバステ",
+            "cue": "モバステとじゃんぱら"
+          },
+          {
+            "label": "じゃんぱら",
+            "median": 63000,
+            "say": "じゃんぱら",
+            "cue": "モバステとじゃんぱら"
+          },
+          {
+            "label": "ソフマップ",
+            "median": 60000,
+            "say": "ソフマップ",
+            "cue": "ソフマップは約6万円"
+          },
+          {
+            "label": "ネットオフ",
+            "median": 59850,
+            "say": "ネットオフ",
+            "cue": "ネットオフの美品も"
+          },
+          {
+            "label": "にこスマ",
+            "median": 53500,
+            "say": "約5.4万円",
+            "cue": "にこスマの良品は"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "同じ15でも 店で値段が違う",
+            "accent": "値段が違う",
+            "cue": "それが違うの",
+            "color": "cyan",
+            "dur": 4.0
+          },
+          {
+            "text": "1位と6位で 10,500円差",
+            "accent": "10,500円差",
+            "cue": "1位と6位で",
+            "color": "gold",
+            "dur": 4.0
+          },
+          {
+            "text": "機種ごとに 1位の店が変わる",
+            "accent": "1位の店が変わる",
+            "cue": "機種で1位が変わるの",
+            "color": "red",
+            "dur": 6.0
+          },
+          {
+            "text": "SB版は 約2割ダウン",
+            "accent": "約2割ダウン",
+            "cue": "ソフトバンク版だと約2割",
+            "color": "red",
+            "dur": 5.0
+          },
+          {
+            "text": "目立つキズで −16,000円",
+            "accent": "−16,000円",
+            "cue": "目立つキズがあると",
+            "color": "cyan",
+            "dur": 4.0
+          },
+          {
+            "text": "非正規修理で 大幅ダウンも",
+            "accent": "大幅ダウン",
+            "cue": "非正規の店で修理した",
+            "color": "red",
+            "dur": 5.0
+          },
+          {
+            "text": "16eの実録 右上の i マークから",
+            "accent": "右上の i マークから",
+            "cue": "査定が5.4万円下がった",
+            "color": "cyan",
+            "dur": 5.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "種明かし②：画面割れは、店で2倍ちがう",
+      "hud": "画面割れの値段",
+      "scene": {
+        "type": "bars",
+        "heading": "割れた iPhone 16 5社の値段",
+        "unit": "円",
+        "preview": true,
+        "focus": true,
+        "rows": [
+          {
+            "label": "イオシス",
+            "sub": "破損の上限",
+            "median": 40000,
+            "say": "約4万円",
+            "cue": "イオシスの破損品が",
+            "pick": true,
+            "pickLabel": "最高額"
+          },
+          {
+            "label": "au",
+            "sub": "破損Dランク",
+            "median": 25300,
+            "say": "約2.5万円",
+            "cue": "au の破損品が"
+          },
+          {
+            "label": "SB",
+            "sub": "良品外",
+            "median": 23040,
+            "say": "約2.3万円",
+            "cue": "ソフトバンクが約2.3万円"
+          },
+          {
+            "label": "にこスマ",
+            "sub": "本体割れ",
+            "median": 19500,
+            "say": "約2万円",
+            "cue": "にこスマだと約2万円"
+          },
+          {
+            "label": "ドコモ",
+            "sub": "画面割れ",
+            "median": 12900,
+            "say": "約1.3万円",
+            "cue": "ドコモの割れは約1.3万円"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "割れた値段は 店で2倍ちがう",
+            "accent": "2倍",
+            "cue": "店で値段が2倍",
+            "color": "red",
+            "dur": 5.0
+          },
+          {
+            "text": "イオシスは 上限の金額",
+            "accent": "上限",
+            "cue": "ただし、イオシスは上限",
+            "color": "cyan",
+            "dur": 5.0
+          },
+          {
+            "text": "13割れは 最大14,000円",
+            "accent": "最大14,000円",
+            "cue": "イオシスが上限で約1.4万円",
+            "color": "gold",
+            "dur": 5.5
+          },
+          {
+            "text": "auは クモの巣割れだと不可",
+            "accent": "不可",
+            "cue": "クモの巣みたいに",
+            "color": "red",
+            "dur": 5.0
+          },
+          {
+            "text": "au増額は 割れると対象外",
+            "accent": "対象外",
+            "cue": "増額特典も、割れが",
+            "color": "cyan",
+            "dur": 4.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "売る前にやる4つの準備",
+      "hud": "売る前の4準備",
+      "scene": {
+        "type": "checklist",
+        "heading": "売る前にやる 4つの準備",
+        "items": [
+          {
+            "text": "バックアップをとる",
+            "sub": "写真・LINEの移行準備",
+            "cue": "1つ目は、何なのだ？",
+            "checkCue": "初期化したら消えちゃう"
+          },
+          {
+            "text": "「探す」をオフにする",
+            "sub": "オンだと査定不可",
+            "cue": "2つ目は、大事なやつ",
+            "checkCue": "査定してもらえない"
+          },
+          {
+            "text": "修理歴と残債を確認",
+            "sub": "利用制限に注意",
+            "cue": "3つ目は、何を見る",
+            "checkCue": "減額や不可になるよ"
+          },
+          {
+            "text": "初期化前にSIM確認",
+            "sub": "eSIMは先に移す",
+            "cue": "4つ目の、初期化と",
+            "checkCue": "先に新しいスマホへ"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "発送前に 4つだけ確認",
+            "accent": "4つだけ確認",
+            "cue": "最後に4つだけ確認",
+            "color": "red",
+            "dur": 3.5
+          },
+          {
+            "text": "物理SIMは 抜いてから発送",
+            "accent": "SIM",
+            "cue": "物理 SIM カードは抜いて",
+            "color": "cyan",
+            "dur": 4.5
+          },
+          {
+            "text": "eSIMは 先に新機種へ移行",
+            "accent": "eSIM",
+            "cue": "eSIM を使っている人は",
+            "color": "gold",
+            "dur": 5.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "売ったお金で、次はどう買う？",
+      "hud": "次の買い方・初売り",
+      "scene": {
+        "type": "photo",
+        "heading": "1月2日 Appleの初売りが開始",
+        "src": "longform/2026-12-31-iphone-tradein-vs-buyback/img/16-blue.jpg",
+        "credit": "IPhone 16 Ultramarine Rear — Padgriffin / CC BY 4.0 / Wikimedia Commons",
+        "points": [
+          {
+            "text": "1/2〜 Apple初売り",
+            "cue": "1月2日から Apple"
+          },
+          {
+            "text": "初売りが安い機種あり",
+            "cue": "初売りのほうがオトク"
+          },
+          {
+            "text": "中古が安い機種も逆転",
+            "cue": "中古のほうが安い機種"
+          }
+        ],
+        "images": [
+          {
+            "src": "longform/2026-12-31-iphone-tradein-vs-buyback/img/14-blue.jpg",
+            "credit": "IPhone 14 - 3 — KKPCW / CC BY-SA 4.0 / Wikimedia Commons",
+            "cue": "売ったお金、ちょうど"
+          },
+          {
+            "src": "longform/2026-12-31-iphone-tradein-vs-buyback/img/13-white.jpg",
+            "credit": "iPhone 13 for Tora — Tatsuo Yamashita / CC BY 2.0 / Wikimedia Commons",
+            "cue": "中古のほうが安い機種"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "初売りvs中古 右上の i マークから",
+            "accent": "右上の i マークから",
+            "cue": "比べた動画もカードに",
+            "color": "gold",
+            "dur": 5.5
+          },
+          {
+            "text": "下取り派？買取店派？ コメントへ",
+            "accent": "コメントへ",
+            "cue": "どっちが多いのだ",
+            "color": "cyan",
+            "dur": 5.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "まとめ：ぼくはここに売るのだ",
+      "hud": "まとめと決断",
+      "scene": {
+        "type": "flow",
+        "heading": "iPhone どこに売る？ まとめ",
+        "q": "重視するのは？",
+        "keepAll": true,
+        "branches": [
+          {
+            "label": "現金で自由",
+            "answer": "買取専門店",
+            "sub": "15は最大＋3.3万",
+            "pick": true
+          },
+          {
+            "label": "乗換・長期",
+            "answer": "au増額",
+            "sub": "15は最大6.6万"
+          },
+          {
+            "label": "Appleで新品",
+            "answer": "Apple",
+            "sub": "割引・GC受け取り"
+          },
+          {
+            "label": "画面が割れ",
+            "answer": "イオシス",
+            "sub": "16割れ 最大4万"
+          }
+        ],
+        "stamp": {
+          "text": "これに／決めた",
+          "cue": "買取専門店にするのだ！",
+          "x": 0.032,
+          "y": 0.415,
+          "size": 148
+        },
+        "callouts": [
+          {
+            "text": "ドコモ比 最大＋3.3万円",
+            "accent": "最大＋3.3万円",
+            "cue": "上限で3.3万円",
+            "color": "gold",
+            "dur": 4.5
+          },
+          {
+            "text": "今の機種と何GBか コメントへ",
+            "accent": "コメントへ",
+            "cue": "10秒でコメントで教えて",
+            "color": "gold",
+            "dur": 5.5
+          },
+          {
+            "text": "次回どっち？ 返却 vs 15",
+            "accent": "返却 vs 15",
+            "cue": "どっちを見たいのだ",
+            "color": "cyan",
+            "dur": 5.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "次におすすめの動画",
+      "scene": {
+        "type": "endScreen",
+        "heading": "次はこちらの動画がおすすめ",
+        "videos": [
+          {
+            "id": "2NEIomXBDeI",
+            "title": "iPhone 16e 1年半実録・査定5.4万円ダウン"
+          },
+          {
+            "id": "bIXZawy1cWI",
+            "title": "Appleの初売りと中古iPhone、どっちが安い？"
+          }
+        ]
+      }
+    }
+  ]
+}
