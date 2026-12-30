@@ -1,0 +1,77 @@
+{
+ "b1": {
+  "src": "longform/assets/commons/iphone13mini-blue-chinofutaba.jpg",
+  "x": 0.52,
+  "y": 0.2,
+  "w": 0.72,
+  "ty": 0.36
+ },
+ "b3": {
+  "src": "longform/assets/commons/iphone13mini-blue-chinofutaba.jpg",
+  "x": 0.46,
+  "y": 0.2,
+  "w": 0.5,
+  "ty": 0.37
+ },
+ "m1": {
+  "src": "longform/assets/commons/iphone13mini-display-chinofutaba-up.jpg",
+  "x": 0.5,
+  "y": 0.12,
+  "w": 0.72,
+  "ty": 0.31
+ },
+ "m2": {
+  "src": "longform/assets/commons/iphone13mini-display-chinofutaba-up.jpg",
+  "x": 0.5,
+  "y": 0.12,
+  "w": 0.95,
+  "ty": 0.31
+ },
+ "m3": {
+  "src": "longform/assets/commons/iphone13mini-display-chinofutaba-up.jpg",
+  "x": 0.5,
+  "y": 0.8,
+  "w": 0.6,
+  "ty": 0.5
+ },
+ "se": {
+  "src": "longform/assets/commons/iphone-se3-front-red-toad40.jpg",
+  "x": 0.5,
+  "y": 0.67,
+  "w": 0.8,
+  "ty": 0.56
+ },
+ "13f": {
+  "src": "longform/assets/commons/iphone13-front-meidoriyo.jpg",
+  "x": 0.5,
+  "y": 0.27,
+  "w": 0.8,
+  "ty": 0.36,
+  "gap": 0.05
+ },
+ "tora": {
+  "src": "longform/assets/commons/iphone13-tora.jpg",
+  "x": 0.68,
+  "y": 0.1,
+  "w": 0.42,
+  "ty": 0.38,
+  "gap": 0.012
+ },
+ "site": {
+  "src": "shorts/out/2027-01-03-13mini/img/mini.png",
+  "x": 0.7,
+  "y": 0.289,
+  "w": 0.68,
+  "tx": 0.6,
+  "ty": 0.4,
+  "cut": 0.234,
+  "pad": "#f6f7f9"
+ },
+ "m4": {
+  "src": "longform/assets/commons/iphone13mini-display-chinofutaba-up.jpg",
+  "x": 0.5,
+  "y": 0.13,
+  "w": 0.42,
+  "ty": 0.34
+ }
+}
