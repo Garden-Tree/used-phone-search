@@ -1,0 +1,63 @@
+{
+ "14b": {
+  "src": "longform/assets/stock-photo/unsplash-zNDH3l4tMs0-iphone14-blue.jpg",
+  "x": 0.68,
+  "y": 0.18,
+  "w": 0.28,
+  "ty": 0.4
+ },
+ "14h": {
+  "src": "longform/assets/commons/iphone14-blue-back-hand-kkpcw.jpg",
+  "x": 0.45,
+  "y": 0.14,
+  "w": 0.95,
+  "ty": 0.36
+ },
+ "14c": {
+  "src": "longform/assets/commons/iphone14-blue-back-hand-kkpcw.jpg",
+  "x": 0.36,
+  "y": 0.13,
+  "w": 0.55,
+  "ty": 0.4
+ },
+ "13h": {
+  "src": "longform/assets/commons/iphone13-tora.jpg",
+  "x": 0.68,
+  "y": 0.1,
+  "w": 0.42,
+  "ty": 0.38,
+  "gap": 0.012
+ },
+ "13w": {
+  "src": "longform/assets/commons/iphone13-white-chinofutaba.jpg",
+  "x": 0.45,
+  "y": 0.28,
+  "w": 0.6,
+  "ty": 0.4
+ },
+ "13f": {
+  "src": "longform/assets/commons/iphone13-front-meidoriyo.jpg",
+  "x": 0.5,
+  "y": 0.27,
+  "w": 0.8,
+  "ty": 0.4,
+  "gap": 0.05
+ },
+ "13c": {
+  "src": "longform/assets/stock-photo/unsplash-JSQva3za368-iphone13-colors.jpg",
+  "x": 0.42,
+  "y": 0.3,
+  "w": 0.42,
+  "ty": 0.36
+ },
+ "s14": {
+  "src": "shorts/out/2027-01-02-13vs14/img/iphone-14.png",
+  "x": 0.7,
+  "y": 0.245,
+  "w": 0.68,
+  "ty": 0.4,
+  "tx": 0.54,
+  "cut": 0.211,
+  "pad": "#f6f7f9"
+ }
+}

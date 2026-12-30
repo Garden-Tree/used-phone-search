@@ -1,0 +1,65 @@
+{
+ "p2": {
+  "src": "longform/assets/stock-photo/pexels-8038330.jpg",
+  "x": 0.75,
+  "y": 0.45,
+  "w": 0.42,
+  "ty": 0.42
+ },
+ "p2b": {
+  "src": "longform/assets/stock-photo/pexels-7147722.jpg",
+  "x": 0.8,
+  "y": 0.5,
+  "w": 0.42,
+  "ty": 0.42
+ },
+ "cc": {
+  "src": "longform/assets/stock-photo/flickr-pencil2-cchana.jpg",
+  "x": 0.66,
+  "y": 0.52,
+  "w": 0.55,
+  "ty": 0.4
+ },
+ "i9": {
+  "src": "longform/assets/commons/ipad9-cabanatuan-captainmorly.jpg",
+  "x": 0.44,
+  "y": 0.3,
+  "w": 0.6,
+  "ty": 0.42
+ },
+ "i9b": {
+  "src": "longform/assets/commons/ipad9-cabanatuan-captainmorly.jpg",
+  "x": 0.5,
+  "y": 0.3,
+  "w": 0.4,
+  "ty": 0.42
+ },
+ "p1": {
+  "src": "longform/assets/stock-photo/flickr-pencil1-ipad-brettjordan.jpg",
+  "x": 0.52,
+  "y": 0.84,
+  "w": 0.42,
+  "ty": 0.42
+ },
+ "p1b": {
+  "src": "longform/assets/stock-photo/flickr-pencil1-ipad-brettjordan.jpg",
+  "x": 0.62,
+  "y": 0.84,
+  "w": 0.2,
+  "ty": 0.42
+ },
+ "bx": {
+  "src": "longform/assets/stock-photo/flickr-pencil1-box-brettjordan.jpg",
+  "x": 0.68,
+  "y": 0.66,
+  "w": 0.55,
+  "ty": 0.42
+ },
+ "en": {
+  "src": "longform/assets/stock-photo/flickr-pencil-schnittke.jpg",
+  "x": 0.35,
+  "y": 0.55,
+  "w": 0.6,
+  "ty": 0.42
+ }
+}
