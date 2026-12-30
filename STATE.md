@@ -28,7 +28,7 @@
 - **特集**: `/iphone/report/<月>`（1日）、`/how-long`、`/<種>/guide`、`/resale-value`、`/iphone/battery`・`bank-app`
 - **YouTube**: 予約は3日後まで
 - **X**: 下書きのみAI・投稿返信は手動。URLは自分リプ。表・回答7／隣村2／日常1・18時以降（`ideas/2026-12-17-x-yebisu.md`）
-- **公開**: 横動画週3〜4。**ショート毎日1本・100本目標（12/28・1機種ずつ）**`ideas/2026-12-28-shorts.md`
+- **公開**: 横動画週3〜4。**ショート100本目標（1機種ずつ）**`ideas/2026-12-28-shorts.md`
 - **横動画**: 広いスマホ8割・ニッチ2割。「まだ使う？」・月1 BEST5。登録・案内各3回。12/21〜逆転フック・悩み名指し終了画面・17〜18時。12/28〜次章HUD・次回アンケート・長尺テスト。12/29〜話速1.22/行間0.20・VOICEVOX継続（生声検討）`longform/README.md`
 - **掲載**: iPhone・iPad・Pixel・Galaxy・Mac据置・Xperia・AQUOS・OPPO・Xiaomi・Watch3社・Surface・AirPods・Galaxy Tab
 - **中古PC**: `/pc`。PC WRAP・Qualit・PC next・Be-StockはA8、他楽天
@@ -60,7 +60,7 @@
 
 ```
 1. X: 12/30返信済・投稿1本は18時以降（`ideas/x-drafts-2026-12-30.md`）
-2. ショート: 公開QnO7g_wI1Xc→u08rVA-Fyr4→12/30 8時nD7luqRPT8U→12/31 8時aIUZnLPX1ps（**16e公開後に関連動画**）→1/1 8時OaNhDKi8jUY→1/2 8時YaqDMbpIHhY／1/3分13 mini→12/31予約
+2. ショート(1日2本・1/3まで試行→1/4判定): 12/30 20時2XTUnzy0Drw→12/31 8時aIUZnLPX1ps（**16e公開後に関連動画**）→19時YaqDMbpIHhY→1/1 8時OaNhDKi8jUY／1/1夜〜1/3の5本は未制作
 3. 初売り: 公開bIXZawy1cWI・固定済・サイト掲載済（〜1/5）
 4. 16e: 12/30 18時2NEIomXBDeI（E1〜E3）／次: SE2 2027 fVGbmOALHII（非公開・設定済→1/2数字確認→1/3 18時予約）
 ```
