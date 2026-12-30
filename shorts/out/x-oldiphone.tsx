@@ -1,11 +1,11 @@
-// X 用: 引き出しの古い iPhone の買取価格（中古の上限・モバステ・12/27 取得）のグラフ 1200x675（12/29 用）
+// X 用: 引き出しの古い iPhone の買取価格（中古の上限・モバステ・12/30 取得）のグラフ 1200x675（12/29 用）
 //   npx tsx --tsconfig .claude/tsconfig.longform.json shorts/out/x-oldiphone.tsx
 import { readFileSync, writeFileSync } from "node:fs";
 import { ImageResponse } from "next/og";
 import { notoSansJp } from "@/lib/ogFont";
 
 const NAVY = "#1E1B4B", RED = "#E11D48", MUTE = "#64748B";
-const rows: [string, number][] = [["13", 36500], ["12", 17500], ["11", 14500], ["XR", 7500], ["8", 4500]];
+const rows: [string, number][] = [["13", 31500], ["12", 17500], ["11", 14500], ["XR", 7500], ["8", 4500]];
 const X = 210, MAX = 640, H = 84;
 
 const view = (
@@ -21,7 +21,7 @@ const view = (
         </div>
       );
     })}
-    <div style={{ position: "absolute", left: 0, top: 630, width: 1200, display: "flex", justifyContent: "center", fontSize: 24, fontWeight: 500, color: MUTE }}>中古の買取の上限・いちばん小さい容量・モバステ（12/27）</div>
+    <div style={{ position: "absolute", left: 0, top: 630, width: 1200, display: "flex", justifyContent: "center", fontSize: 24, fontWeight: 500, color: MUTE }}>中古の買取の上限・いちばん小さい容量・モバステ（12/30）</div>
   </div>
 );
 
