@@ -1,6 +1,6 @@
 /**
- * SE3「まだ使う？」（oKXwnypRDVs・11/23 公開）の A/B 再テスト用サムネ2案（12/30・K1/K2）。今の S1（紺）と3枚で比べる。
- *   K1（C2 山吹）: 言葉は S1 と同じ「SE3 まだ使う？ 電池1.2万円」・ずんだもん → 見た目だけの差を見る
+ * SE3「まだ使う？」（oKXwnypRDVs・11/23 公開）の A/B テスト用サムネ2案（12/30・K1/K2）。今の S2（紺・白い背面）と3枚で比べる。
+ *   K1（C2 山吹）: 言葉は S2 と同じ「SE3 まだ使う？ 電池1.2万円」・ずんだもん → 見た目だけの差を見る
  *   K2（C1 オフ白方眼）: 「SE3 あと何年？」（動画 0:40 の章で答えている）
  *   実行: npx tsx --tsconfig .claude/tsconfig.longform.json longform/thumb-se3-retest.tsx（層は thumb-se3-retest-prep.py）
  */
