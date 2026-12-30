@@ -2,13 +2,19 @@
  "title": "お年玉3万円で買えるiPhone",
  "head": "お年玉3万円で\n買えるiPhone",
  "photos": {
-  "13": "longform/assets/commons/iphone13-tora.jpg",
-  "13w": "longform/assets/commons/iphone13-white-chinofutaba.jpg",
-  "xr": "longform/assets/commons/iphonexr-coral-chinofutaba.jpg",
-  "xr2": "longform/assets/commons/iphonexr-red-back-chinofutaba.jpg",
-  "se": "longform/assets/commons/iphone-se3-back-starlight-meidoriyo.jpg",
-  "sef": "longform/assets/commons/iphone-se3-front-red-toad40.jpg",
-  "site": "shorts/out/2027-01-01-otoshidama/img/se3.png"
+  "13f": "shorts/out/2027-01-01-otoshidama/img/f-13f.jpg",
+  "xr": "shorts/out/2027-01-01-otoshidama/img/f-xr.jpg",
+  "xr2": "shorts/out/2027-01-01-otoshidama/img/f-xr2.jpg",
+  "xr3": "shorts/out/2027-01-01-otoshidama/img/f-xr3.jpg",
+  "sef": "shorts/out/2027-01-01-otoshidama/img/f-sef.jpg",
+  "sef2": "shorts/out/2027-01-01-otoshidama/img/f-sef2.jpg",
+  "se": "shorts/out/2027-01-01-otoshidama/img/f-se.jpg",
+  "se2": "shorts/out/2027-01-01-otoshidama/img/f-se2.jpg",
+  "tora": "shorts/out/2027-01-01-otoshidama/img/f-tora.jpg",
+  "13w": "shorts/out/2027-01-01-otoshidama/img/f-13w.jpg",
+  "13w2": "shorts/out/2027-01-01-otoshidama/img/f-13w2.jpg",
+  "site": "shorts/out/2027-01-01-otoshidama/img/f-site.jpg",
+  "site2": "shorts/out/2027-01-01-otoshidama/img/f-site2.jpg"
  },
  "lines": [
   {
@@ -16,30 +22,26 @@
    "text": "お年玉、3万円もらったのだ！iPhone 13を買うのだ！",
    "sub": "お年玉\n3万円なのだ！|iPhone 13を\n買うのだ！",
    "shot": [
-    "13",
+    "tora",
     0.5,
-    0.45,
+    0.5,
     1.0,
-    1.07
+    1.06
    ],
    "speed": 1.37,
    "into": 1.3,
-   "gap": 0.1,
-   "big": [
-    "お年玉",
-    "30,000円"
-   ]
+   "gap": 0.1
   },
   {
    "who": "つむぎ",
    "text": "13は、5万円だよ。",
    "sub": "13は\n5万円だよ",
    "shot": [
-    "13w",
-    0.45,
-    0.33,
-    1.2,
-    1.27
+    "13f",
+    0.5,
+    0.5,
+    1,
+    1.05
    ],
    "speed": 1.34,
    "into": 1.2,
@@ -56,9 +58,9 @@
    "shot": [
     "xr",
     0.5,
-    0.4,
-    1.0,
-    1.06
+    0.5,
+    1,
+    1.05
    ],
    "speed": 1.42,
    "into": 1.3,
@@ -70,10 +72,10 @@
    "sub": "XRは|最新のiOS\nもう来てないよ",
    "shot": [
     "xr2",
-    0.45,
-    0.25,
-    1.35,
-    1.42
+    0.5,
+    0.5,
+    1.05,
+    1
    ],
    "speed": 1.27,
    "into": 1.2,
@@ -84,11 +86,11 @@
    "text": "なんにも、買えないのだ。",
    "sub": "なんにも\n買えないのだ…",
    "shot": [
-    "xr2",
+    "xr3",
     0.5,
-    0.45,
-    1.0,
-    1.0
+    0.5,
+    1,
+    1
    ],
    "speed": 1.12,
    "into": 1.4,
@@ -104,10 +106,8 @@
     "sef",
     0.5,
     0.5,
-    1.0,
-    1.4,
-    0.5,
-    0.68
+    1,
+    1.3
    ],
    "speed": 1.22,
    "into": 1.2,
@@ -121,9 +121,9 @@
    "shot": [
     "se",
     0.5,
-    0.3,
-    1.0,
-    1.07
+    0.5,
+    1,
+    1.05
    ],
    "speed": 1.34,
    "into": 1.2,
@@ -134,11 +134,11 @@
    "text": "で、いくらなのだ！",
    "sub": "で、いくら\nなのだ！",
    "shot": [
-    "se",
+    "se2",
     0.5,
-    0.2,
-    1.5,
-    1.56
+    0.5,
+    1,
+    1.04
    ],
    "speed": 1.44,
    "into": 1.3,
@@ -150,19 +150,19 @@
    "sub": "だいたい\n3万1千円",
    "shot": [
     "site",
-    0.8,
-    0.33,
-    1.35,
-    1.42
+    0.5,
+    0.5,
+    1,
+    1.04
    ],
    "speed": 1.22,
    "into": 1.2,
    "gap": 0.26,
    "circle": [
-    0.857,
-    0.306,
-    0.17,
-    0.026
+    0.845,
+    0.385,
+    0.21,
+    0.045
    ]
   },
   {
@@ -170,11 +170,11 @@
    "text": "千円、たりないのだ！",
    "sub": "千円\nたりないのだ！",
    "shot": [
-    "sef",
+    "sef2",
     0.5,
-    0.4,
-    1.3,
-    1.3
+    0.5,
+    1,
+    1
    ],
    "speed": 1.05,
    "into": 1.45,
@@ -194,11 +194,11 @@
    "text": "大丈夫。それは、まんなかの値段。",
    "sub": "大丈夫|それは\nまんなかの値段",
    "shot": [
-    "site",
+    "site2",
     0.5,
-    0.36,
-    1.1,
-    1.16
+    0.5,
+    1,
+    1.03
    ],
    "speed": 1.34,
    "into": 1.2,
@@ -210,10 +210,10 @@
    "sub": "電池85%以上でも|半分は\n3万円以下だよ",
    "shot": [
     "se",
-    0.45,
-    0.55,
-    1.2,
-    1.27
+    0.5,
+    0.5,
+    1.05,
+    1
    ],
    "speed": 1.28,
    "into": 1.2,
@@ -224,11 +224,11 @@
    "text": "やったのだ！SE3にするのだ！",
    "sub": "やったのだ！|SE3に\nするのだ！",
    "shot": [
-    "sef",
+    "sef2",
     0.5,
-    0.55,
-    1.0,
-    1.08
+    0.5,
+    1,
+    1.05
    ],
    "speed": 1.44,
    "into": 1.3,
@@ -239,11 +239,11 @@
    "text": "ところで、お年玉は、だれにもらったの？",
    "sub": "ところで|お年玉は\n誰にもらったの？",
    "shot": [
-    "13",
-    0.4,
-    0.35,
-    1.4,
-    1.46
+    "13w",
+    0.5,
+    0.5,
+    1.0,
+    1.04
    ],
    "speed": 1.25,
    "into": 1.2,
@@ -254,7 +254,7 @@
    "text": "つむぎの机に、あったのだ。",
    "sub": "つむぎの机に\nあったのだ",
    "shot": [
-    "13w",
+    "13w2",
     0.5,
     0.5,
     1.0,
@@ -271,11 +271,11 @@
    "text": "それ、あーしのお年玉！",
    "sub": "それ\nあーしの！",
    "shot": [
-    "13w",
-    0.45,
-    0.3,
-    1.3,
-    1.4
+    "13w2",
+    0.5,
+    0.5,
+    1.0,
+    1.06
    ],
    "speed": 1.2,
    "into": 1.4,

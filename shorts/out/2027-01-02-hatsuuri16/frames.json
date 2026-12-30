@@ -1,0 +1,102 @@
+{
+ "ap": {
+  "src": "shorts/out/2027-01-02-hatsuuri16/img/ap1.png",
+  "x": 0.42,
+  "y": 0.082,
+  "w": 0.8,
+  "ty": 0.34,
+  "cut": 0.0715,
+  "pad": "#ffffff"
+ },
+ "ap2": {
+  "src": "shorts/out/2027-01-02-hatsuuri16/img/ap1.png",
+  "x": 0.3,
+  "y": 0.262,
+  "w": 0.56,
+  "ty": 0.32,
+  "cut": 0.2455,
+  "pad": "#ffffff"
+ },
+ "ap3": {
+  "src": "shorts/out/2027-01-02-hatsuuri16/img/ap1.png",
+  "x": 0.27,
+  "y": 0.345,
+  "w": 0.52,
+  "ty": 0.41,
+  "cut": 0.312,
+  "pad": "#ffffff"
+ },
+ "buy": {
+  "src": "shorts/out/2027-01-02-hatsuuri16/img/ap2.png",
+  "x": 0.4,
+  "y": 0.0705,
+  "w": 0.76,
+  "ty": 0.33,
+  "cut": 0.05,
+  "pad": "#ffffff"
+ },
+ "16": {
+  "src": "longform/assets/commons/iphone16-ultramarine.png",
+  "x": 0.5,
+  "y": 0.17,
+  "w": 0.8,
+  "ty": 0.37,
+  "gap": 0.05
+ },
+ "16c": {
+  "src": "longform/assets/commons/iphone16-ultramarine.png",
+  "x": 0.4,
+  "y": 0.17,
+  "w": 0.55,
+  "ty": 0.37,
+  "gap": 0.05
+ },
+ "16b": {
+  "src": "longform/assets/commons/iphone16-ultramarine.png",
+  "x": 0.5,
+  "y": 0.6,
+  "w": 0.5,
+  "ty": 0.62
+ },
+ "site": {
+  "src": "shorts/out/2027-01-02-hatsuuri16/img/site16.png",
+  "x": 0.7,
+  "y": 0.332,
+  "w": 0.68,
+  "tx": 0.6,
+  "ty": 0.4,
+  "cut": 0.273,
+  "pad": "#f6f7f9"
+ },
+ "17e": {
+  "src": "longform/assets/commons/iphone17e-pink-kyu3a.jpg",
+  "x": 0.5,
+  "y": 0.15,
+  "w": 0.9,
+  "ty": 0.34,
+  "gap": 0.05
+ },
+ "17e2": {
+  "src": "longform/assets/commons/iphone17e-pink-kyu3a.jpg",
+  "x": 0.5,
+  "y": 0.15,
+  "w": 0.75,
+  "ty": 0.34,
+  "gap": 0.05
+ },
+ "17eb": {
+  "src": "longform/assets/commons/iphone17e-back-chinofutaba.jpg",
+  "x": 0.4,
+  "y": 0.18,
+  "w": 0.75,
+  "ty": 0.36,
+  "gap": 0.05
+ },
+ "17ec": {
+  "src": "longform/assets/commons/iphone17e-back-chinofutaba.jpg",
+  "x": 0.45,
+  "y": 0.6,
+  "w": 0.5,
+  "ty": 0.5
+ }
+}
