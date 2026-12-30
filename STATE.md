@@ -60,7 +60,7 @@
 
 ```
 1. X: 投稿1本は18時以降（`ideas/x-drafts-2026-12-30.md`）
-2. ショート(1日2本・1/3まで試行→1/4判定): 12/30 20時2XTUnzy0Drw→12/31 8時aIUZnLPX1ps→19時EXIMt4O3uxI→1/1 8時0Ru7wJC8XxA・19時o6olWmqMqDc→1/2 8時_MQfDZJu-EE・19時Eu_gIo2h4Rw→1/3 8時j-bPHbZfu3s・20時tIwDyOqjyb8（1/2に買取額確認）
+2. ショート(1日2本・1/3まで試行→1/4判定): 12/30 20時2XTUnzy0Drw→12/31 8時aIUZnLPX1ps→19時j-bPHbZfu3s→1/1 8時0Ru7wJC8XxA・19時o6olWmqMqDc→1/2 8時EXIMt4O3uxI・19時Eu_gIo2h4Rw→1/3 8時_MQfDZJu-EE・20時tIwDyOqjyb8（1/2に買取額確認）
 3. 12/31 18時: 下取りvs買取iTxhBA56Joo予約済
 4. 16e: 公開済2NEIomXBDeI／次: SE2 2027 fVGbmOALHII（非公開・設定済→1/2数字確認→1/3 18時予約）→11 2027（確認待・1/7）→12→13
 ```
