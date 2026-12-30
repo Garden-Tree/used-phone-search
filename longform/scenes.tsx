@@ -714,7 +714,7 @@ function Bars({ s, t, reveal }: { s: BarsScene; t: number; reveal: Record<string
               ) : null}
             </div>
             <div style={{ ...col, width: VALUE, marginLeft: GAP, opacity: hidden ? 0.45 : s.preview ? 1 : p, ...(s.motion ? { transform: `scale(${popScale(t - (reveal[`item:${i}`] ?? -99))})`, transformOrigin: "left center" } : {}) }}>
-              <div style={{ display: "flex", fontSize: fit(money(r.median, s.unit), VALUE, F.value, MIN_FONT, "棒の値"), fontWeight: 900, color: s.motion && popScale(t - (reveal[`item:${i}`] ?? -99)) > 1.01 ? C.red : C.ink, lineHeight: 1.1, whiteSpace: "nowrap" }}>{shownValue}</div>
+              <div style={{ display: "flex", fontSize: fit(money(r.median, s.unit), VALUE, F.value, MIN_FONT, "棒の値"), fontWeight: 900, color: (r.red && !hidden) || (s.motion && popScale(t - (reveal[`item:${i}`] ?? -99)) > 1.01) ? C.red : C.ink, lineHeight: 1.1, whiteSpace: "nowrap" }}>{shownValue}</div>
               {r.stock ? <div style={{ display: "flex", fontSize: F.small, fontWeight: 500, color: C.sub, lineHeight: LH }}>{r.stock}</div> : null}
             </div>
           </div>

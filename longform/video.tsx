@@ -656,8 +656,10 @@ async function audio(dir: string, tl: Timeline, work: string) {
  */
 const SUBSCRIBE_GB = "longform/assets/gb/subscribe-jp-like-bell-green-1080-miirriin01-click.mp4";
 const SUBSCRIBE_SEC = 8;
+/** 続きの台詞（「まだ登録していない」→「登録はタダなのだ」）で2回出さない間隔（12/31・ユーザー） */
+const SUBSCRIBE_GAP = 25;
 /**
- * 「チャンネル登録」「登録ボタン」と言う台詞ごとに毎回（12/29〜・ユーザー。前は章ごとに1回）。前のカットインが出ている8秒の間は重ねない。
+ * 「チャンネル登録」「登録ボタン」と言う台詞ごとに毎回（12/29〜・ユーザー。前は章ごとに1回）。ただし25秒以内の続きの台詞では出さない（1回のお願いに1回・12/31）。
  * 終了画面の章は除く（YouTube の登録ボタンと動画の枠に重なる）
  */
 function subscribeTimes(tl: Timeline): number[] {
@@ -666,7 +668,7 @@ function subscribeTimes(tl: Timeline): number[] {
     if (ch.scene.type === "endScreen") continue;
     for (const l of ch.lines) {
       if (!/チャンネル登録|登録ボタン|チャンネル、.*登録していない|登録はタダ/.test(l.text)) continue;
-      if (out.length === 0 || l.start - out[out.length - 1] >= SUBSCRIBE_SEC) out.push(l.start);
+      if (out.length === 0 || l.start - out[out.length - 1] >= SUBSCRIBE_GAP) out.push(l.start);
     }
   }
   return out;

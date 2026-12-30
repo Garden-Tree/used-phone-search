@@ -181,7 +181,8 @@
             "say": "約6.6万円",
             "cue": "au の増額で最大",
             "pick": true,
-            "pickLabel": "最大3.5万円差"
+            "pickLabel": "最大3.5万円差",
+            "red": true
           },
           {
             "label": "買取上限",
@@ -266,7 +267,11 @@
               "19,000",
               "19,000"
             ],
-            "cue": "SE3 の 64GB"
+            "cue": "SE3 の 64GB",
+            "emphasis": [
+              4,
+              5
+            ]
           },
           {
             "cells": [
@@ -277,7 +282,10 @@
               "39,000",
               "32,000"
             ],
-            "cue": "iPhone 13 の 128GB"
+            "cue": "iPhone 13 の 128GB",
+            "emphasis": [
+              4
+            ]
           },
           {
             "cells": [
@@ -288,7 +296,10 @@
               "50,000",
               "43,000"
             ],
-            "cue": "iPhone 14 も"
+            "cue": "iPhone 14 も",
+            "emphasis": [
+              4
+            ]
           },
           {
             "cells": [
@@ -299,7 +310,10 @@
               "90,000",
               "84,000"
             ],
-            "cue": "iPhone 16 は、ドコモ"
+            "cue": "iPhone 16 は、ドコモ",
+            "emphasis": [
+              3
+            ]
           },
           {
             "cells": [
@@ -310,7 +324,10 @@
               "116,000",
               "101,000"
             ],
-            "cue": "iPhone 16 Pro だよ"
+            "cue": "iPhone 16 Pro だよ",
+            "emphasis": [
+              3
+            ]
           }
         ],
         "callouts": [
@@ -532,7 +549,8 @@
             "say": "約6.4万円",
             "cue": "イオシスが約6.4万円",
             "pick": true,
-            "pickLabel": "最高額"
+            "pickLabel": "最高額",
+            "red": true
           },
           {
             "label": "モバステ",
@@ -635,7 +653,8 @@
             "say": "約4万円",
             "cue": "イオシスの破損品が",
             "pick": true,
-            "pickLabel": "最高額"
+            "pickLabel": "最高額",
+            "red": true
           },
           {
             "label": "au",

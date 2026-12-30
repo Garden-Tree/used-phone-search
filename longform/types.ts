@@ -23,7 +23,7 @@ export type BarsScene = {
   heading: string;
   /** 件・機種は数の棒（店ごとの在庫数・最安の機種の数。10/24〜） */
   unit: "万円" | "円" | "件" | "機種" | "年" | "時間" | "g";
-  rows: { label: string; sub?: string; median: number; min?: number; minLabel?: string; stock?: string; pick?: boolean; /** 札の文字（なければ「おすすめ」） */ pickLabel?: string; /** 台詞の中でこの行を指す言葉（なければラベルの先頭の語） */ say?: string; cue?: string; minCue?: string }[];
+  rows: { label: string; sub?: string; median: number; min?: number; minLabel?: string; stock?: string; pick?: boolean; /** 札の文字（なければ「おすすめ」） */ pickLabel?: string; /** 値を赤字に（比較でいちばん高い額など・12/31〜） */ red?: boolean; /** 台詞の中でこの行を指す言葉（なければラベルの先頭の語） */ say?: string; cue?: string; minCue?: string }[];
   note?: string;
   /** 2つの行の差の札（11/27 動きの見本〜）。at はその章の頭からの秒（timeline が cue から入れる） */
   diffs?: { from: number; to: number; label: string; cue?: string; at?: number; pos?: "top" | "mid" | "bottom" }[];

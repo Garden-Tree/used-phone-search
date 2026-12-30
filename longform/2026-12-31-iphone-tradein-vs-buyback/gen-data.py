@@ -123,7 +123,7 @@ add(
         preview=True,
         focus=True,
         rows=[
-            dict(label='au増額', sub='条件あり', median=66000, say='約6.6万円', cue='au の増額で最大', pick=True, pickLabel='最大3.5万円差'),
+            dict(label='au増額', sub='条件あり', median=66000, say='約6.6万円', cue='au の増額で最大', pick=True, pickLabel='最大3.5万円差', red=True),
             dict(label='買取上限', sub='イオシス現金', median=64000, say='約6.4万円', cue='イオシスの上限が'),
             dict(label='Apple最大', sub='割引・GC', median=62000, say='約6.2万円', cue='Apple の下取りは'),
             dict(label='ソフトバンク', sub='PayPay', median=46080, say='約4.6万円', cue='ソフトバンクは、約4.6万円'),
@@ -149,11 +149,11 @@ add(
         focus=True,
         emphasis=[5],
         rows=[
-            dict(cells=['SE3 64', '8,000', '7,920', '8,800', '19,000', '19,000'], cue='SE3 の 64GB'),
-            dict(cells=['13 128', '14,000', '28,080', '20,900', '39,000', '32,000'], cue='iPhone 13 の 128GB'),
-            dict(cells=['14 128', '21,000', '30,960', '35,200', '50,000', '43,000'], cue='iPhone 14 も'),
-            dict(cells=['16 128', '43,000', '74,880', '92,400', '90,000', '84,000'], cue='iPhone 16 は、ドコモ'),
-            dict(cells=['16Pro 128', '58,000', '98,640', '121,000', '116,000', '101,000'], cue='iPhone 16 Pro だよ'),
+            dict(cells=['SE3 64', '8,000', '7,920', '8,800', '19,000', '19,000'], cue='SE3 の 64GB', emphasis=[4, 5]),
+            dict(cells=['13 128', '14,000', '28,080', '20,900', '39,000', '32,000'], cue='iPhone 13 の 128GB', emphasis=[4]),
+            dict(cells=['14 128', '21,000', '30,960', '35,200', '50,000', '43,000'], cue='iPhone 14 も', emphasis=[4]),
+            dict(cells=['16 128', '43,000', '74,880', '92,400', '90,000', '84,000'], cue='iPhone 16 は、ドコモ', emphasis=[3]),
+            dict(cells=['16Pro 128', '58,000', '98,640', '121,000', '116,000', '101,000'], cue='iPhone 16 Pro だよ', emphasis=[3]),
         ],
         callouts=[
             co('多くの機種で ドコモが控えめ', '控えめ', 'ドコモがいちばん控えめ', 'cyan', 4.0),
@@ -227,7 +227,7 @@ add(
         preview=True,
         focus=True,
         rows=[
-            dict(label='イオシス', median=64000, say='約6.4万円', cue='イオシスが約6.4万円', pick=True, pickLabel='最高額'),
+            dict(label='イオシス', median=64000, say='約6.4万円', cue='イオシスが約6.4万円', pick=True, pickLabel='最高額', red=True),
             dict(label='モバステ', median=63000, say='モバステ', cue='モバステとじゃんぱら'),
             dict(label='じゃんぱら', median=63000, say='じゃんぱら', cue='モバステとじゃんぱら'),
             dict(label='ソフマップ', median=60000, say='ソフマップ', cue='ソフマップは約6万円'),
@@ -257,7 +257,7 @@ add(
         preview=True,
         focus=True,
         rows=[
-            dict(label='イオシス', sub='破損の上限', median=40000, say='約4万円', cue='イオシスの破損品が', pick=True, pickLabel='最高額'),
+            dict(label='イオシス', sub='破損の上限', median=40000, say='約4万円', cue='イオシスの破損品が', pick=True, pickLabel='最高額', red=True),
             dict(label='au', sub='破損Dランク', median=25300, say='約2.5万円', cue='au の破損品が'),
             dict(label='SB', sub='良品外', median=23040, say='約2.3万円', cue='ソフトバンクが約2.3万円'),
             dict(label='にこスマ', sub='本体割れ', median=19500, say='約2万円', cue='にこスマだと約2万円'),
