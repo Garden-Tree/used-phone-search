@@ -667,7 +667,7 @@ function subscribeTimes(tl: Timeline): number[] {
   for (const ch of tl.chapters) {
     if (ch.scene.type === "endScreen") continue;
     for (const l of ch.lines) {
-      if (!/チャンネル登録|登録ボタン|チャンネル、.*登録していない|登録はタダ/.test(l.text)) continue;
+      if (!/チャンネル登録|登録ボタン|チャンネル、.*登録していない|登録はタダ|登録しておいてね/.test(l.text)) continue;
       if (out.length === 0 || l.start - out[out.length - 1] >= SUBSCRIBE_GAP) out.push(l.start);
     }
   }
