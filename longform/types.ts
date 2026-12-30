@@ -251,6 +251,8 @@ export type UntilScene = {
   end: number;
   today: number;
   rows: { label: string; chip?: string; chipCue?: string; from: number; to: number; open?: boolean; text: string; cue?: string; pick?: boolean }[];
+  /** 帯の文字を今日より後の薄い帯に置く（発売が新しくて濃い帯が短いとき） */
+  textAfter?: boolean;
   /** 行の右に「あと何年延びるか」の矢印 */
   gain?: { row: number; to: number; label: string; cue?: string; say?: string };
   /** 続いた2行の終わりをくくる札（同じ） */

@@ -1,0 +1,1017 @@
+{
+  "date": "2026-12-30",
+  "shops": 18,
+  "showNextHud": true,
+  "source": "script.md（data-query.log・集計 2026-12-30 22:02 JST・18店）。公開の前日に取り直す",
+  "thumbnail": {
+    "lines": [
+      "iPhone 11",
+      "2027年も使う？"
+    ],
+    "badge": [
+      {
+        "text": "電池交換"
+      },
+      {
+        "text": "1.6万円",
+        "red": true
+      }
+    ],
+    "footer": "【2027年1月】"
+  },
+  "bgm": [
+    {
+      "from": 1,
+      "file": "longform/assets/sound/nandeshou.mp3",
+      "vol": 0.094,
+      "credit": "BGM: なんでしょう？ by KK（OpenTracks https://opentracks.com/bgm/detail/710）"
+    },
+    {
+      "from": 2,
+      "file": "longform/assets/sound/pastel-house.mp3",
+      "vol": 0.038,
+      "credit": "BGM: パステルハウス by かずち（OpenTracks）"
+    },
+    {
+      "from": 7,
+      "file": "longform/assets/sound/nichiyou-no-gogo.mp3",
+      "vol": 0.091,
+      "credit": "BGM: 日曜の午後 by KK（OpenTracks）"
+    },
+    {
+      "from": 12,
+      "file": "longform/assets/sound/morning-loop.mp3",
+      "vol": 0.046,
+      "credit": "BGM: Morning by しゃろう（OpenTracks）"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "お誕生日なのだ！",
+      "scene": {
+        "type": "photo",
+        "heading": "今年8歳のiPhone 11",
+        "src": "longform/2027-01-07-iphone11-2027/img/11-red.jpg",
+        "credit": "iPhone 11 RED — Ahmadkurdi44 / CC BY-SA 4.0 / Wikimedia Commons",
+        "points": [
+          {
+            "text": "iPhone 11 8歳",
+            "cue": "ぼくのiPhone 11なのだ"
+          },
+          {
+            "text": "あと8年使う",
+            "sub": "ずんだもんの予定",
+            "cue": "この調子で"
+          },
+          {
+            "text": "秋に 節目が2つ",
+            "cue": "待って。その誕生日"
+          }
+        ],
+        "images": [
+          {
+            "src": "longform/2027-01-07-iphone11-2027/img/11-red.jpg",
+            "credit": "iPhone 11 RED — Ahmadkurdi44 / CC BY-SA 4.0 / Wikimedia Commons",
+            "cue": "ぼくのiPhone 11なのだ"
+          },
+          {
+            "src": "longform/2027-01-07-iphone11-2027/img/cake.jpg",
+            "credit": "イラスト：自作",
+            "cue": "ケーキを買ってきた"
+          },
+          {
+            "src": "longform/2027-01-07-iphone11-2027/img/11-purple.jpg",
+            "credit": "iPhone 11 — Rberchie / CC BY-SA 4.0 / Wikimedia Commons",
+            "cue": "待って。その誕生日"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "iPhone 11 2019年9月に発売",
+            "accent": "2019年9月",
+            "cue": "11の発売って",
+            "color": "cyan",
+            "dur": 4.0
+          }
+        ],
+        "fx": [
+          {
+            "cue": "お誕生日おめでとう",
+            "off": 0.05,
+            "se": "dodon",
+            "zoom": {
+              "x": 0.06,
+              "y": 0.88,
+              "s": 2.4
+            },
+            "cut": true,
+            "shake": 0.4,
+            "overlay": "longform/assets/fx/burst-zunda.png"
+          },
+          {
+            "cue": "もう8本立てちゃった",
+            "off": 0.05,
+            "se": "sad"
+          }
+        ]
+      }
+    },
+    {
+      "title": "答え：あと何年使いたいかで選ぶ",
+      "hud": "答え",
+      "scene": {
+        "type": "flow",
+        "heading": "iPhone 11、2027年も使う？",
+        "q": "あと何年 使いたい？",
+        "keepAll": true,
+        "branches": [
+          {
+            "label": "秋まで",
+            "answer": "今のまま",
+            "sub": "電池もそのまま",
+            "cue": "秋までに替えるつもり",
+            "say": "今のまま"
+          },
+          {
+            "label": "2年ちょっと",
+            "answer": "13",
+            "sub": "中古・いちばん安い",
+            "cue": "あと何年使いたいかで",
+            "say": "中古の13"
+          },
+          {
+            "label": "画面とカメラ",
+            "answer": "15 Pro",
+            "sub": "中古・Proの機能",
+            "cue": "画面やカメラも良く",
+            "say": "15 Pro"
+          },
+          {
+            "label": "6年以上",
+            "answer": "17e",
+            "sub": "新品・256GB",
+            "cue": "6年以上使うなら",
+            "say": "新品の17e"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "iPhone 11 iOS 27に対応",
+            "accent": "iOS 27",
+            "cue": "今は大丈夫。iOS 27",
+            "color": "cyan",
+            "dur": 5.5
+          },
+          {
+            "text": "17e 1年あたりは 13とほぼ同じ",
+            "accent": "13とほぼ同じ",
+            "cue": "ところが1年あたり",
+            "color": "red",
+            "dur": 5.5
+          },
+          {
+            "text": "今日の値段 概要欄のサイトで毎日更新",
+            "accent": "毎日更新",
+            "cue": "計算は後半で",
+            "color": "gold",
+            "dur": 5.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "今の11、いくらの価値がある？",
+      "hud": "11の今の価値",
+      "scene": {
+        "type": "bars",
+        "heading": "iPhone 11・64GBの今の値段",
+        "unit": "円",
+        "focus": true,
+        "rows": [
+          {
+            "label": "中古で買う",
+            "sub": "真ん中の値段",
+            "median": 30980,
+            "say": "約3.1万円",
+            "cue": "中古で買うと、64GB"
+          },
+          {
+            "label": "売る",
+            "sub": "傷が少ない",
+            "median": 11550,
+            "say": "約1.2万円",
+            "cue": "売るときは約1.2万円"
+          },
+          {
+            "label": "割れて売る",
+            "sub": "本体割れ",
+            "median": 2000,
+            "say": "約2,000円",
+            "cue": "約2,000円。"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "大手18店の 真ん中の値段",
+            "accent": "真ん中の値段",
+            "cue": "中古で買うと、64GB",
+            "color": "cyan",
+            "dur": 5.0
+          },
+          {
+            "text": "割れると −9,550円",
+            "accent": "−9,550円",
+            "cue": "ケーキ1個で",
+            "color": "red",
+            "dur": 5.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "今年の秋、節目が2つ重なる",
+      "hud": "秋の節目2つ",
+      "scene": {
+        "type": "until",
+        "heading": "iPhone 11の節目 過去実績からの見込み",
+        "start": 2019,
+        "end": 2029,
+        "today": 2027.02,
+        "rows": [
+          {
+            "label": "新しいiOS",
+            "from": 2019.7,
+            "to": 2027.7,
+            "text": "2027年の秋ごろ",
+            "cue": "1つ目は、新しいiOS"
+          },
+          {
+            "label": "Appleの修理",
+            "from": 2019.7,
+            "to": 2027.7,
+            "text": "2027年9月ごろ",
+            "cue": "2つ目は、Appleの修理",
+            "pick": true
+          }
+        ],
+        "callouts": [
+          {
+            "text": "次のiOS Appleは未発表",
+            "accent": "未発表",
+            "cue": "まだ分からないよ",
+            "color": "cyan",
+            "dur": 4.5
+          },
+          {
+            "text": "XS・XR 7年で対象外",
+            "accent": "7年で対象外",
+            "cue": "ただ、1つ前の",
+            "color": "red",
+            "dur": 4.5
+          },
+          {
+            "text": "販売終了から 最低5年は修理",
+            "accent": "最低5年",
+            "cue": "お店に出すのをやめて",
+            "color": "cyan",
+            "dur": 4.5
+          },
+          {
+            "text": "2022年9月＋5年＝2027年9月",
+            "accent": "2027年9月",
+            "cue": "足し算すると",
+            "color": "gold",
+            "dur": 5.0
+          },
+          {
+            "text": "9月から先 部品があれば修理",
+            "accent": "部品があれば",
+            "cue": "そこから先は",
+            "color": "red",
+            "dur": 4.5
+          },
+          {
+            "text": "電話・写真 そのまま使える",
+            "accent": "そのまま使える",
+            "cue": "それはないよ",
+            "color": "cyan",
+            "dur": 4.0
+          },
+          {
+            "text": "銀行アプリ iOS 27なら今は大丈夫",
+            "accent": "今は大丈夫",
+            "cue": "銀行のアプリも",
+            "color": "cyan",
+            "dur": 5.0
+          },
+          {
+            "text": "秋までに ゆっくり決める",
+            "accent": "ゆっくり決める",
+            "cue": "じゃあ、秋までに",
+            "color": "gold",
+            "dur": 4.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "電池交換していい人、待ったほうがいい人",
+      "hud": "電池は替える？",
+      "scene": {
+        "type": "table",
+        "heading": "11の電池 替える？",
+        "columns": [
+          "あなたの11",
+          "答え"
+        ],
+        "large": true,
+        "focus": true,
+        "emphasis": [
+          1
+        ],
+        "rows": [
+          {
+            "cells": [
+              "秋までに買い替える",
+              "電池はそのまま"
+            ],
+            "cue": "秋までに買い替えるなら"
+          },
+          {
+            "cells": [
+              "来年も11を使う",
+              "電池交換"
+            ],
+            "cue": "電話と連絡くらいで"
+          },
+          {
+            "cells": [
+              "画面が割れた",
+              "買い替え"
+            ],
+            "cue": "画面の修理は"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "電池交換 Apple 15,600円",
+            "accent": "15,600円",
+            "cue": "Appleの電池交換は",
+            "color": "gold",
+            "dur": 4.5
+          },
+          {
+            "text": "11の売値 11,550円",
+            "accent": "11,550円",
+            "cue": "さっきの売る値段",
+            "color": "red",
+            "dur": 4.5
+          },
+          {
+            "text": "電池代を 次の1台へ",
+            "accent": "次の1台へ",
+            "cue": "そのお金を",
+            "color": "cyan",
+            "dur": 4.5
+          },
+          {
+            "text": "電池交換は 9月より前に",
+            "accent": "9月より前",
+            "cue": "それなら、修理の節目",
+            "color": "gold",
+            "dur": 5.0
+          },
+          {
+            "text": "画面の修理 Apple 30,800円",
+            "accent": "30,800円",
+            "cue": "それなら、次の1台に",
+            "color": "red",
+            "dur": 4.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "替え先は3台。14と15がいない理由",
+      "hud": "替え先の3台",
+      "scene": {
+        "type": "bars",
+        "heading": "11を売って 足すお金",
+        "unit": "円",
+        "preview": true,
+        "focus": true,
+        "rows": [
+          {
+            "label": "13",
+            "sub": "中古 128GB",
+            "median": 43430,
+            "say": "約4.3万円",
+            "cue": "11を売って足すお金は"
+          },
+          {
+            "label": "15 Pro",
+            "sub": "中古 128GB",
+            "median": 96630,
+            "say": "約9.7万円",
+            "cue": "約9.7万円。新品"
+          },
+          {
+            "label": "17e",
+            "sub": "新品 256GB",
+            "median": 113250,
+            "say": "約11.3万円",
+            "cue": "約9.7万円。新品"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "比べるのは 13・15 Pro・17e",
+            "accent": "13・15 Pro・17e",
+            "cue": "今日比べるのは",
+            "color": "cyan",
+            "dur": 4.5
+          },
+          {
+            "text": "14 チップは13と同じで 約1万円高い",
+            "accent": "約1万円高い",
+            "cue": "14は、チップが",
+            "color": "red",
+            "dur": 5.0
+          },
+          {
+            "text": "15＋約1.8万円＝15 Pro",
+            "accent": "15 Pro",
+            "cue": "15は、あと約1.8",
+            "color": "gold",
+            "dur": 5.0
+          },
+          {
+            "text": "17e 新品と中古の差 4,020円",
+            "accent": "4,020円",
+            "cue": "中古でも、数千円",
+            "color": "gold",
+            "dur": 5.0
+          },
+          {
+            "text": "13・15 Pro 電池85%以上でそろえた値段",
+            "accent": "電池85%以上",
+            "cue": "13と15 Proは、電池",
+            "color": "cyan",
+            "dur": 5.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "11から替えて変わるもの、表で見る",
+      "hud": "変わるもの",
+      "scene": {
+        "type": "table",
+        "heading": "11から替えて 変わるもの",
+        "columns": [
+          "",
+          "13",
+          "15 Pro",
+          "17e"
+        ],
+        "large": true,
+        "focus": true,
+        "emphasis": [],
+        "rows": [
+          {
+            "cells": [
+              "有機ELの画面・5G",
+              "○",
+              "○",
+              "○"
+            ],
+            "cue": "上から見ていこう"
+          },
+          {
+            "cells": [
+              "USB-C・AI",
+              "×",
+              "○",
+              "○"
+            ],
+            "cue": "次は、USB-CとAI"
+          },
+          {
+            "cells": [
+              "なめらかな画面",
+              "×",
+              "○",
+              "×"
+            ],
+            "cue": "指についてくる"
+          },
+          {
+            "cells": [
+              "保存できる量",
+              "128GB",
+              "128GB",
+              "256GB"
+            ],
+            "cue": "保存できる量は"
+          },
+          {
+            "cells": [
+              "動画の時間",
+              "19時間",
+              "23時間",
+              "26時間"
+            ],
+            "cue": "動画を見られる時間も"
+          },
+          {
+            "cells": [
+              "広い写真",
+              "○",
+              "○",
+              "×"
+            ],
+            "cue": "でも、最後の広い写真"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "iPhone 11 4Gまで・液晶の画面",
+            "accent": "4Gまで・液晶",
+            "cue": "11は4Gまで",
+            "color": "red",
+            "dur": 5.0
+          },
+          {
+            "text": "長いメールを 短くまとめる",
+            "accent": "短くまとめる",
+            "cue": "長いメールを",
+            "color": "gold",
+            "dur": 4.5
+          },
+          {
+            "text": "11の64GBの 4倍",
+            "accent": "4倍",
+            "cue": "写真を消さなくて",
+            "color": "cyan",
+            "dur": 3.5
+          },
+          {
+            "text": "11の動画 17時間",
+            "accent": "17時間",
+            "cue": "公式だと17時間",
+            "color": "cyan",
+            "dur": 4.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "あと何年使える？17eは2033年の見込み",
+      "hud": "あと何年使える？",
+      "scene": {
+        "type": "until",
+        "heading": "新しいiOSはいつまで？ 過去実績からの見込み",
+        "textAfter": true,
+        "start": 2021,
+        "end": 2034,
+        "today": 2027.02,
+        "rows": [
+          {
+            "label": "13",
+            "from": 2021.7,
+            "to": 2029.7,
+            "text": "2029年秋",
+            "cue": "これまでのiPhoneだと"
+          },
+          {
+            "label": "15 Pro",
+            "from": 2023.7,
+            "to": 2031.7,
+            "text": "2031年秋",
+            "cue": "15 Proは、2031年"
+          },
+          {
+            "label": "17e",
+            "from": 2026.2,
+            "to": 2033.7,
+            "text": "2033年秋",
+            "cue": "2033年。",
+            "pick": true
+          }
+        ],
+        "callouts": [
+          {
+            "text": "11が 14歳になる年",
+            "accent": "14歳",
+            "cue": "ぼくの11が、14歳",
+            "color": "gold",
+            "dur": 4.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "種明かし：いちばん高い17eが、13とほぼ同じ",
+      "hud": "種明かし",
+      "scene": {
+        "type": "bars",
+        "heading": "1年あたりのお金 過去実績からの見込み",
+        "unit": "円",
+        "preview": true,
+        "focus": true,
+        "rows": [
+          {
+            "label": "中古の13",
+            "sub": "2029年秋まで",
+            "median": 16100,
+            "say": "約1.6万円",
+            "cue": "まず13は、1年あたり"
+          },
+          {
+            "label": "中古の15 Pro",
+            "sub": "2031年秋まで",
+            "median": 20600,
+            "say": "約2.1万円",
+            "cue": "真ん中の15 Proは"
+          },
+          {
+            "label": "新品の17e",
+            "sub": "2033年秋まで",
+            "median": 16900,
+            "say": "約1.7万円",
+            "cue": "約1.7万円。"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "足すお金 ÷ 使える年数",
+            "accent": "÷ 使える年数",
+            "cue": "足すお金を、使える",
+            "color": "cyan",
+            "dur": 5.0
+          },
+          {
+            "text": "電池交換 1回 15,600円",
+            "accent": "15,600円",
+            "cue": "電池交換1回分と",
+            "color": "gold",
+            "dur": 4.0
+          },
+          {
+            "text": "13との差 1年 800円",
+            "accent": "800円",
+            "cue": "高いけど、長く",
+            "color": "gold",
+            "dur": 5.0
+          },
+          {
+            "text": "1年早く終わると 17e 約2万円",
+            "accent": "約2万円",
+            "cue": "もし1年早く",
+            "color": "cyan",
+            "dur": 4.5
+          },
+          {
+            "text": "1年早く終わると 13 約2.6万円",
+            "accent": "約2.6万円",
+            "cue": "13は約2.6万円",
+            "color": "red",
+            "dur": 5.0
+          },
+          {
+            "text": "選ぶ基準 あと何年使うか",
+            "accent": "あと何年使うか",
+            "cue": "ろうそくを消す前に",
+            "color": "gold",
+            "dur": 4.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "15 Proは、だれのための1台？",
+      "hud": "15 Proが合う人",
+      "scene": {
+        "type": "photo",
+        "heading": "iPhone 15 Pro 中古 約10.8万円",
+        "src": "longform/2027-01-07-iphone11-2027/img/15pro-back.jpg",
+        "credit": "Back view of iPhone 15 Pro Natural titanium — メイド理世 / CC BY-SA 4.0 / Wikimedia Commons",
+        "points": [
+          {
+            "text": "なめらかな画面",
+            "sub": "文字が追いやすい",
+            "cue": "なめらかな画面は、スク"
+          },
+          {
+            "text": "3倍ズーム",
+            "sub": "運動会・発表会",
+            "cue": "3倍ズームもついてる"
+          },
+          {
+            "text": "花や小物に寄る",
+            "cue": "花や小物にも"
+          },
+          {
+            "text": "電池85%以上 約半分",
+            "sub": "中古の在庫",
+            "cue": "気になるのは電池"
+          },
+          {
+            "text": "SIMカード 使える",
+            "cue": "SIMカードは、今のを"
+          }
+        ],
+        "images": [
+          {
+            "src": "longform/2027-01-07-iphone11-2027/img/15pro-front.jpg",
+            "credit": "iPhone Dynamic Island — SploopyDoppy / CC0 / Wikimedia Commons",
+            "cue": "なめらかな画面は、スク"
+          },
+          {
+            "src": "longform/2027-01-07-iphone11-2027/img/15pro-back.jpg",
+            "credit": "Back view of iPhone 15 Pro Natural titanium — メイド理世 / CC BY-SA 4.0 / Wikimedia Commons",
+            "cue": "3倍ズームもついてる"
+          },
+          {
+            "src": "longform/2027-01-07-iphone11-2027/img/15pro-front.jpg",
+            "credit": "iPhone Dynamic Island — SploopyDoppy / CC0 / Wikimedia Commons",
+            "cue": "SIMカードは、今のを"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "画面とカメラに お金を出したい人",
+            "accent": "画面とカメラ",
+            "cue": "画面とカメラに、お金",
+            "color": "gold",
+            "dur": 4.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "17eにすると、減るもの2つ",
+      "hud": "17eで減るもの",
+      "scene": {
+        "type": "photo",
+        "heading": "11から17eで 減るもの",
+        "src": "longform/2027-01-07-iphone11-2027/img/17e-back.jpg",
+        "credit": "iPhone 17e — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
+        "points": [
+          {
+            "text": "11 レンズ2つ",
+            "cue": "1つ目は、広い写真"
+          },
+          {
+            "text": "17e レンズ1つ",
+            "sub": "広く撮るレンズなし",
+            "cue": "17eは、1つだけ"
+          },
+          {
+            "text": "集合写真 13か15 Pro",
+            "cue": "そういう写真を"
+          },
+          {
+            "text": "SIMカード 入らない",
+            "sub": "eSIMだけ",
+            "cue": "SIMカード。17eには"
+          },
+          {
+            "text": "電話番号 そのまま",
+            "sub": "携帯の会社で手続き",
+            "cue": "番号はそのまま"
+          }
+        ],
+        "images": [
+          {
+            "src": "longform/2027-01-07-iphone11-2027/img/11-purple.jpg",
+            "credit": "iPhone 11 — Rberchie / CC BY-SA 4.0 / Wikimedia Commons",
+            "cue": "1つ目は、広い写真"
+          },
+          {
+            "src": "longform/2027-01-07-iphone11-2027/img/17e-back.jpg",
+            "credit": "iPhone 17e — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
+            "cue": "17eは、1つだけ"
+          },
+          {
+            "src": "longform/2027-01-07-iphone11-2027/img/13-back.jpg",
+            "credit": "iPhone 13 for Tora — Tatsuo Yamashita / CC BY 2.0 / Wikimedia Commons",
+            "cue": "そういう写真を"
+          },
+          {
+            "src": "longform/2027-01-07-iphone11-2027/img/17e-front.jpg",
+            "credit": "iPhone 17e Soft Pink Model — Kyu3a / CC BY-SA 4.0 / Wikimedia Commons",
+            "cue": "SIMカード。17eには"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "17e 減るものが2つ",
+            "accent": "2つ",
+            "cue": "待って。17eに",
+            "color": "red",
+            "dur": 4.0
+          },
+          {
+            "text": "買う前に eSIMの対応を確認",
+            "accent": "eSIMの対応",
+            "cue": "買う前に、自分の",
+            "color": "gold",
+            "dur": 4.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "13は、値段より先に電池を見る",
+      "hud": "13の選び方",
+      "scene": {
+        "type": "photo",
+        "heading": "iPhone 13 中古 約5.5万円",
+        "src": "longform/2027-01-07-iphone11-2027/img/13-front.jpg",
+        "credit": "iPhone 13 — メイド理世 / CC BY-SA 4.0 / Wikimedia Commons",
+        "points": [
+          {
+            "text": "使い方 ほぼ同じ",
+            "cue": "うん。使い方は"
+          },
+          {
+            "text": "ケーブル そのまま",
+            "cue": "充電ケーブルも"
+          },
+          {
+            "text": "電池85%以上",
+            "sub": "10台に2台",
+            "cue": "85%以上の13は"
+          },
+          {
+            "text": "電池交換も足すと",
+            "sub": "1年 約2万円",
+            "cue": "電池交換も足すと"
+          }
+        ],
+        "images": [
+          {
+            "src": "longform/2027-01-07-iphone11-2027/img/13-back.jpg",
+            "credit": "iPhone 13 for Tora — Tatsuo Yamashita / CC BY 2.0 / Wikimedia Commons",
+            "cue": "気をつけたいのは"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "17eは 1年 約1.7万円",
+            "accent": "約1.7万円",
+            "cue": "17eより、高く",
+            "color": "red",
+            "dur": 3.5
+          },
+          {
+            "text": "値段より先に 電池の数字",
+            "accent": "電池の数字",
+            "cue": "だから13は",
+            "color": "gold",
+            "dur": 4.5
+          },
+          {
+            "text": "電池85%以上だけ サイトで探せる",
+            "accent": "サイトで探せる",
+            "cue": "85%以上だけを",
+            "color": "cyan",
+            "dur": 5.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "今月やること3つ",
+      "hud": "今月やること3つ",
+      "scene": {
+        "type": "checklist",
+        "heading": "今月やること3つ",
+        "items": [
+          {
+            "text": "あと何年使うか決める",
+            "sub": "2年なら13・6年なら17e",
+            "cue": "まず、あと何年",
+            "checkCue": "なら、17eが合いそう"
+          },
+          {
+            "text": "今の買取額を見る",
+            "sub": "概要欄のサイト・毎週更新",
+            "cue": "今の買取の値段を見て",
+            "checkCue": "店ごとの買取の値段"
+          },
+          {
+            "text": "新型を待つか決める",
+            "sub": "iPhone 18e・Apple未発表",
+            "cue": "新型を待つか、決める",
+            "checkCue": "急いでいない人は"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "17e 2026年3月に発売",
+            "accent": "3月に発売",
+            "cue": "今年の3月も",
+            "color": "cyan",
+            "dur": 4.0
+          },
+          {
+            "text": "11の節目 9月",
+            "accent": "9月",
+            "cue": "11の節目は秋",
+            "color": "gold",
+            "dur": 4.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "まとめ：ぼくはこれにするのだ",
+      "hud": "まとめ",
+      "scene": {
+        "type": "flow",
+        "heading": "iPhone 11、2027年も使う？",
+        "q": "あと何年 使いたい？",
+        "keepAll": true,
+        "branches": [
+          {
+            "label": "秋まで",
+            "answer": "今のまま",
+            "sub": "電池代は次の1台へ"
+          },
+          {
+            "label": "2年ちょっと",
+            "answer": "13",
+            "sub": "1年 約1.6万円"
+          },
+          {
+            "label": "画面とカメラ",
+            "answer": "15 Pro",
+            "sub": "1年 約2.1万円"
+          },
+          {
+            "label": "6年以上",
+            "answer": "17e",
+            "sub": "1年 約1.7万円",
+            "pick": true
+          }
+        ],
+        "stamp": {
+          "text": "これに／決めた",
+          "cue": "17eなのだ！1台を",
+          "x": 0.89,
+          "y": 0.33,
+          "size": 174
+        },
+        "callouts": [
+          {
+            "text": "買うのは 3月の発表を見てから",
+            "accent": "3月の発表",
+            "cue": "でも買うのは",
+            "color": "gold",
+            "dur": 4.5
+          },
+          {
+            "text": "安く済ませる 電池のいい13",
+            "accent": "電池のいい13",
+            "cue": "いいね。安く",
+            "color": "cyan",
+            "dur": 4.5
+          },
+          {
+            "text": "秋までに替えるなら 電池交換なし",
+            "accent": "電池交換なし",
+            "cue": "秋までに替えるなら",
+            "color": "red",
+            "dur": 4.5
+          },
+          {
+            "text": "11は何年目？ コメントで",
+            "accent": "コメントで",
+            "cue": "みんなの11は",
+            "color": "gold",
+            "dur": 6.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "次におすすめの動画",
+      "scene": {
+        "type": "endScreen",
+        "heading": "次はこちらの動画がおすすめ",
+        "videos": [
+          {
+            "id": "ARXtjpbIF2E",
+            "title": "17eを新品で買う？同じ値段の15 Pro・16？"
+          },
+          {
+            "id": "_ees-4OS8j4",
+            "title": "iPhone 13・SE 3・12・11、あと何年使える？"
+          }
+        ]
+      }
+    }
+  ]
+}

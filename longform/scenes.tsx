@@ -1934,7 +1934,7 @@ function Until({ s, t, reveal }: { s: UntilScene; t: number; reveal: Record<stri
   const grow = (s as { grow?: Record<string, number> }).grow;
   const xNow = xOf(s.today);
   const barTop = (i: number) => TOP + i * rowH + Math.round((rowH - barH) / 2);
-  const inFont = Math.min(56, ...s.rows.map((r) => Math.floor((xNow - xOf(r.from) - 36) / textEm(r.text))));
+  const inFont = Math.min(56, ...s.rows.map((r) => Math.floor(((s.textAfter ? xOf(r.to) - xNow : xNow - xOf(r.from)) - 36) / textEm(r.text))));
   if (inFont < MIN_FONT) report(`年表の帯の文字が ${inFont}px になる（最小 ${MIN_FONT}px）`);
   const gainP = s.gain ? shown(reveal, "gain", t) : 0, sameP = s.same ? shown(reveal, "same", t) : 0;
   return (
@@ -1960,8 +1960,8 @@ function Until({ s, t, reveal }: { s: UntilScene; t: number; reveal: Record<stri
                   {r.chip ? <div style={{ display: "flex", marginLeft: 14, padding: "4px 16px", borderRadius: 12, background: C.bar, color: C.white, fontSize: 40, fontWeight: 900, whiteSpace: "nowrap", opacity: shown(reveal, `chip:${i}`, t), ...bump(s, `chip:${i}`) }}>{r.chip}</div> : null}
                 </div>
               </div>
-              {g > 0 ? <div style={{ display: "flex", position: "absolute", left: xNow - 2, top: barTop(i), width: Math.max(4, Math.round((x1 - xNow) * g)), height: barH, borderRadius: r.open ? 0 : "0 12px 12px 0", background: r.open ? "linear-gradient(90deg, #A5B4FC 0%, #A5B4FC 55%, rgba(165,180,252,0) 100%)" : r.pick ? "#FCA5A5" : "#A5B4FC" }} /> : null}
-              <div style={{ display: "flex", position: "absolute", left: x0, top: barTop(i), width: xNow - x0, height: barH, borderRadius: "12px 0 0 12px", background: main, alignItems: "center", justifyContent: "flex-end", paddingRight: 18, fontSize: inFont, fontWeight: 900, color: C.white, whiteSpace: "nowrap" }}>{p > 0 ? r.text : ""}</div>
+              {g > 0 ? <div style={{ display: "flex", position: "absolute", left: xNow - 2, top: barTop(i), width: Math.max(4, Math.round((x1 - xNow) * g)), height: barH, borderRadius: r.open ? 0 : "0 12px 12px 0", background: r.open ? "linear-gradient(90deg, #A5B4FC 0%, #A5B4FC 55%, rgba(165,180,252,0) 100%)" : r.pick ? "#FCA5A5" : "#A5B4FC", ...(s.textAfter ? { alignItems: "center", justifyContent: "flex-start", paddingLeft: 22, overflow: "hidden", fontSize: inFont, fontWeight: 900, color: C.ink, whiteSpace: "nowrap" } : {}) }}>{s.textAfter ? r.text : ""}</div> : null}
+              <div style={{ display: "flex", position: "absolute", left: x0, top: barTop(i), width: xNow - x0, height: barH, borderRadius: "12px 0 0 12px", background: main, alignItems: "center", justifyContent: "flex-end", paddingRight: 18, fontSize: inFont, fontWeight: 900, color: C.white, whiteSpace: "nowrap" }}>{p > 0 && !s.textAfter ? r.text : ""}</div>
             </div>
           );
         })}
