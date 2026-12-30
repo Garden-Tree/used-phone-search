@@ -60,7 +60,7 @@
 
 ```
 1. X: 12/30返信済・投稿1本は18時以降（`ideas/x-drafts-2026-12-30.md`）
-2. ショート: 公開QnO7g_wI1Xc→u08rVA-Fyr4→12/30 8時nD7luqRPT8U→12/31 8時aIUZnLPX1ps（**16e公開後に関連動画**）→1/1 8時OaNhDKi8jUY→1/2 8時YaqDMbpIHhY／1/3分13 mini確認待ち
+2. ショート: 公開QnO7g_wI1Xc→u08rVA-Fyr4→12/30 8時nD7luqRPT8U→12/31 8時aIUZnLPX1ps（**16e公開後に関連動画**）→1/1 8時OaNhDKi8jUY→1/2 8時YaqDMbpIHhY／1/3分13 mini→12/31予約
 3. 初売り: 公開bIXZawy1cWI・固定済・サイト掲載済（〜1/5）
 4. 16e: 12/30 18時2NEIomXBDeI（E1〜E3）／次: SE2 2027 fVGbmOALHII（非公開・設定済→1/2数字確認→1/3 18時予約）
 ```
