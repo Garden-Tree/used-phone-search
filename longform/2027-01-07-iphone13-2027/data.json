@@ -39,7 +39,7 @@
       "credit": "BGM: 日曜の午後 by KK（OpenTracks）"
     },
     {
-      "from": 12,
+      "from": 13,
       "file": "longform/assets/sound/morning-loop.mp3",
       "vol": 0.046,
       "credit": "BGM: Morning by しゃろう（OpenTracks）"
@@ -135,7 +135,14 @@
             "say": "16、または17e"
           },
           {
-            "label": "USB-Cにしたい",
+            "label": "ぜんぶ欲しい",
+            "answer": "17",
+            "sub": "画面・電池・カメラ",
+            "cue": "画面も電池もカメラも",
+            "say": "17が合うよ"
+          },
+          {
+            "label": "USB-Cだけ",
             "answer": "15",
             "sub": "ケーブルをそろえる",
             "cue": "15は、充電のケーブル",
@@ -151,9 +158,9 @@
             "dur": 5.5
           },
           {
-            "text": "いちばん安い15 1年あたりは いちばん高い",
-            "accent": "いちばん高い",
-            "cue": "実は3台を比べると",
+            "text": "安い15 1年あたりは 16・17eより高い",
+            "accent": "16・17eより高い",
+            "cue": "実は、いちばん安い15",
             "color": "red",
             "dur": 5.5
           },
@@ -368,8 +375,8 @@
       }
     },
     {
-      "title": "替え先は3台。14がいない理由",
-      "hud": "替え先の3台",
+      "title": "替え先は4台。14がいない理由",
+      "hud": "替え先の4台",
       "scene": {
         "type": "bars",
         "heading": "13を売って 足すお金",
@@ -397,12 +404,19 @@
             "median": 93800,
             "say": "17eは約9.4万円",
             "cue": "16なら約8.1万円"
+          },
+          {
+            "label": "17",
+            "sub": "新品 256GB",
+            "median": 128800,
+            "say": "13万円",
+            "cue": "だいたい、13万円"
           }
         ],
         "callouts": [
           {
-            "text": "比べるのは 15・16・17eの3台",
-            "accent": "3台",
+            "text": "比べるのは 15・16・17e・17の4台",
+            "accent": "4台",
             "cue": "今日比べるのは",
             "color": "cyan",
             "dur": 5.0
@@ -422,11 +436,11 @@
             "dur": 4.5
           },
           {
-            "text": "17e 新品と中古の差 約4,000円",
-            "accent": "約4,000円",
-            "cue": "中古の真ん中の値段と",
+            "text": "新品と中古の差 17e 4,020円・17 6,020円",
+            "accent": "17e 4,020円・17 6,020円",
+            "cue": "どちらも、新品と中古",
             "color": "gold",
-            "dur": 5.0
+            "dur": 5.5
           },
           {
             "text": "値段だけなら 15がいちばん安い",
@@ -439,74 +453,102 @@
       }
     },
     {
-      "title": "15・16・17eで増えるもの",
+      "title": "13から替えて増えるもの、表で見る",
       "hud": "増えるもの",
       "scene": {
-        "type": "photo",
+        "type": "table",
         "heading": "13から替えて 増えるもの",
-        "src": "longform/2027-01-07-iphone13-2027/img/15-back.jpg",
-        "credit": "Back view of iPhone 15 Blue — メイド理世 / CC BY-SA 4.0 / Wikimedia Commons",
-        "points": [
-          {
-            "text": "3台とも USB-C",
-            "cue": "充電がUSB-Cになるのは"
-          },
-          {
-            "text": "15 2倍ズーム",
-            "sub": "外でも見やすい画面",
-            "cue": "増えるのはカメラ"
-          },
-          {
-            "text": "16 AI",
-            "sub": "近くを撮るカメラ",
-            "cue": "AIが使えるの"
-          },
-          {
-            "text": "17e 256GB",
-            "sub": "AI・動画26時間",
-            "cue": "AIは16と同じように"
-          },
-          {
-            "text": "15 AI非対応",
-            "cue": "15は対応していないの"
-          }
+        "columns": [
+          "",
+          "15",
+          "16",
+          "17e",
+          "17"
         ],
-        "images": [
+        "large": true,
+        "focus": true,
+        "emphasis": [],
+        "rows": [
           {
-            "src": "longform/2027-01-07-iphone13-2027/img/16-back.jpg",
-            "credit": "iPhone 16 Ultramarine Rear — Padgriffin / CC BY 4.0 / Wikimedia Commons",
-            "cue": "16は、どうなのだ"
+            "cells": [
+              "USB-C・2倍ズーム",
+              "○",
+              "○",
+              "○",
+              "○"
+            ],
+            "cue": "上から見ていこう"
           },
           {
-            "src": "longform/2027-01-07-iphone13-2027/img/17e-back.jpg",
-            "credit": "iPhone 17e — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
-            "cue": "じゃあ、17eは？"
+            "cells": [
+              "AI",
+              "×",
+              "○",
+              "○",
+              "○"
+            ],
+            "cue": "次は、AI"
           },
           {
-            "src": "longform/2027-01-07-iphone13-2027/img/15-back.jpg",
-            "credit": "Back view of iPhone 15 Blue — メイド理世 / CC BY-SA 4.0 / Wikimedia Commons",
-            "cue": "15にも、AIはあるのだ"
+            "cells": [
+              "花や小物に寄る",
+              "×",
+              "○",
+              "×",
+              "○"
+            ],
+            "cue": "花や小物にぐっと"
+          },
+          {
+            "cells": [
+              "保存できる量",
+              "128GB",
+              "128GB",
+              "256GB",
+              "256GB"
+            ],
+            "cue": "保存できる量は"
+          },
+          {
+            "cells": [
+              "動画の時間",
+              "20時間",
+              "22時間",
+              "26時間",
+              "30時間"
+            ],
+            "cue": "動画を見られる時間は"
+          },
+          {
+            "cells": [
+              "なめらかな画面",
+              "×",
+              "×",
+              "×",
+              "○"
+            ],
+            "cue": "最後の、なめらかな"
           }
         ],
         "callouts": [
           {
-            "text": "晴れた日の地図も 見やすい",
-            "accent": "見やすい",
-            "cue": "外で画面が見やすく",
-            "color": "cyan",
-            "dur": 5.0
-          },
-          {
             "text": "長いメールを 短くまとめる",
             "accent": "短くまとめる",
-            "cue": "AIが使えるの",
+            "cue": "次は、AI",
             "color": "gold",
-            "dur": 4.5
+            "dur": 4.0
           },
           {
-            "text": "動画 13は19時間 → 17eは26時間",
-            "accent": "26時間",
-            "cue": "動画を見られる時間も",
+            "text": "13の動画 19時間",
+            "accent": "19時間",
+            "cue": "19時間。だから",
+            "color": "cyan",
+            "dur": 4.0
+          },
+          {
+            "text": "17の画面 1秒に最大120回",
+            "accent": "最大120回",
+            "cue": "指でなぞると",
             "color": "gold",
             "dur": 5.0
           },
@@ -582,7 +624,7 @@
       }
     },
     {
-      "title": "1年あたりだと、いちばん安い15がいちばん高い",
+      "title": "1年あたりだと、安い15が16より高くつく",
       "hud": "1年あたりの金額",
       "scene": {
         "type": "bars",
@@ -598,7 +640,7 @@
             "say": "約1.6万円",
             "cue": "足すお金を1年あたり",
             "pick": true,
-            "pickLabel": "いちばん高い"
+            "pickLabel": "16より高い"
           },
           {
             "label": "13の電池交換",
@@ -620,6 +662,13 @@
             "median": 14000,
             "say": "17eは2033年",
             "cue": "どちらも、1年あたりは"
+          },
+          {
+            "label": "新品の17",
+            "sub": "2033年秋まで",
+            "median": 19200,
+            "say": "約1.9万円",
+            "cue": "約1.9万円。いちばん"
           }
         ],
         "callouts": [
@@ -655,6 +704,71 @@
             "text": "1年早く終わっても 順番は同じ",
             "accent": "順番は同じ",
             "cue": "もし新しいiOSが",
+            "color": "gold",
+            "dur": 5.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "17は名機？ぜんぶ入りの1台",
+      "hud": "17は名機？",
+      "scene": {
+        "type": "photo",
+        "heading": "iPhone 17 新品 159,800円",
+        "src": "longform/2027-01-07-iphone13-2027/img/17-back.jpg",
+        "credit": "iPhone 17 (Lavender) — AzureSaturn / CC0 / Wikimedia Commons",
+        "points": [
+          {
+            "text": "なめらかな画面",
+            "sub": "16まではProだけ",
+            "cue": "なめらかな画面は、16"
+          },
+          {
+            "text": "動画 30時間",
+            "sub": "13は19時間",
+            "cue": "電池も強いよ"
+          },
+          {
+            "text": "広い写真・近い写真",
+            "sub": "256GBから",
+            "cue": "広い写真も撮れて"
+          },
+          {
+            "text": "1年 約1.9万円",
+            "sub": "4台でいちばん高い",
+            "cue": "値段かな。1年"
+          },
+          {
+            "text": "6.3インチ・177g",
+            "sub": "13は6.1インチ・173g",
+            "cue": "画面は13より大きい"
+          }
+        ],
+        "images": [
+          {
+            "src": "longform/2027-01-07-iphone13-2027/img/17-black.jpg",
+            "credit": "Black iPhone 17 — Ahmad Ali Karim / CC0 / Wikimedia Commons",
+            "cue": "電池も強いよ"
+          },
+          {
+            "src": "longform/2027-01-07-iphone13-2027/img/17-back.jpg",
+            "credit": "iPhone 17 (Lavender) — AzureSaturn / CC0 / Wikimedia Commons",
+            "cue": "値段かな。1年"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "つむぎの推し 17は名機",
+            "accent": "17は名機",
+            "cue": "あーしは、名機だと",
+            "color": "gold",
+            "dur": 4.0
+          },
+          {
+            "text": "スマホを見る時間が長い人 17",
+            "accent": "17",
+            "cue": "うん。スマホを見る",
             "color": "gold",
             "dur": 5.0
           }
@@ -741,23 +855,26 @@
       }
     },
     {
-      "title": "替えると使えなくなるもの",
-      "hud": "使えなくなるもの",
+      "title": "13から替えると、変わること3つ",
+      "hud": "変わること3つ",
       "scene": {
         "type": "table",
-        "heading": "13のまま使える？",
+        "heading": "13から替えると 変わること",
         "columns": [
-          "13にあるもの",
+          "13のもの",
           "15",
           "16",
-          "17e"
+          "17e",
+          "17"
         ],
         "large": true,
         "focus": true,
+        "emphasis": [],
         "rows": [
           {
             "cells": [
               "今の充電ケーブル",
+              "×",
               "×",
               "×",
               "×"
@@ -769,18 +886,25 @@
               "SIMカード",
               "○",
               "○",
+              "×",
               "×"
             ],
             "cue": "2つ目は、SIMカード"
           },
           {
             "cells": [
-              "消音スイッチ",
-              "○",
-              "×",
-              "×"
+              "音を消すスイッチ",
+              "同じ",
+              "選べる",
+              "選べる",
+              "選べる"
             ],
-            "cue": "3つ目は、横にある"
+            "cue": "16からは、好きな機能",
+            "emphasis": [
+              2,
+              3,
+              4
+            ]
           }
         ],
         "callouts": [
@@ -806,17 +930,24 @@
             "dur": 5.0
           },
           {
-            "text": "16・17e ボタン長押しで消音",
-            "accent": "長押し",
-            "cue": "長く押せば音を",
-            "color": "cyan",
-            "dur": 4.5
+            "text": "うれしい変化 アクションボタン",
+            "accent": "アクションボタン",
+            "cue": "3つ目は、うれしい",
+            "color": "gold",
+            "dur": 5.0
+          },
+          {
+            "text": "カメラ・ライト・翻訳 長押しで",
+            "accent": "長押しで",
+            "cue": "カメラ、ライト、翻訳",
+            "color": "gold",
+            "dur": 5.0
           },
           {
             "text": "15で変わるのは ケーブルだけ",
             "accent": "ケーブルだけ",
-            "cue": "表を見ると",
-            "color": "gold",
+            "cue": "13と同じスイッチ",
+            "color": "cyan",
             "dur": 5.0
           }
         ]
@@ -887,7 +1018,12 @@
             "sub": "1年 約1.4万円"
           },
           {
-            "label": "USB-Cにしたい",
+            "label": "ぜんぶ欲しい",
+            "answer": "17",
+            "sub": "1年 約1.9万円"
+          },
+          {
+            "label": "USB-Cだけ",
             "answer": "15",
             "sub": "1年 約1.6万円"
           }
@@ -895,8 +1031,8 @@
         "stamp": {
           "text": "これに／決めた",
           "cue": "電池交換なのだ！困っている",
-          "x": 0.862,
-          "y": 0.02,
+          "x": 0.03,
+          "y": 0.33,
           "size": 174
         },
         "callouts": [
@@ -912,7 +1048,7 @@
             "accent": "16 ／ 新品 17e",
             "cue": "広い写真も撮りたいなら",
             "color": "gold",
-            "dur": 5.5
+            "dur": 4.5
           },
           {
             "text": "電池は何%？ コメントで",
