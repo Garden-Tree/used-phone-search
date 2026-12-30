@@ -96,6 +96,8 @@ export const VIDEOS = {
   bankApp: { id: "busFbNDAlPM", title: "iPhone 8・X、銀行アプリが使えなくなる？XRは更新でOK、替えるなら3.1万円のSE3か13【2026年12月】", minutes: 9, asOf: "2026-12-26", heading: "更新で済む機種・替える機種を動画で見る" },
   // 12/29 18:00 公開（Appleの初売り 1/2〜1/5 と中古の比較。17e・17・16・Air の機種ページに 1/5 まで出し、過ぎたら元の回に戻る）
   hatsuuri2027: { id: "bIXZawy1cWI", title: "Appleの初売りと中古iPhone、どっちが安い？17e・17・16・Airで答えは逆【2027年1月】", minutes: 9, asOf: "2026-12-29", heading: "Appleの初売りと中古のどっちが安いかを動画で見る" },
+  // 12/30 18:00 公開（16e を1年半使って売った実録。/iphone/iphone-16e に）
+  iphone16eReview: { id: "2NEIomXBDeI", title: "iPhone 16eを1年半使って売った本音｜非正規修理で査定5.4万円ダウン？電池93%の実測と今中古で買う答え【2027年1月】", minutes: 10, asOf: "2026-12-28", heading: "16e を1年半使って売った記録を動画で見る" },
 } satisfies Record<string, Video>;
 
 /**
@@ -112,6 +114,7 @@ export function videoForModel(model: string): Video | null {
   // 機種そのものの回がある機種は、Proと無印の回より先に（1ページに1本）
   if (model === "iPhone 13") return VIDEOS.iphone13Now;
   if (model === "iPhone 16") return VIDEOS.iphone16Now;
+  if (model === "iPhone 16e") return VIDEOS.iphone16eReview;
   if (model === "iPhone 12") return VIDEOS.iphone12Now;
   if (model === "iPhone 15") return VIDEOS.iphone15Now;
   if (model === "iPhone 8" || model === "iPhone 8 Plus" || model === "iPhone X") return VIDEOS.bankApp;
