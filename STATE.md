@@ -15,7 +15,7 @@
 ## 決定事項
 
 - **計測・基盤**: GA4（556047315）、Clarity、Neon、IndexNow毎日送信
-- **デザイン・動画**: `docs/design.md`。サムネA/B（3案・1案目黄・札「電池◯万円」）。**12/29〜ロゴv3固定・N1〜N3・C1/C2/C4/C7・アクセント3種を継続A/B（クリームなし・`longform/thumb-brand.ts`）**
+- **デザイン・動画**: `docs/design.md`。サムネA/B（3案・1案目黄・札「電池◯万円」）。**12/29〜ロゴv3固定・N1〜N3・C1/C2/C4/C7・アクセント3種を継続A/B（`longform/thumb-brand.ts`）**
 - **相場**: 最多容量の中央値（容量明記）。機種冒頭は容量別・良品最安・主要店・OS対応、titleに年月
 - **ページ**: 全静的（1日3回）。比較冒頭に違いの表。under-N 3機種未満・`/search`はnoindex。横動画は`lib/videos.ts`で埋込
 - **保証1年**: 価格カード・`PickPair`・`/search`絞込
@@ -59,8 +59,8 @@
 ## 次の優先タスク
 
 ```
-1. X: 12/30返信済・投稿1本は18時以降（`ideas/x-drafts-2026-12-30.md`）
-2. ショート(1日2本・1/3まで試行→1/4判定): 12/30 20時2XTUnzy0Drw→12/31 8時aIUZnLPX1ps（**16e公開後に関連動画**）→19時YaqDMbpIHhY→1/1 8時OaNhDKi8jUY／1/1夜〜1/3の5本は見本の確認待ち
-3. 初売り: 公開bIXZawy1cWI・固定済・サイト掲載済（〜1/5）
+1. X: 投稿1本は18時以降（`ideas/x-drafts-2026-12-30.md`）
+2. ショート(1日2本・1/3まで試行→1/4判定): 12/30 20時2XTUnzy0Drw→12/31 8時aIUZnLPX1ps（**16e公開後に関連動画**）→19時YaqDMbpIHhY→1/1 8時OaNhDKi8jUY・19時X8q2iMHTtgw→1/2 8時DNh8omC5jt4・19時djLTfuaDcCs→**1/3 8時hitokoto・20時se2-wareta（承認済・12/31に予約）**
+3. 初売り: 公開済bIXZawy1cWI（〜1/5）
 4. 16e: 12/30 18時2NEIomXBDeI（E1〜E3）／次: SE2 2027 fVGbmOALHII（非公開・設定済→1/2数字確認→1/3 18時予約）
 ```
