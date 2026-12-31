@@ -2,6 +2,7 @@
   写真: iPhone 13 赤・青（背面・Daniel Romero・Unsplash License・stock-photo/iphone13-*-cut2.png）
         iPhone SE 第3世代 赤（前面・Toad40・CC BY-SA 4.0・commons/iphone-se3-front-red-cut.png）
         iPhone 14 青（背面・KKPCW・CC BY-SA 4.0・commons/iphone14-blue-cut.png）
+        iPhone 12 緑（背面・茅野ふたば・CC BY-SA 4.0・commons/iphone12-green-cut.png。M1）
   立ち絵: 坂本アヒル様
   python longform/thumb-keep-iphone-prep.py
 """
@@ -13,6 +14,9 @@ OUT = A / "keep-iphone-layers"
 OUT.mkdir(exist_ok=True)
 op = lambda *p: Image.open(A.joinpath(*p)).convert("RGBA")
 RED = op("stock-photo", "iphone13-red-cut2.png")
+G12 = op("commons", "iphone12-green-cut.png")
+# 切り抜きのふちのギザギザを内側に削ってならす
+G12.putalpha(G12.getchannel("A").filter(ImageFilter.MinFilter(13)).filter(ImageFilter.GaussianBlur(5)).point(lambda v: max(0, min(255, (v - 110) * 8))))
 SE3 = op("commons", "iphone-se3-front-red-cut.png")
 I14 = op("commons", "iphone14-blue-cut.png")
 ZUN = op("chara", "zundamon-surprised-talk.png")
@@ -40,6 +44,6 @@ def layer(name, items, glow, o):
 
 
 z = fit(ZUN, 500)
-layer("m1", [(fit(RED, 700, -8, 1.5), 880, 8), (z, 1090 - z.width // 2, 432)], (60, 40, 0), 0.4)
+layer("m1", [(fit(G12, 760, 0, 1.05), 790, 40), (z, 1090 - z.width // 2, 432)], (60, 40, 0), 0.4)
 layer("m2", [(fit(I14, 640, 8, 1.15), 990, 16), (fit(RED, 540, -6, 1.5), 880, 170)], (30, 27, 75), 0.35)
 layer("m3", [(fit(I14, 520, 8, 1.2), 1010, 12), (fit(SE3, 450, -5, 1.7), 890, 262)], (246, 155, 85), 0.3)

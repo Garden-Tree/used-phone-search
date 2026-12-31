@@ -32,7 +32,7 @@ export function modelEnglish(text: string): string {
     .replace(/(?<![A-Za-z0-9])M([1-5])(?![\dA-Za-z])/g, (m, n: string) => EN_NUM[n] ? `エム${EN_NUM[n]}` : m)
     .replace(/SE\s?([23])(?!\d)/g, (_m, n: string) => `エスイー${n === "2" ? "ツー" : "スリー"}`)
     .replace(/(iPhone|Pixel) ?(\d{1,2})(?![\d.,%万円台店])(e|a)?/g, (m, b: string, n: string, e?: string) => EN_NUM[n] ? `${b} ${EN_NUM[n]}${e === "e" ? "イー" : e === "a" ? "エー" : ""}` : m)
-    .replace(/(?<![\d.,/約第年月]|iOS ?|^.*iOS.*)(1[1-8])(e(?![a-z])|(?=\s?(?:Pro|Plus|mini|Air)|[のはがをともにでなだ、。・」？！…]|って|まで|から|より|みたい|以降|$))/g, (_m, n: string, e: string) => EN_NUM[n] + (e ? "イー" : ""));
+    .replace(/(?<![\d.,/約第年月]|iOS ?|^.*iOS.*)(1[1-8])(e(?![a-z])|(?=\s?(?:Pro|Plus|mini|Air)|[のはがをともにでなだ、。・」？！…]|って|まで|から|より|みたい|以降|以上|以下|$))/g, (_m, n: string, e: string) => EN_NUM[n] + (e ? "イー" : ""));
 }
 
 export function forVoice(text: string): string {

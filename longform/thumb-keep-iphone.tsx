@@ -1,8 +1,8 @@
 /**
  * 横動画 2027-01-04-keep-iphone のサムネ3案（12/31・M1〜M3）。書体と配色は thumb-brand.ts（1/12 判定のプール）。
- *   M1（1案目・C2 山吹）: 13・14・SE3 まだ早い＋札「替えどき2台」・ずんだもん
- *   M2（2案目・C1 オフ白方眼）: 買い替え 不要4台・替えどき2台
- *   M3（3案目・C4 深藍×橙）: SE3の電池代 1年4,400円 14より安い
+ *   M1（1案目・C2 山吹）: iPhone 12 が境目＋札「11は替えどき」・ずんだもん
+ *   M2（2案目・C1 オフ白方眼）: 13以上 続投／11以下 交換
+ *   M3（3案目・C4 深藍×橙）: 13・14・SE3 いつまで使える？
  *   数字は data-query.log（12/31）。公開前日に取り直す
  *   実行: npx tsx --tsconfig .claude/tsconfig.longform.json longform/thumb-keep-iphone.tsx（層は thumb-keep-iphone-prep.py）
  */
@@ -63,10 +63,10 @@ const { C1, C2, C4 } = P;
 const m1 = (
   <Frame bg={C2.bg} spine={C2.spine}>
     <Layer name="m1" />
-    <At y={62}><Line edge={C2.outline} segs={[num("13", 166, C2.ink, -8), { t: "・", size: 100, color: C2.ink, sp: -30, mr: 16 }, num("14", 166, C2.ink, -8), { t: "・", size: 100, color: C2.ink, sp: -30, mr: 16 }, num("SE3", 166, C2.ink, -8)]} /></At>
-    <At x={X + 8} y={240}><Line edge={C2.outline} w={12} segs={[{ t: "まだ早い", size: 212, color: C2.price, font: F.kiwami, sp: -10 }]} /></At>
-    <Seat y={500} h={156} bg={C2.tagBg} shadow="rgba(0,0,0,0.3)">
-      <Line segs={[{ t: "替えどき", size: 124, color: C2.tagFg, mr: 12 }, num("2", 150, C2.tagFg, -8, 4), { t: "台", size: 124, color: C2.tagFg }]} />
+    <At y={62}><Line edge={C2.outline} segs={[num("iPhone 12", 172, C2.ink, -8, 14), { t: "が", size: 124, color: C2.ink }]} /></At>
+    <At x={X + 8} y={236}><Line edge={C2.outline} w={12} segs={[{ t: "境目", size: 246, color: C2.price, font: F.kiwami, sp: -8 }]} /></At>
+    <Seat y={510} h={148} bg={C2.tagBg} shadow="rgba(0,0,0,0.3)">
+      <Line segs={[num("11", 146, C2.tagFg, -8, 6), { t: "は替えどき", size: 112, color: C2.tagFg }]} />
     </Seat>
   </Frame>
 );
@@ -74,22 +74,23 @@ const m1 = (
 const m2 = (
   <Frame bg={C1.bg} spine={C1.spine} grid={C1.grid}>
     <Layer name="m2" />
-    <At y={62}><Line segs={[num("iPhone", 150, C1.ink, -8, 18), { t: "買い替え", size: 118, color: C1.ink }]} /></At>
-    <Seat y={236} h={212} bg={C1.accent} shadow={C1.shadow} up={26}>
-      <Line segs={[{ t: "不要", size: 184, color: C1.price, mr: 22 }, num("4", 224, C1.ink, -14, 6), { t: "台", size: 160, color: C1.ink }]} />
+    <Seat y={80} h={236} bg={C1.accent} shadow={C1.shadow} up={26}>
+      <Line segs={[num("13", 218, C1.ink, -14, 6), { t: "以上", size: 112, color: C1.ink, mr: 22 }, { t: "続投", size: 172, color: C1.price }]} />
     </Seat>
-    <At y={500}><Line segs={[{ t: "替えどき", size: 132, color: C1.ink, mr: 14 }, num("2", 168, C1.price, -9, 6), { t: "台", size: 132, color: C1.ink }]} /></At>
+    <Seat y={400} h={236} bg={C1.spine} shadow="rgba(0,0,0,0.25)" up={26}>
+      <Line segs={[num("11", 218, "#FFFFFF", -14, 6), { t: "以下", size: 112, color: "#FFFFFF", mr: 22 }, { t: "交換", size: 172, color: C1.accent }]} />
+    </Seat>
   </Frame>
 );
 
 const m3 = (
   <Frame bg={C4.bg} spine={C4.spine} grid={C4.grid} op={0.09}>
     <Layer name="m3" />
-    <At y={62}><Line segs={[num("SE3", 172, C4.ink, -8, 10), { t: "の電池代", size: 122, color: C4.ink }]} /></At>
-    <Seat y={246} h={190} bg={C4.accent} shadow={C4.outline}>
-      <Line segs={[{ t: "1年", size: 120, color: C4.outline, mr: 14 }, num("4,400", 208, C4.outline, -12, 6), { t: "円", size: 130, color: C4.outline }]} />
+    <At y={62}><Line segs={[num("13", 172, C4.ink, -8), { t: "・", size: 100, color: C4.ink, sp: -30, mr: 16 }, num("14", 172, C4.ink, -8), { t: "・", size: 100, color: C4.ink, sp: -30, mr: 16 }, num("SE3", 172, C4.ink, -8)]} /></At>
+    <Seat y={252} h={196} bg={C4.accent} shadow={C4.outline}>
+      <Line segs={[{ t: "いつまで", size: 176, color: C4.outline }]} />
     </Seat>
-    <At y={466}><Line segs={[num("14", 206, C4.accent, -12, 6), { t: "より安い", size: 134, color: C4.ink }]} /></At>
+    <At y={494}><Line segs={[{ t: "使える？", size: 168, color: C4.ink }]} /></At>
   </Frame>
 );
 
