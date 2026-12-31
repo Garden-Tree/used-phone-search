@@ -459,3 +459,4 @@
 - 12/31 04:27 YouTube のコメント返信4件を送信（ユーザー承認）: 「買い替えなくていい3台」の @のぶPUBG・@みら_mira_whale・@かかか-j9l、「買わない3台」の @hassyu0704
 - 12/31 5時前 YouTube のコメント返信2件を送信（ユーザー承認・@yki_zn8・@キリタム）。競合の新着を API で取り直し、`docs/video-competitors.md` に追記。やれることの一覧は `ideas/2026-12-31.md`（提案のみ・未着手）
 - 12/31 5時前 ショート10本に固定コメント（ユーザー承認。「今使っている機種と、電池の最大容量（%）を教えてください／例：iPhone 12、78%／まだ使うか買い替えるか、一緒に考えます」）: 新しい形の4本 nD7luqRPT8U・QnO7g_wI1Xc・u08rVA-Fyr4・2XTUnzy0Drw と、既存の PLFl-cCChEc・zn4oh-eCaDY・rtwCsd-PsBo・pgqMTbvlVeI。OV-caW4HmKY（例：Pixel 6a、3年目）と Pacj0QiUtFo（例：iPad 第9世代、4年目）は電池%の代わりに年数を聞く。視聴者の親コメント16件にハート
+- 12/31 12時 YouTube の最新の数字を取得し `ideas/2026-12-31.md` に記録（登録163・48時間 34,975回・16eの横動画 2,431回）
