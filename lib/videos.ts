@@ -98,6 +98,8 @@ export const VIDEOS = {
   hatsuuri2027: { id: "bIXZawy1cWI", title: "Appleの初売りと中古iPhone、どっちが安い？17e・17・16・Airで答えは逆【2027年1月】", minutes: 9, asOf: "2026-12-29", heading: "Appleの初売りと中古のどっちが安いかを動画で見る" },
   // 12/30 18:00 公開（16e を1年半使って売った実録。/iphone/iphone-16e に）
   iphone16eReview: { id: "2NEIomXBDeI", title: "iPhone 16eを1年半使って売った本音｜非正規修理で査定5.4万円ダウン？電池93%の実測と今中古で買う答え【2027年1月】", minutes: 10, asOf: "2026-12-28", heading: "16e を1年半使って売った記録を動画で見る" },
+  // 12/31 18:00 公開（下取り4社と買取6社の比較。/iphone/kaitori に）
+  tradeInVsBuyback: { id: "iTxhBA56Joo", title: "iPhoneの下取り、最大6.3万円差！キャリア・Apple・買取6社を全部比べた｜SE3・13〜16【2027年1月】", minutes: 9, asOf: "2026-12-31", heading: "下取りと買取のどっちが高いかを動画で見る" },
 } satisfies Record<string, Video>;
 
 /**

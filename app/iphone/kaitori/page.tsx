@@ -183,7 +183,7 @@ export default async function KaitoriPage() {
           ))}
         </section>
 
-        <VideoEmbed video={VIDEOS.screenCrack} heading={VIDEOS.screenCrack.heading} />
+        <VideoEmbed video={VIDEOS.tradeInVsBuyback} heading={VIDEOS.tradeInVsBuyback.heading} />
 
         <section className="flex flex-col gap-3">
           <h2 className="text-lg md:text-xl font-bold">よくある質問</h2>
