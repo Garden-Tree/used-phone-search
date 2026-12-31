@@ -58,7 +58,9 @@ export type TableScene = {
   emphasis?: number[];
   /** emphasis はその行だけ列を変える（[] でその行は赤くしない。新旧で同じ値の行など。10/27〜） */
   /** icon は1列目の前の絵。セルは「○ 続投」のように印＋単語でも書ける（12/31〜） */
-  rows: { cells: string[]; cue?: string; emphasis?: number[]; icon?: string; say?: string }[];
+  rows: { cells: string[]; cue?: string; emphasis?: number[]; icon?: string; say?: string; /** その行で勝っている列（緑のバッジにする） */ good?: number[] }[];
+  /** 2列目から後ろを中央にそろえる（機種を横に並べる表） */
+  center?: boolean;
   /** 行が少ない表を大きく出す（12/12〜）: 行を高く・文字を大きく、1列目は太字でさらに大きく */
   large?: boolean;
   /** いま話している行（最後に出た行）以外を薄くする（12/21 試験・TV 視聴向け） */
