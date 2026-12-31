@@ -55,17 +55,22 @@
         "credit": "iPhone SE 3rd Gen — Toad40 / CC BY-SA 4.0 / Wikimedia Commons",
         "points": [
           {
-            "text": "家族のiPhone 6台",
-            "cue": "家族のiPhone、6台"
+            "text": "家族",
+            "cue": "家族のiPhone、6台",
+            "badge": "6台",
+            "tone": "blue",
+            "icon": "users"
           },
           {
-            "text": "古そうな順に 引退",
-            "cue": "引退は、見た目が"
+            "text": "古そうな順",
+            "cue": "引退は、見た目が",
+            "icon": "arrow-down-wide-narrow"
           },
           {
-            "text": "1番手 SE3",
+            "text": "じいじ",
             "cue": "1番手は、じいじの",
-            "sub": "じいじの1台"
+            "num": 1,
+            "badge": "SE3"
           }
         ],
         "images": [
@@ -87,8 +92,8 @@
         ],
         "callouts": [
           {
-            "text": "まだ 引退しなくていい？",
-            "accent": "引退しなくていい",
+            "text": "引退 まだ早い？",
+            "accent": "まだ早い",
             "cue": "待って。その子",
             "color": "red",
             "dur": 4.0
@@ -128,50 +133,47 @@
         ],
         "large": true,
         "focus": true,
-        "emphasis": [
-          1
-        ],
         "rows": [
           {
             "cells": [
               "13以上・SE3",
-              "続投"
+              "◯ 続投"
             ],
             "cue": "まだまだ続投。13以上"
           },
           {
             "cells": [
               "11以下・SE2",
-              "迷わず交換"
+              "× 交換"
             ],
             "cue": "11と、それより前の"
           },
           {
             "cells": [
               "12",
-              "困っていたら交換"
+              "△ 境目"
             ],
             "cue": "12が、ちょうど境目"
           }
         ],
         "callouts": [
           {
-            "text": "SE3の中身は 13と同じ",
-            "accent": "13と同じ",
+            "text": "SE3 ＝ 中身は13",
+            "accent": "中身は13",
             "cue": "うん。SE第3世代も",
             "color": "cyan",
             "dur": 4.5
           },
           {
-            "text": "11でできて 新品の17eで できないこと",
-            "accent": "できないこと",
+            "text": "新品の17eに ないもの",
+            "accent": "ないもの",
             "cue": "ところが、11で",
             "color": "red",
             "dur": 5.0
           },
           {
-            "text": "今日の値段 概要欄のサイトで毎日更新",
-            "accent": "毎日更新",
+            "text": "今日の値段 → 概要欄",
+            "accent": "概要欄",
             "cue": "それは後半で",
             "color": "gold",
             "dur": 5.0
@@ -184,18 +186,18 @@
       "hud": "いつまで使える？",
       "scene": {
         "type": "until",
-        "heading": "新しいiOSはいつまで？ 過去実績からの見込み",
+        "heading": "新しいiOS いつまで？ 見込み",
         "start": 2018,
         "end": 2031,
         "today": 2027.02,
         "rows": [
           {
             "label": "XR",
-            "chip": "対象外",
+            "chip": "終了",
             "chipCue": "XRには、もう今の",
             "from": 2018.8,
             "to": 2025.7,
-            "text": "iOS 27なし",
+            "text": "iOS 27 なし",
             "cue": "XRには、もう今の"
           },
           {
@@ -223,14 +225,14 @@
         ],
         "callouts": [
           {
-            "text": "届かないと 使えないアプリが増える",
-            "accent": "使えないアプリ",
+            "text": "終わると アプリが使えなくなる",
+            "accent": "アプリ",
             "cue": "古いiOSだと、使えない",
             "color": "red",
             "dur": 7.0
           },
           {
-            "text": "Appleの約束ではなく 目安",
+            "text": "過去の実績からの 目安",
             "accent": "目安",
             "cue": "Appleは年数を",
             "color": "cyan",
@@ -249,28 +251,28 @@
         "credit": "iPhone 11 RED — Ahmadkurdi44 / CC BY-SA 4.0 / Wikimedia Commons",
         "points": [
           {
-            "text": "5G なし",
+            "text": "5G",
             "cue": "1つ目は、5G",
-            "sub": "4Gまで"
+            "mark": "×",
+            "icon": "signal"
           },
           {
-            "text": "MagSafe なし",
+            "text": "MagSafe",
             "cue": "2つ目は、磁石で",
-            "sub": "磁石でくっつく充電"
+            "mark": "×",
+            "icon": "magnet"
           },
           {
-            "text": "新しいiOS 秋まで",
+            "text": "新しいiOS",
             "cue": "3つ目は、時間",
-            "sub": "見込み"
+            "badge": "秋まで",
+            "icon": "calendar-clock"
           },
           {
-            "text": "XR 夜の写真が暗い",
+            "text": "XR 夜の写真",
             "cue": "夜を明るく撮る",
-            "sub": "ナイトモードなし"
-          },
-          {
-            "text": "電池より 次の1台",
-            "cue": "だから11から前の"
+            "mark": "×",
+            "icon": "moon"
           }
         ],
         "images": [
@@ -285,16 +287,23 @@
             "cue": "だから11から前の"
           }
         ],
+        "stamp": {
+          "text": "交換／決定",
+          "cue": "だから11から前の",
+          "x": 0.31,
+          "y": 0.6,
+          "size": 190
+        },
         "callouts": [
           {
-            "text": "電池を替えても iOSの期間は同じ",
-            "accent": "iOSの期間",
+            "text": "電池交換 → iOSは 延びない",
+            "accent": "延びない",
             "cue": "電池は元気になるよ",
             "color": "red",
             "dur": 5.0
           },
           {
-            "text": "SE2は 11の仲間",
+            "text": "SE2 ＝ 11の仲間",
             "accent": "11の仲間",
             "cue": "中身が11と同じ",
             "color": "gold",
@@ -308,30 +317,36 @@
       "hud": "12の答え",
       "scene": {
         "type": "photo",
-        "heading": "12の替えどき 合図は3つ",
+        "heading": "12の替えどき",
         "src": "longform/2027-01-04-keep-iphone/img/12-back.jpg",
         "credit": "iPhone 12 Green — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
         "points": [
           {
-            "text": "5G・夜の写真・MagSafe あり",
-            "cue": "12は5Gも使えるし"
+            "text": "5G",
+            "cue": "12は5Gも使えるし",
+            "chips": [
+              "5G",
+              "夜の写真",
+              "MagSafe"
+            ]
           },
           {
-            "text": "合図1 写真がいっぱい",
+            "text": "写真がいっぱい",
             "cue": "写真がいっぱいで、運動会",
-            "sub": "64GBの人"
+            "num": 1,
+            "icon": "images"
           },
           {
-            "text": "合図2 夕方に電池切れ",
-            "cue": "夕方まで電池が持たない"
+            "text": "夕方に電池切れ",
+            "cue": "夕方まで電池が持たない",
+            "num": 2,
+            "icon": "battery-low"
           },
           {
-            "text": "合図3 画面割れ",
-            "cue": "夕方まで電池が持たない"
-          },
-          {
-            "text": "1つでも毎日なら 交換",
-            "cue": "1つでも毎日"
+            "text": "画面割れ",
+            "cue": "画面が割れている",
+            "num": 3,
+            "icon": "phone-crack"
           }
         ],
         "images": [
@@ -353,15 +368,22 @@
         ],
         "callouts": [
           {
-            "text": "困っていない人は そのまま",
-            "accent": "そのまま",
+            "text": "困ってない → 続投",
+            "accent": "続投",
             "cue": "だから、困っていない",
             "color": "cyan",
             "dur": 4.5
           },
           {
-            "text": "電池だけ替えて 続ける手も",
-            "accent": "続ける手も",
+            "text": "1つでも毎日 → 交換",
+            "accent": "交換",
+            "cue": "1つでも毎日",
+            "color": "red",
+            "dur": 4.5
+          },
+          {
+            "text": "電池だけ交換も OK",
+            "accent": "電池だけ",
             "cue": "電池だけ替えて",
             "color": "gold",
             "dur": 5.0
@@ -379,28 +401,31 @@
         "credit": "iPhone 13 — メイド理世 / CC BY-SA 4.0 / Wikimedia Commons",
         "points": [
           {
-            "text": "地図・動画・夜の写真 OK",
-            "cue": "13は、地図も動画も"
+            "text": "地図",
+            "cue": "13は、地図も動画も",
+            "chips": [
+              "地図",
+              "動画",
+              "夜の写真"
+            ]
           },
           {
-            "text": "USB-C なし",
+            "text": "USB-C",
             "cue": "まず、USB-C",
-            "sub": "困らないのだ"
+            "mark": "×",
+            "icon": "usb"
           },
           {
-            "text": "AppleのAI なし",
+            "text": "AppleのAI",
             "cue": "次は、文章をまとめ",
-            "sub": "困らないのだ"
+            "mark": "×",
+            "icon": "sparkles"
           },
           {
-            "text": "なめらかな画面 なし",
+            "text": "なめらか画面",
             "cue": "画面のなめらかさは",
-            "sub": "困らないのだ"
-          },
-          {
-            "text": "SE3も 続投",
-            "cue": "それなら続投",
-            "sub": "弱点は 小さい画面・夜の写真"
+            "mark": "×",
+            "icon": "zap"
           }
         ],
         "images": [
@@ -435,13 +460,20 @@
             "cue": "じいじ、花束を返して"
           }
         ],
+        "stamp": {
+          "text": "困ら／ない",
+          "cue": "なくて困るものは",
+          "x": 0.31,
+          "y": 0.6,
+          "size": 190
+        },
         "callouts": [
           {
-            "text": "「あるとうれしい」ものばかり",
-            "accent": "あるとうれしい",
+            "text": "あれば うれしい",
+            "accent": "うれしい",
             "cue": "ほらね。13に",
             "color": "gold",
-            "dur": 5.0
+            "dur": 4.0
           },
           {
             "text": "14・15・16も 続投",
@@ -449,6 +481,20 @@
             "cue": "14も15も、16の人も",
             "color": "cyan",
             "dur": 4.5
+          },
+          {
+            "text": "SE3 弱点 → 小さい画面・夜の写真",
+            "accent": "弱点",
+            "cue": "動きは13と同じ",
+            "color": "red",
+            "dur": 4.5
+          },
+          {
+            "text": "SE3も 続投",
+            "accent": "続投",
+            "cue": "それなら続投",
+            "color": "cyan",
+            "dur": 4.0
           }
         ]
       }
@@ -458,49 +504,49 @@
       "hud": "電池だけなら？",
       "scene": {
         "type": "table",
-        "heading": "13以上の電池 どうする？",
+        "heading": "13以上の電池",
         "columns": [
           "最大容量",
-          "答え"
+          "どうする？"
         ],
         "large": true,
         "focus": true,
-        "emphasis": [
-          1
-        ],
         "rows": [
           {
             "cells": [
               "80%以上",
-              "そのまま"
+              "◯ そのまま"
             ],
+            "icon": "battery-full",
             "cue": "80%以上あって夕方"
           },
           {
             "cells": [
               "80%未満",
-              "電池だけ交換"
+              "△ 電池交換"
             ],
+            "icon": "battery-low",
             "cue": "80%を切ったら"
           },
           {
             "cells": [
-              "急に電源が落ちる",
-              "早めに点検"
+              "急に電源オフ",
+              "× すぐ点検"
             ],
+            "icon": "power-off",
             "cue": "それは数字に関係なく"
           }
         ],
         "callouts": [
           {
-            "text": "設定 → バッテリー → 最大容量",
-            "accent": "最大容量",
+            "text": "設定 → バッテリー",
+            "accent": "バッテリー",
             "cue": "買い替える前に",
             "color": "gold",
             "dur": 5.5
           },
           {
-            "text": "13の電池交換 約1.6万円",
+            "text": "電池交換 約1.6万円",
             "accent": "約1.6万円",
             "cue": "うん。13なら",
             "color": "cyan",
@@ -519,28 +565,28 @@
         "credit": "iPhone 13 for Tora — Tatsuo Yamashita / CC BY 2.0 / Wikimedia Commons",
         "points": [
           {
-            "text": "遠くを大きく撮りたい",
+            "text": "遠くを撮る",
             "cue": "替えていい人もいるよ",
-            "sub": "発表会・運動会"
+            "num": 1,
+            "badge": "15 Pro",
+            "tone": "blue",
+            "icon": "telescope"
           },
           {
-            "text": "→ 15 Pro 3倍の望遠",
-            "cue": "13は、大きくすると"
-          },
-          {
-            "text": "画面が割れた",
+            "text": "画面割れ",
             "cue": "画面が割れた人",
-            "sub": "修理と買い直しが ほぼ同じ"
+            "num": 2,
+            "badge": "買い直し",
+            "tone": "blue",
+            "icon": "phone-crack"
           },
           {
-            "text": "昼に電池がなくなる",
+            "text": "昼に電池切れ",
             "cue": "3人目は、動画を",
-            "sub": "動画をよく見る人"
-          },
-          {
-            "text": "→ 17 動画30時間",
-            "cue": "17は、動画を",
-            "sub": "13は19時間"
+            "num": 3,
+            "badge": "17",
+            "tone": "blue",
+            "icon": "battery-low"
           }
         ],
         "images": [
@@ -559,6 +605,29 @@
             "credit": "iPhone 17 (Lavender) — AzureSaturn / CC0 / Wikimedia Commons",
             "cue": "新しい機種は、長持ち"
           }
+        ],
+        "callouts": [
+          {
+            "text": "望遠 3倍",
+            "accent": "3倍",
+            "cue": "13は、大きくすると",
+            "color": "gold",
+            "dur": 5.0
+          },
+          {
+            "text": "修理 ≒ 買い直し",
+            "accent": "≒",
+            "cue": "画面が割れた人",
+            "color": "red",
+            "dur": 5.0
+          },
+          {
+            "text": "動画 13：19時間 → 17：30時間",
+            "accent": "30時間",
+            "cue": "17は、動画を",
+            "color": "gold",
+            "dur": 5.0
+          }
         ]
       }
     },
@@ -566,51 +635,66 @@
       "title": "替え先は、困りごとで選ぶ",
       "hud": "替え先の選び方",
       "scene": {
-        "type": "table",
+        "type": "photo",
         "heading": "替え先は 困りごとで選ぶ",
-        "columns": [
-          "やりたいこと",
-          "替え先"
-        ],
-        "large": true,
-        "focus": true,
-        "emphasis": [
-          1
-        ],
-        "rows": [
+        "src": "longform/2027-01-04-keep-iphone/img/13-front.jpg",
+        "credit": "iPhone 13 — メイド理世 / CC BY-SA 4.0 / Wikimedia Commons",
+        "points": [
           {
-            "cells": [
-              "安く済ませたい",
-              "中古の13"
-            ],
+            "text": "安く",
+            "cue": "それなら、中古の13",
+            "badge": "13",
+            "icon": "coins"
+          },
+          {
+            "text": "遠くを撮る",
+            "cue": "中古の15 Pro。画面も",
+            "badge": "15 Pro",
+            "icon": "telescope"
+          },
+          {
+            "text": "広く・近く",
+            "cue": "広くも近くも",
+            "badge": "16",
+            "icon": "images"
+          },
+          {
+            "text": "新品で長く",
+            "cue": "新品の17e。これまで",
+            "badge": "17e",
+            "icon": "calendar-check"
+          },
+          {
+            "text": "画面・電池",
+            "cue": "それなら17。普通の",
+            "badge": "17",
+            "icon": "zap"
+          }
+        ],
+        "images": [
+          {
+            "src": "longform/2027-01-04-keep-iphone/img/13-back.jpg",
+            "credit": "iPhone 13 for Tora — Tatsuo Yamashita / CC BY 2.0 / Wikimedia Commons",
             "cue": "それなら、中古の13"
           },
           {
-            "cells": [
-              "遠くを撮りたい",
-              "中古の15 Pro"
-            ],
+            "src": "longform/2027-01-04-keep-iphone/img/15pro-back.jpg",
+            "credit": "Back view of iPhone 15 Pro Natural titanium — メイド理世 / CC BY-SA 4.0 / Wikimedia Commons",
             "cue": "中古の15 Pro。画面も"
           },
           {
-            "cells": [
-              "広く・近くを撮る",
-              "中古の16"
-            ],
+            "src": "longform/2027-01-04-keep-iphone/img/16-back.jpg",
+            "credit": "iPhone 16 Ultramarine Rear — Padgriffin / CC BY 4.0 / Wikimedia Commons",
             "cue": "広くも近くも"
           },
           {
-            "cells": [
-              "新品で長く",
-              "新品の17e"
-            ],
+            "src": "longform/2027-01-04-keep-iphone/img/17e-back.jpg",
+            "credit": "iPhone 17e — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
             "cue": "新品の17e。これまで"
           },
           {
-            "cells": [
-              "画面も電池も",
-              "17"
-            ],
+            "src": "longform/2027-01-04-keep-iphone/img/17-back.jpg",
+            "credit": "iPhone 17 (Lavender) — AzureSaturn / CC0 / Wikimedia Commons",
             "cue": "それなら17。普通の"
           }
         ],
@@ -623,21 +707,21 @@
             "dur": 4.5
           },
           {
-            "text": "17は Proじゃなくても なめらか",
+            "text": "17 ＝ Proなしで なめらか",
             "accent": "なめらか",
             "cue": "Proじゃないのに",
-            "color": "red",
+            "color": "gold",
             "dur": 6.0
           },
           {
-            "text": "USB-Cだけなら 15",
+            "text": "USB-Cだけ → 15",
             "accent": "15",
             "cue": "15は、ケーブルを",
             "color": "cyan",
             "dur": 5.0
           },
           {
-            "text": "13 約5万円 〜 17 約16万円",
+            "text": "13：約5万円 〜 17：約16万円",
             "accent": "約5万円",
             "cue": "中古の13が約5万円",
             "color": "gold",
@@ -650,78 +734,100 @@
       "title": "替えると、できなくなること",
       "hud": "できなくなること",
       "scene": {
-        "type": "photo",
+        "type": "table",
         "heading": "替えると できなくなること",
-        "src": "longform/2027-01-04-keep-iphone/img/17e-back.jpg",
-        "credit": "iPhone 17e — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
-        "points": [
-          {
-            "text": "17e 広く撮るカメラ なし",
-            "cue": "11には、広く撮れる",
-            "sub": "11にはある",
-            "say": "広く撮れるカメラ"
-          },
-          {
-            "text": "家族写真が多い人",
-            "cue": "家族写真が多い",
-            "sub": "16・17が安心"
-          },
-          {
-            "text": "17e・17 SIMカード なし",
-            "cue": "17eと17は、SIM",
-            "sub": "eSIMだけ",
-            "say": "SIMカード"
-          },
-          {
-            "text": "電話番号は そのまま",
-            "cue": "番号はそのまま"
-          },
-          {
-            "text": "カードのまま使う",
-            "cue": "中古の13、15 Pro、16なら",
-            "sub": "13・15 Pro・16"
-          }
+        "columns": [
+          "",
+          "11",
+          "13",
+          "15 Pro",
+          "16",
+          "17e",
+          "17"
         ],
-        "images": [
+        "large": true,
+        "rows": [
           {
-            "src": "longform/2027-01-04-keep-iphone/img/11-red.jpg",
-            "credit": "iPhone 11 RED — Ahmadkurdi44 / CC BY-SA 4.0 / Wikimedia Commons",
+            "cells": [
+              "広い写真",
+              "◯",
+              "◯",
+              "◯",
+              "◯",
+              "×",
+              "◯"
+            ],
+            "icon": "image-upscale",
             "cue": "11には、広く撮れる"
           },
           {
-            "src": "longform/2027-01-04-keep-iphone/img/17e-back.jpg",
-            "credit": "iPhone 17e — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
-            "cue": "新品なのに、カメラが"
-          },
-          {
-            "src": "longform/2027-01-04-keep-iphone/img/16-back.jpg",
-            "credit": "iPhone 16 Ultramarine Rear — Padgriffin / CC BY 4.0 / Wikimedia Commons",
-            "cue": "家族写真が多い"
-          },
-          {
-            "src": "longform/2027-01-04-keep-iphone/img/17-back.jpg",
-            "credit": "iPhone 17 (Lavender) — AzureSaturn / CC0 / Wikimedia Commons",
+            "cells": [
+              "SIMカード",
+              "◯",
+              "◯",
+              "◯",
+              "◯",
+              "×",
+              "×"
+            ],
+            "icon": "card-sim",
             "cue": "17eと17は、SIM"
           },
           {
-            "src": "longform/2027-01-04-keep-iphone/img/15pro-back.jpg",
-            "credit": "Back view of iPhone 15 Pro Natural titanium — メイド理世 / CC BY-SA 4.0 / Wikimedia Commons",
-            "cue": "中古の13、15 Pro、16なら"
+            "cells": [
+              "電話番号",
+              "◯",
+              "◯",
+              "◯",
+              "◯",
+              "◯",
+              "◯"
+            ],
+            "icon": "phone",
+            "cue": "番号はそのまま"
           }
         ],
         "callouts": [
           {
-            "text": "17eの背中は カメラ1つ",
+            "text": "17e カメラ1つ",
             "accent": "カメラ1つ",
+            "cue": "新品なのに、カメラが",
+            "color": "red",
+            "dur": 4.5
+          },
+          {
+            "text": "集合写真 → はみ出す",
+            "accent": "はみ出す",
             "cue": "せまい部屋の集合",
             "color": "red",
             "dur": 4.5
           },
           {
-            "text": "17e・15 Pro・16の比較は 右上のカード",
+            "text": "家族写真 → 16・17",
+            "accent": "16・17",
+            "cue": "家族写真が多い",
+            "color": "gold",
+            "dur": 4.5
+          },
+          {
+            "text": "eSIMに変えて 番号そのまま",
+            "accent": "番号そのまま",
+            "cue": "番号はそのまま",
+            "color": "cyan",
+            "dur": 5.0
+          },
+          {
+            "text": "カードのまま → 13・15 Pro・16",
+            "accent": "13・15 Pro・16",
+            "cue": "中古の13、15 Pro、16なら",
+            "color": "gold",
+            "dur": 5.0
+          },
+          {
+            "text": "比較の動画 → 右上のカード",
             "accent": "右上のカード",
             "cue": "17eと15 Proと16の",
-            "color": "gold",
+            "color": "cyan",
             "dur": 5.0
           }
         ]
@@ -735,34 +841,36 @@
         "heading": "今日やること",
         "items": [
           {
-            "text": "自分の機種を確かめる",
+            "text": "機種を見る",
             "sub": "設定 → 一般 → 情報",
+            "icon": "smartphone",
             "cue": "まず、自分の機種",
             "checkCue": "ぼくは13なのだ"
           },
           {
             "text": "困りごとを1つ書く",
-            "sub": "なければ そのまま",
+            "icon": "frown",
             "cue": "2つ目は、毎日",
             "checkCue": "買い替えより、ずっと"
           },
           {
-            "text": "替える人は 今の売値を見る",
-            "sub": "概要欄のサイト・毎週更新",
+            "text": "売値を見る",
+            "sub": "概要欄のサイト",
+            "icon": "hand-coins",
             "cue": "替える人は、今の",
             "checkCue": "買取の値段は"
           }
         ],
         "callouts": [
           {
-            "text": "充電が遅い → 充電器を替える",
+            "text": "充電が遅い → 充電器を交換",
             "accent": "充電器",
             "cue": "それ、充電器を",
             "color": "cyan",
             "dur": 4.5
           },
           {
-            "text": "割れる前に 見ておく",
+            "text": "割れる前に",
             "accent": "割れる前",
             "cue": "花束で、落とさない",
             "color": "red",
@@ -782,19 +890,19 @@
         "branches": [
           {
             "label": "13以上・SE3",
+            "mark": "◯",
             "answer": "続投",
-            "sub": "電池だけ替えて使う",
             "pick": true
           },
           {
             "label": "12",
-            "answer": "境目",
-            "sub": "毎日困っていたら 交換"
+            "mark": "△",
+            "answer": "困ったら交換"
           },
           {
             "label": "11以下・SE2",
-            "answer": "交換",
-            "sub": "迷わず 次の1台へ"
+            "mark": "×",
+            "answer": "交換"
           }
         ],
         "stamp": {
@@ -806,29 +914,29 @@
         },
         "callouts": [
           {
-            "text": "13以上・SE3 みんな続投",
+            "text": "みんな続投",
             "accent": "みんな続投",
             "cue": "おめでとう。13以上と",
             "color": "gold",
             "dur": 3.5
           },
           {
-            "text": "12 困っていなければ そのまま",
+            "text": "困ってない → そのまま",
             "accent": "そのまま",
             "cue": "困っていなければ",
             "color": "cyan",
             "dur": 4.0
           },
           {
-            "text": "11以下 おつかれさまでした",
+            "text": "おつかれさま",
             "accent": "おつかれさま",
             "cue": "長いあいだ、おつかれ",
             "color": "red",
             "dur": 4.0
           },
           {
-            "text": "今のiPhone 何に困ってる？",
-            "accent": "何に困ってる？",
+            "text": "何に困ってる？ → コメント",
+            "accent": "コメント",
             "cue": "みんなのiPhoneは",
             "color": "cyan",
             "dur": 5.0

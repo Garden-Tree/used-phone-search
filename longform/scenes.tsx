@@ -11,6 +11,7 @@
  *   終了画面（最後の章が endScreen のとき）: カードの中に YouTube の終了画面の要素を置く枠（下の END_SCREEN）。最後の 20 秒
  * 色は lib/brandColors.ts だけ（白いカードの上は SITE、紺の地の上は ON_DARK）
  */
+import { iconSrc } from "./icons";
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 import { ON_DARK, SITE } from "@/lib/brandColors";
 import { CHAPTER_LEAD, type Who } from "./script";
@@ -431,12 +432,81 @@ function arrowSvg(w: number, h: number, dir: "both" | "left", color: string): st
   return `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
 }
 
+/** 図の絵（12/31〜）。丸い下地つき */
+function IconDot({ name, size, tone = "blue" }: { name: string; size: number; tone?: "red" | "green" | "blue" }) {
+  const fg = tone === "red" ? C.red : tone === "green" ? SITE.safe : C.barFill;
+  const bg = tone === "red" ? "#FEE9E7" : tone === "green" ? "#E3F4F1" : "#EAE9FE";
+  const s = Math.round(size * 0.6);
+  return (
+    <div style={{ display: "flex", width: size, height: size, borderRadius: 999, background: bg, alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+      {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+      <img src={iconSrc(name, s, fg, 2.2)} width={s} height={s} style={{ width: s, height: s }} />
+    </div>
+  );
+}
+type IconPoint = NonNullable<PhotoScene["points"]>[number];
+const isIconPoint = (p: IconPoint) => !!(p.icon || p.num || p.mark || p.badge || p.chips);
+const toneColor = (tone?: "red" | "green" | "blue") => (tone === "green" ? SITE.safe : tone === "blue" ? C.barFill : C.red);
+/** 写真の横の「図の行」（12/31〜）: 丸番号／アイコン・単語・印やバッジ。文字の大きさは行でそろえる */
+function IconRows({ s, t, reveal, w, h }: { s: PhotoScene; t: number; reveal: Record<string, number>; w: number; h: number }) {
+  const ps = s.points ?? [];
+  const rowH = Math.min(cap(200), Math.floor(h / ps.length));
+  const dot = Math.min(cap(104), Math.floor(rowH * 0.72));
+  const mk = Math.min(cap(92), Math.floor(rowH * 0.58));
+  const badgeFs = Math.min(cap(50), Math.floor(rowH * 0.4));
+  const badgeW = (p: IconPoint) => (p.badge ? Math.ceil(textEm(p.badge) * badgeFs) + 52 : 0);
+  const leftW = (p: IconPoint) => (p.num ? dot + 18 : 0) + (p.icon ? dot + 24 : 0);
+  const rightW = (p: IconPoint) => (p.mark ? mk + 20 : 0) + (p.badge ? badgeW(p) + 20 : 0);
+  const fs = Math.min(...ps.filter((p) => !p.chips).map((p) => fit(p.text, w - leftW(p) - rightW(p), Math.min(cap(68), Math.floor(rowH * 0.5)), MIN_FONT, "図の行")));
+  return (
+    <div style={{ ...col, width: w }}>
+      {ps.map((p, i) => {
+        const k = (s as { pulse?: Record<string, number> }).pulse?.[`item:${i}`];
+        const pop = k === undefined ? 1 : 1 + 0.35 * (1 - Math.min(1, k / 8));
+        const chipFs = p.chips ? Math.min(cap(44), Math.floor((w - p.chips.length * 106) / Math.max(1, p.chips.reduce((a, c) => a + textEm(c), 0)))) : 0;
+        return (
+          <div key={i} style={{ ...row, width: w, height: rowH, opacity: shown(reveal, `item:${i}`, t), borderTop: i ? `2px solid ${C.line}` : "none", ...bump(s, `item:${i}`) }}>
+            {p.chips ? (
+              <div style={{ ...row, width: w, gap: 16 }}>
+                {p.chips.map((c, j) => (
+                  <div key={j} style={{ ...row, height: Math.round(chipFs * 1.75), padding: "0 20px 0 14px", gap: 10, borderRadius: 999, background: SITE.safe, color: C.white, fontSize: chipFs, fontWeight: 900, lineHeight: 1, whiteSpace: "nowrap" }}>
+                    {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+                    <img src={iconSrc("circle", chipFs, C.white, 4)} width={chipFs} height={chipFs} style={{ width: chipFs, height: chipFs }} />
+                    <div style={{ display: "flex" }}>{c}</div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div style={{ ...row, width: w, justifyContent: "space-between" }}>
+                <div style={{ ...row }}>
+                  {p.num ? <div style={{ display: "flex", width: dot, height: dot, marginRight: 18, borderRadius: 999, background: C.red, color: C.white, fontSize: Math.round(dot * 0.62), fontWeight: 900, lineHeight: 1, alignItems: "center", justifyContent: "center", transform: `scale(${pop})` }}>{p.num}</div> : null}
+                  {p.icon ? <div style={{ display: "flex", marginRight: 24 }}><IconDot name={p.icon} size={dot} /></div> : null}
+                  <div style={{ display: "flex", fontSize: fs, fontWeight: 900, color: C.ink, lineHeight: 1.1, whiteSpace: "nowrap" }}>{p.text}</div>
+                </div>
+                <div style={{ ...row }}>
+                  {p.badge ? <div style={{ display: "flex", height: Math.round(badgeFs * 1.65), padding: "0 26px", borderRadius: 14, background: toneColor(p.tone), color: C.white, fontSize: badgeFs, fontWeight: 900, lineHeight: 1, alignItems: "center", whiteSpace: "nowrap", transform: `scale(${pop})` }}>{p.badge}</div> : null}
+                  {p.mark ? <div style={{ display: "flex", marginLeft: 20 }}><Mark v={p.mark} size={mk} pop={pop} /></div> : null}
+                </div>
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 /** 表のセルの ○・× を色つきの丸に（11/27〜） */
 function Mark({ v, size, pop = 1 }: { v: string; size: number; pop?: number }) {
   const ok = v === "○" || v === "◯" || v === "✓";
   const warn = v === "△";
   const bg = ok ? SITE.safe : warn ? "#D97706" : C.red;
   const ch = ok ? "✓" : warn ? "△" : "×";
+  // 「◯」は丸の形で出す（12/31 ユーザー「◯とか✕とか使って」）。○・✓ は今までどおり ✓
+  if (v === "◯") {
+    const r = Math.round(size * 0.54), b = Math.max(4, Math.round(size * 0.11));
+    return <div style={{ display: "flex", width: size, height: size, borderRadius: 999, background: bg, alignItems: "center", justifyContent: "center", transform: `scale(${pop})` }}><div style={{ display: "flex", width: r, height: r, borderRadius: 999, border: `${b}px solid ${C.white}` }} /></div>;
+  }
   return (
     <div style={{ display: "flex", width: size, height: size, borderRadius: 999, background: bg, color: C.white, fontSize: Math.round(size * (warn ? 0.58 : 0.66)), fontWeight: 900, lineHeight: 1, alignItems: "center", justifyContent: "center", transform: `scale(${pop})` }}>{ch}</div>
   );
@@ -794,9 +864,13 @@ function Pairs({ s, t, reveal }: { s: PairsScene; t: number; reveal: Record<stri
   );
 }
 
+/** 「○ 続投」のような印＋単語のセル */
+const MARK_CELL = /^([○◯×△]) (.+)$/;
+/** セルの幅（em）。印は 1.45em、1列目の絵は 1.5em に数える */
+const cellEm = (r: TableScene["rows"][number], j: number) => { const v = r.cells[j] ?? ""; const m = v.match(MARK_CELL); return (m ? 1.45 + textEm(m[2]) : textEm(v)) + (j === 0 && r.icon ? 1.5 : 0); };
 function Table({ s, t, reveal }: { s: TableScene; t: number; reveal: Record<string, number> }) {
   // 列の幅は中身のいちばん長い文字に合わせて配る
-  const ems = s.columns.map((c, j) => Math.max(textEm(c), ...s.rows.map((r) => textEm(r.cells[j] ?? "")), 3));
+  const ems = s.columns.map((c, j) => Math.max(textEm(c), ...s.rows.map((r) => cellEm(r, j)), 3));
   const sum = ems.reduce((a, b) => a + b, 0);
   const PADX = 24;
   // 左の余白は列ごとに同じだけ取り、残りを文字の長さで分ける（幅だけを比で分けると、短い列ほど余白に食われて字が小さくなる）
@@ -805,13 +879,13 @@ function Table({ s, t, reveal }: { s: TableScene; t: number; reveal: Record<stri
   const rowH = Math.min(s.large ? cap(190) : cap(104), Math.floor(bodyH(s.heading, s.note) / (s.rows.length + 1)));
   // 文字の大きさは表の中でそろえる（いちばん窮屈なセルに合わせる。セルごとに縮めると大小がまざって読みにくい）。MIN_FONT に届かないセルは fontProblems が知らせる
   // 列の幅は文字の長さに比例するので、どのセルもほぼ textW / sum の大きさになる。届かなければ表ごとに1回だけ知らせる（各列のいちばん長いセルを添える）
-  const need = Math.min(...s.columns.flatMap((_, j) => s.rows.map((r) => Math.floor((widths[j] - PADX * 2) / Math.max(0.1, textEm(r.cells[j] || "　"))))));
+  const need = Math.min(...s.columns.flatMap((_, j) => s.rows.map((r) => Math.floor((widths[j] - PADX * 2) / Math.max(0.1, cellEm(r, j) || 1)))));
   if (need < MIN_FONT) {
     const longest = s.columns.map((_, j) => s.rows.map((r) => r.cells[j] ?? "").reduce((a, b) => (textEm(b) > textEm(a) ? b : a), ""));
     report(`表の文字が ${need}px になる（最小 ${MIN_FONT}px）。列のいちばん長い文字の合計 ${sum.toFixed(1)}em、${s.columns.length}列なら ${(textW / MIN_FONT).toFixed(1)}em まで。長い順: ${longest.map((c, j) => `「${c || s.columns[j]}」${ems[j].toFixed(1)}em`).join("・")}`);
   }
   const cellFont = Math.max(MIN_FONT, Math.min(s.large ? cap(64) : cap(44), need, Math.floor(s.large ? rowH * 0.74 : rowH / 1.2)));
-  const firstFont = s.large ? Math.max(cellFont, Math.min(cap(76), Math.floor(rowH * 0.74), Math.floor((widths[0] - PADX * 2) / Math.max(...s.rows.map((r) => textEm(r.cells[0] || "　")))))) : cellFont;
+  const firstFont = s.large ? Math.max(cellFont, Math.min(cap(76), Math.floor(rowH * 0.74), Math.floor((widths[0] - PADX * 2) / Math.max(...s.rows.map((r) => cellEm(r, 0) || 1))))) : cellFont;
   const headFont = Math.min(...s.columns.map((c, j) => fit(c || "　", widths[j] - PADX * 2, s.large ? Math.max(cap(36), Math.min(cellFont, Math.floor(rowH * 0.6))) : cap(36), MIN_FONT, "表の見出し行")));
   if (cellFont * 1.2 > rowH) report(`表の行が低すぎる（${s.rows.length}行・1行 ${rowH}px に ${cellFont}px の文字。行を減らす）`);
   return (
@@ -833,8 +907,25 @@ function Table({ s, t, reveal }: { s: TableScene; t: number; reveal: Record<stri
               if (/^[○◯×✓△]$/.test(v.trim())) {
                 const k = (s as { pulse?: Record<string, number> }).pulse?.[`item:${i}`];
                 const pop = k === undefined ? 1 : 1 + 0.35 * (1 - Math.min(1, k / 8));
-                return <div key={j} style={{ display: "flex", width: widths[j], paddingLeft: PADX }}><Mark v={v.trim()} size={Math.round(cellFont * 1.15)} pop={pop} /></div>;
+                return <div key={j} style={{ display: "flex", width: widths[j], paddingLeft: PADX }}><Mark v={v.trim()} size={Math.round(s.large ? Math.max(cellFont * 1.15, Math.min(rowH * 0.46, widths[j] - PADX * 2)) : cellFont * 1.15)} pop={pop} /></div>;
               }
+              const mc = v.match(MARK_CELL);
+              if (mc) {
+                const k = (s as { pulse?: Record<string, number> }).pulse?.[`item:${i}`];
+                const pop = k === undefined ? 1 : 1 + 0.35 * (1 - Math.min(1, k / 8));
+                return (
+                  <div key={j} style={{ ...row, width: widths[j], paddingLeft: PADX, gap: Math.round(cellFont * 0.3) }}>
+                    <Mark v={mc[1]} size={Math.round(cellFont * 1.1)} pop={pop} />
+                    <div style={{ display: "flex", fontSize: cellFont, fontWeight: 900, color: mc[1] === "○" || mc[1] === "◯" ? SITE.safe : mc[1] === "△" ? "#B45309" : C.red, whiteSpace: "nowrap" }}>{mc[2]}</div>
+                  </div>
+                );
+              }
+              if (j === 0 && r.icon) return (
+                <div key={j} style={{ ...row, width: widths[j], paddingLeft: PADX, gap: Math.round(firstFont * 0.3) }}>
+                  <IconDot name={r.icon} size={Math.round(firstFont * 1.2)} />
+                  <div style={{ display: "flex", fontSize: firstFont, fontWeight: 900, color: C.ink, whiteSpace: "nowrap" }}>{v}</div>
+                </div>
+              );
               return (
                 <div key={j} style={{ display: "flex", width: widths[j], paddingLeft: PADX, fontSize: j === 0 ? firstFont : cellFont, fontWeight: em || (s.large && j === 0) ? 900 : 500, color: em ? C.red : C.ink, whiteSpace: "nowrap" }}>{j > 0 ? countUp(v, (s as { grow?: Record<string, number> }).grow?.[`item:${i}`] ?? 1) : v}</div>
               );
@@ -871,10 +962,11 @@ function Checklist({ s, t, reveal }: { s: ChecklistScene; t: number; reveal: Rec
               // ✓ は緑（赤の ✓ は日本では「まちがい」に見える。11/27 ユーザー）。✓ の前の番号は灰色
               return <div style={{ display: "flex", width: NUM, height: NUM, borderRadius: 999, background: checked ? SITE.safe : sc.checks !== false && Object.keys(reveal).some((k) => k.startsWith("chk:")) ? C.sub : SITE.safe, color: C.white, fontSize: Math.round(NUM * (checked ? 0.66 : 0.58)), lineHeight: 1, fontWeight: 900, alignItems: "center", justifyContent: "center", flexShrink: 0, paddingBottom: checked ? 0 : Math.round(NUM * 0.08), transform: `scale(${pop})` }}>{checked ? "✓" : String(i + 1)}</div>;
             })()}
-            <div style={{ ...col, width: textW, marginLeft: 32 }}>
-              <div style={{ display: "flex", fontSize: fit(it.text, textW, Math.min(cap(56), Math.floor(rowH * 0.5)), MIN_FONT, "リストの行"), fontWeight: 900, color: C.ink, lineHeight: 1.2 }}>{it.text}</div>
+            <div style={{ ...col, width: textW - (it.icon ? Math.round(rowH * 0.8) : 0), marginLeft: 32 }}>
+              <div style={{ display: "flex", fontSize: fit(it.text, textW - (it.icon ? Math.round(rowH * 0.8) : 0), Math.min(cap(56), Math.floor(rowH * 0.5)), MIN_FONT, "リストの行"), fontWeight: 900, color: C.ink, lineHeight: 1.2 }}>{it.text}</div>
               {it.sub ? <div style={{ display: "flex", marginTop: 4, fontSize: fit(it.sub, textW, Math.max(MIN_FONT + 6, Math.min(cap(44), Math.floor(rowH * 0.34))), MIN_FONT + 4, "リストの補足"), fontWeight: 500, color: C.sub, lineHeight: 1.2 }}>{it.sub}</div> : null}
             </div>
+            {it.icon ? <IconDot name={it.icon} size={Math.round(rowH * 0.7)} /> : null}
           </div>
         );
       })}
@@ -954,7 +1046,8 @@ function Photo({ s, t, reveal }: { s: PhotoScene; t: number; reveal: Record<stri
   const credit = slides[cur].credit;
   const points = s.points ?? [];
   const GAP = cap(24);
-  const boxW = points.length ? Math.round(INNER_W * 0.54) : INNER_W;
+  const iconRows = points.some(isIconPoint);
+  const boxW = points.length ? Math.round(INNER_W * (iconRows ? 0.4 : 0.54)) : INNER_W;
   const creditFont = MIN_FOOT;
   const boxH = bodyH(s.heading, s.note) + 32;
   // crop: 見せたい所だけを拡大（画像の幅・高さに対する割合。11/23）
@@ -1037,7 +1130,7 @@ function Photo({ s, t, reveal }: { s: PhotoScene; t: number; reveal: Record<stri
           </div>
           {credit ? <div style={{ display: "flex", position: "absolute", bottom: -26, left: 0, width: boxW, justifyContent: "center", fontSize: creditFont, fontWeight: 500, color: "rgba(100,116,139,0.55)", whiteSpace: "nowrap" }}>{credit}</div> : null}
         </div>
-        {points.length ? (() => {
+        {iconRows ? <div style={{ display: "flex", marginLeft: GAP + 12 }}><IconRows s={s} t={t} reveal={reveal} w={textW - 12} h={boxH - 20} /></div> : points.length ? (() => {
           const hasVal = points.some((p) => !!p.value);
           const maxValEm = hasVal ? Math.max(...points.filter((p) => p.value).map((p) => textEm(p.value!)), 1) : 1;
           const valFs = hasVal ? Math.max(MIN_FONT, Math.min(cap(54), Math.floor(rowH * 0.56), Math.floor((textW * 0.50) / maxValEm))) : 0;
@@ -1656,6 +1749,7 @@ function Flow({ s, t, reveal }: { s: FlowScene; t: number; reveal: Record<string
               <img src={`data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`} width={wS} height={hS} style={{ position: "absolute", left: Math.round(minX), top: y1, width: wS, height: hS }} />
               <div style={{ display: "flex", position: "absolute", left: Math.round(x1 + (x2 - x1) * 0.8 - pillW(b.label) / 2), top: Math.round(y1 + (y2 - y1) * 0.8 - 44), width: pillW(b.label), height: 72, opacity: cardP, borderRadius: 999, background: C.white, border: `4px solid ${C.red}`, color: C.red, alignItems: "center", justifyContent: "center", fontSize: PILL_FONT, fontWeight: 900 }}>{b.label}</div>
               <div style={{ ...col, position: "absolute", left: bx, top: bY, width: bW, height: bH, borderRadius: 24, border: `6px solid ${b.pick ? C.red : C.line}`, background: b.pick ? "#FFF5F5" : C.rowAlt, alignItems: "center", justifyContent: "center", opacity: cardP, transform: `translateY(${Math.round((1 - cardP) * ITEM_Y)}px)`, ...((s as { shake?: Record<string, number> }).shake?.[`item:${i}`] === undefined ? {} : bump(s, `item:${i}`)) }}>
+                {b.mark ? <div style={{ display: "flex", marginBottom: 18 }}><Mark v={b.mark} size={Math.round(bH * 0.4)} /></div> : null}
                 <div style={{ display: "flex", fontSize: ansFs, fontWeight: 900, color: b.pick ? C.red : C.ink }}>{b.answer}</div>
                 {b.sub ? <div style={{ display: "flex", marginTop: 10, fontSize: subFs, fontWeight: 500, color: C.sub }}>{b.sub}</div> : null}
               </div>

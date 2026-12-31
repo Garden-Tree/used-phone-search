@@ -117,12 +117,12 @@ function seAuto(tl: Timeline): SeEv[] {
   const raw: SeEv[] = [];
   for (const ch of tl.chapters) {
     if (ch.scene.type === "endScreen") continue;
-    const pts = (ch.scene as { points?: { text: string }[] }).points;
+    const pts = (ch.scene as { points?: { text: string; mark?: string }[] }).points;
     for (const [k, r] of Object.entries(ch.scene.reveal)) {
       if (r <= 0.05) continue;
       if (/^cross:/.test(k)) raw.push({ at: ch.start + r, kind: "buzzer" });
       else if (k === "stamp" || k === "win") raw.push({ at: ch.start + r, kind: "dodon" });
-      else if (/^item:/.test(k) && ch.scene.type === "photo" && pts && BAD.test(pts[Number(k.slice(5))]?.text ?? "")) raw.push({ at: ch.start + r, kind: "buzzer" });
+      else if (/^item:/.test(k) && ch.scene.type === "photo" && pts && (pts[Number(k.slice(5))]?.mark === "×" || BAD.test(pts[Number(k.slice(5))]?.text ?? ""))) raw.push({ at: ch.start + r, kind: "buzzer" });
       else if (/^item:/.test(k) && ch.scene.type === "problems") raw.push({ at: ch.start + r, kind: "buzzer" });
       else if (/^(item|img|chk|detail|callout):/.test(k)) raw.push({ at: ch.start + r, kind: "pop" });
     }

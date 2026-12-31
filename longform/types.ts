@@ -57,7 +57,8 @@ export type TableScene = {
   /** 赤く太くする列 */
   emphasis?: number[];
   /** emphasis はその行だけ列を変える（[] でその行は赤くしない。新旧で同じ値の行など。10/27〜） */
-  rows: { cells: string[]; cue?: string; emphasis?: number[] }[];
+  /** icon は1列目の前の絵。セルは「○ 続投」のように印＋単語でも書ける（12/31〜） */
+  rows: { cells: string[]; cue?: string; emphasis?: number[]; icon?: string; say?: string }[];
   /** 行が少ない表を大きく出す（12/12〜）: 行を高く・文字を大きく、1列目は太字でさらに大きく */
   large?: boolean;
   /** いま話している行（最後に出た行）以外を薄くする（12/21 試験・TV 視聴向け） */
@@ -69,7 +70,7 @@ export type TableScene = {
 export type ChecklistScene = {
   type: "checklist";
   heading: string;
-  items: { text: string; sub?: string; cue?: string; /** ✓ を付ける台詞（なければ、項目に台詞が触れた最初の秒）。11/27〜 */ checkCue?: string }[];
+  items: { text: string; sub?: string; /** 右に出す絵 */ icon?: string; cue?: string; /** ✓ を付ける台詞（なければ、項目に台詞が触れた最初の秒）。11/27〜 */ checkCue?: string }[];
   /** 番号の丸を、説明した項目から ✓ に替える（12/1 の回〜標準。false で止める） */
   checks?: boolean;
   /** 2 で2列（左→右・上→下に 1,2 / 3,4 / 5,6。6項目を3x2に。11/26〜）。行の文字は1行（長ければ縮める） */
@@ -100,7 +101,8 @@ export type PhotoScene = {
   heading: string;
   src: string;
   credit: string;
-  points?: { text: string; value?: string; sub?: string; cue?: string; say?: string }[];
+  /** icon・num・mark・badge・chips のどれかがあると、文字の行の代わりに「丸番号／アイコン＋単語＋印やバッジ」の行にする（12/31〜 ユーザー「文字を減らして図やバッジで」）。icon は longform/icons.ts、mark は ○×△、chips は緑の ✓ つきの札を横に並べる */
+  points?: { text: string; value?: string; sub?: string; cue?: string; say?: string; icon?: string; num?: number; mark?: string; badge?: string; tone?: "red" | "green" | "blue"; chips?: string[] }[];
   /** 差し替える画像（cue の台詞が始まったら次の画像に替わる。最初は src）。credit はそれぞれ */
   images?: { src: string; credit: string; cue: string; crop?: { x: number; y: number; w: number; h: number } }[];
   /** 見せたい所だけ拡大（画像の幅・高さに対する割合 x・y・w・h） */
@@ -168,7 +170,7 @@ export type FlowScene = {
   type: "flow";
   heading: string;
   q: string;
-  branches: { label: string; answer: string; sub?: string; cue?: string; /** 台詞でこの枝に触れる言葉（揺れ・SE。cue が無ければ最初から全部出す） */ say?: string; pick?: boolean }[];
+  branches: { label: string; answer: string; /** 答えの上に大きく出す印（○×△） */ mark?: string; sub?: string; cue?: string; /** 台詞でこの枝に触れる言葉（揺れ・SE。cue が無ければ最初から全部出す） */ say?: string; pick?: boolean }[];
   /** 次の答えが出ても前の答えを薄くしない（既定は今の答えだけ明るく） */
   keepAll?: boolean;
   note?: string;
