@@ -39,7 +39,7 @@ export type SimPlan = {
 };
 
 /** 月額を公式で確かめた日（全社。ショートの rakutenmobile も読む） */
-export const SIM_PRICES_CHECKED = "2026-12-02";
+export const SIM_PRICES_CHECKED = "2027-01-01";
 
 /** 2年の目安に使う段の基準（GB）。この量以上を使える段のうち月額がいちばん低い段を「代表の段」にする（全社同じ決め方） */
 export const REP_TIER_GB = 20;
@@ -69,7 +69,7 @@ export const ALL_SIM_PLANS: SimPlan[] = [
       { label: "無制限", gb: Infinity, monthly: 3278 },
     ],
     priceSource: "https://network.mobile.rakuten.co.jp/fee/saikyo-plan/",
-    checked: "2026-12-02",
+    checked: "2027-01-01",
   }),
   plan({
     // A8「ahamo」（s00000022488001・サイト 002 のテキストリンク。10/12 提携）
@@ -92,7 +92,7 @@ export const ALL_SIM_PLANS: SimPlan[] = [
       { label: "120GB", gb: 120, monthly: 5115 },
     ],
     priceSource: "https://ahamo.com/plan/",
-    checked: "2026-12-02",
+    checked: "2027-01-01",
   }),
   plan({
     // A8「X-mobile（グリーンプラン）」（s00000027731001。10/26 提携・新規開通 6,000円。10/28 にリンクを入れた）
@@ -116,7 +116,7 @@ export const ALL_SIM_PLANS: SimPlan[] = [
       { label: "100GB", gb: 100, monthly: 9328 },
     ],
     priceSource: "https://xmobile.ne.jp/plan/",
-    checked: "2026-12-02",
+    checked: "2027-01-01",
   }),
   // UQ mobile は入れない（A8 で過去に否認。ユーザー 10/26「連携しても通らない」）
   plan({
@@ -136,7 +136,7 @@ export const ALL_SIM_PLANS: SimPlan[] = [
       { label: "35GB", gb: 35, monthly: 5478, plan: "シンプル3 L" },
     ],
     priceSource: "https://www.ymobile.jp/plan/",
-    checked: "2026-12-02",
+    checked: "2027-01-01",
   }),
   // LIBMO（A8 s00000017964001・10/26 提携・リンク a8mat=4BEPPX+D9HOPM+3UM0+5YRHE）は 10/28 夕方も公式サイトが「脆弱性情報を受けた予防的なセキュリティ対策」でアクセス停止中（mainte-mypage.libmo.jp へ転送・申し込みできない）のため入れていない。再開したら料金を確かめて入れる
 ];

@@ -2,7 +2,7 @@
  * iPad ごとの対応する Apple Pencil。Apple 公式「Apple Pencil の互換性」（下の URL・ページの公開日 2026/11/08）で確かめた値だけ。
  * 名前は lib/ipadCatalog.ts の機種名。毎月1日の出典見直しで確認し直す。
  */
-export const IPAD_PENCIL_CHECKED = "2026-12-02";
+export const IPAD_PENCIL_CHECKED = "2027-01-01";
 export const IPAD_PENCIL_SOURCE = "https://support.apple.com/ja-jp/108937";
 
 export type Pencil = "Pro" | "USB-C" | "第2世代" | "第1世代";

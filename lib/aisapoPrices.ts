@@ -3,7 +3,7 @@
  * アイサポの公式の料金表（下の URL）で確かめた値だけを載せる。表は新宿本店の料金で、店によって違う（ページの注記）。
  * 料金ページ（/pay/）の表記は税込。表にない機種（17 シリーズ・Air など）は出さない。毎月1日の出典見直しで確認し直す
  */
-export const AISAPO_CHECKED = "2026-12-02";
+export const AISAPO_CHECKED = "2027-01-01";
 export const AISAPO_SOURCE = "https://www.iphone-support.jp/case/battry/";
 
 const BATTERY: Record<string, number> = {
