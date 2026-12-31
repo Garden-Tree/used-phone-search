@@ -43,7 +43,7 @@ add('お誕生日なのだ！',None,dict(type='photo',heading='今年8歳のiPho
  fx=[dict(cue='お誕生日おめでとう',off=0.05,se='dodon',zoom=dict(x=0.06,y=0.88,s=2.4),cut=True,shake=0.4,overlay='longform/assets/fx/burst-zunda.png'),dict(cue='もう8本立てちゃった',off=0.05,se='sad')]))
 B=[dict(label='秋まで',answer='今のまま'),dict(label='2年ちょっと',answer='13'),dict(label='画面とカメラ',answer='15 Pro'),dict(label='6年以上',answer='17e')]
 add('答え：あと何年使いたいかで選ぶ','答え',dict(type='flow',heading='iPhone 11、2027年も使う？',q='あと何年 使いたい？',keepAll=True,branches=[
- dict(B[0],sub='電池もそのまま',cue='秋までに替えるつもり',say='今のまま'),dict(B[1],sub='中古・いちばん安い',cue='あと何年使いたいかで',say='中古の13'),dict(B[2],sub='中古・Proの機能',cue='画面やカメラも良く',say='15 Pro'),dict(B[3],sub='新品・256GB',cue='6年以上使うなら',say='新品の17e')],
+ dict(B[0],sub='電池もそのまま',cue='秋までに替えるつもり',say='今のまま'),dict(B[1],sub='中古・一番安い',cue='あと何年使いたいかで',say='中古の13'),dict(B[2],sub='中古・Proの機能',cue='画面やカメラも良く',say='15 Pro'),dict(B[3],sub='新品・256GB',cue='6年以上使うなら',say='新品の17e')],
  callouts=[co('iPhone 11 iOS 27に対応','iOS 27','今は大丈夫。iOS 27'),co('17e 1年あたりは 13とほぼ同じ','13とほぼ同じ','ところが1年あたり','red'),co('今日の値段 概要欄のサイトで毎日更新','毎日更新','計算は後半で','gold')]))
 add('今の11、いくらの価値がある？','11の今の価値',dict(type='bars',heading='iPhone 11・64GBの今の値段',unit='円',focus=True,rows=[
  dict(label='中古で買う',sub='真ん中の値段',median=U11,say='約3.1万円',cue='中古で買うと、64GB'),dict(label='売る',sub='傷が少ない',median=SELL,say='約1.2万円',cue='売るときは約1.2万円'),dict(label='割れて売る',sub='本体割れ',median=BROKEN,say='約2,000円',cue='約2,000円。')],

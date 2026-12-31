@@ -60,7 +60,7 @@ add('新しいiOSは、いつまで届く？','いつまで使える？',dict(ty
 add('11以下：毎日のここで困る','11以下の答え',dict(type='photo',heading='11以下 ここで困る',src=r11,credit=C11,points=[
  ip('5G','1つ目は、5G','signal',mark='×'),ip('MagSafe','2つ目は、磁石で','magnet',mark='×'),ip('新しいiOS','3つ目は、時間','calendar-clock',badge='秋まで'),ip('XR 夜の写真','夜を明るく撮る','moon',mark='×')],
  images=[im(xr,CXR,'XRは、もっと困る'),im(r11,C11,'だから11から前の')],
- stamp=dict(text='交換／決定',cue='だから11から前の',x=0.31,y=0.6,size=190),
+ stamp=dict(text='交換／決定',cue='だから11から前の',x=0.26,y=0.6,size=190),
  callouts=[co('電池交換 → iOSは 延びない','延びない','電池は元気になるよ','red',5.0),co('SE2 ＝ 11の仲間','11の仲間','中身が11と同じ','gold',5.0)]))
 add('12が境目：困っていたら替えてOK','12の答え',dict(type='photo',heading='12の替えどき',src=b12,credit=C12,points=[
  dict(text='5G',cue='12は5Gも使えるし',chips=['5G','夜の写真','MagSafe']),ip('写真がいっぱい','写真がいっぱいで、運動会','images',num=1),ip('夕方に電池切れ','夕方まで電池が持たない','battery-low',num=2),ip('画面割れ','画面が割れている','phone-crack',num=3)],
@@ -69,7 +69,7 @@ add('12が境目：困っていたら替えてOK','12の答え',dict(type='photo
 add('13以上：ないもの、本当に困る？','13以上の答え',dict(type='photo',heading='13にないもの 困る？',src=f13,credit=C13F,points=[
  dict(text='地図',cue='13は、地図も動画も',chips=['地図','動画','夜の写真']),ip('USB-C','まず、USB-C','usb',mark='×'),ip('AppleのAI','次は、文章をまとめ','sparkles',mark='×'),ip('なめらか画面','画面のなめらかさは','zap',mark='×')],
  images=[im(b13,C13B,'次は、文章をまとめ'),im(b17n,C17N,'画面のなめらかさは'),im(f13,C13F,'ほらね。13に'),im(se3b,SE3B,'じいじのSE第3世代は？'),im(se3f,SE3F,'じいじは、指で'),im(se3b,SE3B,'じいじ、花束を返して')],
- stamp=dict(text='困ら／ない',cue='なくて困るものは',x=0.31,y=0.6,size=190),
+ stamp=dict(text='困ら／ない',cue='なくて困るものは',x=0.26,y=0.6,size=190),
  callouts=[co('あれば うれしい','うれしい','ほらね。13に','gold',4.0),co('14・15・16も 続投','続投','14も15も、16の人も','cyan',4.5),co('SE3 弱点 → 小さい画面・夜の写真','弱点','動きは13と同じ','red',4.5),co('SE3も 続投','続投','それなら続投','cyan',4.0)]))
 add('電池が弱っただけなら、本体は替えない','電池だけなら？',dict(type='table',heading='13以上の電池',columns=['最大容量','どうする？'],large=True,focus=True,rows=[
  dict(cells=['80%以上','◯ そのまま'],icon='battery-full',cue='80%以上あって夕方'),dict(cells=['80%未満','△ 電池交換'],icon='battery-low',cue='80%を切ったら'),dict(cells=['急に電源オフ','× すぐ点検'],icon='power-off',cue='それは数字に関係なく')],
@@ -83,11 +83,11 @@ add('替え先は、困りごとで選ぶ','替え先の選び方',dict(type='ph
  images=[im(b13,C13B,'それなら、中古の13'),im(b15p,C15P,'中古の15 Pro。画面も'),im(b16,C16,'広くも近くも'),im(b17,C17,'新品の17e。これまで'),im(b17n,C17N,'それなら17。普通の')],
  callouts=[co('新しい順 より 困りごと順','困りごと順','新しい順じゃなくて','cyan',4.5),co('17 ＝ Proなしで なめらか','なめらか','Proじゃないのに','gold',6.0),co('USB-Cだけ → 15','15','15は、ケーブルを','cyan',5.0),co('13：約5万円 〜 17：約16万円','約5万円','中古の13が約5万円','gold',5.0)]))
 add('替えると、減るもの・増えるもの','減るもの・増えるもの',dict(type='table',heading='替えると 減るもの・増えるもの',columns=['','13','15 Pro','16','17e','17'],large=True,center=True,rows=[
- dict(cells=['超広角','◯','◯','◯','×','◯'],icon='image-upscale',cue='11にもある、広く'),dict(cells=['物理SIM','◯','◯','◯','×','×'],icon='card-sim',cue='もう1つは、物理SIM'),dict(cells=['動画再生','19時間','23時間','22時間','26時間','30時間'],good=[4,5],icon='battery-full',cue='そんなことないよ。電池'),dict(cells=['容量','128GB〜','128GB〜','128GB〜','256GB〜','256GB〜'],good=[4,5],icon='hard-drive',cue='容量も、17eと17は'),dict(cells=['なめらか画面','×','◯','×','×','◯'],icon='zap',cue='画面のなめらかさは、15')],
+ dict(cells=['超広角','◯','◯','◯','×','◯'],icon='image-upscale',cue='11にもある、広く'),dict(cells=['物理SIM','◯','◯','◯','×','×'],icon='card-sim',cue='もう1つは、物理SIM'),dict(cells=['動画再生','19時間','23時間','22時間','26時間','30時間'],good=[4,5],icon='battery-full',cue='そんなことないよ。電池'),dict(cells=['最小容量','128GB','128GB','128GB','256GB','256GB'],good=[4,5],icon='hard-drive',cue='容量も、17eと17は'),dict(cells=['なめらか画面','×','◯','×','×','◯'],icon='zap',cue='画面のなめらかさは、15')],
  callouts=[co('17eで できないこと？','できないこと','さっきの、17eで','gold',4.0),co('17e カメラ1つ','カメラ1つ','新品なのに、カメラが','red',4.5),co('集合写真 → はみ出す','はみ出す','せまい部屋の集合','red',4.5),co('家族写真 → 16・17','16・17','家族写真が多い','gold',4.5),co('eSIM → 番号そのまま','番号そのまま','携帯の会社でeSIM','cyan',5.0),co('ここから 17eの逆転','逆転','17eって、もしかして','gold',3.5),co('比較の動画 → 右上のカード','右上のカード','17eと15 Proと16の','cyan',5.0)]))
 add('今日やること3つ','今日やること',dict(type='checklist',heading='今日やること',items=[
  dict(text='機種を見る',sub='設定 → 一般 → 情報',icon='smartphone',cue='まず、自分の機種',checkCue='ぼくは13なのだ'),dict(text='困りごとを1つ書く',icon='frown',cue='2つ目は、毎日',checkCue='買い替えより、ずっと'),dict(text='売値を見る',sub='概要欄のサイト',icon='hand-coins',cue='替える人は、今の',checkCue='買取の値段は')],
- callouts=[co('充電が遅い → 充電器を交換','充電器','それ、充電器を','cyan',4.5),co('割れる前に','割れる前','花束で、落とさない','red',4.5)]))
+ callouts=[co('充電が遅い → 充電器を交換','充電器','それ、充電器を','cyan',4.5),co('割れる前に','割れる前','画面が割れる前に','red',4.5)]))
 add('まとめ：引退式は、3台だけ','まとめ',dict(type='flow',heading='まだ買い替えなくていい？',q='今の1台は？',keepAll=True,branches=[
  dict(label='13以上・SE3',mark='◯',answer='続投',pick=True),dict(label='12',mark='△',answer='困ったら交換'),dict(label='11以下・SE2',mark='×',answer='交換')],
  stamp=dict(text='続投／決定',cue='ぼくの13は、続投に',x=0.055,y=0.35,size=155),
