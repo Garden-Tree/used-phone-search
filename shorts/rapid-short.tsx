@@ -293,7 +293,7 @@ async function main() {
     const it = items[i];
     const remText = it.rem ?? (it.rank ? "" : `${i + 1}/${items.length}`);
     // 右のボタン（190px）を避けて中央揃え＝幅 700 まで
-    const mSize = fit(it.rank ? `${it.rank} ${it.model}` : it.model, 700, it.meta ? 88 : 104);
+    const mSize = fit(it.rank ? `${it.rank} ${it.model}` : it.model, 700, it.meta ? 88 : 136);
     const metaSize = fit(it.meta ?? "", 700, 60);
 
     const staticEl: ReactElement = (
@@ -363,7 +363,7 @@ async function main() {
             flexDirection: "column",
             position: "absolute",
             left: 0,
-            top: it.meta ? 890 : 985,
+            top: it.meta ? 890 : 955,
             width: W,
             alignItems: "center",
             gap: 10,
