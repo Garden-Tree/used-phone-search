@@ -61,5 +61,5 @@
 ```
 1. X: 投稿1本は18時以降（`ideas/x-drafts-2026-12-30.md`）
 2. ショート(1日2本・1/3まで試行→1/4判定): 1/2 8時yAb1FU0WKAE・19時EXIMt4O3uxI→1/3 8時Eu_gIo2h4Rw・20時tIwDyOqjyb8（1/2に買取額確認）→1/4 8時_MQfDZJu-EE・19時uNhW0ksmS28
-3. 11（yi7RaPEogSs・1/2 18時予約済→固定コメント・lib/videos）→12（1/5〜6）→13。替えない4台は内容OK（書式 `longform/format-icons.md`・日程未定）。電池は54台で作り直し済・確認待ち。SE2 2027 fVGbmOALHII 公開済
+3. 11（yi7RaPEogSs・1/2 18時予約済→固定コメント・lib/videos）→12（1/5〜6）。13は保留。**電池 1/3 18時（1/2夜にコメント再集計・相場・書き出し）**。替えない4台は内容OK・日程未定。SE2 2027 fVGbmOALHII 公開済
 ```

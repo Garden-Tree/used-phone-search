@@ -791,9 +791,24 @@ export function speakable(text: string): string {
     [/Pro Max/g, "プロマックス"], [/\bPro\b/g, "プロ"], [/\bMax\b/g, "マックス"], [/\bPlus\b/g, "プラス"], [/\bmini\b/g, "ミニ"],
     [/\bAir\b/g, "エアー"], [/\bSE\b/g, "エスイー"], [/\bDuo\b/g, "デュオ"], [/(\d+)e\b/g, "$1イー"], [/(\d+)a\b/g, "$1エー"], [/\bXL\b/g, "エックスエル"],
     [/(\d+)\s*GB/g, "$1ギガ"], [/(\d+)\s*TB/g, "$1テラ"], [/(\d),(?=\d{3})/g, "$1"], [/%/g, "パーセント"],
-    [/−(\d)/g, "マイナス$1"], [/…/g, ""], [/○/g, "マル"], [/\s*\(第(\d)世代\)/g, "第$1世代"], [/\s*（第(\d)世代）/g, "第$1世代"],
+    [/−(\d)/g, "マイナス$1"],
+    // 「…」は間を空ける（1/1〜・ユーザー指示）。文の途中の「先生……最初の」「なのだ……。診て」は「、、」の印にして tunedQuery で約0.6秒に延ばす。文の終わりの「…」は消す（横動画は次の台詞までの間を延ばす・longform/script.ts）
+    [/…+[、。]?(?=[^…、。！？!?\s」])/g, LONG_PAUSE_MARK], [/…/g, ""], [/○/g, "マル"], [/\s*\(第(\d)世代\)/g, "第$1世代"], [/\s*（第(\d)世代）/g, "第$1世代"],
   ];
   return words.reduce((t, [re, to]) => t.replace(re, to as string), text).replace(/\s+/g, "");
+}
+
+/** 「…」の間の印と、実際に空ける秒数（話速・読点の倍率によらず一定） */
+const LONG_PAUSE_MARK = "、、";
+const ELLIPSIS_PAUSE = 0.6;
+
+/** 「、、」の場所の間だけ ELLIPSIS_PAUSE 秒に延ばす。区切りの数とエンジンの間の数が合わないときは止める（違う場所が延びるのを防ぐ） */
+function stretchEllipsis(spoken: string, phrases: AccentPhrase[], speed: number, pauseScale: number): void {
+  if (!spoken.includes(LONG_PAUSE_MARK)) return;
+  const marks = [...spoken.matchAll(/[、。！？!?]+(?=[^、。！？!?])/g)].map((m) => m[0].includes(LONG_PAUSE_MARK));
+  const pauses = phrases.filter((p) => p.pause_mora);
+  if (pauses.length !== marks.length) throw new Error(`「…」の間を置けません（区切り ${marks.length}・間 ${pauses.length}）: ${spoken}`);
+  pauses.forEach((p, i) => { if (marks[i]) p.pause_mora!.vowel_length = (ELLIPSIS_PAUSE * speed) / pauseScale; });
 }
 
 type Speaker = { name: string; styles: { name: string; id: number }[] };
@@ -868,7 +883,7 @@ export async function prepareEngine(): Promise<void> {
 export async function tunedQuery(text: string, cfg: VoiceConfig | undefined, speakerId: number, kanaOverride?: string) {
   await prepareEngine();
   const spoken = speakable(text);
-  const query = (await (await http(`/audio_query?text=${encodeURIComponent(spoken)}&speaker=${speakerId}`, { method: "POST" })).json()) as Record<string, unknown> & { kana: string };
+  const query = (await (await http(`/audio_query?text=${encodeURIComponent(spoken.replaceAll(LONG_PAUSE_MARK, "、"))}&speaker=${speakerId}`, { method: "POST" })).json()) as Record<string, unknown> & { kana: string };
   const before = query.kana;
   const after = kanaOverride?.trim() || (await tuneKana(before, (t) => kanaOf(t, speakerId)));
   if (after !== before) {
@@ -884,6 +899,7 @@ export async function tunedQuery(text: string, cfg: VoiceConfig | undefined, spe
   if (cfg?.intonationScale !== undefined) query.intonationScale = cfg.intonationScale;
   if (cfg?.pitchScale !== undefined) query.pitchScale = cfg.pitchScale;
   query.pauseLengthScale = cfg?.pauseLengthScale ?? DEFAULT_PAUSE;
+  stretchEllipsis(spoken, query.accent_phrases as AccentPhrase[], Number(query.speedScale), Number(query.pauseLengthScale));
   query.prePhonemeLength = 0.05;
   query.postPhonemeLength = 0.1;
   return { query, spoken, before, after, longVowels, moras };

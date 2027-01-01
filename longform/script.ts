@@ -31,6 +31,8 @@ export function modelEnglish(text: string): string {
     .replace(/(?<![A-Za-z0-9])A(1\d|20)(?![\dA-Za-z])/g, (m, n: string) => EN_NUM[n] ? `エー${EN_NUM[n]}` : m)
     .replace(/(?<![A-Za-z0-9])M([1-5])(?![\dA-Za-z])/g, (m, n: string) => EN_NUM[n] ? `エム${EN_NUM[n]}` : m)
     .replace(/SE\s?([23])(?!\d)/g, (_m, n: string) => `エスイー${n === "2" ? "ツー" : "スリー"}`)
+    // 「6s」「5s」は名前だけでも英語読み（シックスエス。1/1 ユーザー指示）
+    .replace(/(?<![\dA-Za-z.,])([56])s(?![A-Za-z])/g, (_m, n: string) => `${EN_NUM[n]}エス`)
     .replace(/(iPhone|Pixel) ?(\d{1,2})(?![\d.,%万円台店])(e|a)?/g, (m, b: string, n: string, e?: string) => EN_NUM[n] ? `${b} ${EN_NUM[n]}${e === "e" ? "イー" : e === "a" ? "エー" : ""}` : m)
     .replace(/(?<![\d.,/約第年月]|iOS ?|^.*iOS.*)(1[1-8])(e(?![a-z])|(?=\s?(?:Pro|Plus|mini|Air)|[のはがをともにでなだ、。・」？！…]|って|まで|から|より|みたい|以降|以上|以下|$))/g, (_m, n: string, e: string) => EN_NUM[n] + (e ? "イー" : ""));
 }
@@ -71,7 +73,7 @@ export function forVoice(text: string): string {
     [/年(\d)/g, "ねん$1"],
     // 「安いほど損」の読みと、「年に約1.5万円」を「トシニ」と読むのを直す（12/9）
     [/安いほど損/g, "やすいほどそん"], [/(?<![来今昨毎])年に(?=約|\d)/g, "ねんに"],
-    [/　/g, "……、"],
+    [/　/g, "、"],
     // 「最安が」を「サイアンガ」と読む（10/24・どこで買う）
     [/最安が/g, "さいやすが"],
     // 「絵を描く」を「エガク」と読む → 「かく」（お絵描き・描いて も同じ。10/23 ユーザー指示）
@@ -152,6 +154,10 @@ function kanjiNum(n: number): string {
   return out + (n ? d[n] : "");
 }
 
+/** 「…」で終わる台詞のあとの間（秒）。1/1〜・ユーザー「…でポーズを入れて」。文の途中の「…」は shorts/voice.ts が約0.6秒空ける */
+const ELLIPSIS_GAP = 0.55;
+const gapAfter = (text: string) => (/…[。！？!?]?$/.test(text) ? ELLIPSIS_GAP : undefined);
+
 /** 「（間 0.7）」だけの行: 次の台詞の前の間を 0.7 秒にする（12/22〜。やってみせる・ためる所） */
 const GAP_LINE = /^（間 (\d+(?:\.\d+)?)）$/;
 
@@ -168,7 +174,7 @@ export function scriptItems(md: string): ScriptItem[] {
     const m = line.match(/^(つむぎ|ずんだもん): (.+)$/);
     const g = line.match(GAP_LINE);
     if (g) gap = Number(g[1]);
-    if (m) { items.push({ who: m[1] as Who, text: m[2], gap }); gap = undefined; }
+    if (m) { items.push({ who: m[1] as Who, text: m[2], gap }); gap = gapAfter(m[2]); }
   }
   return items;
 }
@@ -190,7 +196,7 @@ export function scriptChapters(md: string): ScriptChapter[] {
     const m = line.match(/^(つむぎ|ずんだもん): (.+)$/);
     const g = line.match(GAP_LINE);
     if (g) gap = Number(g[1]);
-    if (m) { cur.lines.push({ who: m[1] as Who, text: m[2], gap }); gap = undefined; }
+    if (m) { cur.lines.push({ who: m[1] as Who, text: m[2], gap }); gap = gapAfter(m[2]); }
   }
   return out;
 }

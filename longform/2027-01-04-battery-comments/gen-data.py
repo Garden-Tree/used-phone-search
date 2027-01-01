@@ -29,8 +29,8 @@ for b,f in zip(bgm,(1,2,6,11)):b['from']=f
 ch=[]
 def add(title,hud,scene):ch.append(dict(title=title,hud=hud,scene=scene) if hud else dict(title=title,scene=scene))
 add('iPhoneの健康診断なのだ！',None,dict(type='photo',heading='iPhone 健康診断',src=i14,credit=C14,points=[
- ip('診断','iPhoneの健康診断なのだ','stethoscope',badge='54台',tone='blue'),ip('ぼくの14','ぼくの14は','battery-medium',badge='82%',tone='green'),ip('SEとSE','その前に、この2台','copy',badge='75%')],
- images=[im(se2,CSE2,'その前に、この2台'),im(se3b,CSE3,'双子なのだ')],
+ ip('診断','iPhoneの健康診断なのだ','stethoscope',badge='54台',tone='blue'),ip('ぼくの14','ぼくの14は','battery-medium',badge='82%',tone='green'),ip('SEとSE','最初の患者さんは','copy',badge='75%')],
+ images=[im(se2,CSE2,'最初の患者さんは'),im(se3b,CSE3,'双子なのだ')],
  callouts=[co('同じSE 同じ75%','同じ75%','双子なのだ','gold',3.0),co('答えは 逆','逆','それが、片方は','red',6.0)],
  fx=[dict(cue='次の患者さん',off=0.05,se='dodon',zoom=dict(x=0.06,y=0.88,s=2.4),cut=True,shake=0.4,overlay='longform/assets/fx/burst-zunda.png')]))
 add('結果発表：そのまま31台・電池交換9台','診断結果',dict(type='table',heading='54台の診断結果',columns=['診断','台数'],large=True,focus=True,rows=[
@@ -51,7 +51,7 @@ add('電池を替える9台','△ 電池交換',dict(type='photo',heading='△ �
 add('電池より、次の1台へ進む14台','× 次の1台へ',dict(type='photo',heading='× 次の1台へ 14台',src=r11,credit=C11,points=[
  ip('11・11 Pro','まず、11と11 Pro','smartphone',badge='3台'),ip('XR・XS','XRとXSも4台','smartphone',badge='4台'),ip('8・6s・初代SE','8に6s、初代','smartphone',badge='4台'),ip('SE2','よく数えてたね','smartphone',badge='3台')],
  images=[im(xr,CXR,'XRとXSも4台'),im(i8,C8,'8に6s、初代'),im(se2,CSE2,'よく数えてたね')],
- callouts=[co('まだ動く でも…','まだ動く','言い方。まだ動く','cyan',4.0),co('11 → 2027年秋まで 見込み','2027年秋','電池が新しくなっても','red',3.5),co('11の売値 ＜ 電池代','＜','しかも11は','red',6.0),co('iOS 27 なし','なし','もっと古い人も','red',2.0),co('音楽用 → ◯','◯','音楽を聴く用なら','cyan',4.0),co('8以前 → 銀行アプリ ×','銀行アプリ','ただ、8から前の','red',4.5),co('銀行アプリの動画 → 右上のカード','右上のカード','これも、別の動画','gold',3.0),co('あと3台は だれ？','3台','あれ？あと3台','gold',2.5)]))
+ callouts=[co('まだ動く でも…','まだ動く','言い方。まだ動く','cyan',4.0),co('11 → 2027年秋まで 見込み','2027年秋','電池が新しくなっても','red',3.5),co('11の売値 ＜ 電池代','＜','しかも11は','red',6.0),co('iOS 27 なし','なし','もっと古い人も','red',2.0),co('音楽用 → ◯','◯','音楽を聴く用なら','cyan',4.0),co('8以前 → 銀行アプリ ×','銀行アプリ','ただ、iPhone 8から前','red',4.5),co('銀行アプリの動画 → 右上のカード','右上のカード','これも、別の動画','gold',3.0),co('あと3台は だれ？','3台','あれ？あと3台','gold',2.5)]))
 add('同じSEの75%、答えは逆','SEの答え合わせ',dict(type='table',heading='同じSE 同じ75%',columns=['','SE2','SE3'],large=True,center=True,rows=[
  dict(cells=['最大容量','75%','75%'],icon='battery-low',cue='先生……最初の双子'),dict(cells=['答え','× 次の1台','△ 電池交換'],icon='stethoscope',cue='片方は、SEの第3世代'),dict(cells=['中身','11と同じ','13と同じ'],good=[2],icon='cpu',cue='中身だよ。第2世代'),dict(cells=['新しいiOS','2027年秋','2029年秋'],good=[2],icon='calendar-check',cue='だから新しいiOSは')],
  callouts=[co('SE2 → 電池は 替えない','替えない','SEの第2世代。こっちは','red',4.0),co('電池代は 同じ 約1.2万円','同じ','電池代も、同じ','gold',4.0),co('2020年 と 2022年','2022年','双子じゃなくて','cyan',3.5),co('2年の差','2年','2年も差が','red',2.0),co('SE2の動画 → 右上のカード','右上のカード','SE第2世代をどう','gold',4.0),co('13 80% ◯ ／ SE2 84% ×','SE2','同じ理由で、80%','red',6.5),co('機種が先 → %はあと','機種が先','機種が先で、%は','gold',5.0)]))
@@ -62,11 +62,11 @@ add('電池代と、中古で買い直すとき','電池代',dict(type='table',h
  dict(cells=['SE2・SE3','約1.2万円'],icon='battery-charging',cue='Appleだと、SEが',say='SEが'),dict(cells=['11・12・13','約1.6万円'],icon='battery-charging',cue='Appleだと、SEが',say='11、12、13は'),dict(cells=['14〜17','約1.7万円'],icon='battery-charging',cue='14から17は')],
  callouts=[co('16 Pro・17 Pro → 約2.1万円','約2.1万円','本体ごと買い直す','gold',2.5),co('中古の13 約5万円 → 電池 約1.6万円','約1.6万円','中古の13が約5万円','cyan',5.0),co('中古の13 85%以上 → 5台に1台','5台に1台','そうとは限らない','red',6.0),co('買うなら 85%以上','85%以上','次の1台を探す人','gold',4.5),co('電池で絞り込み → 概要欄','概要欄','概要欄のサイトなら','cyan',5.5)]))
 add('電池をへらさない3つのコツ','へらさないコツ',dict(type='checklist',heading='電池をへらさないコツ',items=[
- dict(text='熱くしない',icon='thermometer',cue='コツは3つ',checkCue='それは熱くなるね'),dict(text='80%で止める',sub='15以降の設定',icon='battery-medium',cue='15から先の機種なら',checkCue='14は、充電の最適化'),dict(text='半分でしまう',icon='archive',cue='3つ目。使わない',checkCue='引き出しの8')],
+ dict(text='熱くしない',icon='thermometer',cue='コツは3つ',checkCue='それは熱くなるね'),dict(text='80%で止める',sub='15以降の設定',icon='battery-medium',cue='15から先の機種なら',checkCue='14は、充電の最適化'),dict(text='半分でしまう',icon='archive',cue='3つ目。使わない',checkCue='引き出しのiPhone')],
  callouts=[co('ぼくの14 82%','82%','ぼくの82%、これ以上','gold',3.0),co('充電中は 休ませる','休ませる','それは熱くなるね','cyan',4.5),co('14以前 → 充電の最適化','充電の最適化','14は、充電の最適化','cyan',4.5)]))
 add('まとめ：機種が先、%はあと','まとめ',dict(type='flow',heading='何%で替える？',q='今の機種は？',keepAll=True,branches=[
  dict(label='13以上・SE3',mark='◯',answer='80%切ったら交換',pick=True),dict(label='12',mark='△',answer='使うなら交換'),dict(label='11以下・SE2',mark='×',answer='次の1台へ')],
- stamp=dict(text='その／まま',cue='診断の結果、ぼくの',x=0.055,y=0.35,size=155),
+ stamp=dict(text='その／まま',cue='決定なのだ',x=0.042,y=0.37,size=205),
  callouts=[co('替えるのは 電池だけ','電池だけ','おめでとう。13以上は','cyan',4.0),co('機種が先 → %はあと','機種が先','機種が先で、%はあと','gold',3.0),co('54台 ありがとう','ありがとう','教えてくれた','cyan',4.0),co('42% → 機種不明','機種不明','ところで、42%','red',5.0),co('機種と % → コメント','コメント','みんなの機種と','cyan',5.0)]))
 add('次におすすめの動画',None,dict(type='endScreen',heading='次はこちらの動画がおすすめ',videos=[dict(id='vgvdCT7HCnY',title='iPhoneの電池交換、全機種いくら？'),dict(id='ARXtjpbIF2E',title='17e・15 Pro・16 どれにする？')]))
 json.dump(dict(date='2027-01-01',shops=18,showNextHud=True,source='script.md（data-query.log・集計 2027-01-01・18店）。公開の前日に取り直す',

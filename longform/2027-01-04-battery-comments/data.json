@@ -70,7 +70,7 @@
           },
           {
             "text": "SEとSE",
-            "cue": "その前に、この2台",
+            "cue": "最初の患者さんは",
             "badge": "75%",
             "icon": "copy"
           }
@@ -79,7 +79,7 @@
           {
             "src": "longform/2027-01-04-battery-comments/img/se2-back.jpg",
             "credit": "iPhone SE (2020) Product Red — Seth Whales / CC BY-SA 4.0 / Wikimedia Commons",
-            "cue": "その前に、この2台"
+            "cue": "最初の患者さんは"
           },
           {
             "src": "longform/2027-01-04-battery-comments/img/se3-back.jpg",
@@ -527,7 +527,7 @@
           {
             "text": "8以前 → 銀行アプリ ×",
             "accent": "銀行アプリ",
-            "cue": "ただ、8から前の",
+            "cue": "ただ、iPhone 8から前",
             "color": "red",
             "dur": 4.5
           },
@@ -825,7 +825,7 @@
             "text": "半分でしまう",
             "icon": "archive",
             "cue": "3つ目。使わない",
-            "checkCue": "引き出しの8"
+            "checkCue": "引き出しのiPhone"
           }
         ],
         "callouts": [
@@ -881,10 +881,10 @@
         ],
         "stamp": {
           "text": "その／まま",
-          "cue": "診断の結果、ぼくの",
-          "x": 0.055,
-          "y": 0.35,
-          "size": 155
+          "cue": "決定なのだ",
+          "x": 0.042,
+          "y": 0.37,
+          "size": 205
         },
         "callouts": [
           {
