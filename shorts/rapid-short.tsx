@@ -23,7 +23,7 @@ export type Shot =
 
 export type RapidItem = {
   model: string;
-  meta: string;
+  meta?: string;
   rank?: string;
   verdict: string;
   say?: string;
@@ -63,7 +63,7 @@ const HEAD_Y = 272;
 const HEAD_H = 252; // 272..524（talk-short.tsx と完全同一）
 const VERDICT_W = W;
 const VERDICT_H = 340;
-const VERDICT_TOP = 1075;
+const VERDICT_TOP = 1085;
 const FONT_FAM = "CorpLogoV3";
 
 const easeOut = (x: number) => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
@@ -293,8 +293,8 @@ async function main() {
     const it = items[i];
     const remText = it.rem ?? (it.rank ? "" : `${i + 1}/${items.length}`);
     // 右のボタン（190px）を避けて中央揃え＝幅 700 まで
-    const mSize = fit(it.rank ? `${it.rank} ${it.model}` : it.model, 700, 88);
-    const metaSize = fit(it.meta, 700, 60);
+    const mSize = fit(it.rank ? `${it.rank} ${it.model}` : it.model, 700, it.meta ? 88 : 104);
+    const metaSize = fit(it.meta ?? "", 700, 60);
 
     const staticEl: ReactElement = (
       <div style={{ display: "flex", position: "relative", width: W, height: H }}>
@@ -363,7 +363,7 @@ async function main() {
             flexDirection: "column",
             position: "absolute",
             left: 0,
-            top: 890,
+            top: it.meta ? 890 : 985,
             width: W,
             alignItems: "center",
             gap: 10,
@@ -373,14 +373,14 @@ async function main() {
             {it.rank ? <Out t={it.rank} size={mSize} color="#FFE600" edge="#000000" w={Math.round(mSize / 9)} /> : null}
           <Out t={it.model} size={mSize} color="#FFFFFF" edge="#000000" w={Math.max(8, Math.round(mSize / 9))} />
           </div>
-          <Out t={it.meta} size={metaSize} color="#FFF3B0" edge="#000000" w={Math.max(6, Math.round(metaSize / 8.5))} />
+          {it.meta ? <Out t={it.meta} size={metaSize} color="#FFF3B0" edge="#000000" w={Math.max(6, Math.round(metaSize / 8.5))} /> : null}
         </div>
       </div>
     );
     staticPngs.push(Buffer.from(await new ImageResponse(staticEl, { width: W, height: H, fonts }).arrayBuffer()));
 
     // 巨大判定＋年単価（VERDICT_W x VERDICT_H）
-    const vSize = fit(it.verdict, 690, 150);
+    const vSize = fit(it.verdict, 690, it.meta ? 150 : 180);
     const valSize = fit(it.value, 690, 96);
     const vEl: ReactElement = (
       <div
@@ -469,7 +469,7 @@ async function main() {
     }
     const f = it.face ?? 1.0;
     const chH = Math.round(740 * f);
-    const ct = 1375;
+    const ct = 1405;
     const c = await chara(it.expr, v, ct, chH);
     const enter = Math.max(0, 1 - u / 0.10) ** 2;
     const hop = u < it.dur ? -Math.abs(Math.sin(u * 16)) * 14 : 0;
