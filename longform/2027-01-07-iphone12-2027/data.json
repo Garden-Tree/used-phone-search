@@ -79,7 +79,7 @@
             "cue": "「容量がいっぱい」って"
           },
           {
-            "src": "longform/2027-01-07-iphone12-2027/img/12-back-body.jpg",
+            "src": "longform/2027-01-07-iphone12-2027/img/12-back.jpg",
             "credit": "iPhone 12 Green — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
             "cue": "全部、大事な写真"
           }
@@ -188,7 +188,7 @@
       "scene": {
         "type": "photo",
         "heading": "iPhone 12が もう持っているもの",
-        "src": "longform/2027-01-07-iphone12-2027/img/12-back-body.jpg",
+        "src": "longform/2027-01-07-iphone12-2027/img/12-back.jpg",
         "credit": "iPhone 12 Green — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
         "points": [
           {
@@ -228,7 +228,7 @@
             "cue": "広い写真も撮れる"
           },
           {
-            "src": "longform/2027-01-07-iphone12-2027/img/12-back-body.jpg",
+            "src": "longform/2027-01-07-iphone12-2027/img/12-back.jpg",
             "credit": "iPhone 12 Green — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
             "cue": "背中に磁石で"
           }
@@ -331,7 +331,7 @@
         ],
         "images": [
           {
-            "src": "longform/2027-01-07-iphone12-2027/img/12-back-body.jpg",
+            "src": "longform/2027-01-07-iphone12-2027/img/12-back.jpg",
             "credit": "iPhone 12 Green — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
             "cue": "1日もつなら"
           }
@@ -425,7 +425,7 @@
             "cue": "それなら、写真をiCloud"
           },
           {
-            "src": "longform/2027-01-07-iphone12-2027/img/12-back-body.jpg",
+            "src": "longform/2027-01-07-iphone12-2027/img/12-back.jpg",
             "credit": "iPhone 12 Green — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
             "cue": "64GBの12なら"
           },
@@ -603,7 +603,7 @@
             "dur": 5.0
           },
           {
-            "text": "15＋約2万円＝16",
+            "text": "15に 約2万円足すと 16",
             "accent": "16",
             "cue": "15は、あと約2万円",
             "color": "gold",
@@ -688,7 +688,7 @@
             "dur": 4.0
           },
           {
-            "text": "1年延ばすお金 13は 39,180円・16は 23,295円・17eは 21,600円",
+            "text": "1年延ばすお金 16 23,295円・17e 21,600円",
             "accent": "1年延ばすお金",
             "cue": "1年延ばすのに",
             "color": "gold",
@@ -1027,7 +1027,7 @@
             "dur": 4.5
           },
           {
-            "text": "安く → 13・中古で長く → 16・新品 → 17e",
+            "text": "安く 13・中古で長く 16・新品 17e",
             "accent": "16",
             "cue": "安くなら13",
             "color": "gold",

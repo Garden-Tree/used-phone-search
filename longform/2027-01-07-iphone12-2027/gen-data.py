@@ -7,7 +7,7 @@ def img(src,out,box=None,mx=950):
     if box:
         w,h=im.size;im=im.crop((int(box[0]*w),int(box[1]*h),int(box[2]*w),int(box[3]*h)))
     im.thumbnail((mx,mx));im.save(f'{D}/img/{out}',quality=92);return f'{D}/img/{out}'
-b12=img('iphone12-green-back-chinofutaba.jpg','12-back-body.jpg',(0.293,0.19,0.712,0.504)) # 中国語の値札と裏返しの看板を入れない（1/2 ユーザー「文字化け」）
+b12=img('iphone12-green-back-chinofutaba.jpg','12-back.jpg',(0.2,0.12,0.8,0.62))
 c12=img('iphone12-blue-camera-kkpcw.jpg','12-blue.jpg')
 f13=img('iphone13-front-meidoriyo.jpg','13-front.jpg',(0,0.1,1,0.84))
 b13=img('iphone13-tora.jpg','13-back.jpg')
@@ -64,10 +64,10 @@ add('アプリでいっぱいの人が、やりがちな失敗','アプリの人
  callouts=[co('買い直しても 2028年秋のまま','2028年秋のまま','中身は同じ12だから','red',5.0),co('お金を払っても 時間は増えない','時間は増えない','お金を払っても','red',4.0)]))
 add('替え先は4台。14と15がいない理由','替え先の4台',dict(type='bars',heading='12を売って 足すお金',unit='円',preview=True,focus=True,rows=[
  dict(label='13',sub='中古 128GB',median=A13,say='約3.9万円',cue='すると足すお金は'),dict(label='15 Pro',sub='中古 128GB',median=A15P,say='15 Proと',cue='すると足すお金は'),dict(label='16',sub='中古 128GB',median=A16,say='16は、9万円',cue='すると足すお金は'),dict(label='17e',sub='新品 256GB',median=A17E,say='約11万円',cue='約11万円。16との')],
- callouts=[co('中古3台と 新品の17e','新品の17e','候補は4台','gold',4.5),co('14 チップは13とほぼ同じ','13とほぼ同じ','14は、チップが','red',5.0),co('15＋約2万円＝16','16','15は、あと約2万円','gold',5.0),co(f'12を売ると {yen(SELL)}',yen(SELL),'先輩の12は、傷が','gold',4.5),co('中古は 電池85%以上でそろえた値段','電池85%以上','すると足すお金は','cyan',5.0),co('安い13の 落とし穴','落とし穴','決める前に','red',4.0)]))
+ callouts=[co('中古3台と 新品の17e','新品の17e','候補は4台','gold',4.5),co('14 チップは13とほぼ同じ','13とほぼ同じ','14は、チップが','red',5.0),co('15に 約2万円足すと 16','16','15は、あと約2万円','gold',5.0),co(f'12を売ると {yen(SELL)}',yen(SELL),'先輩の12は、傷が','gold',4.5),co('中古は 電池85%以上でそろえた値段','電池85%以上','すると足すお金は','cyan',5.0),co('安い13の 落とし穴','落とし穴','決める前に','red',4.0)]))
 add('種明かし：13に替えても、延びるのは1年','種明かし',dict(type='bars',heading='12より長く使える年数 過去実績からの見込み',unit='年',preview=True,focus=True,rows=[
  dict(label='13',sub='2029年秋まで',median=1,say='2029年の秋ごろ',cue='2029年の秋ごろ'),dict(label='15 Pro',sub='2031年秋まで',median=3,say='15 Proなら3年',cue='15 Proなら3年'),dict(label='16',sub='2032年秋まで',median=4,say='16なら4年',cue='15 Proなら3年'),dict(label='17e',sub='2033年秋まで',median=5,say='17eは、5年',cue='15 Proなら3年')],
- callouts=[co('今の12 2028年秋まで','2028年秋','今の12が、2028年','cyan',4.5),co(f'{yen(A13)}で 1年だけ','1年だけ','約3.9万円払って','red',4.0),co(f'1年延ばすお金 13は {yen(A13)}・16は {yen(round(A16/4))}・17eは {yen(round(A17E/5))}','1年延ばすお金','1年延ばすのに','gold',7.0),co('まだ登録していない人 9割以上','9割以上','実は、見てくれている','red',5.0)]))
+ callouts=[co('今の12 2028年秋まで','2028年秋','今の12が、2028年','cyan',4.5),co(f'{yen(A13)}で 1年だけ','1年だけ','約3.9万円払って','red',4.0),co(f'1年延ばすお金 16 {yen(round(A16/4))}・17e {yen(round(A17E/5))}','1年延ばすお金','1年延ばすのに','gold',7.0),co('まだ登録していない人 9割以上','9割以上','実は、見てくれている','red',5.0)]))
 add('それでも13が合う人','13が合う人',dict(type='photo',heading='iPhone 13が 合う人',src=f13,credit=C13F,points=[
  dict(text='同じ',cue='充電ケーブルも',chips=['ケーブル','消音スイッチ']),ip('容量','今と同じ使い心地で','hard-drive',badge='128GB〜',tone='green'),ip('電池85%以上','電池の数字。85%','battery-low',badge='2割')],
  images=[im(b13,C13B,'横の消音スイッチも'),im(b13,C13B,'電池の数字。85%')],
@@ -84,7 +84,7 @@ add('替える前に、今日やること3つ','今日やること',dict(type='c
 add('まとめ：ぼくはこれにするのだ','まとめ',dict(type='flow',heading='iPhone 12、2027年も使う？',q='困っているのは？',keepAll=True,branches=[
  dict(B[0]),dict(B[1],sub='月180円',pick=True),dict(B[2],sub='13・16・17e')],
  stamp=dict(text='これに／決定',cue='ぼくは、これに決定なのだ',x=0.59,y=0.715,size=130),
- callouts=[co('次の1台は 3月と6月のあとで','3月と6月','次の1台は','cyan',4.5),co('安く → 13・中古で長く → 16・新品 → 17e','16','安くなら13','gold',4.5),co('64GB？128GB？ コメントで','コメントで','みんなの12は','gold',6.0)]))
+ callouts=[co('次の1台は 3月と6月のあとで','3月と6月','次の1台は','cyan',4.5),co('安く 13・中古で長く 16・新品 17e','16','安くなら13','gold',4.5),co('64GB？128GB？ コメントで','コメントで','みんなの12は','gold',6.0)]))
 add('次におすすめの動画',None,dict(type='endScreen',heading='次はこちらの動画がおすすめ',videos=[dict(id='BATTERY0103',title='電池何%で替える？'),dict(id='H3PNQ5AEWAY',title='2027年、中古iPhoneは待つと下がる？')]))
 json.dump(dict(date='2027-01-01',shops=18,showNextHud=True,source='script.md（data-query-0101.log・集計 2027-01-01 23:13 JST・18店）。公開の前日に取り直す',
  thumbnail=dict(lines=['iPhone 12','2027年も使う？'],badge=[dict(text='64GBが'),dict(text='限界',red=True)],footer='【2027年1月】'),bgm=bgm,chapters=ch),open(f'{D}/data.json','w',encoding='utf8',newline='\n'),ensure_ascii=False,indent=2)
