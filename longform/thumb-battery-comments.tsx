@@ -1,8 +1,8 @@
 /**
  * 横動画 2027-01-04-battery-comments のサムネ3案（1/1・V1〜V3）。書体と配色は thumb-brand.ts（1/12 判定のプール）。
  *   V1（1案目・C2 山吹）: iPhoneの電池 何%で替える？
- *   V2（2案目・C7 深藍×ライム）: 同じ82% 答えが逆
- *   V3（3案目・C1 オフ白方眼）: 80%切った 交換は2台だけ
+ *   V2（2案目・C7 深藍×ライム）: SE2とSE3 同じ75% 答えは逆
+ *   V3（3案目・C1 オフ白方眼）: 80%切った 電池交換は待った！
  *   実行: npx tsx --tsconfig .claude/tsconfig.longform.json longform/thumb-battery-comments.tsx（層は thumb-battery-comments-prep.py）
  */
 import { readFileSync, writeFileSync } from "node:fs";
@@ -73,9 +73,9 @@ const v1 = (
 const v2 = (
   <Frame bg={C7.bg} spine={C7.spine} grid={C7.grid} op={0.09}>
     <Layer name="v2" />
-    <At y={56}><Line segs={[{ t: "電池", size: 124, color: C7.ink, mr: 24 }, num("82", 330, C7.accent, -22), num("%", 220, C7.accent, -12)]} /></At>
+    <At y={56}><Line segs={[{ t: "同じ", size: 124, color: C7.ink, mr: 20 }, num("75", 320, C7.accent, -22), num("%", 210, C7.accent, -12)]} /></At>
     <Seat y={396} h={236} bg={C7.accent} shadow={C7.shadow} up={24}>
-      <Line segs={[{ t: "替えどき？", size: 158, color: C7.accentInk }]} />
+      <Line segs={[{ t: "答えは逆", size: 158, color: C7.accentInk }]} />
     </Seat>
   </Frame>
 );
@@ -87,7 +87,7 @@ const v3 = (
     <Seat y={284} h={160} bg={C1.spine} shadow="rgba(0,0,0,0.25)">
       <Line segs={[{ t: "電池交換は", size: 140, color: "#FFFFFF" }]} />
     </Seat>
-    <At y={438}><Line segs={[num("2", 240, C1.price, -16, 4), { t: "台だけ", size: 176, color: C1.price }]} /></At>
+    <At y={438}><Line segs={[{ t: "待った！", size: 200, color: C1.price }]} /></At>
   </Frame>
 );
 

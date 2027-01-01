@@ -10,10 +10,10 @@
     ],
     "badge": [
       {
-        "text": "交換は"
+        "text": "同じ75%で"
       },
       {
-        "text": "2台だけ",
+        "text": "答えが逆",
         "red": true
       }
     ],
@@ -33,13 +33,13 @@
       "credit": "BGM: パステルハウス by かずち（OpenTracks）"
     },
     {
-      "from": 7,
+      "from": 6,
       "file": "longform/assets/sound/nichiyou-no-gogo.mp3",
       "vol": 0.091,
       "credit": "BGM: 日曜の午後 by KK（OpenTracks）"
     },
     {
-      "from": 12,
+      "from": 11,
       "file": "longform/assets/sound/morning-loop.mp3",
       "vol": 0.046,
       "credit": "BGM: Morning by しゃろう（OpenTracks）"
@@ -55,33 +55,52 @@
         "credit": "IPhone 14 - 3 — KKPCW / CC BY-SA 4.0 / Wikimedia Commons",
         "points": [
           {
-            "text": "診断する数",
+            "text": "診断",
             "cue": "iPhoneの健康診断なのだ",
-            "badge": "28台",
+            "badge": "54台",
             "tone": "blue",
             "icon": "stethoscope"
           },
           {
             "text": "ぼくの14",
-            "cue": "ぼくの14も",
+            "cue": "ぼくの14は",
             "badge": "82%",
+            "tone": "green",
             "icon": "battery-medium"
           },
           {
-            "text": "同じ82%",
-            "cue": "82%の人が3台",
-            "badge": "3台",
-            "tone": "blue",
-            "icon": "users"
+            "text": "SEとSE",
+            "cue": "その前に、この2台",
+            "badge": "75%",
+            "icon": "copy"
+          }
+        ],
+        "images": [
+          {
+            "src": "longform/2027-01-04-battery-comments/img/se2-back.jpg",
+            "credit": "iPhone SE (2020) Product Red — Seth Whales / CC BY-SA 4.0 / Wikimedia Commons",
+            "cue": "その前に、この2台"
+          },
+          {
+            "src": "longform/2027-01-04-battery-comments/img/se3-back.jpg",
+            "credit": "iPhone SE 3 Starlight back — メイド理世 / CC BY-SA 4.0 / Wikimedia Commons",
+            "cue": "双子なのだ"
           }
         ],
         "callouts": [
           {
-            "text": "1台だけ 答えが逆",
+            "text": "同じSE 同じ75%",
+            "accent": "同じ75%",
+            "cue": "双子なのだ",
+            "color": "gold",
+            "dur": 3.0
+          },
+          {
+            "text": "答えは 逆",
             "accent": "逆",
-            "cue": "それが、1台だけ",
+            "cue": "それが、片方は",
             "color": "red",
-            "dur": 5.0
+            "dur": 6.0
           }
         ],
         "fx": [
@@ -97,21 +116,16 @@
             "cut": true,
             "shake": 0.4,
             "overlay": "longform/assets/fx/burst-zunda.png"
-          },
-          {
-            "cue": "ぼくじゃないことを",
-            "off": 0.05,
-            "se": "sad"
           }
         ]
       }
     },
     {
-      "title": "結果発表：電池交換は2台だけ",
+      "title": "結果発表：そのまま31台・電池交換9台",
       "hud": "診断結果",
       "scene": {
         "type": "table",
-        "heading": "28台の診断結果",
+        "heading": "54台の診断結果",
         "columns": [
           "診断",
           "台数"
@@ -122,58 +136,51 @@
           {
             "cells": [
               "◯ そのまま",
-              "18台"
+              "31台"
             ],
-            "cue": "28台のうち、18台"
+            "cue": "まず、そのままで"
           },
           {
             "cells": [
               "△ 電池交換",
-              "2台"
+              "9台"
             ],
-            "cue": "電池を替えたほうが"
+            "cue": "次に、電池を"
           },
           {
             "cells": [
               "× 次の1台へ",
-              "8台"
+              "14台"
             ],
-            "cue": "そう、次の1台へ"
+            "cue": "電池より次の1台に"
           }
         ],
         "callouts": [
           {
-            "text": "28台 → 3つに分類",
-            "accent": "3つ",
-            "cue": "先生、結果を",
+            "text": "80%未満 → 全員交換？",
+            "accent": "全員",
+            "cue": "80%を切った人は、みんな",
             "color": "gold",
             "dur": 4.0
           },
           {
-            "text": "80%未満 9台",
-            "accent": "9台",
-            "cue": "うん、9台いたの",
+            "text": "80%以上でも 次の1台へ 4台",
+            "accent": "4台",
+            "cue": "しかも、80%以上",
             "color": "red",
-            "dur": 5.0
+            "dur": 6.5
           },
           {
-            "text": "9 − 2 ＝ 7 …？",
-            "accent": "7",
-            "cue": "あれ？9台から",
-            "color": "red",
-            "dur": 4.0
-          },
-          {
-            "text": "その1台 82%",
-            "accent": "82%",
-            "cue": "気づいちゃった",
+            "text": "分かれ目 → SEの2台",
+            "accent": "SE",
+            "cue": "分かれ目は後半",
             "color": "gold",
-            "dur": 4.5
+            "dur": 3.5
           },
           {
             "text": "今日の相場 → 概要欄",
             "accent": "概要欄",
-            "cue": "答えは後半でね",
+            "cue": "今日の相場は",
             "color": "cyan",
             "dur": 5.0
           }
@@ -181,8 +188,8 @@
       }
     },
     {
-      "title": "最大容量って、何の数字？",
-      "hud": "%の見方",
+      "title": "区切りは80%",
+      "hud": "80%の意味",
       "scene": {
         "type": "gauges",
         "heading": "最大容量 ＝ 新品と比べた数字",
@@ -190,7 +197,7 @@
         "max": 100,
         "items": [
           {
-            "label": "今",
+            "label": "ぼくの14",
             "value": 82,
             "cue": "82%って、今日の",
             "say": "82%って"
@@ -198,20 +205,20 @@
           {
             "label": "新品",
             "value": 100,
-            "cue": "ううん。新品のとき",
+            "cue": "新品のときと比べて",
             "say": "新品のとき"
           },
           {
             "label": "区切り",
             "value": 80,
-            "cue": "いい例えだね",
+            "cue": "そんな感じ。区切り",
             "say": "区切りになる"
           }
         ],
         "callouts": [
           {
-            "text": "設定 → バッテリー → バッテリーの状態",
-            "accent": "バッテリーの状態",
+            "text": "設定 → バッテリー → 状態",
+            "accent": "バッテリー",
             "cue": "設定のバッテリーから",
             "color": "gold",
             "dur": 5.0
@@ -221,480 +228,439 @@
             "accent": "壊れない",
             "cue": "壊れないよ。朝から",
             "color": "cyan",
-            "dur": 4.5
-          },
-          {
-            "text": "先に 機種を見る",
-            "accent": "機種",
-            "cue": "そこが落とし穴",
-            "color": "gold",
             "dur": 5.0
-          },
-          {
-            "text": "電池交換 → iOSは 延びない",
-            "accent": "延びない",
-            "cue": "古い機種は、電池を",
-            "color": "red",
-            "dur": 6.0
           }
         ]
       }
     },
     {
-      "title": "90%以上の12台：そのままでOK",
-      "hud": "90%以上の人",
-      "scene": {
-        "type": "gauges",
-        "heading": "90%以上は 12台",
-        "unit": "%",
-        "max": 100,
-        "items": [
-          {
-            "label": "17e",
-            "value": 100,
-            "cue": "17eは、2台とも",
-            "say": "17eは"
-          },
-          {
-            "label": "17",
-            "value": 92,
-            "cue": "すごいよね。17は",
-            "say": "17は"
-          },
-          {
-            "label": "13",
-            "value": 98,
-            "cue": "それがね、13で",
-            "say": "13で"
-          },
-          {
-            "label": "12 mini",
-            "value": 100,
-            "cue": "もっと前の12 mini",
-            "say": "12 mini"
-          }
-        ],
-        "callouts": [
-          {
-            "text": "90%以上 12台",
-            "accent": "12台",
-            "cue": "90%以上が、12台",
-            "color": "cyan",
-            "dur": 4.5
-          },
-          {
-            "text": "292回充電 → 100%",
-            "accent": "292回",
-            "cue": "それで100%",
-            "color": "gold",
-            "dur": 4.0
-          },
-          {
-            "text": "へり方は 使い方しだい",
-            "accent": "使い方",
-            "cue": "ぜんぜん平気",
-            "color": "cyan",
-            "dur": 4.5
-          },
-          {
-            "text": "電池交換 → 100%に戻る",
-            "accent": "100%",
-            "cue": "電池を替えると",
-            "color": "gold",
-            "dur": 4.5
-          },
-          {
-            "text": "12台とも そのまま",
-            "accent": "そのまま",
-            "cue": "電池も本体も",
-            "color": "cyan",
-            "dur": 4.0
-          }
-        ]
-      }
-    },
-    {
-      "title": "80%台の6台：まだ替えない",
-      "hud": "80%台の人",
+      "title": "そのままでいい31台",
+      "hud": "◯ そのまま",
       "scene": {
         "type": "photo",
-        "heading": "80%台は まだ替えない",
-        "src": "longform/2027-01-04-battery-comments/img/se3.jpg",
-        "credit": "iPhone SE 3rd Gen — Toad40 / CC BY-SA 4.0 / Wikimedia Commons",
+        "heading": "◯ そのまま 31台",
+        "src": "longform/2027-01-04-battery-comments/img/17e.jpg",
+        "credit": "iPhone 17e — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
         "points": [
           {
-            "text": "SE3",
-            "cue": "そのままでいい人が、6台",
-            "badge": "89%",
+            "text": "17e",
+            "cue": "17eは、2台とも",
+            "badge": "100%",
             "tone": "green",
-            "say": "SE第3世代",
-            "icon": "smartphone"
+            "icon": "battery-full"
+          },
+          {
+            "text": "13",
+            "cue": "13で98%の人",
+            "badge": "98%",
+            "tone": "green",
+            "icon": "battery-full"
           },
           {
             "text": "12 mini",
-            "cue": "12 miniも89%",
-            "badge": "89%",
+            "cue": "もっと前の12 mini",
+            "badge": "100%",
             "tone": "green",
-            "icon": "smartphone"
+            "icon": "battery-full"
           },
           {
-            "text": "13・13 mini",
-            "cue": "この人たちは",
-            "badge": "85%",
-            "tone": "green",
-            "icon": "smartphone"
-          },
-          {
-            "text": "14・14 Pro",
-            "cue": "14と14 Proは82%",
-            "badge": "82%",
-            "tone": "green",
-            "icon": "smartphone"
+            "text": "80%台",
+            "cue": "80%台の人は",
+            "mark": "◯",
+            "icon": "battery-medium"
           }
         ],
         "images": [
           {
             "src": "longform/2027-01-04-battery-comments/img/13.jpg",
             "credit": "iPhone 13 for Tora — Tatsuo Yamashita / CC BY 2.0 / Wikimedia Commons",
-            "cue": "この人たちは"
+            "cue": "13で98%の人"
+          },
+          {
+            "src": "longform/2027-01-04-battery-comments/img/12.jpg",
+            "credit": "iPhone 12 Green — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
+            "cue": "もっと前の12 mini"
+          },
+          {
+            "src": "longform/2027-01-04-battery-comments/img/13.jpg",
+            "credit": "iPhone 13 for Tora — Tatsuo Yamashita / CC BY 2.0 / Wikimedia Commons",
+            "cue": "まだ大丈夫。ちょうど"
           },
           {
             "src": "longform/2027-01-04-battery-comments/img/14.jpg",
             "credit": "IPhone 14 - 3 — KKPCW / CC BY-SA 4.0 / Wikimedia Commons",
-            "cue": "14と14 Proは82%"
-          },
-          {
-            "src": "longform/2027-01-04-battery-comments/img/14pro.jpg",
-            "credit": "IPhone 14 Pro — iGeeksBlog / CC BY-SA 4.0 / Wikimedia Commons",
-            "cue": "14 Proは、さらに"
-          },
-          {
-            "src": "longform/2027-01-04-battery-comments/img/14.jpg",
-            "credit": "IPhone 14 - 3 — KKPCW / CC BY-SA 4.0 / Wikimedia Commons",
-            "cue": "ぼくは夜まで"
+            "cue": "もったいないのだ"
           }
         ],
         "stamp": {
           "text": "その／まま",
-          "cue": "ぼくは夜まで",
+          "cue": "もったいないのだ",
           "x": 0.26,
           "y": 0.6,
           "size": 190
         },
         "callouts": [
           {
-            "text": "80%を切るまで 普通に使う",
-            "accent": "普通に",
-            "cue": "80%を切るまで、普通",
-            "color": "cyan",
-            "dur": 4.5
-          },
-          {
-            "text": "14：2029年秋 見込み",
-            "accent": "2029年秋",
-            "cue": "でも14は、2029年",
+            "text": "292回 充電 → 100%",
+            "accent": "292回",
+            "cue": "それで100%",
             "color": "gold",
-            "dur": 5.0
-          },
-          {
-            "text": "14 Pro：2030年秋 見込み",
-            "accent": "2030年秋",
-            "cue": "14 Proは、さらに",
-            "color": "gold",
-            "dur": 5.0
-          },
-          {
-            "text": "毎日困る → 先に交換",
-            "accent": "先に交換",
-            "cue": "毎日困っているなら",
-            "color": "red",
-            "dur": 4.5
-          }
-        ]
-      }
-    },
-    {
-      "title": "電池交換の2台：13 Proと12",
-      "hud": "電池交換の2台",
-      "scene": {
-        "type": "photo",
-        "heading": "電池交換は この2台",
-        "src": "longform/2027-01-04-battery-comments/img/13pro.jpg",
-        "credit": "IPhone 13 Pro Sierrablau — NutzerAusBerlin / CC0 / Wikimedia Commons",
-        "points": [
-          {
-            "text": "13 Pro",
-            "cue": "1台目は、13 Pro",
-            "num": 1,
-            "badge": "75%",
-            "icon": "battery-low"
-          },
-          {
-            "text": "電池交換",
-            "cue": "約1.6万円。中古で",
-            "badge": "約1.6万円",
-            "tone": "blue",
-            "icon": "coins"
-          },
-          {
-            "text": "12",
-            "cue": "2台目は、12の",
-            "num": 2,
-            "badge": "70%",
-            "icon": "battery-low"
-          },
-          {
-            "text": "12の売値",
-            "cue": "12の売値は",
-            "badge": "約1.5万円",
-            "tone": "blue",
-            "icon": "hand-coins"
-          }
-        ],
-        "images": [
-          {
-            "src": "longform/2027-01-04-battery-comments/img/12.jpg",
-            "credit": "iPhone 12 Green — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
-            "cue": "2台目は、12の"
-          },
-          {
-            "src": "longform/2027-01-04-battery-comments/img/12b.jpg",
-            "credit": "iPhone 12 — KKPCW / CC BY-SA 4.0 / Wikimedia Commons",
-            "cue": "もう替えたい気持ち"
-          }
-        ],
-        "callouts": [
-          {
-            "text": "75% → 夕方に電池切れ",
-            "accent": "夕方",
-            "cue": "夕方に、充電器",
-            "color": "red",
-            "dur": 4.5
-          },
-          {
-            "text": "低電力モードで ぎりぎり",
-            "accent": "ぎりぎり",
-            "cue": "ずっと省エネ",
-            "color": "red",
-            "dur": 3.0
-          },
-          {
-            "text": "13 Pro：2029年秋 見込み",
-            "accent": "2029年秋",
-            "cue": "2029年の秋ごろまで",
-            "color": "gold",
-            "dur": 5.0
-          },
-          {
-            "text": "買い直すと 約7万円",
-            "accent": "約7万円",
-            "cue": "約1.6万円。中古で",
-            "color": "gold",
-            "dur": 7.5
-          },
-          {
-            "text": "12：2028年秋 見込み",
-            "accent": "2028年秋",
-            "cue": "12は、2028年",
-            "color": "gold",
-            "dur": 5.0
-          },
-          {
-            "text": "メインで使う → 電池交換",
-            "accent": "電池交換",
-            "cue": "だから、メインで",
-            "color": "cyan",
-            "dur": 5.0
-          },
-          {
-            "text": "売値 ≒ 電池代",
-            "accent": "≒",
-            "cue": "12の売値は",
-            "color": "red",
-            "dur": 5.0
-          },
-          {
-            "text": "12の動画 → 右上のカード",
-            "accent": "右上のカード",
-            "cue": "そういうこと。12",
-            "color": "cyan",
-            "dur": 4.5
-          }
-        ]
-      }
-    },
-    {
-      "title": "80%を切っても、電池を替えない7台",
-      "hud": "替えない7台",
-      "scene": {
-        "type": "photo",
-        "heading": "電池より 次の1台へ",
-        "src": "longform/2027-01-04-battery-comments/img/11.jpg",
-        "credit": "iPhone 11 RED — Ahmadkurdi44 / CC BY-SA 4.0 / Wikimedia Commons",
-        "points": [
-          {
-            "text": "11",
-            "cue": "まず、11の72%",
-            "badge": "72%",
-            "icon": "smartphone"
-          },
-          {
-            "text": "11 Pro",
-            "cue": "まだ元気に動くのに",
-            "badge": "68%",
-            "icon": "smartphone"
-          },
-          {
-            "text": "XS 2台",
-            "cue": "XSも2台いて",
-            "badge": "71・76%",
-            "icon": "smartphone"
-          },
-          {
-            "text": "古い3台",
-            "cue": "8の73%、6sの",
-            "badge": "67〜77%",
-            "icon": "smartphone"
-          }
-        ],
-        "images": [
-          {
-            "src": "longform/2027-01-04-battery-comments/img/xs.jpg",
-            "credit": "Apple iPhone XS, rear (gold) — Mattes / CC BY 2.0 de / Wikimedia Commons",
-            "cue": "XSも2台いて"
-          },
-          {
-            "src": "longform/2027-01-04-battery-comments/img/8.jpg",
-            "credit": "IPhone 8 silver — Tinh tế Photo / CC0 / Wikimedia Commons",
-            "cue": "8の73%、6sの"
-          }
-        ],
-        "callouts": [
-          {
-            "text": "11：2027年秋 見込み",
-            "accent": "2027年秋",
-            "cue": "新しいiOSが届くのは",
-            "color": "red",
-            "dur": 5.0
-          },
-          {
-            "text": "11の売値 約1.1万円 ＜ 電池代",
-            "accent": "＜",
-            "cue": "しかも11は",
-            "color": "red",
-            "dur": 5.5
-          },
-          {
-            "text": "XS → iOS 27 なし",
-            "accent": "なし",
-            "cue": "もっと古い人も",
-            "color": "red",
             "dur": 3.5
           },
           {
-            "text": "音楽用なら そのまま",
-            "accent": "そのまま",
-            "cue": "音楽を聴く用なら",
-            "color": "cyan",
+            "text": "電池交換 → 100%に戻る",
+            "accent": "100%",
+            "cue": "たぶん、電池を",
+            "color": "gold",
             "dur": 5.0
           },
           {
-            "text": "銀行アプリ → 右上のカード",
-            "accent": "右上のカード",
-            "cue": "銀行アプリが、使え",
-            "color": "red",
-            "dur": 6.0
-          }
-        ]
-      }
-    },
-    {
-      "title": "同じ82%なのに、答えが逆の1台",
-      "hud": "逆の1台",
-      "scene": {
-        "type": "table",
-        "heading": "同じ82% 答えは？",
-        "columns": [
-          "機種",
-          "電池",
-          "診断"
-        ],
-        "large": true,
-        "rows": [
-          {
-            "cells": [
-              "14 Pro",
-              "82%",
-              "◯ そのまま"
-            ],
-            "cue": "まず、14 Proの82%"
-          },
-          {
-            "cells": [
-              "14",
-              "82%",
-              "◯ そのまま"
-            ],
-            "cue": "14の82%も"
-          },
-          {
-            "cells": [
-              "6s",
-              "82%",
-              "× 次の1台へ"
-            ],
-            "cue": "2015年に出た、6s"
-          }
-        ],
-        "callouts": [
-          {
-            "text": "答えが逆の 1台は？",
-            "accent": "1台",
-            "cue": "先生……82%の",
-            "color": "red",
+            "text": "ちょうど80% ＝ ◯",
+            "accent": "80%",
+            "cue": "まだ大丈夫。ちょうど",
+            "color": "cyan",
             "dur": 4.5
           },
           {
-            "text": "6s：2015年 発売",
-            "accent": "2015年",
-            "cue": "11年前なのだ",
-            "color": "cyan",
-            "dur": 3.5
-          },
-          {
-            "text": "同じ82% → 機種で逆",
-            "accent": "機種で逆",
-            "cue": "だから、同じ82%",
+            "text": "早すぎる交換 → もったいない",
+            "accent": "もったいない",
+            "cue": "まだ使える電池",
             "color": "red",
             "dur": 4.0
           },
           {
-            "text": "6s：電池交換 0回",
-            "accent": "0回",
-            "cue": "しかも、電池を1回",
+            "text": "毎日困る → 先に交換OK",
+            "accent": "先に交換",
+            "cue": "うん。ただ、昼に",
             "color": "gold",
+            "dur": 5.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "電池を替える9台",
+      "hud": "△ 電池交換",
+      "scene": {
+        "type": "photo",
+        "heading": "△ 電池交換 9台",
+        "src": "longform/2027-01-04-battery-comments/img/13pro.jpg",
+        "credit": "IPhone 13 Pro Sierrablau — NutzerAusBerlin / CC0 / Wikimedia Commons",
+        "points": [
+          {
+            "text": "13・14・SE3",
+            "cue": "まず、13の仲間",
+            "badge": "5台",
+            "icon": "battery-low"
+          },
+          {
+            "text": "新しいiOS",
+            "cue": "もったいないよ。2029年",
+            "badge": "2029年秋",
+            "tone": "blue",
+            "say": "2029年",
+            "icon": "calendar-check"
+          },
+          {
+            "text": "12・12 mini",
+            "cue": "12と12 mini",
+            "badge": "4台",
+            "icon": "battery-low"
+          },
+          {
+            "text": "新しいiOS",
+            "cue": "この子たちは",
+            "badge": "2028年秋",
+            "tone": "blue",
+            "say": "2028年",
+            "icon": "calendar-check"
+          }
+        ],
+        "images": [
+          {
+            "src": "longform/2027-01-04-battery-comments/img/se3-back.jpg",
+            "credit": "iPhone SE 3 Starlight back — メイド理世 / CC BY-SA 4.0 / Wikimedia Commons",
+            "cue": "夕方に、充電器"
+          },
+          {
+            "src": "longform/2027-01-04-battery-comments/img/13pro.jpg",
+            "credit": "IPhone 13 Pro Sierrablau — NutzerAusBerlin / CC0 / Wikimedia Commons",
+            "cue": "あと2年半以上"
+          },
+          {
+            "src": "longform/2027-01-04-battery-comments/img/12.jpg",
+            "credit": "iPhone 12 Green — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
+            "cue": "残りの4台は"
+          },
+          {
+            "src": "longform/2027-01-04-battery-comments/img/12b.jpg",
+            "credit": "iPhone 12 — KKPCW / CC BY-SA 4.0 / Wikimedia Commons",
+            "cue": "この子たちは"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "夕方に 電池切れ",
+            "accent": "電池切れ",
+            "cue": "夕方に、充電器",
+            "color": "red",
+            "dur": 3.5
+          },
+          {
+            "text": "本体は そのまま",
+            "accent": "そのまま",
+            "cue": "電池だけ替えれば",
+            "color": "cyan",
+            "dur": 4.0
+          },
+          {
+            "text": "低電力モード",
+            "accent": "低電力",
+            "cue": "ずっと省エネ",
+            "color": "red",
+            "dur": 2.5
+          },
+          {
+            "text": "使い続ける → 電池交換",
+            "accent": "電池交換",
+            "cue": "だから、使い続ける",
+            "color": "cyan",
+            "dur": 6.0
+          },
+          {
+            "text": "12の動画 → 右上のカード",
+            "accent": "右上のカード",
+            "cue": "12の細かい話",
+            "color": "gold",
+            "dur": 4.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "電池より、次の1台へ進む14台",
+      "hud": "× 次の1台へ",
+      "scene": {
+        "type": "photo",
+        "heading": "× 次の1台へ 14台",
+        "src": "longform/2027-01-04-battery-comments/img/11.jpg",
+        "credit": "iPhone 11 RED — Ahmadkurdi44 / CC BY-SA 4.0 / Wikimedia Commons",
+        "points": [
+          {
+            "text": "11・11 Pro",
+            "cue": "まず、11と11 Pro",
+            "badge": "3台",
+            "icon": "smartphone"
+          },
+          {
+            "text": "XR・XS",
+            "cue": "XRとXSも4台",
+            "badge": "4台",
+            "icon": "smartphone"
+          },
+          {
+            "text": "8・6s・初代SE",
+            "cue": "8に6s、初代",
+            "badge": "4台",
+            "icon": "smartphone"
+          },
+          {
+            "text": "SE2",
+            "cue": "よく数えてたね",
+            "badge": "3台",
+            "icon": "smartphone"
+          }
+        ],
+        "images": [
+          {
+            "src": "longform/2027-01-04-battery-comments/img/xr.jpg",
+            "credit": "iPhone XR Coral — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
+            "cue": "XRとXSも4台"
+          },
+          {
+            "src": "longform/2027-01-04-battery-comments/img/8.jpg",
+            "credit": "IPhone 8 silver — Tinh tế Photo / CC0 / Wikimedia Commons",
+            "cue": "8に6s、初代"
+          },
+          {
+            "src": "longform/2027-01-04-battery-comments/img/se2-back.jpg",
+            "credit": "iPhone SE (2020) Product Red — Seth Whales / CC BY-SA 4.0 / Wikimedia Commons",
+            "cue": "よく数えてたね"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "まだ動く でも…",
+            "accent": "まだ動く",
+            "cue": "言い方。まだ動く",
+            "color": "cyan",
+            "dur": 4.0
+          },
+          {
+            "text": "11 → 2027年秋まで 見込み",
+            "accent": "2027年秋",
+            "cue": "電池が新しくなっても",
+            "color": "red",
+            "dur": 3.5
+          },
+          {
+            "text": "11の売値 ＜ 電池代",
+            "accent": "＜",
+            "cue": "しかも11は",
+            "color": "red",
+            "dur": 6.0
+          },
+          {
+            "text": "iOS 27 なし",
+            "accent": "なし",
+            "cue": "もっと古い人も",
+            "color": "red",
+            "dur": 2.0
+          },
+          {
+            "text": "音楽用 → ◯",
+            "accent": "◯",
+            "cue": "音楽を聴く用なら",
+            "color": "cyan",
+            "dur": 4.0
+          },
+          {
+            "text": "8以前 → 銀行アプリ ×",
+            "accent": "銀行アプリ",
+            "cue": "ただ、8から前の",
+            "color": "red",
             "dur": 4.5
           },
           {
-            "text": "6s → iOS 15 で終わり",
-            "accent": "終わり",
-            "cue": "うらやましいくらい",
+            "text": "銀行アプリの動画 → 右上のカード",
+            "accent": "右上のカード",
+            "cue": "これも、別の動画",
+            "color": "gold",
+            "dur": 3.0
+          },
+          {
+            "text": "あと3台は だれ？",
+            "accent": "3台",
+            "cue": "あれ？あと3台",
+            "color": "gold",
+            "dur": 2.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "同じSEの75%、答えは逆",
+      "hud": "SEの答え合わせ",
+      "scene": {
+        "type": "table",
+        "heading": "同じSE 同じ75%",
+        "columns": [
+          "",
+          "SE2",
+          "SE3"
+        ],
+        "large": true,
+        "center": true,
+        "rows": [
+          {
+            "cells": [
+              "最大容量",
+              "75%",
+              "75%"
+            ],
+            "icon": "battery-low",
+            "cue": "先生……最初の双子"
+          },
+          {
+            "cells": [
+              "答え",
+              "× 次の1台",
+              "△ 電池交換"
+            ],
+            "icon": "stethoscope",
+            "cue": "片方は、SEの第3世代"
+          },
+          {
+            "cells": [
+              "中身",
+              "11と同じ",
+              "13と同じ"
+            ],
+            "good": [
+              2
+            ],
+            "icon": "cpu",
+            "cue": "中身だよ。第2世代"
+          },
+          {
+            "cells": [
+              "新しいiOS",
+              "2027年秋",
+              "2029年秋"
+            ],
+            "good": [
+              2
+            ],
+            "icon": "calendar-check",
+            "cue": "だから新しいiOSは"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "SE2 → 電池は 替えない",
+            "accent": "替えない",
+            "cue": "SEの第2世代。こっちは",
             "color": "red",
-            "dur": 6.0
+            "dur": 4.0
+          },
+          {
+            "text": "電池代は 同じ 約1.2万円",
+            "accent": "同じ",
+            "cue": "電池代も、同じ",
+            "color": "gold",
+            "dur": 4.0
+          },
+          {
+            "text": "2020年 と 2022年",
+            "accent": "2022年",
+            "cue": "双子じゃなくて",
+            "color": "cyan",
+            "dur": 3.5
+          },
+          {
+            "text": "2年の差",
+            "accent": "2年",
+            "cue": "2年も差が",
+            "color": "red",
+            "dur": 2.0
+          },
+          {
+            "text": "SE2の動画 → 右上のカード",
+            "accent": "右上のカード",
+            "cue": "SE第2世代をどう",
+            "color": "gold",
+            "dur": 4.0
+          },
+          {
+            "text": "13 80% ◯ ／ SE2 84% ×",
+            "accent": "SE2",
+            "cue": "同じ理由で、80%",
+            "color": "red",
+            "dur": 6.5
           },
           {
             "text": "機種が先 → %はあと",
             "accent": "機種が先",
             "cue": "機種が先で、%は",
             "color": "gold",
-            "dur": 4.5
+            "dur": 5.0
           }
         ]
       }
     },
     {
       "title": "あなたの1台を判定",
-      "hud": "自分の1台を判定",
+      "hud": "自分の1台は？",
       "scene": {
         "type": "table",
         "heading": "あなたの1台は？",
@@ -712,7 +678,7 @@
               "◯ そのまま",
               "△ 電池交換"
             ],
-            "cue": "まず、13以上と"
+            "cue": "13以上とSE第3世代は"
           },
           {
             "cells": [
@@ -733,25 +699,11 @@
         ],
         "callouts": [
           {
-            "text": "本体は 替えなくてOK",
-            "accent": "替えなくて",
-            "cue": "電池だけ交換。本体は",
-            "color": "cyan",
-            "dur": 4.5
-          },
-          {
-            "text": "あと1年以上 使う？",
-            "accent": "1年以上",
+            "text": "あと1年 使う？",
+            "accent": "1年",
             "cue": "11から前の人は？",
             "color": "gold",
-            "dur": 3.0
-          },
-          {
-            "text": "11以下 → 準備を始める",
-            "accent": "準備",
-            "cue": "数字に関係なく",
-            "color": "red",
-            "dur": 3.0
+            "dur": 2.0
           },
           {
             "text": "急に電源オフ → 点検",
@@ -771,7 +723,7 @@
       }
     },
     {
-      "title": "電池交換の値段",
+      "title": "電池代と、中古で買い直すとき",
       "hud": "電池代",
       "scene": {
         "type": "table",
@@ -786,23 +738,25 @@
           {
             "cells": [
               "SE2・SE3",
-              "12,000円"
+              "約1.2万円"
             ],
             "icon": "battery-charging",
-            "cue": "Appleだと、SEの"
+            "cue": "Appleだと、SEが",
+            "say": "SEが"
           },
           {
             "cells": [
               "11・12・13",
-              "15,600円"
+              "約1.6万円"
             ],
             "icon": "battery-charging",
-            "cue": "11、12、13は"
+            "cue": "Appleだと、SEが",
+            "say": "11、12、13は"
           },
           {
             "cells": [
               "14〜17",
-              "17,200円"
+              "約1.7万円"
             ],
             "icon": "battery-charging",
             "cue": "14から17は"
@@ -810,70 +764,32 @@
         ],
         "callouts": [
           {
-            "text": "16 Pro・17 Pro → 21,000円",
-            "accent": "21,000円",
-            "cue": "80%を切るまでに",
+            "text": "16 Pro・17 Pro → 約2.1万円",
+            "accent": "約2.1万円",
+            "cue": "本体ごと買い直す",
             "color": "gold",
-            "dur": 4.0
-          }
-        ]
-      }
-    },
-    {
-      "title": "中古で買い直すと、電池は元気？",
-      "hud": "中古の電池",
-      "scene": {
-        "type": "gauges",
-        "heading": "中古で 電池85%以上の割合",
-        "unit": "%",
-        "max": 100,
-        "items": [
-          {
-            "label": "12",
-            "value": 30,
-            "cue": "3割くらい。そして",
-            "say": "3割"
+            "dur": 2.5
           },
           {
-            "label": "13",
-            "value": 21,
-            "cue": "5台に1台なのだ",
-            "say": "13は"
-          },
-          {
-            "label": "14",
-            "value": 57,
-            "cue": "14は、半分より",
-            "say": "14は"
-          },
-          {
-            "label": "15",
-            "value": 63,
-            "cue": "14は、半分より",
-            "say": "15だと"
-          }
-        ],
-        "callouts": [
-          {
-            "text": "大手18店の在庫",
-            "accent": "18店",
-            "cue": "そうとは限らないの",
+            "text": "中古の13 約5万円 → 電池 約1.6万円",
+            "accent": "約1.6万円",
+            "cue": "中古の13が約5万円",
             "color": "cyan",
-            "dur": 4.5
+            "dur": 5.0
           },
           {
-            "text": "13 → 電池交換が堅い",
-            "accent": "電池交換",
-            "cue": "うん。今の1台が",
-            "color": "gold",
-            "dur": 4.5
+            "text": "中古の13 85%以上 → 5台に1台",
+            "accent": "5台に1台",
+            "cue": "そうとは限らない",
+            "color": "red",
+            "dur": 6.0
           },
           {
             "text": "買うなら 85%以上",
             "accent": "85%以上",
-            "cue": "電池の数字を書いて",
+            "cue": "次の1台を探す人",
             "color": "gold",
-            "dur": 5.0
+            "dur": 4.5
           },
           {
             "text": "電池で絞り込み → 概要欄",
@@ -895,7 +811,7 @@
           {
             "text": "熱くしない",
             "icon": "thermometer",
-            "cue": "1つ目は、熱く",
+            "cue": "コツは3つ",
             "checkCue": "それは熱くなるね"
           },
           {
@@ -906,9 +822,9 @@
             "checkCue": "14は、充電の最適化"
           },
           {
-            "text": "しまう前に 半分充電",
+            "text": "半分でしまう",
             "icon": "archive",
-            "cue": "使わない1台は",
+            "cue": "3つ目。使わない",
             "checkCue": "引き出しの8"
           }
         ],
@@ -918,7 +834,7 @@
             "accent": "82%",
             "cue": "ぼくの82%、これ以上",
             "color": "gold",
-            "dur": 4.0
+            "dur": 3.0
           },
           {
             "text": "充電中は 休ませる",
@@ -972,35 +888,28 @@
         },
         "callouts": [
           {
-            "text": "13以上 → 電池だけ",
+            "text": "替えるのは 電池だけ",
             "accent": "電池だけ",
             "cue": "おめでとう。13以上は",
             "color": "cyan",
             "dur": 4.0
           },
           {
-            "text": "11以下 → 次の1台",
-            "accent": "次の1台",
-            "cue": "11から前は、電池",
-            "color": "red",
-            "dur": 2.5
-          },
-          {
             "text": "機種が先 → %はあと",
             "accent": "機種が先",
             "cue": "機種が先で、%はあと",
             "color": "gold",
-            "dur": 3.5
+            "dur": 3.0
           },
           {
-            "text": "28台 ありがとう",
+            "text": "54台 ありがとう",
             "accent": "ありがとう",
-            "cue": "28台を教えて",
+            "cue": "教えてくれた",
             "color": "cyan",
             "dur": 4.0
           },
           {
-            "text": "42% 機種不明",
+            "text": "42% → 機種不明",
             "accent": "機種不明",
             "cue": "ところで、42%",
             "color": "red",
@@ -1011,13 +920,6 @@
             "accent": "コメント",
             "cue": "みんなの機種と",
             "color": "cyan",
-            "dur": 4.0
-          },
-          {
-            "text": "次は iPhone？ Android？",
-            "accent": "次は",
-            "cue": "次は、iPhoneと",
-            "color": "gold",
             "dur": 5.0
           }
         ]
@@ -1025,7 +927,6 @@
     },
     {
       "title": "次におすすめの動画",
-      "hud": "次の動画",
       "scene": {
         "type": "endScreen",
         "heading": "次はこちらの動画がおすすめ",

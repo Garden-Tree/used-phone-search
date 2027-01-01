@@ -1,7 +1,8 @@
-"""コメントのiPhone 28台の電池診断（2027-01-04-battery-comments）のサムネ3案（V1〜V3・1/1）の層。
+"""コメントのiPhone 54台の電池診断（2027-01-04-battery-comments）のサムネ3案（V1〜V3・1/1）の層。
   写真: iPhone 14 青（背面・KKPCW・CC BY-SA 4.0・commons/iphone14-blue-cut.png）
-        iPhone 13 Pro シエラブルー（背面・NutzerAusBerlin・CC0・commons/iphone13pro-nocase-cut.png）
-        iPhone 13 赤（背面・Daniel Romero・Unsplash License・stock-photo/iphone13-red-cut2.png）
+        iPhone SE2 赤（背面・Seth Whales・CC BY-SA 4.0・commons/iphone-se2-red-back-cut.png）
+        iPhone SE3 赤（前面・Toad40・CC BY-SA 4.0・commons/iphone-se3-front-red-cut.png）
+        iPhone XR コーラル（背面・茅野ふたば・CC BY-SA 4.0・commons/iphonexr-coral-cut.png）
   立ち絵: 坂本アヒル様
   python longform/thumb-battery-comments-prep.py
 """
@@ -12,9 +13,10 @@ A = Path(__file__).resolve().parent / "assets"
 OUT = A / "battery-comments-layers"
 OUT.mkdir(exist_ok=True)
 op = lambda *p: Image.open(A.joinpath(*p)).convert("RGBA")
-RED = op("stock-photo", "iphone13-red-cut2.png")
-P13 = op("commons", "iphone13pro-nocase-cut.png")
 I14 = op("commons", "iphone14-blue-cut.png")
+SE2 = op("commons", "iphone-se2-red-back-cut.png")
+SE3 = op("commons", "iphone-se3-front-red-cut.png")
+XR = op("commons", "iphonexr-coral-cut.png")
 ZUN = op("chara", "zundamon-surprised-talk.png")
 SHOCK = op("chara", "zundamon-shock-talk.png")
 
@@ -43,5 +45,5 @@ def layer(name, items, glow, o):
 z = fit(ZUN, 480)
 layer("v1", [(fit(I14, 610, 8, 1.15), 940, 20), (z, 1090 - z.width // 2, 440)], (60, 40, 0), 0.4)
 k = fit(SHOCK, 520)
-layer("v2", [(fit(I14, 600, 8, 1.2), 950, 10), (k, 1130 - k.width // 2, 330)], (212, 255, 0), 0.25)
-layer("v3", [(fit(P13, 560, 8, 1.2), 1000, 14), (fit(RED, 500, -6, 1.5), 890, 210)], (30, 27, 75), 0.35)
+layer("v2", [(fit(SE3, 470, 8, 1.5), 1010, 24), (fit(SE2, 470, -6, 1.3), 830, 60), (k, 1130 - k.width // 2, 400)], (212, 255, 0), 1.0)
+layer("v3", [(fit(XR, 560, 8, 1.1), 980, 14), (fit(SE2, 480, -6, 1.3), 880, 220)], (30, 27, 75), 0.35)
