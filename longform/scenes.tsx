@@ -926,7 +926,7 @@ function Table({ s, t, reveal }: { s: TableScene; t: number; reveal: Record<stri
               }
               if (r.good?.includes(j)) return (
                 <div key={j} style={{ display: "flex", width: widths[j], paddingLeft: PADX, ...mid(j) }}>
-                  <div style={{ display: "flex", height: Math.round(cellFont * 1.65), padding: `0 ${Math.round(cellFont * 0.24)}px`, borderRadius: 14, background: SITE.safe, color: C.white, fontSize: cellFont, fontWeight: 900, lineHeight: 1, alignItems: "center", whiteSpace: "nowrap" }}><div style={{ display: "flex", marginTop: -Math.round(cellFont * 0.1) }}>{v}</div></div>
+                  <div style={{ display: "flex", height: Math.min(Math.round(cellFont * 1.65), rowH - 10), padding: `0 ${Math.round(cellFont * 0.24)}px`, borderRadius: 14, background: SITE.safe, color: C.white, fontSize: cellFont, fontWeight: 900, lineHeight: 1, alignItems: "center", whiteSpace: "nowrap" }}><div style={{ display: "flex", marginTop: -Math.round(cellFont * 0.1) }}>{v}</div></div>
                 </div>
               );
               const mc = v.match(MARK_CELL);

@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "shops": 18,
   "showNextHud": true,
-  "source": "script.md（data-query.log・集計 2026-12-30 22:02 JST・18店）。公開の前日に取り直す",
+  "source": "script.md（data-query.log・集計 2027-01-01 17:11 JST・18店）。公開の前日に取り直す",
   "thumbnail": {
     "lines": [
       "iPhone 11",
@@ -47,56 +47,52 @@
   ],
   "chapters": [
     {
-      "title": "お誕生日なのだ！",
+      "title": "iPhone 11、まだまだ使えるのだ！",
       "scene": {
         "type": "photo",
-        "heading": "今年8歳のiPhone 11",
+        "heading": "7年使ったiPhone 11",
         "src": "longform/2027-01-07-iphone11-2027/img/11-red.jpg",
         "credit": "iPhone 11 RED — Ahmadkurdi44 / CC BY-SA 4.0 / Wikimedia Commons",
         "points": [
           {
-            "text": "iPhone 11 8歳",
-            "cue": "ぼくのiPhone 11なのだ"
+            "text": "買い替え しない",
+            "sub": "ずんだもんの予定",
+            "cue": "なんにも困って"
           },
           {
-            "text": "あと8年使う",
-            "sub": "ずんだもんの予定",
-            "cue": "この調子で"
+            "text": "電池 残り12%",
+            "sub": "お昼の2時",
+            "cue": "12%なのだ"
           },
           {
             "text": "秋に 節目が2つ",
-            "cue": "待って。その誕生日"
+            "cue": "待って。今年の秋"
           }
         ],
         "images": [
           {
-            "src": "longform/2027-01-07-iphone11-2027/img/11-red.jpg",
-            "credit": "iPhone 11 RED — Ahmadkurdi44 / CC BY-SA 4.0 / Wikimedia Commons",
-            "cue": "ぼくのiPhone 11なのだ"
-          },
-          {
-            "src": "longform/2027-01-07-iphone11-2027/img/cake.jpg",
+            "src": "longform/2027-01-07-iphone11-2027/img/battery.jpg",
             "credit": "イラスト：自作",
-            "cue": "ケーキを買ってきた"
+            "cue": "12%なのだ"
           },
           {
             "src": "longform/2027-01-07-iphone11-2027/img/11-purple.jpg",
             "credit": "iPhone 11 — Rberchie / CC BY-SA 4.0 / Wikimedia Commons",
-            "cue": "待って。その誕生日"
+            "cue": "待って。今年の秋"
           }
         ],
         "callouts": [
           {
             "text": "iPhone 11 2019年9月に発売",
             "accent": "2019年9月",
-            "cue": "11の発売って",
+            "cue": "もう7年だよね",
             "color": "cyan",
             "dur": 4.0
           }
         ],
         "fx": [
           {
-            "cue": "お誕生日おめでとう",
+            "cue": "まだまだ使える",
             "off": 0.05,
             "se": "dodon",
             "zoom": {
@@ -109,7 +105,7 @@
             "overlay": "longform/assets/fx/burst-zunda.png"
           },
           {
-            "cue": "もう8本立てちゃった",
+            "cue": "夕方まで持たない",
             "off": 0.05,
             "se": "sad"
           }
@@ -221,7 +217,7 @@
           {
             "text": "割れると −9,550円",
             "accent": "−9,550円",
-            "cue": "ケーキ1個で",
+            "cue": "映画を1回見たら",
             "color": "red",
             "dur": 5.0
           }
@@ -404,8 +400,8 @@
           {
             "label": "13",
             "sub": "中古 128GB",
-            "median": 43430,
-            "say": "約4.3万円",
+            "median": 44430,
+            "say": "約4.4万円",
             "cue": "11を売って足すお金は"
           },
           {
@@ -432,8 +428,8 @@
             "dur": 4.5
           },
           {
-            "text": "14 チップは13と同じで 約1万円高い",
-            "accent": "約1万円高い",
+            "text": "14 チップは13と同じで 約7,000円高い",
+            "accent": "約7,000円高い",
             "cue": "14は、チップが",
             "color": "red",
             "dur": 5.0
@@ -512,7 +508,10 @@
               "128GB",
               "256GB"
             ],
-            "cue": "保存できる量は"
+            "cue": "保存できる量は",
+            "good": [
+              3
+            ]
           },
           {
             "cells": [
@@ -521,7 +520,10 @@
               "23時間",
               "26時間"
             ],
-            "cue": "動画を見られる時間も"
+            "cue": "動画を見られる時間も",
+            "good": [
+              3
+            ]
           },
           {
             "cells": [
@@ -601,9 +603,9 @@
         ],
         "callouts": [
           {
-            "text": "11が 14歳になる年",
-            "accent": "14歳",
-            "cue": "ぼくの11が、14歳",
+            "text": "11の発売から 14年",
+            "accent": "14年",
+            "cue": "ぼくの11なら、発売",
             "color": "gold",
             "dur": 4.0
           }
@@ -623,7 +625,7 @@
           {
             "label": "中古の13",
             "sub": "2029年秋まで",
-            "median": 16100,
+            "median": 16450,
             "say": "約1.6万円",
             "cue": "まず13は、1年あたり"
           },
@@ -658,8 +660,8 @@
             "dur": 4.0
           },
           {
-            "text": "13との差 1年 800円",
-            "accent": "800円",
+            "text": "13との差 1年 450円",
+            "accent": "450円",
             "cue": "高いけど、長く",
             "color": "gold",
             "dur": 5.0
@@ -681,7 +683,7 @@
           {
             "text": "選ぶ基準 あと何年使うか",
             "accent": "あと何年使うか",
-            "cue": "ろうそくを消す前に",
+            "cue": "値段だけ見て",
             "color": "gold",
             "dur": 4.0
           }
@@ -827,7 +829,7 @@
       "hud": "13の選び方",
       "scene": {
         "type": "photo",
-        "heading": "iPhone 13 中古 約5.5万円",
+        "heading": "iPhone 13 中古 約5.6万円",
         "src": "longform/2027-01-07-iphone11-2027/img/13-front.jpg",
         "credit": "iPhone 13 — メイド理世 / CC BY-SA 4.0 / Wikimedia Commons",
         "points": [
