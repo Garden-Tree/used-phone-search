@@ -1,0 +1,974 @@
+{
+  "date": "2027-01-01",
+  "shops": 18,
+  "showNextHud": true,
+  "source": "script.md（data-query-0101.log・集計 2027-01-01 23:13 JST・18店）。公開の前日に取り直す",
+  "thumbnail": {
+    "lines": [
+      "iPhone 12",
+      "2027年も使う？"
+    ],
+    "badge": [
+      {
+        "text": "64GBが"
+      },
+      {
+        "text": "限界",
+        "red": true
+      }
+    ],
+    "footer": "【2027年1月】"
+  },
+  "bgm": [
+    {
+      "from": 1,
+      "file": "longform/assets/sound/nandeshou.mp3",
+      "vol": 0.094,
+      "credit": "BGM: なんでしょう？ by KK（OpenTracks https://opentracks.com/bgm/detail/710）"
+    },
+    {
+      "from": 2,
+      "file": "longform/assets/sound/pastel-house.mp3",
+      "vol": 0.038,
+      "credit": "BGM: パステルハウス by かずち（OpenTracks）"
+    },
+    {
+      "from": 7,
+      "file": "longform/assets/sound/nichiyou-no-gogo.mp3",
+      "vol": 0.091,
+      "credit": "BGM: 日曜の午後 by KK（OpenTracks）"
+    },
+    {
+      "from": 12,
+      "file": "longform/assets/sound/morning-loop.mp3",
+      "vol": 0.046,
+      "credit": "BGM: Morning by しゃろう（OpenTracks）"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "集合写真が撮れないのだ！",
+      "scene": {
+        "type": "photo",
+        "heading": "集合写真の日",
+        "src": "longform/2027-01-07-iphone12-2027/img/12-blue.jpg",
+        "credit": "iPhone 12 — KKPCW / CC BY-SA 4.0 / Wikimedia Commons",
+        "points": [
+          {
+            "text": "容量がいっぱい",
+            "cue": "「容量がいっぱい」って",
+            "mark": "×",
+            "icon": "hard-drive"
+          },
+          {
+            "text": "大事な写真",
+            "cue": "全部、大事な写真",
+            "badge": "全部",
+            "icon": "images"
+          },
+          {
+            "text": "みんな 待機中",
+            "cue": "みんな、笑顔のまま",
+            "icon": "users"
+          }
+        ],
+        "images": [
+          {
+            "src": "longform/2027-01-07-iphone12-2027/img/full.jpg",
+            "credit": "イラスト：自作（イメージ）",
+            "cue": "「容量がいっぱい」って"
+          },
+          {
+            "src": "longform/2027-01-07-iphone12-2027/img/12-back.jpg",
+            "credit": "iPhone 12 Green — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
+            "cue": "全部、大事な写真"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "iPhone 12 64GB",
+            "accent": "64GB",
+            "cue": "先輩の12、64GBだもん",
+            "color": "red",
+            "dur": 4.0
+          }
+        ],
+        "fx": [
+          {
+            "cue": "みんな、笑うのだ",
+            "off": 0.05,
+            "se": "dodon",
+            "zoom": {
+              "x": 0.06,
+              "y": 0.88,
+              "s": 2.4
+            },
+            "cut": true,
+            "shake": 0.4,
+            "overlay": "longform/assets/fx/burst-zunda.png"
+          },
+          {
+            "cue": "「容量がいっぱい」って",
+            "off": 0.05,
+            "se": "sad"
+          }
+        ]
+      }
+    },
+    {
+      "title": "答え：困っているのは、電池？容量？",
+      "hud": "答え",
+      "scene": {
+        "type": "flow",
+        "heading": "iPhone 12、2027年も使う？",
+        "q": "困っているのは？",
+        "keepAll": true,
+        "branches": [
+          {
+            "label": "電池だけ",
+            "answer": "電池交換",
+            "cue": "困っているのが電池だけなら",
+            "say": "電池交換"
+          },
+          {
+            "label": "写真でいっぱい",
+            "answer": "写真を外へ",
+            "cue": "アプリでいっぱいの人は、買い替え",
+            "say": "写真でいっぱい"
+          },
+          {
+            "label": "アプリでいっぱい",
+            "answer": "買い替え",
+            "cue": "アプリでいっぱいの人は、買い替え",
+            "say": "買い替え"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "iPhone 12 iOS 27に対応",
+            "accent": "iOS 27",
+            "cue": "使えるよ。iOS 27",
+            "color": "cyan",
+            "dur": 5.0
+          },
+          {
+            "text": "電池を替えても 64GBのまま",
+            "accent": "64GBのまま",
+            "cue": "待って。電池を",
+            "color": "red",
+            "dur": 5.0
+          },
+          {
+            "text": "写真なら 買い替えなし",
+            "accent": "買い替えなし",
+            "cue": "うん。やり方は",
+            "color": "gold",
+            "dur": 4.5
+          },
+          {
+            "text": "安い13の 落とし穴",
+            "accent": "落とし穴",
+            "cue": "替える人も、いちばん",
+            "color": "red",
+            "dur": 5.0
+          },
+          {
+            "text": "今日の値段 概要欄のサイト",
+            "accent": "概要欄のサイト",
+            "cue": "それは後半で",
+            "color": "cyan",
+            "dur": 4.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "12は、まだこんなに持っている",
+      "hud": "12の実力",
+      "scene": {
+        "type": "photo",
+        "heading": "iPhone 12が もう持っているもの",
+        "src": "longform/2027-01-07-iphone12-2027/img/12-back.jpg",
+        "credit": "iPhone 12 Green — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
+        "points": [
+          {
+            "text": "5G",
+            "cue": "5Gにつながったのも",
+            "chips": [
+              "5G",
+              "平たい形"
+            ]
+          },
+          {
+            "text": "有機EL",
+            "cue": "画面は有機ELで",
+            "chips": [
+              "有機EL",
+              "超広角"
+            ]
+          },
+          {
+            "text": "MagSafe",
+            "cue": "背中に磁石で",
+            "chips": [
+              "MagSafe"
+            ]
+          },
+          {
+            "text": "容量と電池",
+            "cue": "保存できる量と、電池",
+            "badge": "見るのは2つ",
+            "icon": "battery-low"
+          }
+        ],
+        "images": [
+          {
+            "src": "longform/2027-01-07-iphone12-2027/img/12-blue.jpg",
+            "credit": "iPhone 12 — KKPCW / CC BY-SA 4.0 / Wikimedia Commons",
+            "cue": "広い写真も撮れる"
+          },
+          {
+            "src": "longform/2027-01-07-iphone12-2027/img/12-back.jpg",
+            "credit": "iPhone 12 Green — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
+            "cue": "背中に磁石で"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "今のiPhoneの 土台",
+            "accent": "土台",
+            "cue": "12って、実は",
+            "color": "gold",
+            "dur": 4.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "いつまで使える？2028年の秋が目安",
+      "hud": "いつまで？",
+      "scene": {
+        "type": "until",
+        "heading": "iPhone 12の節目 過去実績からの見込み",
+        "start": 2020,
+        "end": 2030,
+        "today": 2027.02,
+        "rows": [
+          {
+            "label": "新しいiOS",
+            "from": 2020.8,
+            "to": 2028.7,
+            "text": "2028年秋",
+            "cue": "これまでのiPhoneだと"
+          },
+          {
+            "label": "Appleの修理",
+            "from": 2020.8,
+            "to": 2028.7,
+            "text": "2028年9月",
+            "cue": "Appleの修理も",
+            "pick": true
+          },
+          {
+            "label": "早いとき",
+            "from": 2020.8,
+            "to": 2027.7,
+            "text": "2027年秋",
+            "cue": "12は、今年の秋まで"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "販売終了から 最低5年は修理",
+            "accent": "最低5年",
+            "cue": "お店に出すのをやめて",
+            "color": "cyan",
+            "dur": 4.5
+          },
+          {
+            "text": "2023年9月＋5年＝2028年9月",
+            "accent": "2028年9月",
+            "cue": "12がお店から消えたのは",
+            "color": "gold",
+            "dur": 4.5
+          },
+          {
+            "text": "XR 1年早く対象外",
+            "accent": "1年早く",
+            "cue": "ただ、iOSのほうは",
+            "color": "red",
+            "dur": 5.0
+          },
+          {
+            "text": "電話・写真 そのまま使える",
+            "accent": "そのまま使える",
+            "cue": "外れても、電話や写真",
+            "color": "cyan",
+            "dur": 5.0
+          },
+          {
+            "text": "次のiOSの対象 いつもは6月に発表",
+            "accent": "6月",
+            "cue": "次のiOSの対象は",
+            "color": "gold",
+            "dur": 4.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "電池だけの人は、替えて続ける",
+      "hud": "電池だけの人",
+      "scene": {
+        "type": "photo",
+        "heading": "電池を 替えていい人",
+        "src": "longform/2027-01-07-iphone12-2027/img/12-blue.jpg",
+        "credit": "iPhone 12 — KKPCW / CC BY-SA 4.0 / Wikimedia Commons",
+        "points": [
+          {
+            "text": "夕方に切れる",
+            "cue": "夕方に電池が切れて",
+            "num": 1
+          },
+          {
+            "text": "最大容量",
+            "cue": "夕方に電池が切れて",
+            "num": 2,
+            "badge": "80%未満"
+          },
+          {
+            "text": "空き容量",
+            "cue": "夕方に電池が切れて",
+            "num": 3,
+            "badge": "ある"
+          }
+        ],
+        "images": [
+          {
+            "src": "longform/2027-01-07-iphone12-2027/img/12-back.jpg",
+            "credit": "iPhone 12 Green — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
+            "cue": "1日もつなら"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "電池交換 Apple 15,600円",
+            "accent": "15,600円",
+            "cue": "Appleの電池交換は",
+            "color": "gold",
+            "dur": 4.5
+          },
+          {
+            "text": "設定 → バッテリー",
+            "accent": "バッテリー",
+            "cue": "設定の「バッテリー」",
+            "color": "cyan",
+            "dur": 4.5
+          },
+          {
+            "text": "80%以上で1日もつ → そのまま",
+            "accent": "そのまま",
+            "cue": "1日もつなら",
+            "color": "cyan",
+            "dur": 4.0
+          },
+          {
+            "text": "何%で替える？ 右上のiマーク",
+            "accent": "右上のiマーク",
+            "cue": "何%で替えるかは",
+            "color": "gold",
+            "dur": 5.0
+          },
+          {
+            "text": "1年以内に替える → 電池はそのまま",
+            "accent": "電池はそのまま",
+            "cue": "1年以内に買い替える",
+            "color": "red",
+            "dur": 5.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "写真でいっぱいの人は、買い替えなくていい",
+      "hud": "写真の人",
+      "scene": {
+        "type": "photo",
+        "heading": "写真でいっぱいなら iCloudに預ける",
+        "src": "longform/2027-01-07-iphone12-2027/img/photos.jpg",
+        "credit": "イラスト：自作（イメージ）",
+        "points": [
+          {
+            "text": "何でいっぱい？",
+            "cue": "その棒で",
+            "num": 1,
+            "badge": "写真",
+            "icon": "search"
+          },
+          {
+            "text": "iCloud 50GB",
+            "cue": "50GBで、月180円",
+            "num": 2,
+            "badge": "月180円",
+            "icon": "cloud"
+          },
+          {
+            "text": "最適化をオン",
+            "cue": "「ストレージを最適化」",
+            "num": 3,
+            "icon": "settings"
+          },
+          {
+            "text": "iPhoneで消す",
+            "cue": "待って！それをやると",
+            "mark": "×",
+            "icon": "trash-2"
+          }
+        ],
+        "images": [
+          {
+            "src": "longform/2027-01-07-iphone12-2027/img/icloud.jpg",
+            "credit": "イラスト：自作（イメージ）",
+            "cue": "それなら、写真をiCloud"
+          },
+          {
+            "src": "longform/2027-01-07-iphone12-2027/img/12-back.jpg",
+            "credit": "iPhone 12 Green — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
+            "cue": "64GBの12なら"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "設定 → 一般 → iPhoneストレージ",
+            "accent": "iPhoneストレージ",
+            "cue": "設定の「一般」から",
+            "color": "cyan",
+            "dur": 5.0
+          },
+          {
+            "text": "元の写真は iCloudに残る",
+            "accent": "iCloudに残る",
+            "cue": "iCloudにあるよ",
+            "color": "cyan",
+            "dur": 5.0
+          },
+          {
+            "text": "片方で消すと 両方消える",
+            "accent": "両方消える",
+            "cue": "待って！それをやると",
+            "color": "red",
+            "dur": 5.0
+          },
+          {
+            "text": "足りなければ 200GB 月540円",
+            "accent": "月540円",
+            "cue": "64GBの12なら",
+            "color": "gold",
+            "dur": 5.0
+          },
+          {
+            "text": "買い替えの前に 月180円",
+            "accent": "月180円",
+            "cue": "買い替えの前に、まず",
+            "color": "gold",
+            "dur": 4.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "アプリでいっぱいの人が、やりがちな失敗",
+      "hud": "アプリの人",
+      "scene": {
+        "type": "photo",
+        "heading": "アプリでいっぱいの人",
+        "src": "longform/2027-01-07-iphone12-2027/img/apps.jpg",
+        "credit": "イラスト：自作（イメージ）",
+        "points": [
+          {
+            "text": "iCloudに逃がす",
+            "cue": "ゲームやLINEは",
+            "mark": "×",
+            "icon": "cloud-off"
+          },
+          {
+            "text": "12の128GB",
+            "cue": "それなら、12の128GB",
+            "mark": "×",
+            "icon": "rotate-ccw"
+          },
+          {
+            "text": "13以上",
+            "cue": "そう。13から上は",
+            "mark": "◯",
+            "badge": "128GB〜",
+            "tone": "green",
+            "icon": "arrow-up"
+          }
+        ],
+        "images": [
+          {
+            "src": "longform/2027-01-07-iphone12-2027/img/12-blue.jpg",
+            "credit": "iPhone 12 — KKPCW / CC BY-SA 4.0 / Wikimedia Commons",
+            "cue": "それなら、12の128GB"
+          },
+          {
+            "src": "longform/2027-01-07-iphone12-2027/img/13-back.jpg",
+            "credit": "iPhone 13 for Tora — Tatsuo Yamashita / CC BY 2.0 / Wikimedia Commons",
+            "cue": "そう。13から上は"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "買い直しても 2028年秋のまま",
+            "accent": "2028年秋のまま",
+            "cue": "中身は同じ12だから",
+            "color": "red",
+            "dur": 5.0
+          },
+          {
+            "text": "お金を払っても 時間は増えない",
+            "accent": "時間は増えない",
+            "cue": "お金を払っても",
+            "color": "red",
+            "dur": 4.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "替え先は13と16。15がいない理由",
+      "hud": "替え先の2台",
+      "scene": {
+        "type": "bars",
+        "heading": "12を売って 足すお金",
+        "unit": "円",
+        "preview": true,
+        "focus": true,
+        "rows": [
+          {
+            "label": "13",
+            "sub": "中古 128GB",
+            "median": 39180,
+            "say": "約3.9万円",
+            "cue": "すると足すお金は"
+          },
+          {
+            "label": "16",
+            "sub": "中古 128GB",
+            "median": 93180,
+            "say": "約9.3万円",
+            "cue": "すると足すお金は"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "14 チップは13とほぼ同じ",
+            "accent": "13とほぼ同じ",
+            "cue": "14は、チップが",
+            "color": "red",
+            "dur": 5.0
+          },
+          {
+            "text": "15＋約2万円＝16",
+            "accent": "16",
+            "cue": "15は、あと約2万円",
+            "color": "gold",
+            "dur": 5.0
+          },
+          {
+            "text": "12を売ると 16,800円",
+            "accent": "16,800円",
+            "cue": "先輩の12は、傷が",
+            "color": "gold",
+            "dur": 5.0
+          },
+          {
+            "text": "電池85%以上でそろえた値段",
+            "accent": "電池85%以上",
+            "cue": "すると足すお金は",
+            "color": "cyan",
+            "dur": 5.0
+          },
+          {
+            "text": "安い13の 落とし穴",
+            "accent": "落とし穴",
+            "cue": "決める前に",
+            "color": "red",
+            "dur": 4.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "種明かし：13に替えても、延びるのは1年",
+      "hud": "種明かし",
+      "scene": {
+        "type": "until",
+        "heading": "新しいiOSはいつまで？ 過去実績からの見込み",
+        "start": 2020,
+        "end": 2033,
+        "today": 2027.02,
+        "rows": [
+          {
+            "label": "12",
+            "from": 2020.8,
+            "to": 2028.7,
+            "text": "2028年秋",
+            "cue": "今の12が、2028年"
+          },
+          {
+            "label": "13",
+            "from": 2021.7,
+            "to": 2029.7,
+            "text": "2029年秋",
+            "cue": "2029年の秋ごろ"
+          },
+          {
+            "label": "16",
+            "from": 2024.7,
+            "to": 2032.7,
+            "text": "2032年秋",
+            "cue": "16なら、2032年",
+            "pick": true
+          }
+        ],
+        "callouts": [
+          {
+            "text": "13に替えても ＋1年",
+            "accent": "＋1年",
+            "cue": "1年しか延びない",
+            "color": "red",
+            "dur": 5.0
+          },
+          {
+            "text": "16なら ＋4年",
+            "accent": "＋4年",
+            "cue": "高いほうが、ずっと",
+            "color": "gold",
+            "dur": 4.0
+          },
+          {
+            "text": "1年延ばすお金 13は 39,180円・16は 23,295円",
+            "accent": "23,295円",
+            "cue": "1年延ばすのに",
+            "color": "gold",
+            "dur": 6.0
+          },
+          {
+            "text": "まだ登録していない人 9割以上",
+            "accent": "9割以上",
+            "cue": "実は、見てくれている",
+            "color": "red",
+            "dur": 5.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "それでも13が合う人",
+      "hud": "13が合う人",
+      "scene": {
+        "type": "photo",
+        "heading": "iPhone 13が 合う人",
+        "src": "longform/2027-01-07-iphone12-2027/img/13-front.jpg",
+        "credit": "iPhone 13 — メイド理世 / CC BY-SA 4.0 / Wikimedia Commons",
+        "points": [
+          {
+            "text": "同じ",
+            "cue": "充電ケーブルも",
+            "chips": [
+              "ケーブル",
+              "消音スイッチ"
+            ]
+          },
+          {
+            "text": "容量",
+            "cue": "今と同じ使い心地で",
+            "badge": "128GB〜",
+            "tone": "green",
+            "icon": "hard-drive"
+          },
+          {
+            "text": "動画再生",
+            "cue": "動画を見られる時間",
+            "badge": "17→19時間",
+            "tone": "green",
+            "icon": "battery-full"
+          },
+          {
+            "text": "電池85%以上",
+            "cue": "電池の数字。85%",
+            "badge": "2割",
+            "icon": "battery-low"
+          }
+        ],
+        "images": [
+          {
+            "src": "longform/2027-01-07-iphone12-2027/img/13-back.jpg",
+            "credit": "iPhone 13 for Tora — Tatsuo Yamashita / CC BY 2.0 / Wikimedia Commons",
+            "cue": "横の消音スイッチも"
+          },
+          {
+            "src": "longform/2027-01-07-iphone12-2027/img/13-front.jpg",
+            "credit": "iPhone 13 — メイド理世 / CC BY-SA 4.0 / Wikimedia Commons",
+            "cue": "動画を見られる時間"
+          },
+          {
+            "src": "longform/2027-01-07-iphone12-2027/img/13-back.jpg",
+            "credit": "iPhone 13 for Tora — Tatsuo Yamashita / CC BY 2.0 / Wikimedia Commons",
+            "cue": "電池の数字。85%"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "値段より先に 電池の数字",
+            "accent": "電池の数字",
+            "cue": "残りの8台は",
+            "color": "red",
+            "dur": 4.0
+          },
+          {
+            "text": "大手18店の 在庫から調査",
+            "accent": "大手18店",
+            "cue": "このチャンネルは",
+            "color": "cyan",
+            "dur": 5.0
+          },
+          {
+            "text": "店ごとの電池の数字 概要欄のサイト",
+            "accent": "概要欄のサイト",
+            "cue": "店ごとの電池の数字",
+            "color": "gold",
+            "dur": 4.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "16に替えると変わるもの。15 Proとどっち？",
+      "hud": "16と15 Pro",
+      "scene": {
+        "type": "table",
+        "heading": "12から替えて 変わるもの",
+        "columns": [
+          "",
+          "12",
+          "16",
+          "15 Pro"
+        ],
+        "large": true,
+        "center": true,
+        "focus": true,
+        "rows": [
+          {
+            "cells": [
+              "USB-C",
+              "×",
+              "◯",
+              "◯"
+            ],
+            "icon": "usb",
+            "cue": "まず、充電がUSB-C"
+          },
+          {
+            "cells": [
+              "マクロ撮影",
+              "×",
+              "◯",
+              "◯"
+            ],
+            "icon": "flower-2",
+            "cue": "写真は、花や料理"
+          },
+          {
+            "cells": [
+              "AppleのAI",
+              "×",
+              "◯",
+              "◯"
+            ],
+            "icon": "sparkles",
+            "cue": "長いメールを"
+          },
+          {
+            "cells": [
+              "なめらか画面",
+              "×",
+              "×",
+              "◯"
+            ],
+            "good": [
+              3
+            ],
+            "icon": "zap",
+            "cue": "画面のなめらかさは"
+          },
+          {
+            "cells": [
+              "3倍ズーム",
+              "×",
+              "×",
+              "◯"
+            ],
+            "good": [
+              3
+            ],
+            "icon": "telescope",
+            "cue": "なめらかな画面と3倍"
+          },
+          {
+            "cells": [
+              "新しいiOS",
+              "2028年",
+              "2032年",
+              "2031年"
+            ],
+            "good": [
+              2
+            ],
+            "icon": "calendar-check",
+            "cue": "ただ、使える見込みは"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "中古の値段 16 ≒ 15 Pro",
+            "accent": "≒",
+            "cue": "中古だと、16と",
+            "color": "cyan",
+            "dur": 4.5
+          },
+          {
+            "text": "電池85%以上 16は9割・15 Proは5割",
+            "accent": "16は9割",
+            "cue": "ただ、使える見込みは",
+            "color": "gold",
+            "dur": 6.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "替える前に、今日やること3つ",
+      "hud": "今日やること",
+      "scene": {
+        "type": "checklist",
+        "heading": "今日やること",
+        "items": [
+          {
+            "text": "容量の中身を見る",
+            "sub": "設定 → 一般 → iPhoneストレージ",
+            "icon": "hard-drive",
+            "cue": "1つ目は、何で",
+            "checkCue": "2つ目は、電池"
+          },
+          {
+            "text": "電池の数字を見る",
+            "sub": "設定 → バッテリー",
+            "icon": "battery-low",
+            "cue": "2つ目は、電池",
+            "checkCue": "正解。3つ目は"
+          },
+          {
+            "text": "買取額を見る",
+            "sub": "概要欄のサイト",
+            "icon": "hand-coins",
+            "cue": "正解。3つ目は",
+            "checkCue": "ケースを外すのは"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "本体割れ 16,800円 → 4,500円",
+            "accent": "4,500円",
+            "cue": "約1.7万円だったのが",
+            "color": "red",
+            "dur": 5.0
+          },
+          {
+            "text": "買取と下取りの動画 右上のiマーク",
+            "accent": "右上のiマーク",
+            "cue": "お店で差も出るよ",
+            "color": "gold",
+            "dur": 5.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "まとめ：ぼくはこれにするのだ",
+      "hud": "まとめ",
+      "scene": {
+        "type": "flow",
+        "heading": "iPhone 12、2027年も使う？",
+        "q": "困っているのは？",
+        "keepAll": true,
+        "branches": [
+          {
+            "label": "電池だけ",
+            "answer": "電池交換"
+          },
+          {
+            "label": "写真でいっぱい",
+            "answer": "写真を外へ",
+            "sub": "月180円",
+            "pick": true
+          },
+          {
+            "label": "アプリでいっぱい",
+            "answer": "買い替え",
+            "sub": "長く使うなら16"
+          }
+        ],
+        "stamp": {
+          "text": "これに／決定",
+          "cue": "ぼくは、これに決定なのだ",
+          "x": 0.59,
+          "y": 0.715,
+          "size": 130
+        },
+        "callouts": [
+          {
+            "text": "16は 6月の発表のあとで",
+            "accent": "6月の発表",
+            "cue": "6月の発表を見て",
+            "color": "cyan",
+            "dur": 4.0
+          },
+          {
+            "text": "長く使う → 16・使い心地そのまま → 13",
+            "accent": "16",
+            "cue": "長く使うなら16",
+            "color": "gold",
+            "dur": 4.5
+          },
+          {
+            "text": "64GB？128GB？ コメントで",
+            "accent": "コメントで",
+            "cue": "みんなの12は",
+            "color": "gold",
+            "dur": 6.0
+          }
+        ]
+      }
+    },
+    {
+      "title": "次におすすめの動画",
+      "scene": {
+        "type": "endScreen",
+        "heading": "次はこちらの動画がおすすめ",
+        "videos": [
+          {
+            "id": "BATTERY0103",
+            "title": "電池何%で替える？"
+          },
+          {
+            "id": "H3PNQ5AEWAY",
+            "title": "2027年、中古iPhoneは待つと下がる？"
+          }
+        ]
+      }
+    }
+  ]
+}
