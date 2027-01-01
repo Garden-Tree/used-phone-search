@@ -10,6 +10,10 @@ $X longform/timeline.ts "$D" > /dev/null
 $X longform/video.tsx "$D" > "$D/video.log" 2>&1 || { tail -20 "$D/video.log"; exit 1; }
 ffmpeg -v error -y -i "$D/video.mp4" -c:v copy -af "alimiter=limit=0.84:level=false:attack=2:release=60,aresample=48000" -c:a aac -b:a 256k -movflags +faststart "$D/video-lim.mp4"
 mv -f "$D/video-lim.mp4" "$D/video.mp4"
+# 検査・ちらつき・確認用 720p は同じ video.mp4 を読むだけなので同時に進める（1/1〜）
+ffmpeg -v error -y -i "$D/video.mp4" -vf scale=1280:-2 -c:v libx264 -crf 30 -preset veryfast -c:a aac -b:a 96k "$D/review-720p.mp4" & P720=$!
+python longform/flicker-check.py "$D/video.mp4" > "$D/flicker.log" 2>&1 & PF=$!
 $X longform/video.tsx "$D" check 2>&1 | grep -v 見本 | tee "$D/check.log"
-python longform/flicker-check.py "$D/video.mp4" || echo "ちらつきあり。直して書き出し直す"
-ffmpeg -v error -y -i "$D/video.mp4" -vf scale=1280:-2 -c:v libx264 -crf 30 -preset veryfast -c:a aac -b:a 96k "$D/review-720p.mp4"
+wait $PF || echo "ちらつきあり。直して書き出し直す" >> "$D/flicker.log"
+cat "$D/flicker.log"
+wait $P720
