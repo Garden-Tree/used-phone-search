@@ -100,6 +100,8 @@ export const VIDEOS = {
   iphone16eReview: { id: "2NEIomXBDeI", title: "iPhone 16eを1年半使って売った本音｜非正規修理で査定5.4万円ダウン？電池93%の実測と今中古で買う答え【2027年1月】", minutes: 10, asOf: "2026-12-28", heading: "16e を1年半使って売った記録を動画で見る" },
   // 12/31 18:00 公開（下取り4社と買取6社の比較。/iphone/kaitori に）
   tradeInVsBuyback: { id: "iTxhBA56Joo", title: "iPhoneの下取り、最大6.3万円差！キャリア・Apple・買取6社を全部比べた｜SE3・13〜16【2027年1月】", minutes: 9, asOf: "2026-12-31", heading: "下取りと買取のどっちが高いかを動画で見る" },
+  // 1/1 18:00 公開（SE2 を2027年も使うか。/iphone/iphone-se-2nd-gen に）
+  se2In2027: { id: "fVGbmOALHII", title: "iPhone SE2、2027年も使う？電池交換1.2万円が高くつく人・得する人【2027年1月】", minutes: 10, asOf: "2026-12-31", heading: "SE 2 を2027年も使うかを動画で見る" },
 } satisfies Record<string, Video>;
 
 /**
@@ -122,7 +124,7 @@ export function videoForModel(model: string): Video | null {
   if (model === "iPhone 8" || model === "iPhone 8 Plus" || model === "iPhone X") return VIDEOS.bankApp;
   if (model === "iPhone 17 Pro Max") return VIDEOS.buy2027;
   if (model === "iPhone SE (第3世代)") return VIDEOS.seSwitch;
-  if (model === "iPhone SE (第2世代)") return VIDEOS.se2Keep;
+  if (model === "iPhone SE (第2世代)") return VIDEOS.se2In2027;
   if (model === "iPhone XR" || model === "iPhone XS") return VIDEOS.xrxsKeep;
   if (model === "iPhone 12 Pro" || model === "iPhone 13 Pro") return VIDEOS.pro1213Keep;
   if (model === "iPhone 12 mini" || model === "iPhone 13 mini") return VIDEOS.miniKeep;
