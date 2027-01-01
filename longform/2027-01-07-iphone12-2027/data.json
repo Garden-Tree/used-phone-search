@@ -394,7 +394,7 @@
       "hud": "写真の人",
       "scene": {
         "type": "photo",
-        "heading": "写真でいっぱいなら iCloudに預ける",
+        "heading": "写真でいっぱいなら 外に預ける",
         "src": "longform/2027-01-07-iphone12-2027/img/photos.jpg",
         "credit": "イラスト：自作（イメージ）",
         "points": [
@@ -423,6 +423,13 @@
             "cue": "待って！それをやると",
             "mark": "×",
             "icon": "trash-2"
+          },
+          {
+            "text": "Amazonフォト",
+            "cue": "Amazonプライムの会員",
+            "badge": "プライム会員",
+            "tone": "green",
+            "icon": "images"
           }
         ],
         "images": [
@@ -435,6 +442,11 @@
             "src": "longform/2027-01-07-iphone12-2027/img/12-back.jpg",
             "credit": "iPhone 12 Green — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
             "cue": "64GBの12なら"
+          },
+          {
+            "src": "longform/2027-01-07-iphone12-2027/img/amazon.jpg",
+            "credit": "イラスト：自作（イメージ）",
+            "cue": "Amazonプライムの会員"
           }
         ],
         "callouts": [
@@ -467,8 +479,22 @@
             "dur": 5.0
           },
           {
-            "text": "買い替えの前に 月180円",
-            "accent": "月180円",
+            "text": "追加のお金 なし",
+            "accent": "なし",
+            "cue": "かからないよ",
+            "color": "gold",
+            "dur": 4.0
+          },
+          {
+            "text": "動画は 5GBまで",
+            "accent": "5GBまで",
+            "cue": "動画は5GBまで",
+            "color": "red",
+            "dur": 5.0
+          },
+          {
+            "text": "買い替えの前に 写真のお引っ越し",
+            "accent": "写真のお引っ越し",
             "cue": "買い替えの前に、まず",
             "color": "gold",
             "dur": 4.0
@@ -537,8 +563,8 @@
       }
     },
     {
-      "title": "替え先は13と16。15がいない理由",
-      "hud": "替え先の2台",
+      "title": "替え先は4台。14と15がいない理由",
+      "hud": "替え先の4台",
       "scene": {
         "type": "bars",
         "heading": "12を売って 足すお金",
@@ -554,14 +580,35 @@
             "cue": "すると足すお金は"
           },
           {
+            "label": "15 Pro",
+            "sub": "中古 128GB",
+            "median": 91380,
+            "say": "15 Proと",
+            "cue": "すると足すお金は"
+          },
+          {
             "label": "16",
             "sub": "中古 128GB",
             "median": 93180,
-            "say": "約9.3万円",
+            "say": "16は、9万円",
             "cue": "すると足すお金は"
+          },
+          {
+            "label": "17e",
+            "sub": "新品 256GB",
+            "median": 108000,
+            "say": "約11万円",
+            "cue": "約11万円。16との"
           }
         ],
         "callouts": [
+          {
+            "text": "中古3台と 新品の17e",
+            "accent": "新品の17e",
+            "cue": "候補は4台",
+            "color": "gold",
+            "dur": 4.5
+          },
           {
             "text": "14 チップは13とほぼ同じ",
             "accent": "13とほぼ同じ",
@@ -577,14 +624,28 @@
             "dur": 5.0
           },
           {
+            "text": "13 安さ・15 Pro 画面とズーム",
+            "accent": "15 Pro",
+            "cue": "13は、安さ",
+            "color": "cyan",
+            "dur": 4.5
+          },
+          {
+            "text": "16 中古で長く・17e 新品で256GB",
+            "accent": "17e",
+            "cue": "16は、中古で長く",
+            "color": "cyan",
+            "dur": 5.0
+          },
+          {
             "text": "12を売ると 16,800円",
             "accent": "16,800円",
             "cue": "先輩の12は、傷が",
             "color": "gold",
-            "dur": 5.0
+            "dur": 4.5
           },
           {
-            "text": "電池85%以上でそろえた値段",
+            "text": "中古は 電池85%以上でそろえた値段",
             "accent": "電池85%以上",
             "cue": "すると足すお金は",
             "color": "cyan",
@@ -604,56 +665,62 @@
       "title": "種明かし：13に替えても、延びるのは1年",
       "hud": "種明かし",
       "scene": {
-        "type": "until",
-        "heading": "新しいiOSはいつまで？ 過去実績からの見込み",
-        "start": 2020,
-        "end": 2033,
-        "today": 2027.02,
+        "type": "bars",
+        "heading": "12より長く使える年数 過去実績からの見込み",
+        "unit": "年",
+        "preview": true,
+        "focus": true,
         "rows": [
           {
-            "label": "12",
-            "from": 2020.8,
-            "to": 2028.7,
-            "text": "2028年秋",
-            "cue": "今の12が、2028年"
-          },
-          {
             "label": "13",
-            "from": 2021.7,
-            "to": 2029.7,
-            "text": "2029年秋",
+            "sub": "2029年秋まで",
+            "median": 1,
+            "say": "2029年の秋ごろ",
             "cue": "2029年の秋ごろ"
           },
           {
+            "label": "15 Pro",
+            "sub": "2031年秋まで",
+            "median": 3,
+            "say": "15 Proなら3年",
+            "cue": "15 Proなら3年"
+          },
+          {
             "label": "16",
-            "from": 2024.7,
-            "to": 2032.7,
-            "text": "2032年秋",
-            "cue": "16なら、2032年",
-            "pick": true
+            "sub": "2032年秋まで",
+            "median": 4,
+            "say": "16なら4年",
+            "cue": "15 Proなら3年"
+          },
+          {
+            "label": "17e",
+            "sub": "2033年秋まで",
+            "median": 5,
+            "say": "17eは、5年",
+            "cue": "15 Proなら3年"
           }
         ],
         "callouts": [
           {
-            "text": "13に替えても ＋1年",
-            "accent": "＋1年",
-            "cue": "1年しか延びない",
-            "color": "red",
-            "dur": 5.0
+            "text": "今の12 2028年秋まで",
+            "accent": "2028年秋",
+            "cue": "今の12が、2028年",
+            "color": "cyan",
+            "dur": 4.5
           },
           {
-            "text": "16なら ＋4年",
-            "accent": "＋4年",
-            "cue": "高いほうが、ずっと",
-            "color": "gold",
+            "text": "39,180円で 1年だけ",
+            "accent": "1年だけ",
+            "cue": "約3.9万円払って",
+            "color": "red",
             "dur": 4.0
           },
           {
-            "text": "1年延ばすお金 13は 39,180円・16は 23,295円",
-            "accent": "23,295円",
+            "text": "1年延ばすお金 13は 39,180円・16は 23,295円・17eは 21,600円",
+            "accent": "1年延ばすお金",
             "cue": "1年延ばすのに",
             "color": "gold",
-            "dur": 6.0
+            "dur": 7.0
           },
           {
             "text": "まだ登録していない人 9割以上",
@@ -746,16 +813,17 @@
       }
     },
     {
-      "title": "16に替えると変わるもの。15 Proとどっち？",
-      "hud": "16と15 Pro",
+      "title": "15 Pro・16・17e、どれを選ぶ？",
+      "hud": "3台の違い",
       "scene": {
         "type": "table",
         "heading": "12から替えて 変わるもの",
         "columns": [
           "",
           "12",
+          "15 Pro",
           "16",
-          "15 Pro"
+          "17e"
         ],
         "large": true,
         "center": true,
@@ -763,88 +831,171 @@
         "rows": [
           {
             "cells": [
-              "USB-C",
+              "USB-C・AI",
               "×",
+              "◯",
               "◯",
               "◯"
             ],
             "icon": "usb",
-            "cue": "まず、充電がUSB-C"
+            "cue": "3台とも、充電が"
           },
           {
             "cells": [
               "マクロ撮影",
               "×",
               "◯",
-              "◯"
+              "◯",
+              "×"
             ],
             "icon": "flower-2",
-            "cue": "写真は、花や料理"
+            "cue": "15 Proと16なら、花"
           },
           {
             "cells": [
-              "AppleのAI",
-              "×",
+              "超広角",
               "◯",
-              "◯"
+              "◯",
+              "◯",
+              "×"
             ],
-            "icon": "sparkles",
-            "cue": "長いメールを"
+            "icon": "image-upscale",
+            "cue": "うん。12にある"
           },
           {
             "cells": [
               "なめらか画面",
               "×",
+              "◯",
               "×",
-              "◯"
+              "×"
             ],
             "good": [
-              3
+              2
             ],
             "icon": "zap",
-            "cue": "画面のなめらかさは"
+            "cue": "画面がなめらかなのは"
           },
           {
             "cells": [
-              "3倍ズーム",
-              "×",
-              "×",
-              "◯"
+              "最小容量",
+              "64GB",
+              "128GB",
+              "128GB",
+              "256GB"
             ],
             "good": [
-              3
+              4
             ],
-            "icon": "telescope",
-            "cue": "なめらかな画面と3倍"
+            "icon": "hard-drive",
+            "cue": "容量だね"
           },
           {
             "cells": [
               "新しいiOS",
               "2028年",
+              "2031年",
               "2032年",
-              "2031年"
+              "2033年"
             ],
             "good": [
-              2
+              4
             ],
             "icon": "calendar-check",
-            "cue": "ただ、使える見込みは"
+            "cue": "使える見込みも"
           }
         ],
         "callouts": [
           {
-            "text": "中古の値段 16 ≒ 15 Pro",
-            "accent": "≒",
-            "cue": "中古だと、16と",
-            "color": "cyan",
+            "text": "15 Pro 3倍ズームも",
+            "accent": "3倍ズーム",
+            "cue": "画面がなめらかなのは",
+            "color": "gold",
             "dur": 4.5
           },
           {
-            "text": "電池85%以上 16は9割・15 Proは5割",
-            "accent": "16は9割",
-            "cue": "ただ、使える見込みは",
+            "text": "17e SIMカードなし → eSIM",
+            "accent": "eSIM",
+            "cue": "ただ、SIMカードは",
+            "color": "red",
+            "dur": 5.0
+          },
+          {
+            "text": "16 電池85%以上が 約9割",
+            "accent": "約9割",
+            "cue": "集合写真も撮れて",
             "color": "gold",
-            "dur": 6.0
+            "dur": 5.5
+          }
+        ]
+      }
+    },
+    {
+      "title": "急がない人は、3月と6月を待つ",
+      "hud": "3月と6月",
+      "scene": {
+        "type": "table",
+        "heading": "待つと 分かること",
+        "columns": [
+          "いつ",
+          "何がある？"
+        ],
+        "large": true,
+        "focus": true,
+        "rows": [
+          {
+            "cells": [
+              "3月ごろ",
+              "18・18e 報道"
+            ],
+            "icon": "smartphone",
+            "cue": "新しい18と18eが"
+          },
+          {
+            "cells": [
+              "6月",
+              "次のiOSの対象"
+            ],
+            "icon": "calendar-clock",
+            "cue": "次のiOSの対象が"
+          },
+          {
+            "cells": [
+              "今困っている",
+              "待たなくてOK"
+            ],
+            "icon": "circle-check",
+            "cue": "今困っている人は"
+          }
+        ],
+        "callouts": [
+          {
+            "text": "急がない人 → 3月まで待つのもあり",
+            "accent": "3月まで",
+            "cue": "急いでいないなら",
+            "color": "gold",
+            "dur": 4.0
+          },
+          {
+            "text": "18・18e Appleは未発表",
+            "accent": "未発表",
+            "cue": "Appleは、まだ何も",
+            "color": "red",
+            "dur": 5.0
+          },
+          {
+            "text": "17eを考える人 → 18eと見比べる",
+            "accent": "18eと見比べる",
+            "cue": "新品の17eを考えて",
+            "color": "gold",
+            "dur": 5.0
+          },
+          {
+            "text": "中古が下がるかは 分からない",
+            "accent": "分からない",
+            "cue": "それは、出てみないと",
+            "color": "cyan",
+            "dur": 4.0
           }
         ]
       }
@@ -918,7 +1069,7 @@
           {
             "label": "アプリでいっぱい",
             "answer": "買い替え",
-            "sub": "長く使うなら16"
+            "sub": "13・16・17e"
           }
         ],
         "stamp": {
@@ -930,16 +1081,16 @@
         },
         "callouts": [
           {
-            "text": "16は 6月の発表のあとで",
-            "accent": "6月の発表",
-            "cue": "6月の発表を見て",
+            "text": "次の1台は 3月と6月のあとで",
+            "accent": "3月と6月",
+            "cue": "次の1台は",
             "color": "cyan",
-            "dur": 4.0
+            "dur": 4.5
           },
           {
-            "text": "長く使う → 16・使い心地そのまま → 13",
+            "text": "安く → 13・中古で長く → 16・新品 → 17e",
             "accent": "16",
-            "cue": "長く使うなら16",
+            "cue": "安くなら13",
             "color": "gold",
             "dur": 4.5
           },

@@ -39,7 +39,12 @@ def icloud():
     d.rounded_rectangle((290,710,610,1060),44,fill='#1F2937');d.rounded_rectangle((312,732,588,1038),28,fill='#FFF')
     d.text((450,850),'軽い',font=f(72),fill='#111',anchor='mm');d.text((450,940),'写真',font=f(72),fill='#111',anchor='mm')
     im.save(f'{D}/icloud.jpg',quality=93)
+def amazon():
+    im,d=base('#EEF7F1');c='#0F766E'
+    d.rounded_rectangle((90,130,810,530),48,fill=c);d.text((450,255),'写真',font=f(84),fill='#FFF',anchor='mm');d.text((450,395),'制限なし',font=f(120),fill='#FFF',anchor='mm')
+    d.rounded_rectangle((90,590,810,970),48,fill='#FFF',outline='#1F2937',width=8);d.text((450,705),'動画',font=f(84),fill='#111',anchor='mm');d.text((450,845),'5GBまで',font=f(120),fill='#C81E1E',anchor='mm')
+    im.save(f'{D}/amazon.jpg',quality=93)
 P,A,S='#FFCC00','#FF3B30','#8E8E93'
-full();icloud()
+full();icloud();amazon()
 storage('photos.jpg',[(P,.56),(A,.24),(S,.16)],[(P,'写真','36GB'),(A,'アプリ','16GB'),(S,'その他','10GB')])
 storage('apps.jpg',[(A,.60),(P,.20),(S,.16)],[(A,'アプリ','39GB'),(P,'写真','13GB'),(S,'その他','10GB')])

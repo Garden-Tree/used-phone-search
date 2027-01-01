@@ -457,7 +457,25 @@ const toneColor = (tone?: "red" | "green" | "blue") => (tone === "green" ? SITE.
 /** 写真の横の「図の行」（12/31〜）: 丸番号／アイコン・単語・印やバッジ。文字の大きさは行でそろえる */
 function IconRows({ s, t, reveal, w, h }: { s: PhotoScene; t: number; reveal: Record<string, number>; w: number; h: number }) {
   const ps = s.points ?? [];
-  const rowH = Math.min(cap(200), Math.floor(h / ps.length));
+  // 続けて並んだ緑の札は、1行に入るだけ横に詰める（1/1・ユーザー「まだ横に入れられる」）。札は元の行（item:i）の台詞で1つずつ出る
+  const CHIP = cap(46), CHIP_GAP = 18, CHIP_PAD = 26;
+  const chipW = (c: string) => Math.ceil(textEm(c) * CHIP) + CHIP_PAD * 2;
+  const packed = new Map<number, { c: string; i: number }[]>();
+  const skip = new Set<number>();
+  ps.forEach((p, i) => {
+    if (!p.chips || !ps[i + 1]?.chips || (i && ps[i - 1].chips)) return;
+    let end = i;
+    while (ps[end]?.chips) end++;
+    const lines: { c: string; i: number }[][] = [[]];
+    let used = 0;
+    for (let j = i; j < end; j++) for (const c of ps[j].chips!) {
+      if (used && used + CHIP_GAP + chipW(c) > w) { lines.push([]); used = 0; }
+      used += (used ? CHIP_GAP : 0) + chipW(c);
+      lines[lines.length - 1].push({ c, i: j });
+    }
+    for (let j = i; j < end; j++) { if (j - i < lines.length) packed.set(j, lines[j - i]); else skip.add(j); }
+  });
+  const rowH = Math.min(cap(200), Math.floor(h / (ps.length - skip.size)));
   const dot = Math.min(cap(82), Math.floor(rowH * 0.6));
   const mk = Math.min(cap(76), Math.floor(rowH * 0.5));
   const badgeFs = Math.min(cap(50), Math.floor(rowH * 0.42));
@@ -468,6 +486,17 @@ function IconRows({ s, t, reveal, w, h }: { s: PhotoScene; t: number; reveal: Re
   return (
     <div style={{ ...col, width: w }}>
       {ps.map((p, i) => {
+        if (skip.has(i)) return null;
+        const line = packed.get(i);
+        if (line) return (
+          <div key={i} style={{ ...row, width: w, height: rowH, gap: CHIP_GAP }}>
+            {line.map((x, j) => (
+              <div key={j} style={{ ...row, height: Math.round(CHIP * 1.9), padding: `0 ${CHIP_PAD}px`, borderRadius: 999, background: SITE.safe, color: C.white, fontSize: CHIP, fontWeight: 900, lineHeight: 1, whiteSpace: "nowrap", opacity: shown(reveal, `item:${x.i}`, t), ...bump(s, `item:${x.i}`) }}>
+                <div style={{ display: "flex", marginTop: -Math.round(CHIP * 0.08) }}>{x.c}</div>
+              </div>
+            ))}
+          </div>
+        );
         const k = (s as { pulse?: Record<string, number> }).pulse?.[`item:${i}`];
         const pop = k === undefined ? 1 : 1 + 0.35 * (1 - Math.min(1, k / 8));
         const chipFs = p.chips ? Math.min(cap(46), Math.floor((w - p.chips.length * 104) / Math.max(1, p.chips.reduce((a, c) => a + textEm(c), 0)))) : 0;
