@@ -6,7 +6,7 @@
  *   - 白パネル・角丸カードなし。実写スマホ写真を全画面に敷き、snap / whip / linear で毎カット動かす
  *   - 黒帯タイトル（y=272..524, 1行目白・2行目黄）＋右下 rem（1/15…ラスト）＋下辺6px進捗バー（rank 指定時は rem を出さず、機種名の前に順位）
  *   - 機種名・相場・残り年数＋巨大判定（bigFx: slam / pop / shake / slam-shake）を写真の上に直接配置
- *   - ずんだもんは右下の端に口パク＋ホップ＋終盤 face ズームアップ
+ *   - ずんだもんは右寄りの下（右のボタン 190px を空ける）に口パク＋ホップ＋終盤 face ズームアップ
  */
 import { spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
@@ -473,7 +473,7 @@ async function main() {
     const c = await chara(it.expr, v, ct, chH);
     const enter = Math.max(0, 1 - u / 0.10) ** 2;
     const hop = u < it.dur ? -Math.abs(Math.sin(u * 16)) * 14 : 0;
-    const cx = Math.max(0, W - c.w); // 右端
+    const cx = Math.max(0, W - 190 - c.w); // 右寄り。右 190px はアプリのボタンが重なるので空ける
     const charaTop = Math.min(H - 1, Math.max(HEAD_Y + HEAD_H, Math.round(ct + enter * 130 + hop)));
     const charaMetaH = Math.max(1, H - charaTop);
     const charaImg =
