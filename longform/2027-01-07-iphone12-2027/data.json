@@ -79,7 +79,7 @@
             "cue": "「容量がいっぱい」って"
           },
           {
-            "src": "longform/2027-01-07-iphone12-2027/img/12-back.jpg",
+            "src": "longform/2027-01-07-iphone12-2027/img/12-back-body.jpg",
             "credit": "iPhone 12 Green — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
             "cue": "全部、大事な写真"
           }
@@ -188,7 +188,7 @@
       "scene": {
         "type": "photo",
         "heading": "iPhone 12が もう持っているもの",
-        "src": "longform/2027-01-07-iphone12-2027/img/12-back.jpg",
+        "src": "longform/2027-01-07-iphone12-2027/img/12-back-body.jpg",
         "credit": "iPhone 12 Green — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
         "points": [
           {
@@ -228,7 +228,7 @@
             "cue": "広い写真も撮れる"
           },
           {
-            "src": "longform/2027-01-07-iphone12-2027/img/12-back.jpg",
+            "src": "longform/2027-01-07-iphone12-2027/img/12-back-body.jpg",
             "credit": "iPhone 12 Green — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
             "cue": "背中に磁石で"
           }
@@ -278,20 +278,6 @@
           }
         ],
         "callouts": [
-          {
-            "text": "販売終了から 最低5年は修理",
-            "accent": "最低5年",
-            "cue": "お店に出すのをやめて",
-            "color": "cyan",
-            "dur": 4.5
-          },
-          {
-            "text": "2023年9月＋5年＝2028年9月",
-            "accent": "2028年9月",
-            "cue": "12がお店から消えたのは",
-            "color": "gold",
-            "dur": 4.5
-          },
           {
             "text": "XR 1年早く対象外",
             "accent": "1年早く",
@@ -345,7 +331,7 @@
         ],
         "images": [
           {
-            "src": "longform/2027-01-07-iphone12-2027/img/12-back.jpg",
+            "src": "longform/2027-01-07-iphone12-2027/img/12-back-body.jpg",
             "credit": "iPhone 12 Green — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
             "cue": "1日もつなら"
           }
@@ -439,7 +425,7 @@
             "cue": "それなら、写真をiCloud"
           },
           {
-            "src": "longform/2027-01-07-iphone12-2027/img/12-back.jpg",
+            "src": "longform/2027-01-07-iphone12-2027/img/12-back-body.jpg",
             "credit": "iPhone 12 Green — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
             "cue": "64GBの12なら"
           },
@@ -525,7 +511,7 @@
           },
           {
             "text": "13以上",
-            "cue": "そう。13から上は",
+            "cue": "それなら、13から上",
             "mark": "◯",
             "badge": "128GB〜",
             "tone": "green",
@@ -541,7 +527,7 @@
           {
             "src": "longform/2027-01-07-iphone12-2027/img/13-back.jpg",
             "credit": "iPhone 13 for Tora — Tatsuo Yamashita / CC BY 2.0 / Wikimedia Commons",
-            "cue": "そう。13から上は"
+            "cue": "それなら、13から上"
           }
         ],
         "callouts": [
@@ -621,20 +607,6 @@
             "accent": "16",
             "cue": "15は、あと約2万円",
             "color": "gold",
-            "dur": 5.0
-          },
-          {
-            "text": "13 安さ・15 Pro 画面とズーム",
-            "accent": "15 Pro",
-            "cue": "13は、安さ",
-            "color": "cyan",
-            "dur": 4.5
-          },
-          {
-            "text": "16 中古で長く・17e 新品で256GB",
-            "accent": "17e",
-            "cue": "16は、中古で長く",
-            "color": "cyan",
             "dur": 5.0
           },
           {
@@ -757,13 +729,6 @@
             "icon": "hard-drive"
           },
           {
-            "text": "動画再生",
-            "cue": "動画を見られる時間",
-            "badge": "17→19時間",
-            "tone": "green",
-            "icon": "battery-full"
-          },
-          {
             "text": "電池85%以上",
             "cue": "電池の数字。85%",
             "badge": "2割",
@@ -775,11 +740,6 @@
             "src": "longform/2027-01-07-iphone12-2027/img/13-back.jpg",
             "credit": "iPhone 13 for Tora — Tatsuo Yamashita / CC BY 2.0 / Wikimedia Commons",
             "cue": "横の消音スイッチも"
-          },
-          {
-            "src": "longform/2027-01-07-iphone12-2027/img/13-front.jpg",
-            "credit": "iPhone 13 — メイド理世 / CC BY-SA 4.0 / Wikimedia Commons",
-            "cue": "動画を見られる時間"
           },
           {
             "src": "longform/2027-01-07-iphone12-2027/img/13-back.jpg",
@@ -889,20 +849,6 @@
             ],
             "icon": "hard-drive",
             "cue": "容量だね"
-          },
-          {
-            "cells": [
-              "新しいiOS",
-              "2028年",
-              "2031年",
-              "2032年",
-              "2033年"
-            ],
-            "good": [
-              4
-            ],
-            "icon": "calendar-check",
-            "cue": "使える見込みも"
           }
         ],
         "callouts": [
@@ -989,13 +935,6 @@
             "cue": "新品の17eを考えて",
             "color": "gold",
             "dur": 5.0
-          },
-          {
-            "text": "中古が下がるかは 分からない",
-            "accent": "分からない",
-            "cue": "それは、出てみないと",
-            "color": "cyan",
-            "dur": 4.0
           }
         ]
       }

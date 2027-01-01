@@ -1592,7 +1592,7 @@ function Overlays({ ch, t }: { ch: TimelineChapter; t: number }) {
           <div style={{ display: "flex", position: "absolute", left: 0, ...(isTop ? { top: 14, paddingLeft: 28, justifyContent: "flex-start" } : { bottom: 8, justifyContent: "center" }), width: CARD.w }}>
             <div style={{ display: "flex", alignItems: "center", padding: "10px 30px", borderRadius: 999, background: "rgba(15,23,42,0.93)", border: `4px solid ${coBorder}`, boxShadow: "0 10px 28px rgba(15,23,42,0.38)", fontSize: Math.min(CALLOUT_FONT, Math.floor((CARD.w - 140) / textEm(co.text))), fontWeight: 900, lineHeight: 1.1, whiteSpace: "nowrap", opacity: (1 - coOut) * (coK === undefined ? 1 : Math.min(1, (coK + 1) / 5)), transform: `translateY(${Math.round((isTop ? -30 : 30) * coOut)}px) scale(${coScale})` }}>
               {parts.map((pt, k) => (
-                <div key={k} style={{ display: "flex", color: pt.hi ? coAccent : "#FFFFFF" }}>{pt.s}</div>
+                <div key={k} style={{ display: "flex", whiteSpace: "pre", color: pt.hi ? coAccent : "#FFFFFF" }}>{pt.s}</div>
               ))}
             </div>
           </div>
