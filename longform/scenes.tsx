@@ -877,6 +877,8 @@ function Pairs({ s, t, reveal }: { s: PairsScene; t: number; reveal: Record<stri
 const MARK_CELL = /^([○◯×△]) (.+)$/;
 /** セルの幅（em）。印は 1.45em、1列目の絵は 1.5em に数える */
 const cellEm = (r: TableScene["rows"][number], j: number) => { const v = r.cells[j] ?? ""; const m = v.match(MARK_CELL); return (m ? 1.6 + textEm(m[2]) : textEm(v)) + (j === 0 && r.icon ? 1.8 : 0) + (r.good?.includes(j) ? 0.75 : 0); };
+/** 数字だけのセル（31台・約1.2万円・75%）。列の中身が全部これなら、見出しごと右揃えにする（1/1 ユーザー「数字がメインの表は右揃い」） */
+const NUM_CELL = /^(約|\+|-|−)?[\d,.]+(万|千)?(円|台|%|時間|か月|年|倍|回|点|GB|g|mm|本|件)?$/;
 function Table({ s, t, reveal }: { s: TableScene; t: number; reveal: Record<string, number> }) {
   // 列の幅は中身のいちばん長い文字に合わせて配る
   const ems = s.columns.map((c, j) => Math.max(textEm(c), ...s.rows.map((r) => cellEm(r, j)), 3));
@@ -887,7 +889,8 @@ function Table({ s, t, reveal }: { s: TableScene; t: number; reveal: Record<stri
   const PADX = roomy ? 56 : s.center ? 16 : s.large ? 36 : 24;
   // 見出しの行を低くした分を中身の行と文字に回す（12/31 ユーザー「もうちょっと大きく」）
   const headK = roomy || s.center ? 0.7 : 1;
-  const mid = (j: number) => (s.center && j > 0 ? { justifyContent: "center", paddingLeft: 0 } as const : {});
+  const numCol = s.columns.map((_, j) => j > 0 && s.rows.every((r) => NUM_CELL.test((r.cells[j] ?? "").trim())));
+  const mid = (j: number) => (numCol[j] ? { justifyContent: "flex-end", paddingLeft: 0, paddingRight: PADX * (j === s.columns.length - 1 ? 2 : 1) } as const : s.center && j > 0 ? { justifyContent: "center", paddingLeft: 0 } as const : {});
   // 左の余白は列ごとに同じだけ取り、残りを文字の長さで分ける（幅だけを比で分けると、短い列ほど余白に食われて字が小さくなる）
   const textW = INNER_W - PADX * 2 * s.columns.length;
   const widths = ems.map((e) => PADX * 2 + Math.floor((textW * e) / sum));
