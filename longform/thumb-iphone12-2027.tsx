@@ -1,8 +1,8 @@
 /**
  * 横動画 2027-01-07-iphone12-2027 のサムネ3案（1/2・P1〜P3）。書体と配色は thumb-brand.ts（1/12 判定のプール）。
- *   P1（1案目・C2 山吹）: 12 2027年も使う？＋札「64GBが限界」・ずんだもん
- *   P2（2案目・C1 オフ白方眼）: 12の人 13に替える？ 延びるのは1年
- *   P3（3案目・C4 深藍×橙）: 12の電池交換 1.6万円 64GBは増えない
+ *   P1（1案目・C2 山吹）: iPhone 12 まだ使う？＋札「64GBが限界」・ずんだもん
+ *   P2（2案目・C1 オフ白方眼）: iPhone 12の人 13に替える？ 延びるのは1年
+ *   P3（3案目・C4 深藍×橙）: iPhone 12 電池1.6万円 64GBのまま
  *   実行: npx tsx --tsconfig .claude/tsconfig.longform.json longform/thumb-iphone12-2027.tsx（層は thumb-iphone12-2027-prep.py）
  */
 import { readFileSync, writeFileSync } from "node:fs";
@@ -62,8 +62,8 @@ const { C1, C2, C4 } = P;
 const p1 = (
   <Frame bg={C2.bg} spine={C2.spine}>
     <Layer name="p1" />
-    <At y={62}><Line edge={C2.outline} segs={[num("12", 176, C2.price, -9, 30), num("2027", 164, C2.ink, -8), { t: "年も", size: 138, color: C2.ink }]} /></At>
-    <At x={X + 12} y={232}><Line edge={C2.outline} w={12} segs={[{ t: "使う？", size: 232, color: C2.price, font: F.kiwami, sp: -8 }]} /></At>
+    <At y={58}><Line edge={C2.outline} segs={[num("iPhone 12", 196, C2.ink, -9)]} /></At>
+    <At x={X + 8} y={256}><Line edge={C2.outline} w={12} segs={[{ t: "まだ使う？", size: 176, color: C2.price, font: F.kiwami, sp: -14 }]} /></At>
     <Seat y={500} h={156} bg={C2.tagBg} shadow="rgba(0,0,0,0.3)">
       <Line segs={[num("64GB", 156, C2.tagFg, -10, 12), { t: "が限界", size: 128, color: C2.tagFg }]} />
     </Seat>
@@ -84,9 +84,9 @@ const p2 = (
 const p3 = (
   <Frame bg={C4.bg} spine={C4.spine} grid={C4.grid} op={0.09}>
     <Layer name="p3" />
-    <At y={62}><Line segs={[num("12", 176, C4.ink, -8, 10), { t: "の電池交換", size: 122, color: C4.ink }]} /></At>
+    <At y={62}><Line segs={[num("iPhone 12", 176, C4.ink, -8)]} /></At>
     <Seat y={246} h={190} bg={C4.accent} shadow={C4.outline}>
-      <Line segs={[num("1.6", 214, C4.outline, -12), { t: "万円", size: 140, color: C4.outline }]} />
+      <Line segs={[{ t: "電池", size: 124, color: C4.outline, mr: 14 }, num("1.6", 204, C4.outline, -12), { t: "万円", size: 124, color: C4.outline }]} />
     </Seat>
     <At y={494}><Line segs={[num("64GB", 168, C4.accent, -10, 8), { t: "のまま", size: 128, color: C4.ink }]} /></At>
   </Frame>
