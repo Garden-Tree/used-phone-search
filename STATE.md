@@ -39,7 +39,7 @@
 | --- | --- | --- |
 | 12/28〜1/8 | サムネ A/B（iPad・Galaxy・画面割れ・5万・2027年・銀行） | 勝者残す・5万と2027は黄先行・SE3は1/13（`ideas/2026-12-12-thumb-ab.md`） |
 | 1/4 | ゲオ年末セール枠（`geo_sale`・12/13〜31） | クリック・A8成果（`ideas/2026-12-13-a8-sale-badge.md`） |
-| 1/3 | Dead click・/search枠・色・直接絞り込み修正 | Clarity Dead click・pick 人数 |
+| 1/3 | /search枠・色・直接絞り込み修正 | pick 人数（Dead click は 1/2 判定済み） |
 | 1/5 | 登録・案内各3回（12/17〜） | 登録率0.12%・long_*流入比 |
 | 1/7 | X の型（12/18〜） | 表示・フォロワー（32人基準） |
 | 1/12 | /ipad・where-to-buy・/iphone・比較3本・bank-app | Bing Share（15%・23%） |
@@ -60,5 +60,5 @@
 ```
 1. X: 投稿1本は18時以降（`ideas/x-drafts-2026-12-30.md`）
 2. ショート(1日2本・1/3まで試行→1/4判定): 1/2 8時yAb1FU0WKAE・12時EXIMt4O3uxI→1/3 8時-GDHqNJfEsE・20時tIwDyOqjyb8（1/2に買取額確認）→1/4 8時B6Zn1HsDVjw・19時uNhW0ksmS28
-3. 11（yi7RaPEogSs・1/2 18時予約済→固定コメント・lib/videos）→12（1/5〜6・動画OK）。13は保留。**電池は保留（ユーザー 1/2・65台で書き出し済み。1/3 18時は未定）**。替えない4台は内容OK・日程未定。SE2 2027 fVGbmOALHII 公開済
+3. 11（yi7RaPEogSs・1/2 18時予約済→固定コメント・lib/videos）→12（1/3 18時・サムネとドラッグ待ち）。13は保留。**電池は保留（ユーザー 1/2・65台で書き出し済み。）**。替えない4台は内容OK・日程未定。SE2 2027 fVGbmOALHII 公開済
 ```

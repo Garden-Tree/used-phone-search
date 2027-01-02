@@ -1,8 +1,8 @@
 {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "shops": 18,
   "showNextHud": true,
-  "source": "script.md（data-query-0101.log・集計 2027-01-01 23:13 JST・18店）。公開の前日に取り直す",
+  "source": "script.md（data-query-0102.log・集計 2027-01-02 12:48 JST・18店）",
   "thumbnail": {
     "lines": [
       "iPhone 12",
@@ -359,9 +359,9 @@
             "dur": 4.0
           },
           {
-            "text": "何%で替える？ 右上のiマーク",
+            "text": "機種ごとの損得 右上のiマーク",
             "accent": "右上のiマーク",
-            "cue": "何%で替えるかは",
+            "cue": "ほかの機種も替えて",
             "color": "gold",
             "dur": 5.0
           },
@@ -1050,8 +1050,8 @@
         "heading": "次はこちらの動画がおすすめ",
         "videos": [
           {
-            "id": "BATTERY0103",
-            "title": "電池何%で替える？"
+            "id": "vgvdCT7HCnY",
+            "title": "iPhoneの電池交換、全機種いくら？"
           },
           {
             "id": "H3PNQ5AEWAY",

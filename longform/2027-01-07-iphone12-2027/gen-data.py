@@ -17,7 +17,7 @@ C13F='iPhone 13 — メイド理世 / CC BY-SA 4.0'+W
 C13B='iPhone 13 for Tora — Tatsuo Yamashita / CC BY 2.0'+W
 OWN='イラスト：自作（イメージ）'
 full,photos,apps,icloud,amazon=(f'{D}/img/{n}.jpg' for n in('full','photos','apps','icloud','amazon'))
-# 数字（data-query-0101.log 2027-01-01 23:13 JST）。公開の前日に取り直してここを直す
+# 数字（data-query-0102.log 2027-01-02 12:48 JST）
 SELL,BATT=16800,15600
 U13,U15P,U16,N17E=55980,108180,109980,124800
 A13,A15P,A16,A17E=(v-SELL for v in(U13,U15P,U16,N17E))
@@ -53,7 +53,7 @@ add('いつまで使える？2028年の秋が目安','いつまで？',dict(type
 add('電池だけの人は、替えて続ける','電池だけの人',dict(type='photo',heading='電池を 替えていい人',src=c12,credit=C12B,points=[
  ip('夕方に切れる','夕方に電池が切れて',num=1),ip('最大容量','夕方に電池が切れて',num=2,badge='80%未満'),ip('空き容量','夕方に電池が切れて',num=3,badge='ある')],
  images=[im(b12,C12,'1日もつなら')],
- callouts=[co(f'電池交換 Apple {yen(BATT)}',yen(BATT),'Appleの電池交換は','gold',4.5),co('設定 → バッテリー','バッテリー','設定の「バッテリー」','cyan',4.5),co('80%以上で1日もつ → そのまま','そのまま','1日もつなら','cyan',4.0),co('何%で替える？ 右上のiマーク','右上のiマーク','何%で替えるかは','gold',5.0),co('1年以内に替える → 電池はそのまま','電池はそのまま','1年以内に買い替える','red',5.0)]))
+ callouts=[co(f'電池交換 Apple {yen(BATT)}',yen(BATT),'Appleの電池交換は','gold',4.5),co('設定 → バッテリー','バッテリー','設定の「バッテリー」','cyan',4.5),co('80%以上で1日もつ → そのまま','そのまま','1日もつなら','cyan',4.0),co('機種ごとの損得 右上のiマーク','右上のiマーク','ほかの機種も替えて','gold',5.0),co('1年以内に替える → 電池はそのまま','電池はそのまま','1年以内に買い替える','red',5.0)]))
 add('写真でいっぱいの人は、買い替えなくていい','写真の人',dict(type='photo',heading='写真でいっぱいなら 外に預ける',src=photos,credit=OWN,points=[
  ip('何でいっぱい？','その棒で','search',num=1,badge='写真'),ip('iCloud 50GB','50GBで、月180円','cloud',num=2,badge='月180円'),ip('最適化をオン','「ストレージを最適化」','settings',num=3),ip('iPhoneで消す','待って！それをやると','trash-2',mark='×'),ip('Amazonフォト','Amazonプライムの会員','images',badge='プライム会員',tone='green')],
  images=[im(icloud,OWN,'それなら、写真をiCloud'),im(b12,C12,'64GBの12なら'),im(amazon,OWN,'Amazonプライムの会員')],
@@ -85,8 +85,8 @@ add('まとめ：ぼくはこれにするのだ','まとめ',dict(type='flow',he
  dict(B[0]),dict(B[1],sub='月180円',pick=True),dict(B[2],sub='13・16・17e')],
  stamp=dict(text='これに／決定',cue='ぼくは、これに決定なのだ',x=0.59,y=0.715,size=130),
  callouts=[co('次の1台は 3月と6月のあとで','3月と6月','次の1台は','cyan',4.5),co('安く 13・中古で長く 16・新品 17e','16','安くなら13','gold',4.5),co('64GB？128GB？ コメントで','コメントで','みんなの12は','gold',6.0)]))
-add('次におすすめの動画',None,dict(type='endScreen',heading='次はこちらの動画がおすすめ',videos=[dict(id='BATTERY0103',title='電池何%で替える？'),dict(id='H3PNQ5AEWAY',title='2027年、中古iPhoneは待つと下がる？')]))
-json.dump(dict(date='2027-01-01',shops=18,showNextHud=True,source='script.md（data-query-0101.log・集計 2027-01-01 23:13 JST・18店）。公開の前日に取り直す',
+add('次におすすめの動画',None,dict(type='endScreen',heading='次はこちらの動画がおすすめ',videos=[dict(id='vgvdCT7HCnY',title='iPhoneの電池交換、全機種いくら？'),dict(id='H3PNQ5AEWAY',title='2027年、中古iPhoneは待つと下がる？')]))
+json.dump(dict(date='2027-01-02',shops=18,showNextHud=True,source='script.md（data-query-0102.log・集計 2027-01-02 12:48 JST・18店）',
  thumbnail=dict(lines=['iPhone 12','2027年も使う？'],badge=[dict(text='64GBが'),dict(text='限界',red=True)],footer='【2027年1月】'),bgm=bgm,chapters=ch),open(f'{D}/data.json','w',encoding='utf8',newline='\n'),ensure_ascii=False,indent=2)
 # 章の題と cue が台本と合うか
 s=open(f'{D}/script.md',encoding='utf8').read().split('## 概要欄')[0]
