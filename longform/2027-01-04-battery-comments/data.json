@@ -1,8 +1,8 @@
 {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "shops": 18,
   "showNextHud": true,
-  "source": "script.md（data-query.log・集計 2027-01-01・18店）。公開の前日に取り直す",
+  "source": "script.md（data-query.log・集計 2027-01-02・18店）",
   "thumbnail": {
     "lines": [
       "iPhoneの電池",
@@ -57,7 +57,7 @@
           {
             "text": "診断",
             "cue": "iPhoneの健康診断なのだ",
-            "badge": "54台",
+            "badge": "65台",
             "tone": "blue",
             "icon": "stethoscope"
           },
@@ -121,11 +121,11 @@
       }
     },
     {
-      "title": "結果発表：そのまま31台・電池交換9台",
+      "title": "結果発表：そのまま36台・電池交換11台",
       "hud": "診断結果",
       "scene": {
         "type": "table",
-        "heading": "54台の診断結果",
+        "heading": "65台の診断結果",
         "columns": [
           "診断",
           "台数"
@@ -136,21 +136,21 @@
           {
             "cells": [
               "◯ そのまま",
-              "31台"
+              "36台"
             ],
             "cue": "まず、そのままで"
           },
           {
             "cells": [
               "△ 電池交換",
-              "9台"
+              "11台"
             ],
             "cue": "次に、電池を"
           },
           {
             "cells": [
               "× 次の1台へ",
-              "14台"
+              "18台"
             ],
             "cue": "電池より次の1台に"
           }
@@ -164,8 +164,8 @@
             "dur": 4.0
           },
           {
-            "text": "80%以上でも 次の1台へ 4台",
-            "accent": "4台",
+            "text": "80%以上でも 次の1台へ 6台",
+            "accent": "6台",
             "cue": "しかも、80%以上",
             "color": "red",
             "dur": 6.5
@@ -234,11 +234,11 @@
       }
     },
     {
-      "title": "そのままでいい31台",
+      "title": "そのままでいい36台",
       "hud": "◯ そのまま",
       "scene": {
         "type": "photo",
-        "heading": "◯ そのまま 31台",
+        "heading": "◯ そのまま 36台",
         "src": "longform/2027-01-04-battery-comments/img/17e.jpg",
         "credit": "iPhone 17e — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
         "points": [
@@ -339,11 +339,11 @@
       }
     },
     {
-      "title": "電池を替える9台",
+      "title": "電池を替える11台",
       "hud": "△ 電池交換",
       "scene": {
         "type": "photo",
-        "heading": "△ 電池交換 9台",
+        "heading": "△ 電池交換 11台",
         "src": "longform/2027-01-04-battery-comments/img/13pro.jpg",
         "credit": "IPhone 13 Pro Sierrablau — NutzerAusBerlin / CC0 / Wikimedia Commons",
         "points": [
@@ -362,9 +362,9 @@
             "icon": "calendar-check"
           },
           {
-            "text": "12・12 mini",
+            "text": "12シリーズ",
             "cue": "12と12 mini",
-            "badge": "4台",
+            "badge": "6台",
             "icon": "battery-low"
           },
           {
@@ -390,7 +390,7 @@
           {
             "src": "longform/2027-01-04-battery-comments/img/12.jpg",
             "credit": "iPhone 12 Green — 茅野ふたば / CC BY-SA 4.0 / Wikimedia Commons",
-            "cue": "残りの4台は"
+            "cue": "残りの6台は"
           },
           {
             "src": "longform/2027-01-04-battery-comments/img/12b.jpg",
@@ -438,18 +438,18 @@
       }
     },
     {
-      "title": "電池より、次の1台へ進む14台",
+      "title": "電池より、次の1台へ進む18台",
       "hud": "× 次の1台へ",
       "scene": {
         "type": "photo",
-        "heading": "× 次の1台へ 14台",
+        "heading": "× 次の1台へ 18台",
         "src": "longform/2027-01-04-battery-comments/img/11.jpg",
         "credit": "iPhone 11 RED — Ahmadkurdi44 / CC BY-SA 4.0 / Wikimedia Commons",
         "points": [
           {
             "text": "11・11 Pro",
             "cue": "まず、11と11 Pro",
-            "badge": "3台",
+            "badge": "5台",
             "icon": "smartphone"
           },
           {
@@ -461,13 +461,13 @@
           {
             "text": "8・6s・初代SE",
             "cue": "8に6s、初代",
-            "badge": "4台",
+            "badge": "5台",
             "icon": "smartphone"
           },
           {
             "text": "SE2",
             "cue": "よく数えてたね",
-            "badge": "3台",
+            "badge": "4台",
             "icon": "smartphone"
           }
         ],
@@ -539,9 +539,9 @@
             "dur": 3.0
           },
           {
-            "text": "あと3台は だれ？",
-            "accent": "3台",
-            "cue": "あれ？あと3台",
+            "text": "あと4台は だれ？",
+            "accent": "4台",
+            "cue": "あれ？あと4台",
             "color": "gold",
             "dur": 2.5
           }
@@ -902,7 +902,7 @@
             "dur": 3.0
           },
           {
-            "text": "54台 ありがとう",
+            "text": "65台 ありがとう",
             "accent": "ありがとう",
             "cue": "教えてくれた",
             "color": "cyan",
