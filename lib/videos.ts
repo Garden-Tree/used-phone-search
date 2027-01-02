@@ -102,6 +102,8 @@ export const VIDEOS = {
   tradeInVsBuyback: { id: "iTxhBA56Joo", title: "iPhoneの下取り、最大6.3万円差！キャリア・Apple・買取6社を全部比べた｜SE3・13〜16【2027年1月】", minutes: 9, asOf: "2026-12-31", heading: "下取りと買取のどっちが高いかを動画で見る" },
   // 1/1 18:00 公開（SE2 を2027年も使うか。/iphone/iphone-se-2nd-gen に）
   se2In2027: { id: "fVGbmOALHII", title: "iPhone SE2、2027年も使う？電池交換1.2万円が高くつく人・得する人【2027年1月】", minutes: 10, asOf: "2026-12-31", heading: "SE 2 を2027年も使うかを動画で見る" },
+  // 1/2 18:00 公開（iPhone 11 を2027年も使うか。/iphone/iphone-11 で 11/26 の回と入れ替え）
+  iphone11In2027: { id: "yi7RaPEogSs", title: "iPhone 11、2027年も使う？秋に節目が2つ｜替えるなら13・15 Pro・17eどれ？【2027年1月】", minutes: 9, asOf: "2027-01-01", heading: "iPhone 11 を2027年も使うかを動画で見る" },
 } satisfies Record<string, Video>;
 
 /**
@@ -128,7 +130,7 @@ export function videoForModel(model: string): Video | null {
   if (model === "iPhone XR" || model === "iPhone XS") return VIDEOS.xrxsKeep;
   if (model === "iPhone 12 Pro" || model === "iPhone 13 Pro") return VIDEOS.pro1213Keep;
   if (model === "iPhone 12 mini" || model === "iPhone 13 mini") return VIDEOS.miniKeep;
-  if (model === "iPhone 11") return VIDEOS.keep1211;
+  if (model === "iPhone 11") return VIDEOS.iphone11In2027;
   if (model === "iPhone 14") return VIDEOS.keep14;
   if (model === "iPhone Air") return VIDEOS.bfAir;
   if (model === "iPhone 17e" || model === "iPhone 15 Pro") return VIDEOS.e17VsUsed;

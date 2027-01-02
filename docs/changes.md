@@ -528,3 +528,4 @@
 - 1/2 15時台 YouTube のコメント7件に返信（ユーザー承認・計22件）: iPhone 8 が2件・Pixel 7a の電池・Duo・iPad Pro 11 第3世代・15 Pro・コスパの表。「早口ですみません」は外した（連打はこの形式のねらいなので謝らない）
 - 1/2 17時台 YouTube のコメント3件に返信（ユーザー承認・計25件）: 18 Pro・POCO・Duo の「論外」
 - 1/2 17時半 YouTube のコメント5件に返信（ユーザー承認・計30件）: 初売り16・12 Pro Max・転転の写真・Xperia と17 Pro・SE3
+- 1/2 18時台 iPhone 11 2027年の回 yi7RaPEogSs（1/2 18:00 公開）の公開後処理: 固定コメント（pin_20270102・/iphone/iphone-11/kaitori）を投稿・固定、サムネ A/B は実行中、lib/videos.ts に iphone11In2027 を登録し iPhone 11 の機種ページを差し替え（push 待ち）
