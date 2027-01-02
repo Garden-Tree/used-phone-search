@@ -883,10 +883,10 @@ function Pairs({ s, t, reveal }: { s: PairsScene; t: number; reveal: Record<stri
         const g = (s as { grow?: Record<string, number> }).grow?.[`item:${i}`] ?? p;
         const diff = r.diffLabel ?? signed(r.b - r.a, s.unit);
         return (
-          <div key={i} style={{ ...row, width: INNER_W, height: rowH, opacity: p > 0 ? focusOpacity(s.focus, s.rows.length, reveal, t, i, s) : 0, borderTop: i ? `2px solid ${C.line}` : "none", ...bump(s, `item:${i}`) }}>
+          <div key={i} style={{ ...row, width: INNER_W, height: rowH, opacity: p > 0 || s.preview ? focusOpacity(s.focus, s.rows.length, reveal, t, i, s) : 0, borderTop: i ? `2px solid ${C.line}` : "none", ...bump(s, `item:${i}`) }}>
             <div style={{ display: "flex", width: LABEL, fontSize: labelFont, fontWeight: 900, color: C.ink, whiteSpace: "nowrap" }}>{r.label}</div>
             <div style={{ ...col, width: track + VALUE, marginLeft: GAP }}>
-              {[r.a, r.b].map((v, k) => (
+              {s.preview && p <= 0 ? <div style={{ display: "flex", fontSize: labelFont, fontWeight: 900, color: C.sub, opacity: 0.6 }}>？</div> : [r.a, r.b].map((v, k) => (
                 <div key={k} style={{ ...row, height: barH + 6 }}>
                   <div style={{ display: "flex", width: Math.max(4, Math.round((track * v * g) / max)), height: barH, background: colors[k], borderRadius: 6 }} />
                   <div style={{ display: "flex", marginLeft: 14, fontSize: valueFont, fontWeight: 900, color: C.ink, opacity: p, whiteSpace: "nowrap" }}>{money(v * g, s.unit)}</div>
@@ -946,9 +946,11 @@ function Table({ s, t, reveal }: { s: TableScene; t: number; reveal: Record<stri
       {s.rows.map((r, i) => {
         const p = shown(reveal, `item:${i}`, t);
         return (
-          <div key={i} style={{ ...row, width: INNER_W, height: rowH, background: isMarked(s, `item:${i}`, t) ? MARK_BG : i % 2 ? C.rowAlt : C.white, borderBottom: `2px solid ${C.line}`, opacity: p * focusOpacity(s.focus, s.rows.length, reveal, t, i, s), ...bump(s, `item:${i}`) }}>
+          <div key={i} style={{ ...row, width: INNER_W, height: rowH, background: isMarked(s, `item:${i}`, t) ? MARK_BG : i % 2 ? C.rowAlt : C.white, borderBottom: `2px solid ${C.line}`, opacity: (s.preview ? 1 : p) * focusOpacity(s.focus, s.rows.length, reveal, t, i, s), ...bump(s, `item:${i}`) }}>
             {s.columns.map((_, j) => {
               const v = r.cells[j] ?? "";
+              // 最初から1列目を並べ、まだ話していない行は「？」（1/2）
+              if (s.preview && p <= 0 && j > 0) return <div key={j} style={{ display: "flex", width: widths[j], paddingLeft: PADX, fontSize: cellFont, fontWeight: 900, color: C.sub, opacity: 0.6, ...mid(j) }}>？</div>;
               const em = (r.emphasis ?? s.emphasis)?.includes(j);
               // ○・△・× だけのセルは色つきの丸に。行が出た瞬間に少し大きく出る（揺れのコマを使う）
               if (/^[○◯×✓△]$/.test(v.trim())) {
@@ -1783,7 +1785,8 @@ function Flow({ s, t, reveal }: { s: FlowScene; t: number; reveal: Record<string
           // 矢印が問いから答えへ伸び（前半）、着いたら札とカードが出る（後半）。最初から出ている枝は動かさない（12/22）
           const rawAt = ((s as { revealRaw?: Record<string, number> }).revealRaw ?? reveal)[`item:${i}`] ?? 0;
           const u = rawAt > 0 ? clamp01(((t - rawAt) * FPS + 1) / GROW) : 1;
-          const arrowP = Math.max(0.08, easeOut(clamp01(u / 0.55))), cardP = easeOut(clamp01((u - 0.35) / 0.65));
+          const cardP = easeOut(clamp01((u - 0.35) / 0.65)), arrowP = s.preview ? 1 : Math.max(0.08, easeOut(clamp01(u / 0.55)));
+          const wait = !!s.preview && p <= 0, boxP = s.preview ? 1 : cardP; // preview: 分かれ先の名前を最初から出し、答えは「？」（1/2）
           const later = s.keepAll ? 0 : Math.max(0, ...s.branches.map((_, j) => (j > i ? shown(reveal, `item:${j}`, t) : 0)));
           // 問いの箱の下から答えの箱の上へ、斜めの線（SVG）
           const x1 = qX + qW / 2 + (i - (n - 1) / 2) * 60, y1 = qH;
@@ -1796,14 +1799,14 @@ function Flow({ s, t, reveal }: { s: FlowScene; t: number; reveal: Record<string
           const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${wS}" height="${hS}" viewBox="0 0 ${wS} ${hS}"><line x1="${x1 - minX}" y1="0" x2="${ex - Math.cos(ang) * ah * 0.8}" y2="${ey - Math.sin(ang) * ah * 0.8}" stroke="${C.red}" stroke-width="10" stroke-linecap="round"/><path d="M${ex},${ey} L${ex - Math.cos(ang - 0.45) * ah},${ey - Math.sin(ang - 0.45) * ah} L${ex - Math.cos(ang + 0.45) * ah},${ey - Math.sin(ang + 0.45) * ah} Z" fill="${C.red}"/></svg>`;
           void len;
           return (
-            <div key={i} style={{ display: "flex", position: "absolute", left: 0, top: 0, width: INNER_W, height: areaH, opacity: (p > 0 ? 1 : 0) * (1 - 0.65 * later) }}>
+            <div key={i} style={{ display: "flex", position: "absolute", left: 0, top: 0, width: INNER_W, height: areaH, opacity: (p > 0 || s.preview ? 1 : 0) * (1 - 0.65 * later) }}>
               {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
               <img src={`data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`} width={wS} height={hS} style={{ position: "absolute", left: Math.round(minX), top: y1, width: wS, height: hS }} />
-              <div style={{ display: "flex", position: "absolute", left: Math.round(x1 + (x2 - x1) * 0.8 - pillW(b.label) / 2), top: Math.round(y1 + (y2 - y1) * 0.8 - 44), width: pillW(b.label), height: 72, opacity: cardP, borderRadius: 999, background: C.white, border: `4px solid ${C.red}`, color: C.red, alignItems: "center", justifyContent: "center", fontSize: PILL_FONT, fontWeight: 900 }}>{b.label}</div>
-              <div style={{ ...col, position: "absolute", left: bx, top: bY, width: bW, height: bH, borderRadius: 24, border: `6px solid ${b.pick ? C.red : C.line}`, background: b.pick ? "#FFF5F5" : C.rowAlt, alignItems: "center", justifyContent: "center", opacity: cardP, transform: `translateY(${Math.round((1 - cardP) * ITEM_Y)}px)`, ...((s as { shake?: Record<string, number> }).shake?.[`item:${i}`] === undefined ? {} : bump(s, `item:${i}`)) }}>
-                {b.mark ? <div style={{ display: "flex", marginBottom: 26 }}><Mark v={b.mark} size={Math.round(bH * 0.32)} /></div> : null}
-                <div style={{ display: "flex", fontSize: ansFs, fontWeight: 900, color: b.pick ? C.red : C.ink }}>{b.answer}</div>
-                {b.sub ? <div style={{ display: "flex", marginTop: 10, fontSize: subFs, fontWeight: 500, color: C.sub }}>{b.sub}</div> : null}
+              <div style={{ display: "flex", position: "absolute", left: Math.round(x1 + (x2 - x1) * 0.8 - pillW(b.label) / 2), top: Math.round(y1 + (y2 - y1) * 0.8 - 44), width: pillW(b.label), height: 72, opacity: boxP, borderRadius: 999, background: C.white, border: `4px solid ${C.red}`, color: C.red, alignItems: "center", justifyContent: "center", fontSize: PILL_FONT, fontWeight: 900 }}>{b.label}</div>
+              <div style={{ ...col, position: "absolute", left: bx, top: bY, width: bW, height: bH, borderRadius: 24, border: `6px solid ${b.pick ? C.red : C.line}`, background: b.pick ? "#FFF5F5" : C.rowAlt, alignItems: "center", justifyContent: "center", opacity: boxP, transform: `translateY(${Math.round((1 - boxP) * ITEM_Y)}px)`, ...((s as { shake?: Record<string, number> }).shake?.[`item:${i}`] === undefined ? {} : bump(s, `item:${i}`)) }}>
+                {b.mark && !wait ? <div style={{ display: "flex", marginBottom: 26 }}><Mark v={b.mark} size={Math.round(bH * 0.32)} /></div> : null}
+                <div style={{ display: "flex", fontSize: wait ? cap(90) : ansFs, fontWeight: 900, color: wait ? C.sub : b.pick ? C.red : C.ink }}>{wait ? "？" : b.answer}</div>
+                {b.sub && !wait ? <div style={{ display: "flex", marginTop: 10, fontSize: subFs, fontWeight: 500, color: C.sub }}>{b.sub}</div> : null}
               </div>
             </div>
           );

@@ -45,6 +45,8 @@ export type PairsScene = {
   legend: [string, string];
   colors: [PaletteKey, PaletteKey];
   rows: { label: string; a: number; b: number; diffLabel?: string; cue?: string }[];
+  /** 最初から項目名を並べ、まだ話していない答えは「？」（1/2〜。最初の答えまで長いとき） */
+  preview?: boolean;
   /** いま話している行（最後に出た行）以外を薄くする（12/21 試験・TV 視聴向け） */
   focus?: boolean;
   note?: string;
@@ -59,6 +61,8 @@ export type TableScene = {
   /** emphasis はその行だけ列を変える（[] でその行は赤くしない。新旧で同じ値の行など。10/27〜） */
   /** icon は1列目の前の絵。セルは「○ 続投」のように印＋単語でも書ける（12/31〜） */
   rows: { cells: string[]; cue?: string; emphasis?: number[]; icon?: string; say?: string; /** その行で勝っている列（緑のバッジにする） */ good?: number[] }[];
+  /** 最初から項目名を並べ、まだ話していない答えは「？」（1/2〜。最初の答えまで長いとき） */
+  preview?: boolean;
   /** 2列目から後ろを中央にそろえる（機種を横に並べる表） */
   center?: boolean;
   /** 行が少ない表を大きく出す（12/12〜）: 行を高く・文字を大きく、1列目は太字でさらに大きく */
@@ -173,6 +177,8 @@ export type FlowScene = {
   heading: string;
   q: string;
   branches: { label: string; answer: string; /** 答えの上に大きく出す印（○×△） */ mark?: string; sub?: string; cue?: string; /** 台詞でこの枝に触れる言葉（揺れ・SE。cue が無ければ最初から全部出す） */ say?: string; pick?: boolean }[];
+  /** 最初から項目名を並べ、まだ話していない答えは「？」（1/2〜。最初の答えまで長いとき） */
+  preview?: boolean;
   /** 次の答えが出ても前の答えを薄くしない（既定は今の答えだけ明るく） */
   keepAll?: boolean;
   note?: string;
